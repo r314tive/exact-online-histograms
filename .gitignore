@@ -1,0 +1,10 @@
+.lake/
+.proof/
+lake-manifest.json
+.DS_Store
+*.olean
+*.ilean
+*.aux
+*.out
+*.log
+*.synctex.gz

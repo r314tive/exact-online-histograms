@@ -1,0 +1,366 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{143B58}
+\definecolor{water}{HTML}{04645D}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=water,urlcolor=water,
+ pdftitle={Exact online histograms with no excess reads through position fourteen},
+ pdfauthor={r314tive}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb Q}
+\newcommand{\skipmass}{\mathcal S}
+\newcommand{\readmass}{\mathcal R}
+\newcommand{\id}{\mathrm{id}}
+\addtolength{\textwidth}{2em}
+\addtolength{\oddsidemargin}{-1em}
+\addtolength{\evensidemargin}{-1em}
+\addtolength{\textheight}{30pt}
+\addtolength{\topmargin}{-15pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\title[Exact online histograms]{Exact online histograms with no excess reads\\
+through position fourteen}
+\author{r314tive}
+\date{Working draft. Full Lean verification pending}
+\keywords{Online sampling, partial observation, minimax excess, finite certificates}
+\begin{abstract}
+A sampler may skip the current letter permanently, but must make that
+choice before learning whether the stream stops. The answer at a stop is
+the histogram of a sample of positions drawn uniformly without replacement.
+An observer who knows the entire past has a sharp one-step bound on the
+probability of reading. Can a single sampler attain that bound even after
+skipping parts of its past? For five letters and five draws we give a
+finite rational policy attaining it for every possible past at each of
+the first fourteen decisions. We derive a sparse certificate, prove a reduction by simultaneous
+permutations, and supply the Lean~4 sources. The full kernel check is still in progress.
+\end{abstract}
+\maketitle
+\markboth{r314tive}{EXACT ONLINE HISTOGRAMS}
+
+\section{The cost of a missing observation}
+Reservoir sampling handles uniform sampling without replacement when the
+stream length is unknown~\cite{vitter}. Here the requested output forgets
+the selected positions. This distinction can save reads. For instance,
+suppose that after five observations each of five letters has appeared once.
+If the stream stops at six, omitting a uniformly chosen position leaves
+the original histogram with probability $2/6$, whichever letter arrived.
+The sampler can give that answer on a skip of probability $1/3$. It needs
+a read with probability only $2/3$, whereas the new position belongs to
+a uniform sample of five with probability $5/6$. The difficulty is to
+continue after such a skip.
+
+Let $A$ be a finite alphabet of size $m\ge2$. The input word is fixed
+independently of the private randomness. At each position a machine first
+chooses whether to pay one unit to learn the letter. A skipped letter is
+lost. The stop signal is revealed after this choice. At a stop, the machine
+returns an answer and terminates. Otherwise it updates its private state.
+Exactness is required for every fixed input and every stopping position.
+There is no prescribed coupling of hypothetical answers at different stops.
+
+For a nonempty prefix with count vector $z$, select $\min(K,|z|)$ positions
+uniformly. Equal letters at different positions remain distinct during
+selection. Counting subsets separately for each letter gives the answer law
+\[
+ P_z(y)=\frac{\prod_{i\in A}\binom{z_i}{y_i}}{\binom{|z|}{\min(K,|z|)}},
+ \qquad |y|=\min(K,|z|).
+\]
+All other histograms have mass zero. We take $K\ge1$ throughout.
+
+\section{An attained minimum}
+Write $z(w)$ for the counts of the past word $w$, and $e_a$ for a unit count.
+Define the common part and its complementary mass by
+\[
+ C_w(y)=\min_{a\in A} P_{z(w)+e_a}(y),\qquad b(w)=1-\sum_y C_w(y).
+\]
+Let $c_\pi(w)$ be the probability of reading the next letter after $w$,
+averaged over the machine's private randomness. For a fixed word $v$, let
+$v_{<i}$ denote its first $i-1$ letters. Set
+\[
+ E_\pi(v)=\sum_{i=1}^{|v|}\bigl(c_\pi(v_{<i})-b(v_{<i})\bigr),\quad
+ \Delta_{m,K}(D)=\inf_\pi\max_{v\in A^D}E_\pi(v).
+\]
+The infimum ranges over exact policies through $D$ with a finite state
+space. All probabilities, including those of the initial distribution and
+the read decision, are rational. The number of
+states has no common upper bound.
+
+\begin{lemma}\label{lower}
+For each past $w$ at which exactness is required, $c_\pi(w)\ge b(w)$.
+Equality determines the joint masses of the decision and the answer.
+\end{lemma}
+\begin{proof}
+Let $\skipmass_w(y)$ denote the mass of skipping and answering $y$ on a
+stop. The choice precedes the letter and the skip branch never sees it.
+Thus $\skipmass_w$ is the same for every incoming $a$. With $\readmass_{w,a}$
+the corresponding read mass, exactness gives
+$\skipmass_w+\readmass_{w,a}=P_{z(w)+e_a}$. Nonnegativity gives
+$\skipmass_w\le C_w$ coordinatewise. Since $c_\pi(w)=1-\sum_y\skipmass_w(y)$,
+equality holds exactly when $\skipmass_w=C_w$. The read mass is then
+$P_{z(w)+e_a}-C_w$ for every $a$.
+\end{proof}
+
+Given the entire past, the two measures in the equality case directly
+supply a one-step procedure by normalization. Implementing them simultaneously
+with the information available after earlier skips is the main assertion.
+
+\begin{theorem}\label{main}
+For $m=K=5$ there is a single legal finite rational policy, exact through
+position fourteen, with $c_\pi(w)=b(w)$ for every $|w|<14$. In particular,
+\[
+ \Delta_{5,5}(D)=0\qquad (0\le D\le14),
+\]
+and the minimum is attained for each $D$.
+\end{theorem}
+
+The proposed proof uses finite certificates. Sections~\ref{sparse}
+and~\ref{orbits} reduce the claim to local checks. Section~\ref{data}
+specifies the particular finite witnesses and the kernel checks required to close
+the proof. The zero concerns the excess over the one-step bound. Indeed,
+the first five letters must all be read. At each of those positions, distinct possible letters give distinct point masses on answers.
+
+\section{A sparse certificate}\label{sparse}
+After the first five letters the machine sorts their multiplicities,
+recording a fixed tie-breaking permutation. Consider a suffix problem
+with these sorted initial counts. A true context $x$ records counts $z_x$,
+a time level, and the child $x_a$ for each incoming $a$. We use $x$ as an
+index for checking distributions. Its value need not be known to every
+state of the machine. The context set is finite. The root has the sorted
+initial counts and level zero. Levels zero through seven are nonterminal,
+and level eight is the last decision. All masses, multiplicities and
+scales are rational.
+
+\subsection{Rows and occupancy}
+For each partially informed state $p$ in a finite set $P$, choose a
+scale $d_p>0$. Give a skip answer vector $S_p$ and a skip continuation
+vector $U_p$ on $P$. For every letter $a$ give a read answer vector
+$R_{p,a}$ and a read continuation vector $V_{p,a}$ on $P$. All entries
+are nonnegative rationals. With $|f|$ denoting total mass, require
+\[
+ |S_p|=|U_p|=s_p,\qquad |R_{p,a}|=|V_{p,a}|=d_p-s_p .
+\]
+The chance of skipping in state $p$ is $s_p/d_p$ before either the
+letter or the stop signal can affect it. Normalize the chosen answer or
+transition by its mass. A zero-mass branch is never taken. The row indexed
+by $p$ is shared by all contexts.
+
+At context $x$ prescribe a nonnegative multiplicity $m_{xp}$ for each $p$,
+and set
+\[
+ \Pr_x(p)=m_{xp}d_p,\qquad F_x=1-\sum_{p\in P}m_{xp}d_p>0.
+\]
+Only a separate fully informed state stores $x$ itself, with mass $F_x$.
+Initially all multiplicities vanish. A partial state cannot enter the
+fully informed component. The checks use sparse lists of nonzero entries
+with repeated keys interpreted by addition.
+
+\subsection{Recovering the missing row}
+Let $C_x$ denote the common part at counts $z_x$. Define the fully
+informed answer masses without storing another answer table,
+\begin{align*}
+ S_x^*&=C_x-\sum_p m_{xp}S_p,\\
+ R_{x,a}^*&=P_{z_x+e_a}-C_x-\sum_p m_{xp}R_{p,a}.
+\end{align*}
+Require coordinatewise nonnegativity. The two totals add to $F_x$ for
+every $a$. On a nonterminal step specify a nonnegative vector $g_x$ on
+$P$ with $|g_x|=|S_x^*|$. This is the fully informed skip continuation.
+It must be common to all letters. For each destination $p$ define
+\begin{align*}
+ u_{xap}&=\sum_{q\in P}m_{xq}\bigl(U_q(p)+V_{q,a}(p)\bigr),\\
+ f_{xap}&=m_{x_a p}d_p-u_{xap}-g_x(p).
+\end{align*}
+Check $f_{xap}\ge0$ separately for every $a,p$. On a read, send $f_{xap}$
+to $p$ and $F_{x_a}$ to the fully informed child. Require $z_{x_a}=z_x+e_a$
+and an increase of one in the level.
+
+\begin{lemma}\label{flow}
+These conditions implement the prescribed occupancies and attain the
+one-step bound at every required prefix.
+\end{lemma}
+\begin{proof}
+By the partial row balances, $\sum_p u_{xap}=1-F_x$. Consequently
+\[
+ \sum_p f_{xap}+F_{x_a}
+ =1-(1-F_x)-|g_x|=|R_{x,a}^*|.
+\]
+The fully informed row balances on both branches. It chooses to skip
+with probability $|S_x^*|/F_x$. Given the prescribed occupancy, the
+factors $d_p$ and $F_x$ cancel the divisors in the normalized rows.
+The mass reaching $p$ is exactly $u_{xap}+g_x(p)+f_{xap}=m_{x_a p}d_p$.
+The only remaining mass goes to the fully informed child. This proves
+the occupancy claim by induction from the root. The definitions of
+$S_x^*$ and $R_{x,a}^*$ give precisely the answer masses in
+Lemma~\ref{lower}. At the last decision the continuation is unused.
+Mass-preserving self-loops can complete the rows there.
+\end{proof}
+
+\section{Transport by simultaneous permutations}\label{orbits}
+Let $G$ be a finite group of pairs of permutations of $A$ and $P$.
+It acts on histograms by relabeling coordinates. Require that partial
+rows be equivariant, including their scales. For example, for $h\in G$,
+\[
+ R_{hp,ha}(hy)=R_{p,a}(y),\qquad V_{hp,ha}(hq)=V_{p,a}(q),
+\]
+and the analogous identities hold for skips. The action must preserve
+the destinations as well as the outputs.
+
+A fully informed state stores a representative $r$ and a frame $h$ taking
+physical coordinates into those of $r$. For a representative and label
+$b$, the witness gives a child $t(r,b)$ and a change of frame $\gamma(r,b)$.
+For the mass that remains fully informed after reading $a$, the child is
+\[
+ (r,h)\longmapsto\bigl(t(r,h a),\ \gamma(r,h a)h\bigr).
+\]
+Pull counts, multiplicities and grants back from the representative.
+For example $m_{(r,h),p}=m_{r,hp}$. In the identity frame the capacity
+at child index $p$ is therefore looked up at $\gamma(r,a)p$ in the
+child's stored vector. Pulling a list back uses the inverse permutation
+on its keys.
+
+\begin{lemma}\label{orbit}
+It suffices to check Lemma~\ref{flow} at each $(r,1)$, including the
+specified changes of frame on its outgoing edges.
+\end{lemma}
+\begin{proof}
+Evaluate the checks for $(r,h)$ at physical indices $a,p,y$.
+Relabeling by $h$ takes the target law and its common part to those
+for $r$, because the position sample is unchanged. Reindexing the sums
+over $P$ gives the same answer and partial flow contributions at
+$ha,hp,hy$ by row equivariance. The child index becomes
+$\gamma(r,ha)(hp)$, as required by the composition above. This also
+transports the count and level checks. All inequalities and balances
+thus follow from the identity frame. Partial rows still depend only
+on the private index and any letter learned by reading.
+\end{proof}
+
+No freeness or minimality assumption on the representatives is needed.
+In the formal construction the allowed pairs are those preserving partial
+rows in both directions. Each proposed generator exchanges adjacent
+letters and supplies an involution on $P$. The checker proves the
+involution law and verifies the row equations on $p\le hp$, including
+fixed points. Applying the same involution recovers the other half.
+An edge may use any certified product of generators.
+
+\section{The seven witnesses}\label{data}
+Each nonterminal representative has five outgoing edges. The seven
+plans have the following sizes.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Start & Partial rows & Representatives & Edges\\
+\midrule
+$50000$ & 13\,566 & 511 & 810\\
+$41000$ & 13\,566 & 1\,529 & 2\,065\\
+$32000$ & 45\,696 & 4\,051 & 4\,715\\
+$31100$ & 45\,696 & 5\,658 & 6\,300\\
+$22100$ & 50\,911 & 6\,710 & 11\,560\\
+$21110$ & 50\,911 & 4\,814 & 8\,530\\
+$11111$ & 50\,911 & 374 & 765\\
+\midrule
+Total & 271\,257 & 23\,647 & 34\,745\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Starts $50000$ and $41000$ retain counts for an initial block of six
+suffix positions. Starts $32000$ and $31100$ use a block of five.
+A transcript of subsequent reads and skips follows the block. The
+remaining starts preserve order for six suffix positions before retaining
+counts from the first five and a separate sixth marker, which can record
+a skip. The proof checks the resulting rational tables directly.
+
+\subsection{Exact arithmetic}
+Each table has a positive integer unit. Multiplicities include the inverse
+unit. For answers of size five the checker uses all $\binom94=126$
+histograms and encodes each coordinate as a digit in base $2^{128}$.
+Each source digit is below $2^{96}$ and the sum of active integer
+multiplicities is below $2^{30}$. Bounds on weighted digits prevent carries.
+The checker validates differences with guard bits and an exact addition
+identity, so that truncated subtraction cannot hide a deficit.
+The six answer blocks represent one skip and five possible reads.
+
+For transitions a positional pairing suffices when each matched demand
+is covered by supply at the same destination. Otherwise the checker may sum
+entries by destination. A proposed dictionary must invert the key map
+on both supports. These tests are sufficient. Rejection alone cannot prove impossibility. A control on the $32000$
+table redirects a skip transition while preserving its total. The
+destination check rejects it. A second control reverses two noncommuting
+exchanges and fails the frame check.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Assume that all seven data modules pass the check for the required
+nine-decision suffix certificate via Lemmas~\ref{flow} and~\ref{orbit}.
+Read the first five letters, outputting the observed histogram if stopped.
+Otherwise choose the certificate by their sorted counts. Map subsequent
+reads into the sorted alphabet and transport answers back through the
+inverse permutation. The seven partitions of
+five exhaust the possible starts. This gives one policy independent of
+the future stopping position. It attains the bound at every prefix of
+length below fourteen. Summing gives zero excess on every word of
+length at most fourteen, including the empty sum. Lemma~\ref{lower}
+gives nonnegativity for each competitor.
+\end{proof}
+
+\newpage
+\section{Verification and scope}
+The source repository for this paper,
+\href{https://github.com/r314tive/exact-online-histograms}{\textit{r314tive/exact-online-histograms}},
+includes the complete Lean~4 development with Mathlib~\cite{lean,mathlib}. The
+declaration \textit{simultaneous14} states the common-policy result.
+The corollary \textit{allFourteen} includes the minimum at each shorter
+horizon. The specialization \textit{delta14} has the following type,
+with the namespace omitted,
+\[
+  \mathrm{IsLeast}\;(\mathrm{Minimax.achieved}\;
+           (\mathrm{boxLaw}\; 5\; 5)\;14)\;0 .
+\]
+Here \textit{achieved} is the set of attainable worst-case excess values,
+so the statement gives existence as well as a lower bound.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Obligation & Source file\\
+\midrule
+Uniform sample of positions & \textit{CF6753/Law.lean}\\
+One coin for both stopping outcomes & \textit{CF6753/Protocol.lean}\\
+Optimality of the common part & \textit{CF6753/Model.lean}\\
+Residual answers and transfers & \textit{Sparse/Decoder.lean}\\
+Inductive occupancy & \textit{Sparse/Lift.lean}\\
+Changes of coordinates & \textit{Sparse/OrbitFrame.lean}\\
+One policy for all prefixes & \textit{proofs/Attainment.lean}\\
+Seven instances and the minimum & \textit{proofs/Through14.lean}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The seven archives contain Lean source terms. Kernel reduction checks
+finite blocks, with the interval boundaries carried in the proof types.
+The target has no certificate hypothesis. The pending audit must report
+only propositional extensionality, classical choice and quotient
+soundness. The two controls on real data above can be inspected in
+\textit{tests/Mutations14.lean}.
+
+The result gives no practical memory bound, no cost for random bits,
+and no claim about position fifteen. It concerns a fixed word and
+fixed stopping positions. A stopping time chosen using private machine
+randomness would pose a different problem.
+
+\medskip
+\noindent\textit{Development note.} AI assistance was used to develop the proofs,
+write the verification programs and prepare the manuscript. The formal
+statements and recheck instructions define the scope of the proposed verification.
+
+\begin{thebibliography}{3}
+\bibitem{lean} L. de Moura and S. Ullrich,
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language},
+CADE-28, 2021, 625--635.
+\bibitem{mathlib} The mathlib Community,
+\href{https://leanprover-community.github.io/papers/mathlib-paper.pdf}{The Lean mathematical library},
+CPP, 2020, 367--381.
+\bibitem{vitter} J. S. Vitter,
+\href{https://doi.org/10.1145/3147.3165}{Random sampling with a reservoir},
+ACM Trans. Math. Software \textbf{11} (1985), 37--57.
+\end{thebibliography}
+\end{document}
