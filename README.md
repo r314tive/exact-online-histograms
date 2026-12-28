@@ -1,12 +1,10 @@
 # Exact online histograms
 
-> **Working draft.** Full Lean verification is in progress. The common proofs and the starts (5,0,0,0,0) and (4,1,0,0,0) have passed. The other five starts and the final axiom audit remain open in this snapshot. Treat the horizon-14 result as provisional.
-
 [Research note (PDF)](paper/histograms.pdf) · [LaTeX source](paper/histograms.tex) · [Main theorems](proofs/Through14.lean) · [Certificates](certificates)
 
 A stream contains five possible letters. At any fixed stopping position, return the histogram of a uniformly chosen sample of five **positions** without replacement, or all positions if fewer have arrived. Decide whether to read each letter before seeing it or knowing that the stream will stop.
 
-**Claim under review.** One policy attains the full-information one-step bound at every decision through position 14. In particular, the minimum worst-case cumulative excess is $\Delta_{5,5}(14)=0$. This is a result about expected reads. The first five positions must still be read.
+**One policy attains the full-information one-step bound at every decision through position 14.** In particular, the minimum worst-case cumulative excess is $\Delta_{5,5}(14)=0$. This is a result about expected reads. The first five positions must still be read.
 
 For example, suppose the first five letters are all distinct. If the stream stops at six, omitting a uniform position returns the old histogram with probability $2/6$ for each possible incoming letter. The sampler can skip with probability $1/3$. The theorem says that all these locally optimal decisions can coexist in one policy, including after skips.
 
@@ -25,6 +23,12 @@ theorem delta14 : IsLeast (Minimax.achieved (boxLaw 5 5) 14) 0
 | [delta14](proofs/Through14.lean) | The minimum at horizon 14 is zero. |
 
 Inputs and stopping positions are fixed independently of private randomness. The number of private states has no common upper bound across policies. The result leaves position 15, efficient implementations, random-bit complexity and adaptive stopping open.
+
+## Verification result
+
+On 28 December 2026, Lean 4.19.0 with Mathlib v4.19.0 checked all seven starts on macOS arm64. The run covered 2,111 certificate modules, 271,257 partial rows, 657,902 row checks for symmetry generators and 23,647 orbit representatives. A fresh Lean process imported the assembled proof and checked the types of all three theorems above. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.
+
+The local build checked the witnesses in batches. We compared the expanded certificate sources with the seven published archives. The common modules also passed a clean build. A second full run from a fresh clone has not been performed.
 
 ## Check the proofs
 
@@ -57,14 +61,14 @@ Each invocation creates a fresh directory under `.proof/`. The full check verifi
 PASS simultaneous14 allFourteen delta14
 ```
 
-[FinalAudit.lean](FinalAudit.lean) checks the three statement types and prints their axiom dependencies. The expected dependencies are only `propext`, `Classical.choice` and `Quot.sound`. The proof uses kernel reduction. File digests check the distribution. No solver, numerical interpreter or Python generator participates in the proof.
+[FinalAudit.lean](FinalAudit.lean) checks the three statement types and prints their axiom dependencies. The proof uses kernel reduction. File digests check the distribution. No solver, numerical interpreter or Python generator participates in the proof.
 
 ## How the proof fits together
 
 1. [Law](CF6753/Law.lean) defines the uniform distribution on subsets of positions. [Model](CF6753/Model.lean), [Protocol](CF6753/Protocol.lean) and [Minimax](CF6753/Minimax.lean) define legal policies and the objective. For each answer the largest possible skipped mass is the minimum over incoming letters.
 2. [Decoder](Sparse/Decoder.lean) reconstructs the fully informed row from the remaining answer and destination masses. Partial rows cannot inspect the true context. [Lift](Sparse/Lift.lean) proves conservation and connects the data to [the policy checker](CF6753/Checker.lean).
 3. [OrbitFrame](Sparse/OrbitFrame.lean) and [Auto](Sparse/Auto.lean) transport the checks from representatives using verified simultaneous permutations. The proof covers 271,257 partial rows, 23,647 representatives and 34,745 outgoing edges of nonterminal representatives.
-4. [Range](Sparse/Range.lean) joins checked intervals. [Attainment](proofs/Attainment.lean) assembles a common policy for all stopping positions. [Through14](proofs/Through14.lean) combines the seven cases.
+4. [Range](Sparse/Range.lean) joins checked intervals. [Attainment](proofs/Attainment.lean) assembles a common policy for all stopping positions. [Through14](proofs/Through14.lean) discharges every case.
 
 The local finite checks are sufficient conditions. A rejected encoding does not imply a lower bound. The proof establishes existence of a policy from the Lean data. No claim is made that the representation is minimal or that every policy admits this compression.
 
