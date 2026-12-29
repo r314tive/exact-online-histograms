@@ -49,7 +49,14 @@ The first five positions follow a fixed rule. Read each letter and keep the runn
 
 The supplements are unpacked here. The first collection is archived on Zenodo.
 
-Run the finite checks from the repository root with CPython 3.11 or later and its standard library.
+Use a fresh checkout or the GitHub source archive. The supplements are verified byte for byte. If Git has already converted files to CRLF, updating an existing checkout may leave those files unchanged. To get a separate copy with the original line endings, run
+
+```sh
+git clone -c core.autocrlf=false https://github.com/r314tive/exact-online-histograms.git histogram-replay
+cd histogram-replay
+```
+
+Run the finite checks from the repository root on a POSIX host with CPython 3.11 or later and its standard library.
 
 ```sh
 python3 -IBS preprints/supplement/verify.py

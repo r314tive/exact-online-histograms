@@ -1,0 +1,3 @@
+# The supplement inventories and archive checks depend on the exact bytes.
+# Preserve both text and binary files when Git would convert line endings.
+* -text

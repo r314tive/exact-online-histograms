@@ -90,4 +90,5 @@ if __name__=='__main__':
     import joined,export
     k=int(sys.argv[1])
     joined.f.kernels=lambda k:compress(k,joined.kernels(k))
-    print(json.dumps(export.build(k),separators=(',',':'),sort_keys=True))
+    data = json.dumps(export.build(k), sort_keys=True, separators=(',', ':'))
+    sys.stdout.buffer.write(data.encode('ascii') + b'\n')

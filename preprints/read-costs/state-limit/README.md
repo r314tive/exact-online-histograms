@@ -23,6 +23,12 @@ database, optimization package or theorem prover is needed.
 python3 -IBS check.py
 ```
 
+Use the name of your Python executable in place of `python3`. For example,
+with the Windows Python launcher and Python 3.12, run `py -3.12 -IBS check.py`.
+The five witness generators write ASCII JSON followed by one LF byte.
+Keep the original file bytes when extracting or copying the supplement.
+The checker compares the generated and stored bytes exactly.
+
 The expected last line begins with `PASS complete supplement`. Check
 the exit status as well. If saving the output, put it outside the
 extracted directory. The inventory includes every file except

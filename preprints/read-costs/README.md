@@ -13,14 +13,16 @@ The three folders contain the unpacked supplements. Each has an inventory named 
 
 ## Rebuild the archives
 
-The repository includes [a script](build-archives.py) that recreates all three ZIPs from the listed members and verifies the SHA-256 digests of all seven files. Use a checkout with the original LF line endings and CPython 3.11 or later. Run the commands from this directory. The script holds the 167,835,873 output bytes in memory plus working buffers. The first command checks the files in memory. The second also writes them to a new directory next to the repository.
+The repository includes [a script](build-archives.py) that recreates all three ZIPs from the listed members and verifies the SHA-256 digests of all seven files. Use CPython 3.11 or later and a fresh checkout with the original LF line endings. The [Git attributes](../.gitattributes) preserve the bytes under `preprints/`. If an earlier checkout converted files to CRLF, use a fresh clone or the GitHub source archive.
+
+Run the commands from this directory. The script holds the 167,836,191 output bytes in memory plus working buffers. The first command checks the files in memory. The second also writes them to a new directory next to the repository.
 
 ```sh
 python3 -IBS build-archives.py
 python3 -IBS build-archives.py ../../../read-costs-v1
 ```
 
-Both CPython 3.11.14 and 3.14.4 reproduced all seven files byte for byte with zlib 1.2.12. Other versions of zlib may produce different compressed bytes. The inventories let you compare individual members even if the ZIP digests differ. The script ignores files outside the inventories.
+CPython 3.11.14, 3.12.13 and 3.14.4 reproduced all seven files byte for byte with zlib 1.2.12. Other versions of zlib may produce different compressed bytes. The inventories let you compare individual members even if the ZIP digests differ. The script ignores files outside the inventories.
 
 ## Start with the machines
 
@@ -32,6 +34,8 @@ python3 -IBS ../supplement/clock/challenge.py state-limit/clock/machine179.json
 ```
 
 The first command uses the checker from [the original problem](https://github.com/r314tive/exact-online-histograms/issues/1). A download of D alone includes the same checker at `clock/challenge.py`. The second command regenerates the five machines, checks them forwards and backwards, and repeats the finite lower-bound calculations. Look for `PASS complete supplement`. The mathematical reductions are in D.
+
+The five generators in [D](state-limit/README.md) write the final LF as a byte so that a text stream configured for CRLF leaves the JSON unchanged. The byte comparison remains strict. We tested this case by configuring child processes for CRLF output on macOS. A native Windows replay has yet to be verified.
 
 The repository includes a separate [check on ordered words](check-words.py). Run it from this directory with the earlier collection in place.
 

@@ -1,5 +1,6 @@
 """Five-letter public-clock witness. Standard library only, no solver or input tables."""
 import json
+import sys
 from collections import Counter
 from fractions import Fraction as Q
 from functools import cache, reduce
@@ -259,4 +260,5 @@ def build():
     return dict(k=5,layers=[x,y,z])
 if __name__=='__main__':
     if not __debug__:raise SystemExit('Enable assertions')
-    print(json.dumps(build(),sort_keys=True,separators=(',',':')))
+    data = json.dumps(build(), sort_keys=True, separators=(',', ':'))
+    sys.stdout.buffer.write(data.encode('ascii') + b'\n')
