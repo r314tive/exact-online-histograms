@@ -2,6 +2,8 @@
 
 **Ilmar Yunusov · Two preprints · 29 December 2026**
 
+[Zenodo v1.0 · 10.5281/zenodo.25738437](https://doi.org/10.5281/zenodo.25738437) · [BibTeX](preprints/collection.bib) · [Open problem #1](https://github.com/r314tive/exact-online-histograms/issues/1)
+
 A stream starts with `AB`. You want the letter counts in a uniform sample of two positions. If the third letter is `x`, two of the three possible pairs have histogram `AB` and one has histogram `xx`. You can skip the letter with probability 2/3 and return `AB`. Otherwise read it and return `xx`. The catch is that you only learn whether the stream stops **after** you decide to read or skip. What happens if it continues?
 
 [Try the five-position example in English or Russian](preprints/supplement/five-letters.html) by downloading the HTML file and opening it locally. It shows all 30 equally likely runs of one policy.
@@ -14,6 +16,12 @@ A stream starts with `AB`. You want the letter counts in a uniform sample of two
 | [B. The state cost of optimal reads in online histogram sampling](preprints/02-state-cost.pdf) · [LaTeX](preprints/supplement/paper/02-state-cost.tex) | What must a sampler remember to meet every one-step read minimum? With $K$ letters and $K$ draws, doing so through position $K+3$ costs $\Theta(K^2)$ states beyond the number of possible histograms. |
 
 The word and stopping position are fixed independently of the sampler's private randomness. The costs count inspections and states. Both papers are preprints for independent review. AI tools assisted with proof development, code and writing.
+
+### Cite the collection
+
+Yunusov, I. (2026). *Exact online sample histograms under partial observation* (Version 1.0). Zenodo. [https://doi.org/10.5281/zenodo.25738437](https://doi.org/10.5281/zenodo.25738437)
+
+The DOI covers both preprints and the shared supplement. For a particular result, also give the paper title and section or theorem number. The [three archived files](https://zenodo.org/records/25738437) have [SHA-256 checksums](preprints/zenodo-v1.sha256). The repository contains the two PDFs and the [unpacked supplement](preprints/supplement/).
 
 ## Can you beat 281 states?
 
