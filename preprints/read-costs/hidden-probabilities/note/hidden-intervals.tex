@@ -1,0 +1,1222 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{143B58}
+\definecolor{water}{HTML}{04645D}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=water,urlcolor=water,
+ pdftitle={Open intervals of hidden probabilities in finite stochastic machines},
+ pdfsubject={Realization, finite observation and state complexity for hidden decisions},
+ pdfkeywords={Stochastic automata, partial observation, nonnegative rank, online sampling, Lean 4},
+ pdfauthor={Ilmar Yunusov}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\rd}{\mathcal R}
+\newcommand{\sk}{\mathcal S}
+\newcommand{\st}{\mathcal T}
+\newcommand{\Res}{\mathop{\mathrm{Res}}}
+\newcommand{\SSk}{\mathrm{SS}}
+\newcommand{\SR}{\mathrm{SR}}
+\newcommand{\RS}{\mathrm{RS}}
+\newcommand{\RR}{\mathrm{RR}}
+\newcommand{\fl}[1]{\emph{#1}}
+\addtolength{\textwidth}{2em}
+\addtolength{\oddsidemargin}{-1em}
+\addtolength{\evensidemargin}{-1em}
+\addtolength{\textheight}{43pt}
+\addtolength{\topmargin}{-15pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\title[Open intervals of hidden probabilities]{Open intervals of hidden probabilities\\in finite stochastic machines}
+\author{Ilmar Yunusov}
+\date{29 December 2026}
+\keywords{Stochastic automata, partial observation, nonnegative rank, online sampling, Lean 4}
+\thanks{\copyright\ 2026 Ilmar Yunusov. Text and data under CC BY 4.0. Code under MIT}
+\begin{abstract}
+An observer knows the joint law of the final read-or-skip decision
+and answer on every nonempty word. After five zeros, how likely is
+a machine to skip the next two letters? We require exact sampling
+with minimum read probability at each prefix through position fifteen
+and prescribe a binary response on a family of longer inputs.
+For each nonempty interval with rational endpoints in $[0,1/21]$,
+we construct an observation law for which finite rational machines
+attain exactly the rational points of that interval. Either endpoint
+can be open or closed. Both are attainable at every finite observation
+depth from sixteen onwards. At an excluded endpoint the minimum state
+count grows linearly with depth. For an attainable probability at
+distance $\delta>0$ from the nearest open endpoint, the minimum state
+count for agreement at all depths is of order $\log(1/\delta)$.
+The proof uses shifted squared distances between binary fractions.
+The supplement includes Lean proofs of the interval construction and
+finite inequalities used in the state bounds.
+\end{abstract}
+\maketitle
+\markboth{Ilmar Yunusov}{OPEN INTERVALS OF HIDDEN PROBABILITIES}
+
+\section{When every finite test is insufficient}\label{sec:intro}
+Consider a finite machine with private randomness and an input fixed
+in advance. Before seeing the next letter it chooses whether to read it.
+The choice is made before the machine learns if this is the last
+position. An observer can specify any word and learn the exact joint
+law of the last choice and the terminal answer. The observer never sees
+the sequence of previous choices.
+
+We ask how much the observer can infer about the probability $x$ of two
+consecutive skips following a particular prefix. This is a question
+about all machines implementing the same terminal experiment. They may
+have different finite state spaces. Each individual machine must use
+the same transition rules at all times. The answer can depend on the
+order of two quantifiers. We construct a terminal experiment with
+\[
+  \forall N\ \exists q_N:\ x(q_N)=0,\quad q_N\sim_N p,
+  \qquad
+  \nexists q:\ x(q)=0,\quad q\sim p .
+\]
+Here $\sim_N$ tests all words up to length $N$ and $\sim$ tests every
+finite word. Every $q_N$ uses exact rational probabilities. Even
+allowing real probabilities in a finite $q$ does not restore the
+missing endpoint.
+
+The first fifteen decisions of the example are part of an exact
+sampling problem. Their performance is fixed in advance. After those
+decisions one binary terminal answer on one family of inputs suffices
+for the separation. This continuation is deliberately constructed.
+It imposes no requirement of sampling beyond fifteen. The example
+therefore concerns identification from terminal laws. It does not
+resolve the next sampling horizon.
+
+\subsection{The experiment}
+The alphabet is $A=\{0,1,2,3,4\}$ and the answers belong to
+$Y=\{0,\ldots,5\}^{A}$. A policy has a finite private state space,
+an initial law and, in state $i$, nonnegative arrays
+\[
+  S_i(y),\quad R_i(a,y),\quad B_i(j),\quad D_i(a,j).
+\]
+The first two are the joint probabilities of skipping or reading
+and giving terminal answer $y$. The last two are the joint
+probabilities of those choices and moving to $j$ on continuation.
+For some $r_i\in[0,1]$ one requires
+\[
+  \sum_y S_i(y)=\sum_j B_i(j)=1-r_i,\qquad
+  \sum_y R_i(a,y)=\sum_j D_i(a,j)=r_i\quad(a\in A).
+\]
+In particular a skipped letter cannot influence the answer or the
+next state. Any retained clock or random choice counts as part of
+the state. Probabilities are rational unless indicated otherwise.
+On continuation through $a$ the distribution is multiplied by
+$B+D_a$. Write $\mu_w$ for the distribution reached after $w$.
+The observer on $wa$ learns
+\[
+ \sk_w(y)=\sum_i\mu_w(i)S_i(y),\qquad
+ \rd_w(a,y)=\sum_i\mu_w(i)R_i(a,y).
+\]
+We write $p\sim_N q$ if these agree for the two policies for every
+$|w|<N$ and every $a,y$. For $N=\infty$ we write $p\sim q$.
+There is no coupling of answers at different hypothetical stops in
+this definition.
+
+Let $z$ count the letters of a word. Through length fifteen the required
+output is the histogram of a uniform sample of $K=\min(5,|z|)$
+positions without replacement. This gives
+\[
+ P_z(y)=\ind_{\{|y|=K\}}\prod_{i\in A}\binom{z_i}{y_i}/\binom{|z|}K .
+\]
+At a past word $w$ with counts $z$, exactness forces $\sk_w$ to be
+bounded by the coordinatewise minimum $C_w=\min_a P_{z+e_a}$.
+An exact policy is called \emph{tight} here if it attains the resulting
+read lower bound $1-\sum_y C_w(y)$ at every $|w|<15$.
+Then $\sk_w=C_w$ and $\rd_w(a,\cdot)=P_{z+e_a}-C_w$.
+All tight policies consequently agree through fifteen. We restrict
+both the reference policy and its competitors to this class, even
+when $N<15$.
+
+Set $t=00000$ and let $x(p)$ be the probability of skips at both
+positions six and seven after this fixed prefix. It equals the total
+mass of $\mu_t B B$ and is independent of the two incoming letters.
+For a fixed tight reference $p$ set
+\[
+ I_N(p)=\{x(q): q\text{ tight},\ q\sim_N p\},\qquad I(p)=I_\infty(p).
+\]
+Write $n_p(N,x)$ for the minimum cardinality of a state space in
+this definition at a prescribed $x$, with value $+\infty$ if no such
+machine exists. Each $I_N(p)$ is an interval of rationals because
+initial randomization on disjoint state sets preserves equivalence
+and mixes the probabilities $x$ linearly.
+
+\begin{theorem}\label{thm:main}
+Let $J$ be a nonempty interval of rational numbers with rational
+endpoints $0\le l\le h\le1/21$. Each endpoint can be included or
+excluded, subject to nonemptiness. There is a finite rational tight
+reference $p$ with
+\begin{equation}\label{eq:sets}
+ I_N(p)=
+ \begin{cases}
+ [0,1/21]\cap\Q,&0\le N\le15,\\
+ [l,h]\cap\Q,&16\le N<\infty,\\
+ J,&N=\infty .
+ \end{cases}
+\end{equation}
+Suppose an endpoint is open. For $x\in[l,h]\cap\Q$ let $\delta$ be the
+distance to the nearest open endpoint and set $L=\log_2(1/\delta)$,
+with $L=\infty$ at distance zero. Whenever $\min(N,L)$ is finite,
+\begin{equation}\label{eq:order}
+       n_p(N,x)=\Theta\bigl(1+\min(N,L)\bigr).
+\end{equation}
+The constants can be chosen independently of $J,N,x$. With both
+endpoints closed, one constant suffices as an upper bound for
+all $N$ and $x\in[l,h]\cap\Q$, including a singleton interval.
+\end{theorem}
+
+For example, one can take $J=(0,1/21]$ in the opening display, or
+$J=[0,1/21)$ to obtain a missing upper endpoint. The distance $\delta$
+specifies an internal probability. There is no tolerance in matching
+the observed probabilities. The measure of complexity is the number
+of states. Transition-table size, running time and the bit lengths of
+rational probabilities are separate costs.
+
+\subsection{Relation to previous work}
+The distinction between signed linear representations and stochastic
+machines is classical~\cite{cp}. Short tests for distinguishing two
+given probabilistic automata follow from finite-dimensional linear
+algebra~\cite{kiefer}. Here one of the machines is allowed to grow
+with the depth of the test. There is also a distinction between
+normalizing a distribution on strings, as in rational stochastic
+languages~\cite{denis} and finite-mass normalization~\cite[Theorem~19]{agarwal},
+and prescribing a stochastic response for each input word. Our
+input words have no probability law.
+
+The matrix of squared distances between equally spaced points is a
+well-studied example in nonnegative rank. Hrube\v{s}~\cite[Theorem~1
+and Lemma~6]{hrubes} gives a logarithmic upper bound using reflection.
+Our elementary identity in Section~\ref{sec:generator} uses the same
+reflection. Support bounds for nonnegative factorizations are discussed
+in~\cite{fiorini}. We need one stochastic transition rule per letter
+which realizes a prescribed shift of the distance simultaneously on
+words of arbitrary length. A separate factorization for each finite
+grid would leave that question open. We give an explicit controller,
+put it after two hidden decisions, and prove a matching order bound
+on the state count as the shift goes to zero.
+
+\section{Two unobserved decisions}\label{sec:base}
+Write $y_b=4e_0+e_b$. Following $t$, denote the sixth and seventh
+letters by $a,b$. The two skip marginals and the remaining constant are
+\[
+ q=1/6,\qquad s=2/7,\qquad m_0=1-q-s=23/42 .
+\]
+Indeed $\sk_t$ assigns $1/6$ to $y_0$. After $ta$, direct counting
+gives
+\[
+\begin{array}{c|ccc}
+ &\sum_y\sk_{ta}(y)&\sk_{ta}(y_0)&\rd_{ta}(b,y_b)\\\hline
+ a=0&2/7&2/7&5/7\\
+ a\ne0&2/7&1/21&5/21
+\end{array}
+\]
+for every $b$. The common submeasure $\mu_t B$ of the five
+distributions $\mu_{ta}$ has mass $q$. On its support every subsequent
+skip answers $y_0$, since this is true for the whole distribution
+$\mu_{t0}$. It follows that $0\le x\le\sk_{t1}(y_0)=1/21$.
+
+\begin{lemma}[Finite sampling input]\label{lem:base}
+For every rational $0\le x\le1/21$ there is a tight policy with
+double-skip probability $x$. One fixed finite state set $R$ suffices
+for this family.
+\end{lemma}
+\begin{proof}
+We recall the needed part of the construction in~\cite{private}.
+A tight policy through fifteen and a tight suffix policy after $t$
+come from the seven certificates of~\cite{fifteen}. In the suffix
+witness of type $50000$ let $\nu_{ab}$ be the law after two letters.
+The six distinct indices $z,d_0,\ldots,d_4$ numbered $1,2,\ldots,6$
+in the first summand of that certificate satisfy
+\[
+ \nu_{ab}(z)\ge1/21,\quad \nu_{ab}(d_b)\ge1/6,\quad
+ \nu_{ab}(d_a)\ge
+ \begin{cases}17/42,&a=b,\\5/21,&a\ne b.\end{cases}
+\]
+These 75 comparisons are checked on that witness in \fl{LayerIn}.
+Use the following continuation measures, whose labels give the two
+decisions in order.
+\begin{equation}\label{eq:flows}
+\begin{array}{c|l|c}
+ &\text{measure after seven}&\text{mass}\\\hline
+ \SSk &N=x\delta_z&x\\
+ \SR &L_b=(q-x)\delta_{d_b}&q-x\\
+ \RS &F_a=(5/21)\delta_{d_a}+(1/21-x)\delta_z&s-x\\
+ \RR &\nu_{ab}-N-L_b-F_a&m_0+x
+\end{array}
+\end{equation}
+The inequalities guarantee nonnegativity also when $a=b$. At six
+keep the prescribed stop law. On continuation remember whether the
+letter was read, and its value only if read. At seven the branch of
+incoming mass $q$ allocates $x$ to skip and answer $y_0$ and $q-x$
+to read $b$ and answer $y_b$. The remaining branch uses the prescribed
+mean stop arrays minus these contributions. All entries are nonnegative
+by the table above. Divide by the incoming branch masses to implement
+the rows. The continuation measures have the same decision totals and
+restore $\nu_{ab}$. The suffix witness can therefore resume unchanged.
+The first five reads are certain, so one can install this modification
+only on the branch $t$, using a fixed policy elsewhere. All required
+indices are independent of $x$.
+\end{proof}
+
+All tight machines have the four masses in~\eqref{eq:flows}. Moreover
+the first three corresponding measures depend respectively on neither
+letter, on $b$ alone and on $a$ alone. The following construction uses
+these facts. It does not require the competitors to use the particular
+indices of Lemma~\ref{lem:base}.
+
+\section{An experiment after position fifteen}\label{sec:signal}
+For a bit string $v$ define
+\[
+  F(\varnothing)=0,\quad F(0v)=F(v)/2,\quad F(1v)=1-F(v)/2 .
+\]
+All values lie in $[0,1]$. A word $w$ over $A$ is parsed at its first
+letter $2$. Use the letters before it for a left block $u$ and the
+letters after it for a right block $v$. Without a delimiter the right
+block is empty. In both blocks encode letter $1$ as bit one and every
+other letter as bit zero, including subsequent occurrences of $2$.
+Put
+\[
+ D(u,v)=(F(u)-F(v))^2,\qquad H(w)=D(u,v).
+\]
+In particular $H(\varnothing)=0$. This convention defines the
+experiment on every word.
+
+After a past $tab\,d\,w$ with $|d|=8$, the next letter is always read.
+At a stop, answer $y_0$ with probability $P_{ab}(w)$ and otherwise
+$y_1$. The last input letter has no effect on this answer. At a
+continuation the letter becomes the next symbol of $w$.
+Define
+\[
+ c_+=\frac{\ind_{\{h\notin J\}}}{21},\quad
+ c_-=\frac{\ind_{\{l\notin J\}}}{21},\quad
+ f(w)=h+c_+H(w),\quad g(w)=l-c_-H(w).
+\]
+The desired probabilities are
+\begin{equation}\label{eq:signal}
+\begin{array}{c|cc}
+     & b=0 & b\ne0\\\hline
+ a=0 &1-f(w)&s-f(w)\\
+ a\ne0&q-g(w)&0 .
+\end{array}
+\end{equation}
+These numbers are independent of the padding $d$. Off the branch
+starting with $t$ keep a single fixed policy throughout.
+
+\subsection{How the labels remove the unknown parameter}
+Carry a pair of labels recording the read letters at six and seven.
+A skip gives a blank. Until the end of fifteen, the labels do not
+affect the sampling policy. At that point use only the labels and a
+new controller. For a terminal number $z$ put $f_z=h+c_+z$,
+$g_z=l-c_-z$. The following table gives the conditional probability
+of $y_0$.
+\begin{equation}\label{eq:rates}
+\begin{array}{c|l}
+ \text{label}&\text{probability}\\\hline
+ \SSk&0\\
+ \SR&\ind_{\{b=0\}}\\
+ \RS&\ind_{\{a=0\}}\bigl(1-(f_z-x)/(s-x)\bigr)\\
+ \RR&\ind_{\{a=b=0\}}+
+           \ind_{\{a\ne0,\ b=0\}}(x-g_z)/(m_0+x)
+\end{array}
+\end{equation}
+Only observed letters are used. The padding cannot change the label
+masses since it merely propagates each label by stochastic transitions.
+Multiplying~\eqref{eq:rates} by the masses in~\eqref{eq:flows} and
+adding cancels $x$. For $00$ the sum is
+$(q-x)+(s-f_z)+(m_0+x)=1-f_z$. At $01$ it is $s-f_z$,
+and at $10$ it is $(q-x)+(x-g_z)=q-g_z$.
+All the rates are affine in $z$.
+
+In particular it suffices to generate a score $Z\in[0,2]$ with
+$\E Z=\eta+H(w)$ and to use $z=Z-\eta$ in~\eqref{eq:rates}, provided
+\begin{equation}\label{eq:fits}
+             c_+\eta\le h-x,\qquad c_-\eta\le x-l,\qquad \eta\ge0 .
+\end{equation}
+These inequalities give $f_z\ge x$ and $g_z\le x$.
+The opposite bounds follow from $f_z\le3/21<s$ and $g_z\ge-2/21>-m_0$.
+Thus every rate is legal before taking expectations. We use a
+controller whose distribution given a label depends only on $w$.
+A controller correct on a bounded set of word lengths suffices for
+finite observations.
+
+\section{Two nonnegative factorizations}\label{sec:obstruction}
+We first prove the restrictions on any competitor. In this part use
+only the fixed padding $d=0^8$, final input $0$ and the marginal event
+$E$ of answering $y_0$. The reference prescribes~\eqref{eq:signal}
+on this subfamily. Write $n$ for the competitor's number of states.
+For a split $w=uv$, continue through $u$ after the padding, then test
+on $v$ and stop on $0$.
+
+\begin{lemma}\label{lem:fact}
+For any finite lists of prefixes $u$ and suffixes $v$ whose tested
+words lie within the agreement depth, the matrices
+\[
+  f(uv)-x,\qquad \frac{x-g(uv)}2
+\]
+admit factorizations $L_u C_v$ in dimensions $n$ and $2n$ respectively,
+with nonnegative rows of mass at most one and columns in $[0,1]$.
+\end{lemma}
+\begin{proof}
+For a competitor on $tab$ propagate
+$\mu_tBB$, $\mu_tBD_b$, $\mu_tD_aB$ and $\mu_tD_aD_b$ through
+the padding and $u$. Their masses are those in~\eqref{eq:flows}, and the same
+restrictions on dependence on $a,b$ apply. The
+probability of $E$ from a given state on the remaining experiment is
+a column $C_v$ in $[0,1]^n$. Each pattern contributes its propagated
+measure times $C_v$.
+
+Since $P_{11}=0$, all four contributions there vanish. In particular
+the common double-skip measure, of mass $x$, gives $E$ probability zero.
+At $00$ the probability of the complementary event is $f$. Excluding
+the double-skip paths leaves $f-x$. This is a factorization with column
+$1-C_v$ and row mass $1-x$.
+
+Write $T_{ab}$ for the propagated double-read measure with mass $m_0+x$.
+In $P_{01}+P_{10}-P_{00}$ the single-read contributions that do not
+cancel vanish by the zero at $11$. The double-skip term also vanishes.
+Consequently
+\begin{align*}
+ x-g &= P_{01}+P_{10}-P_{00}+m_0+x\\
+     &= (T_{01}+T_{10})C_v+T_{00}(1-C_v).
+\end{align*}
+Divide the concatenated row by two. Its mass is
+$3(m_0+x)/2\le25/28$. This proves the second claim.
+\end{proof}
+
+At $w=\varnothing$ nonnegativity already gives $l\le x\le h$ at every
+depth $N\ge16$. Strict inequalities will require larger tests.
+
+\begin{lemma}\label{lem:mask}
+Suppose a square matrix with more than $2^d$ rows has a factorization
+of dimension $d$ as in Lemma~\ref{lem:fact}. If its diagonal entries
+equal $b$ and every off-diagonal entry is at least $b+2t$, with
+$0<t\le1$, then $b>t^2$.
+\end{lemma}
+\begin{proof}
+Mark in column $C_i$ the coordinates at least $t$. Two columns must
+have the same mask. For such indices $i\ne j$ one has coordinatewise
+$t C_j\le t^2\ind+C_i$. Indeed an unmarked entry of $C_j$ is below $t$,
+and a marked entry of $C_i$ is at least $t$. Multiplication by $L_i$
+gives $t(b+2t)\le t^2+b$. Thus $(1-t)b\ge t^2$, which implies the
+claim.
+\end{proof}
+
+For each $d\ge0$ the numbers $i/2^d$, $0\le i\le2^d$, are values of
+$F$ on words of length $d+1$. The endpoints occur at length one.
+Prepending $0$ maps the previous grid to the lower half and prepending
+$1$ reflects it onto the upper half. Form the grid of pairs with the
+delimiter between them, taking the delimiter as part of the prefix
+in Lemma~\ref{lem:fact}. The tested word length is
+$5+2+8+(d+1)+1+(d+1)+1=2d+19$. The squared distance on distinct
+points is at least $4^{-d}$.
+
+\begin{proposition}\label{prop:finite}
+If a tight $n$-state competitor agrees to depth $N$, then
+\begin{align}
+ c_+>0,\quad N\ge2n+19
+    &\quad\Longrightarrow\quad h-x>16^{-n}/1764,\label{eq:top}\\
+ c_->0,\quad N\ge4n+19
+    &\quad\Longrightarrow\quad x-l>16^{-2n}/3528.\label{eq:low}
+\end{align}
+The implications also hold at infinite depth, even for real
+probabilities.
+\end{proposition}
+\begin{proof}
+For the first matrix take $d=n$, $t=c_+4^{-d}/2$ and $b=h-x$.
+For the second take $d=2n$, $t=c_-4^{-d}/4$ and $b=(x-l)/2$.
+Apply Lemma~\ref{lem:mask}. The proof uses only order and field
+operations on the entries.
+\end{proof}
+
+In particular a competitor at an excluded endpoint cannot match the
+prescribed answer on this subfamily for all lengths. We used the
+whole grid of prefixes and suffixes, even though we tested just one
+answer coordinate.
+
+\section{A stochastic controller for all lengths}\label{sec:generator}
+We next construct the matching upper bound. A score controller has
+a deterministic initial state, a stochastic transition for each
+input letter, and a terminal score in $[0,2]$ in each state. It
+runs on $w$, before the final test letter. Its value is its expected
+terminal score. All its transitions and scores will be rational.
+
+\begin{lemma}\label{lem:phase}
+For every $k\ge0$ there is a controller on $21k+169$ indices with
+value $4^{-k}+H(w)$ for every word. On the same number of indices
+there is another controller with value $H(w)$ whenever $|w|\le k$.
+Both have legal scores on all words.
+\end{lemma}
+
+\subsection{Reflection and random maps}
+Append implicit zeros to a bit string when reading a missing digit.
+They leave $F$ unchanged. For first digits $b,b'$ and tails $u',v'$
+put
+\[
+ C(bu',b'v')=\ind_{\{b\ne b'\}}(1-F(u'))(1-F(v')) .
+\]
+Then
+\begin{equation}\label{eq:reflection}
+ D(bu',b'v')=C(bu',b'v')+\tfrac14 D(u',v').
+\end{equation}
+For equal digits this follows by taking a difference after the same
+affine map. For opposite digits use
+$(1-(a+b)/2)^2=(1-a)(1-b)+(a-b)^2/4$.
+This is the reflection of a squared-distance matrix across its
+midpoint~\cite{hrubes}. After $k$ iterations, denoting tails after
+$i$ digits by $u_i,v_i$, we have
+\begin{equation}\label{eq:expansion}
+ 4^{-k}+D(u,v)=
+ \sum_{i=0}^{k-1}4^{-i}C(u_i,v_i)
+       +4^{-k}\bigl(1+D(u_k,v_k)\bigr).
+\end{equation}
+
+A Bernoulli variable of mean $F(u)$ can be generated while reading $u$
+from left to right with four possible stored maps $\{0,1\}\to\{0,1\}$.
+Start at the identity. For digit zero compose on the right with the
+identity or constant zero, chosen fairly. For digit one compose on the
+right with negation or constant one, chosen fairly. Finally evaluate
+at zero. The expected action of each random map on an independent
+Bernoulli input of mean $r$ gives $r/2$ or $1-r/2$. Conditioning
+successively on tails proves the assertion. Starting with negation
+gives the complementary mean. Two independent copies require only
+a pair of such maps.
+
+\subsection{Streaming the expansion}
+In a search state with $i<k$ digits already passed on the left, select
+the next digit with probability $3/4$, otherwise increment $i$. Given a
+selected index $i$, retain it and its digit. Use the remaining left
+digits to generate a bit $A$ of mean $1-F(u_{i+1})$. At the delimiter
+evaluate its map, count down $i$ symbols of the right block and inspect
+the next digit. On its remaining tail generate an independent bit $B$
+of mean $1-F(v_{i+1})$. Return
+\[
+          \tfrac43\ind_{\{b\ne b'\}}AB .
+\]
+This gives precisely the $i$-th contribution of~\eqref{eq:expansion},
+including its selection probability. The flag for a different digit
+and $A=1$ can be incorporated by initializing the last map to negation
+or constant zero.
+
+If the search reaches $k$ before the delimiter, use two independent
+maps on the remaining left block, giving bits $A_1,A_2$ with mean
+$F(u_k)$. After discarding $k$ right digits, use two independent
+maps giving $B_1,B_2$ with mean $F(v_k)$. The score
+\[
+              1+(A_1-B_1)(A_2-B_2)
+\]
+lies in $[0,2]$ and has mean $1+D(u_k,v_k)$. Independence of the two
+pairs is essential for the square.
+
+There is one issue with implicit zeros. At a delimiter reached during
+search after $i\le k$ left digits the remaining left block is empty.
+The residual required conditional on this search state is
+\[
+                 4^{i-k}+F(v_i)^2 .
+\]
+Draw a bias bit of mean $4^{i-k}$, count down $i$ right digits, and
+add the product of two independent bits of mean $F(v_i)$. This replaces
+all unprocessed terms at once by~\eqref{eq:reflection}. If the stream
+ends during search without a delimiter, the score is simply $4^{i-k}$.
+In the other phases a missing delimiter means the right block is empty.
+A missing digit is zero and a partially accumulated map is evaluated at
+zero. These rules specify an immediate terminal score in every state.
+
+\subsection{A bounded observation depth}
+For the second controller give zero on exhausting all $k$ search steps.
+At an earlier delimiter use only the square $F(v_i)^2$, omitting the
+bias bit. If the word ends during search, give zero. This maintains
+the terms in~\eqref{eq:reflection} until the left block is exhausted
+or $k$ steps have passed. When both blocks have length at most $k$,
+their tails after $k$ steps are empty. Therefore this controller is
+exact on $|w|\le k$. The score remains in $[0,2]$ for longer words.
+
+\begin{table}[htbp]\centering
+\caption{State indices for either controller. A map has four possible
+values and a flag has two. Allocated indices include unreachable ones.}
+\label{tab:phases}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Stored information & Count\\
+\midrule
+Search index & $k+1$\\
+Selected left index, digit and map & $8(k+1)$\\
+Right countdown, digit and flag & $4(k+1)$\\
+Last map on the right & $4$\\
+Pair of maps on the left & $16$\\
+Right countdown, mode and two bits & $8(k+1)$\\
+Mode, two bits and two maps on the right & $128$\\
+\midrule
+Total & $21k+169$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The mode in Table~\ref{tab:phases} selects the shifted product of
+differences or the product on the right alone. In the first mode with
+both stored left bits zero the score is one plus the right product.
+This also implements a bias bit at an early delimiter. The same index
+is used first for selection, then for a countdown. Two counters are
+never needed simultaneously. This proves Lemma~\ref{lem:phase}.
+
+\section{Proof of the interval and the state tradeoff}\label{sec:trade}
+Take the fixed state set $R$ from Lemma~\ref{lem:base}. For each
+$x\in J$ choose $k$ so that
+\begin{equation}\label{eq:k}
+               c_+4^{-k}\le h-x,\qquad c_-4^{-k}\le x-l .
+\end{equation}
+This is possible since the relevant differences at open endpoints are
+positive. Install the first controller of Lemma~\ref{lem:phase} with
+$\eta=4^{-k}$ in~\eqref{eq:rates}. Choose any one interior admissible
+value, or the unique value for a singleton, to define the reference
+machine $p$. All these machines agree with $p$ on every terminal
+experiment. Indeed through fifteen they are tight, on the designated
+branch they give~\eqref{eq:signal} afterwards, and off that branch
+they run the same policy. Proposition~\ref{prop:finite} excludes the
+open endpoints at infinite depth.
+
+For finite $N$ and $l\le x\le h$ use the second controller with $k=N$
+and $\eta=0$. This always meets~\eqref{eq:fits}. All the required
+responses coincide through $N$ since the intervening word has length
+at most $N$. Necessity of $l\le x\le h$ from depth sixteen onwards
+follows by the empty-word test of Lemma~\ref{lem:fact}. At earlier
+depths Lemma~\ref{lem:base} suffices on its own.
+This proves~\eqref{eq:sets}.
+
+To count states, use five initial indices to recognize $t$. On
+mismatch return to the outside machine with its distribution at the
+mismatched prefix. While following the branch $t$, use ten positions,
+two labels with six values each, and a copy of the suffix state. After
+position fifteen retain the pair of labels and the controller state.
+With an outside machine on $R$ this uses
+\begin{equation}\label{eq:alloc}
+   5+|R|+360|R|+36(21k+169)=B+756k,\qquad B=361|R|+6089.
+\end{equation}
+These are counts of the entire allocated type. With both endpoints
+closed take $k=0$ in the first controller. If an endpoint is open and
+$\delta>0$ one may take $k=\lceil\log_4(1/(21\delta))\rceil\le L$
+in~\eqref{eq:k}. Use whichever construction is cheaper. At $\delta=0$
+and finite depth use only the second.
+
+For the other direction, the nearer open endpoint in
+Proposition~\ref{prop:finite} gives either $N<4n+19$ or $L<8n+12$,
+since $3528<2^{12}$. As $n\ge1$, these estimates give
+\begin{equation}\label{eq:num}
+ \frac{1+\min(N,L)}{23}\ \le\ n_p(N,x)\
+                   \le B+756\min(N,L).
+\end{equation}
+This proves Theorem~\ref{thm:main}. The logarithms in this deduction
+only express the order of explicit rational inequalities. A bound for
+coming within $\epsilon$ of a specified open endpoint follows by
+choosing a rational distance between $\epsilon/2$ and $\epsilon$, for
+$\epsilon$ smaller than half the interval length. Agreement on
+observations remains exact.
+
+\subsection{Smaller implementations}\label{sec:small}
+The formal construction uses~\eqref{eq:alloc} to keep the state
+types simple. The following refinements reduce the cost of the same
+experiment. They are separate mathematical constructions.
+
+\paragraph{Fewer labels.}
+Let $r\in\{0,1,2\}$ count the open endpoints. Keep just one state
+before step six and six states before step seven. At six average
+the sampler's rows over its law $\mu$ after $t$. Continue to a blank
+on skipping, or to the letter $a$ on reading it. At seven use the
+sampler's rows averaged respectively under $\mu B/q$ and
+$\mu D_a/(1-q)$. These denominators are positive. Upon continuation
+restore the sampler state jointly with the information from the two
+decisions needed for~\eqref{eq:rates}. This gives exactly the
+original joint measure by conditioning on the first decision.
+It never uses a skipped letter.
+
+The table contains two variable rates, each variable only when its
+endpoint is open. If a rate is constant, split its continuation
+mass at step seven between labels zero and one with this probability
+of one, retaining the same sampler state. This works since the label
+does not affect the sampler, and the final probability is linear
+in the mixture. Consequently $2+r$ labels suffice for steps eight
+through fifteen. Afterwards the two constant answers cost two
+states and each variable rate uses one controller with $C$ states.
+The total is
+\begin{equation}\label{eq:small}
+   5+|R|+7+8(2+r)|R|+2+rC=(17+8r)|R|+14+rC .
+\end{equation}
+
+\paragraph{Finite depth.}
+For finite $N\ge16$ write $b=N-16$. The controller needs to be exact
+only through $b$ intervening letters. For $b\le2k+2$ one can modify
+the finite controller as follows. On arriving at search index $k$,
+if there are no more left digits, give the square of the remaining
+right value after dropping $k$ right digits. If there is a further
+left digit, compute the square of the remaining left value and
+ignore the right block. Indeed a word with at least $k+1$ digits
+in each block would need at least $2k+3$ symbols including the
+delimiter. Without a delimiter the right block is empty. The residual
+is therefore exactly $D(u_k,v_k)$ whenever the length bound holds.
+For this rule the cutoff is sharp. On $0^k1\,2\,0^k1$ and
+$0^{k+1}2\,0^k1$ its mean score minus $H$ is respectively $4^{-k}$
+and $-4^{-k}$.
+
+Here is an explicit count. Update both left maps on the very first
+extra digit. At the delimiter freeze their evaluated bits in two
+constant maps in the final right product mode. A delimiter reached
+at or before search index $k$ goes instead to a right countdown
+followed by a square, with no bias. All scores are legal on longer
+words as well. A selected index is always below $k$. A zero map
+in the selected phase or a failed comparison flag goes directly
+to the absorbing zero last-map state. Thus the selected and waiting
+phases use $6k$ and $2k$ indices. In each product a zero factor is
+absorbing, and the other three maps give six unordered pairs with
+repetition. Swapping the factors preserves both the product and
+the transition law on unordered pairs by independence. This gives
+\[
+ C=(k+1)+6k+2k+4+6+(k+1)+6=10k+18,
+ \qquad k=\max(0,\lceil(b-2)/2\rceil).
+\]
+
+\paragraph{All lengths.}
+For the shifted score retain the same selected and waiting phases,
+but all ten unordered pairs of maps on the remaining left block.
+After the delimiter use two right countdown modes. If the remaining
+right value after the countdown is $y$, mode zero has mean $2y^2$
+and mode one has mean $2(1-y)^2$. Start the product maps at two
+identities or two negations and update on the first digit after
+the countdown. A premature end gives $0$ or $2$, respectively.
+The final doubled product needs six nonzero unordered pairs. Use
+the same absorbing zero as before, and use two constant ones for
+an absorbing score of two.
+
+At an early delimiter with bias probability $p=4^{i-k}$ use weights
+$p/2,(1-p)/2,1/2$ on scores two, zero and mode zero. The mean is
+$p+y^2$. At a delimiter with equal left bits $a$, use equal weights
+on score two and mode $a$, giving $1+(a-y)^2$. With unequal bits
+use weight $1/4$ on each of zero, two and the two modes, giving
+$1-y+y^2$. Both cases have conditional mean
+$1+(A_1-y)(A_2-y)$. With no delimiter use $1+A_1A_2$ in the
+left product phase. Thus the shifted score is preserved, with
+\[
+ C=(k+1)+6k+2k+4+10+2(k+1)+6=11k+23
+\]
+for any $k$ satisfying~\eqref{eq:k}. For two open endpoints
+the respective bounds are $33|R|+50+20k$ at finite depth and
+$33|R|+60+22k$ at all depths. These are sufficient allocations.
+
+\section{How late can the first discrepancy occur?}\label{sec:late}
+The grid test is useful for an arbitrarily small \emph{positive} gap.
+There is a different linear-algebra argument at an excluded endpoint.
+It counts states in a single part of the machine. This will allow
+addition of a lower bound for the sampling portion.
+
+Fix the padding $0^8$ and let $A_{ij}=tij0^8$ with $i,j\in A$.
+For a tight $Q\sim_N p$ with $16\le N<\infty$, let $\mathcal L_N$
+be the union of supports of $\mu_{A_{ij}v}$ for $15+|v|<N$.
+Let $T$ be the column of ones and $E$ the column giving the probability
+of the answer $y_0$ at the next stop on input $0$. The reference
+prescribes $\mu_{A_{ij}v} E=P_{ij}(v)$, guaranteed for $Q$ when
+$|v|\le N-16$. Each right side has the
+form $\alpha+\beta H(v)$.
+
+\begin{lemma}\label{lem:anchors}
+For every word $u$ there are rational coefficients $\lambda_{u,a}$,
+summing to one, on the nine words
+\[
+            \mathcal A=(\varnothing,0,1,00,01,10,2,12,20)
+\]
+such that $H(uv)=\sum_{a\in\mathcal A}\lambda_{u,a}H(av)$ for
+every $v$.
+\end{lemma}
+\begin{proof}
+Let $X,Y$ be the values $F$ of the two parsed blocks of $v$ and
+$Z$ the value of all letters of $v$ treated as bits, with $2$
+mapped to zero. A fixed sequence of digits acts by an affine map.
+If $u$ has no delimiter, $H(uv)=(a+bX-Y)^2$. Otherwise
+$H(uv)=(a+bZ)^2$, with suitable rational $a,b$ in each case.
+In the ordered monomials
+\[
+                1,X,Y,X^2,XY,Y^2,Z,Z^2
+\]
+take the coefficient row of each polynomial and prepend one
+additional coordinate equal to one. For the six words without a
+delimiter in $\mathcal A$, the pairs $(a,b)$ are
+\[
+ (0,1),\ (0,1/2),\ (1,-1/2),\
+ (0,1/4),\ (1/2,-1/4),\ (1,-1/4).
+\]
+For the last three they are $(0,-1),(1,-1),(0,-1/2)$.
+The resulting nine by nine determinant is $-9/128$. Expanding
+any augmented coefficient row in this basis preserves the first
+coordinate, proving the affine identity.
+\end{proof}
+
+\begin{proposition}\label{prop:delay}
+Suppose there is a discrepancy in the prescribed answer for some
+pair $i,j$ and some word $v$ at the specified padding and input.
+Then
+\[
+       |\mathcal L_N|\ge 2+\max(0,N-18).
+\]
+Such a discrepancy is necessary if $x(Q)$ is an excluded endpoint.
+\end{proposition}
+\begin{proof}
+The reaches after $A_{11}$ and $A_{00}$ have distinct independent
+images $(1,0)$ and $(1,1-h)$ under the tests $(T,E)$. This proves
+the constant term. For fixed discrepant $i,j$, write $\rho(v)$ for
+$\mu_{A_{ij}v}$ and $P(v)$ for the prescribed value. Take a shortest
+word $w$ with $\rho(w)E\ne P(w)$. Its length exceeds $b=N-16$.
+Write $w=u_d v_d$ with $|u_d|=d$. For $3\le d\le b$ form the signed
+rows
+\[
+         D_d=\rho(u_d)-\sum_{a\in\mathcal A}\lambda_{u_d,a}\rho(a).
+\]
+All are supported in $\mathcal L_N$. They annihilate both $T$ and
+$E$ by agreement and Lemma~\ref{lem:anchors}. Test $D_d$ by
+continuing through $v_e$ and applying $E$. For $d<e$ all words
+tested are shorter than $w$, so the result is zero. At $d=e$ all
+the anchor words are still shorter and the value is exactly
+$\rho(w)E-P(w)\ne0$. Triangularity proves independence and the
+first two rows add two further dimensions. The long suffixes used
+as linear tests do not require agreement beyond $N$.
+
+If the single prescribed marginal agreed everywhere, the two
+factorizations and grids of Section~\ref{sec:obstruction} would apply
+at all sizes. They would force $x(Q)\in J$.
+\end{proof}
+
+\section{An absolute lower bound at the change of law}\label{sec:barrier}
+We now use the requirement that the binary response occurs after
+\emph{every} padding of length eight. A weak version of the change at
+position sixteen already forces over $2^{11}$ states.
+
+\begin{theorem}\label{thm:barrier}
+Suppose a tight policy at the next stop after $tij d$, $|d|=8$, on
+incoming $2$ always reads and returns $y_0$ or $y_1$. Suppose the
+probability of $y_0$ there is zero for $i,j\ne0$ and at least $20/21$
+for $i=j=0$. Then at least $2058$ states are necessary.
+For the reference in Theorem~\ref{thm:main}, a tight $Q\sim_N p$
+with $16\le N<\infty$ at an excluded endpoint requires at least
+\begin{equation}\label{eq:first}
+                  2060+\max(0,N-18)
+\end{equation}
+states. These are explicit bounds in the formal development. Below we
+give additional mathematical refinements.
+\end{theorem}
+
+\subsection{Separation by a terminal event}
+Consider the event of a read of $2$ and an answer in $\{y_0,y_1\}$.
+Both answers omit letter $2$. Before the change this event has probability
+zero. At early stops the sample is too small, and otherwise appending
+$2$ attains the common minimum for each of the two answers. By the
+hypothesis its probability becomes one at the indicated stop at
+sixteen.
+
+For any past starting with $t$ of length $j$ between five and fifteen,
+append $15-j$ zeros and perform this test. It gives one on that past
+and zero on every shorter past. A column with entries in $[0,1]$
+and expectations one and zero separates the two reach supports.
+In particular the union of \emph{all} supports through length nine
+and the five separate unions of supports starting with $t$ at lengths
+$10,\ldots,14$ are pairwise disjoint. For finite agreement with
+the specified binary law these six sets are also disjoint from
+$\mathcal L_N$, by the immediate test at each late history.
+
+\subsection{Early tests}
+The early union contains at least $1210$ states by the signed test
+construction of~\cite{fifteen}. We recall the structure of the bound.
+Let $U_j$ be the linear span of the reaches of all words of lengths
+at most $j$ and let $F_d$ send a row to the values of all terminal
+tests with one through $d$ further letters. Put
+$r(j,d)=\dim F_d(U_j)$. Use $U_{-1}=0$. Since the map on successive
+quotients is surjective,
+\begin{equation}\label{eq:increments}
+ \dim U_j-\dim U_{j-1}
+ \ \ge\ r(j,15-j)-r(j-1,15-j).
+\end{equation}
+The right sides through $j=7$ sum to $788$. The next two increments
+are $1075-784=291$ and $1008-877=131$. Equivalently, one can exhibit
+a triangular family of $1210$ signed tests, all of whose reach rows
+have length at most nine. The supplement includes the latter finite
+check and verifies the length restriction separately.
+
+\subsection{Five disjoint levels}
+At a past length $j$ from ten through fourteen, define $E_j(i)$ as
+the probability from state $i$ of continuing through $15-j$ zeros
+and then reading $2$ and answering $y_0$. Divide the states of the
+level into those with $E_j=0$ and those with $E_j>0$. Histories
+starting with $t$ and two nonzero letters use only the former states.
+Those starting with $t00$ put at most $1/21$ of their mass there.
+We prove the lower bounds in Table~\ref{tab:body}.
+
+\begin{table}[htbp]\centering
+\caption{State bounds at each of the five past lengths. The last row
+gives the smallest numerator for a new event in the positive part.}
+\label{tab:body}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Past length $j$&10&11&12&13&14&Sum\\
+\midrule
+$E_j=0$ &121&145&136&130&127&659\\
+$E_j>0$ &35&35&35&39&45&189\\
+\midrule
+States &156&180&171&169&172&848\\
+\midrule
+$\binom{j+1}5$ &462&792&1287&2002&3003&\\
+Smallest numerator &28&56&72&96&144&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Zero part.}
+Let $u$ be the four counts of the nonzero letters, $d=|u|$.
+Every past histogram $(j-d,u)$ with $2\le d\le j-5$ can be
+realized with both letters after $t$ nonzero. Its joint observations
+through fifteen factor through the states of the zero part.
+The answer columns on incoming zero span the evaluations of
+polynomials in $u$ of degree at most five. In fact for a fixed
+multi-index $|\alpha|\le5$ the expected value of
+$\prod_{i=1}^4\binom{Y_i}{\alpha_i}$ in the answer is
+\[
+ \frac{\binom{j+1-|\alpha|}{5-|\alpha|}}{\binom{j+1}5}
+                         \prod_{i=1}^4\binom{u_i}{\alpha_i}.
+\]
+This follows by counting marked subsets in the sample.
+The $121$ polynomials indexed by $2\le|\alpha|\le5$ give a
+triangular matrix with unit diagonal on the corresponding rows.
+For $j\ge11$ add the four functions
+$u_i\prod_{a=2}^5(d-a)$ and the four rows
+$4e_i+2e_{i+1}$, with indices cyclic in $\{1,2,3,4\}$.
+The new diagonal block is a nonzero multiple of $4I+2P$,
+where $P$ is a cyclic permutation matrix. It is invertible.
+For $j\ge12$ add $\prod_{a=2}^6(d-a)$ and the row $5e_1+2e_2$.
+The resulting dimensions are $121,125,126,126,126$.
+
+Further columns come from the skip answer $(1,1,1,1,1)$ after
+continuing through a word of counts $p$ with $|p|\le14-j$.
+For $z=(j-d,u)+p$ multiply this column by $\binom{|z|+1}5$.
+Pascal's formula gives
+\[
+                 \prod_i z_i+\min_a\prod_{i\ne a} z_i.
+\]
+Subtract the polynomial $\prod_i z_i+\prod_{i\ne0}z_i$.
+The residual can be nonzero only if all entries are positive and
+some $z_i>z_0\ge5$. Since $|z|\le14$ this requires $z=(5,6,1,1,1)$
+up to permutation of the nonzero coordinates. Its residual is $-1$.
+
+For $11\le j\le14$, such an exception forces $d=j-5$, $p_0=0$ and
+$|p|=r=14-j\le3$. The large coordinate of $u$ is at least three
+and every other entry is at most one. Thus $u$ determines the
+exceptional coordinate and $p$ uniquely. The nonzero residual
+columns have disjoint supports. They vanish on all the polynomial
+pivot rows above. Eligible vectors of added counts on the four
+nonzero letters are binary vectors of total $r$, or have exactly
+one coordinate at least two with the others at most one. This adds
+\[
+          \binom4r+4\sum_{a=0}^{r-2}\binom3a
+              =20,10,4,1
+\]
+columns in successive levels, with empty sums zero. At $j=10$
+the first $121$ rows already suffice.
+
+\paragraph{Positive part.}
+Use histories beginning with $t00$ and with $u$ the four nonzero
+counts, $d=|u|\le j-7$. Fill the other positions with zeros. At a
+stop on incoming zero the answer with nonzero counts $v$ has
+probability
+\[
+ A_j(u,v)=
+ \binom{j+1-d}{5-|v|}\prod_i\binom{u_i}{v_i}\bigg/\binom{j+1}5 .
+\]
+List histories so that each has a set of answers of probability
+strictly above $1/21$ which all earlier histories give probability
+zero. At most $1/21$ can come from the zero part. Some state of the
+positive part must then contribute to the new event. By nonnegativity
+no earlier history has reached this state.
+
+Here is the list. A string of counts uses the indicated coordinates,
+with omitted coordinates zero. Start with all $d\le2$ in order of
+increasing total. For $j=10$ append all $d=3$. For $j=11,\ldots,14$
+instead append all four choices of a count $4$ and all twelve ordered
+placements of $31$. Next use $211$ on each of the four consecutive
+cyclic triples of coordinates, replacing it by $311$ at $j=14$.
+At $j=13$ append $123$ on the four cyclic triples. At $j=14$ append
+$34$ on each of the six unordered pairs in increasing coordinate order,
+then $133$ on the four cyclic triples.
+
+For reproducibility, for each row form the candidates
+\[
+ \{v: |v|\le5,\ v\le u,\ v\not\le u'\ \text{for every earlier row }u'\}.
+\]
+Order them by decreasing numerator in $A_j$ and take a shortest
+initial segment of total probability above $1/21$. The last two
+rows of Table~\ref{tab:body} give the denominators and minimum
+selected numerators. For example, at $j=14$ the new $22$ on a
+pair of counts $34$ gives $3\cdot6\cdot8=144$ in the numerator,
+with $21\cdot144>3003$. The supplied finite check tests each
+event against every earlier history. One may also take the whole
+candidate set.
+
+This proves $1210+659+189=2058$ before counting any states at
+the change of law. Agreement with~\eqref{eq:signal} satisfies the
+hypotheses since $1-h\ge20/21$. Adding Proposition~\ref{prop:delay}
+proves~\eqref{eq:first}, finishing Theorem~\ref{thm:barrier}.
+
+\section{Additional independent directions}\label{sec:extra}
+We give two refinements to illustrate how the observation at sixteen
+can force a larger state space already at earlier lengths. The argument
+here is mathematical and goes beyond the numerical endpoints in Lean.
+
+\begin{proposition}\label{prop:better}
+The first bound in Theorem~\ref{thm:barrier} can be raised to $2078$.
+For a tight $Q\sim_N p$ with $N\ge16$, at least $2079$ states
+are necessary. At an excluded endpoint and finite depth this
+last bound increases by $\max(0,N-18)$.
+\end{proposition}
+\begin{proof}
+A difference of reaches of two length-$j$ histories with the same
+counts lies in the kernel of $F_{15-j}$, because the prescribed
+observations through fifteen depend on past counts. If both histories
+start with $t$ and $7\le j\le9$, all coordinates of this difference
+are disjoint from the support of $U_{j-1}$ by the terminal event of
+Section~\ref{sec:barrier}. Hence independent such differences add
+directions in the kernel of the quotient map in~\eqref{eq:increments}.
+Their contributions can be added separately at each length.
+
+Use $E_j$ as before, and let $G_v$ be the column giving the probability
+of an answer with nonzero counts $v$ on incoming zero. The coordinatewise
+product $E_jG_v$ is a linear test on reach rows. This use of a product
+of \emph{columns} does not presume two simultaneous stop experiments.
+At $j=9$ take the ten differences
+\[
+          \mu_{t00ab}-\mu_{tab00}\qquad (1\le a\le b\le4).
+\]
+Test against $E_9G_v$ for the ten $v$ with $|v|=2$. The second
+reach in every difference contributes zero. The first is zero for
+each wrong $v$ and contributes at least $20/(10\cdot9)-1/21>0$
+on the matching $v$, using $E_9G_v\ge G_v-(1-E_9)$. This adds ten
+independent directions.
+
+For $j=8,9$ take four differences
+\[
+  \mu_{t00a0^{j-8}}-\mu_{ta0^{j-6}}\qquad(1\le a\le4).
+\]
+Test against $E_jG_{e_b}$ for $1\le b\le4$. Off the diagonal the value
+is zero. In the second history the paths skipping the seventh letter
+form a submeasure of mass $s=2/7$, unchanged if that letter is
+replaced by a nonzero letter. Hence $E_j$ vanishes there. In the
+original history only $y_0$ and $y_a$ are possible at the next stop
+on zero. The submeasure's contribution to $y_0$ is bounded above by
+$\binom{j-1}5/\binom{j+1}5$, using the history with the replacement.
+Thus multiplication by $E_j$ loses at least
+$s-\binom{j-1}5/\binom{j+1}5$ from the expectation of $G_{e_a}$ in the
+second history. The first loses at most $1/21$. Since the unweighted
+expectations agree, the diagonal is at least $1/14$ at length eight
+and $1/63$ at length nine. These last four rows vanish on all ten
+degree-two tests.
+
+At length fifteen the two reaches with labels $11$ and $00$ and
+identical padding are independent by total mass and the probability
+of reading $2$ and answering $y_0$. They are disjoint from the earlier
+union. This gives $2058+10+8+2=2078$ under the weak hypotheses.
+With full agreement, at length seven the difference
+$\mu_{t01}-\mu_{t10}$ gives $2/7-h-1/6+l\ge1/14$ on $E_7$. This
+adds one further direction. Use Proposition~\ref{prop:delay} in
+place of the two late rows when there is a discrepancy.
+\end{proof}
+
+\begin{proposition}\label{prop:last}
+If $Q$ is tight, $Q\sim_N p$ with $22\le N<\infty$ and $x(Q)$ is
+an excluded endpoint, then $n_Q\ge N+2069$, where $n_Q$ denotes
+the number of states of $Q$.
+\end{proposition}
+\begin{proof}
+At the five middle levels add a second column $E'_j$. After padding
+to length fifteen continue through digit $1$, then stop on $2$
+and observe a read and answer $y_0$. Use the common zero set of
+$E_j,E'_j$ for the zero part. The previous zero rows still lie there
+and all positive-part tests remain valid. On the positive coordinates
+each reach used for the positive-part proof has the same pair of
+values $(1-h,1-h-c_+)$ on the two tests. If $c_+>0$ the reach with
+labels $01$ gives $(s-h,s-h-c_+)$, which is not proportional.
+If $c_+=0$ use labels $10$ with pair $(q-l,q-l+c_-)$. Projecting
+away the zero coordinates cannot affect these tests. The earlier
+positive reaches are linearly independent on the positive coordinates
+by the triangular event tests. Thus each level requires one more
+state, giving a total before the late part of $1229+659+194=2082$.
+
+For the late part, choose a pair with nonzero slope $\beta$ in
+$P_{ij}=\alpha+\beta H$. Its nine reaches after the additional
+prefixes in $\mathcal A$ have rank nine on the tests of mass and
+the answer $y_0$ on $0$ following suffixes
+\[
+          \varnothing,\ 1,\ 01,\ 21,\ 021,\ 121,\ 201,\ 0021 .
+\]
+Indeed the eight monomials of Lemma~\ref{lem:anchors} on these
+suffixes have determinant of absolute value $3/4096$. Together with
+the augmented coefficient determinant this gives nonsingularity
+since $\beta\ne0$. All these tests are known by length $15+2+4+1=22$.
+For the discrepant pair in Proposition~\ref{prop:delay} take the rows
+$D_d$ only for $3\le d\le N-20$. These annihilate the nine tests
+by agreement and remain independent by the same shortest-word argument.
+They contribute $N-22$ additional dimensions, irrespective of whether
+the two chosen pairs coincide. Adding $2082+9+N-22$ proves the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:joint}
+Suppose $N\ge22$ and at least one endpoint is open. Put
+$m=\min(N,L)$ as in Theorem~\ref{thm:main}. Every tight
+$Q\sim_N p$ satisfies
+\[
+ n_Q>2082+
+ \begin{cases}
+ (m-12)/4,&\text{if the upper endpoint is a nearest open endpoint},\\
+ 5(m-16)/32,&\text{if the lower endpoint is a nearest open endpoint}.
+ \end{cases}
+\]
+In a tie both estimates hold.
+\end{corollary}
+\begin{proof}
+First suppose $N$ is finite. Put $a=|\mathcal L_N|$. The count of
+$2082$ early and middle states and the nine late directions in the
+preceding proof used no discrepancy. Thus $n_Q\ge2082+a$ and $a\ge9$.
+In the grid test at $2d+19\le N$ the propagated submeasures after the
+grid prefixes are supported on $\mathcal L_N$. For the upper endpoint
+use $d=a$. For the lower, each pair of column entries $(C,1-C)$
+admits at most three masks at threshold at most $1/2$, since at least
+one entry is marked. There are at most $3^a$ masks. Use
+$d=\lceil a\log_2 3\rceil$. In either case two grid points have the
+same mask, so the proof of Proposition~\ref{prop:finite} gives
+$L<4d+12$ for that nearest endpoint. If the grid is too long,
+$N<2d+19\le4d+12$. Thus $m<4d+12$. For the lower endpoint use
+$3^5<2^8$. Infinite agreement implies the same conclusion by taking
+a finite depth at least $\max(22,L)$, since $L$ must then be finite.
+\end{proof}
+
+The constants in this section concern one specified continuation
+after fifteen. The extra states are forced by that continuation.
+Only the sampling problem through fifteen would not supply the
+separating event used throughout the proof.
+
+\section{Changing the observation}\label{sec:obs}
+It is useful to isolate which information makes the endpoints visible.
+In each variation keep the same reference $p$ and change only what
+is required of its competitors.
+
+\paragraph{Only the answer.}
+With tight competitors the sets in~\eqref{eq:sets} and the order
+in~\eqref{eq:order} are unchanged. Necessity used only the answer
+$y_0$ with one padding and one final letter, together with the
+early skip masses. The constructions preserve even the joint law.
+The absolute state bounds based on observing a read require a
+separate argument under this weaker observation.
+
+If the competitor need only sample exactly through fifteen, the
+lower endpoint instead becomes zero. For $16\le N<\infty$ the
+attainable set is $[0,h]\cap\Q$. At infinity remove $h$ precisely
+when the upper endpoint is open. Indeed the first factorization in
+Lemma~\ref{lem:fact} uses just the common double-skip submeasure
+and the zero on $11$. Neither early skip total is needed, so the
+upper obstruction survives. Conversely, in any matching machine
+replace $B,S$ by zero and $D_a,R_a$ by $B+D_a,S+R_a$. It now always
+reads, preserving every answer law and giving $x=0$. Rational mixtures
+with the original matching machines fill the interval down to zero.
+
+\paragraph{Only the decision.}
+With tight competitors the entire $[0,1/21]\cap\Q$ is possible at
+every depth. Use Lemma~\ref{lem:base} on the designated branch
+and always read there after fifteen. Elsewhere follow the original
+outside policy. If instead the last \emph{two} decisions are observed
+jointly, the event on $t00$ already determines $x$ at depth seven.
+
+\paragraph{Real probabilities.}
+With real competitors the intervals in Theorem~\ref{thm:main} are
+interpreted over the reals. The finite inequalities still apply.
+For infinite agreement and fixed $k$ the closed range allowed by
+\eqref{eq:k} has rational endpoints whenever nonempty. Mix the
+two rational endpoint constructions with a real initial probability
+to obtain each point of this range. Use the same argument for the
+closed finite-depth intervals. This at most doubles the allocation
+and preserves the order of growth. Exclusion concerns an open
+endpoint itself, independently of the field.
+
+\section{Verification and scope}\label{sec:verify}
+The shared supplement contains the sampling witnesses, their Lean
+verification and the extensions used here. The underlying model is
+\fl{CF6753.Model}. The following map separates the mathematical
+derivations from the formal endpoints.
+\begin{itemize}
+\item \fl{LayerIn}, \fl{ShadowRange} and \fl{Bias15} provide the
+fixed-state family at horizon fifteen. The statement
+\fl{spectrum15} in \fl{Bias15} combines it with the interval
+construction. \fl{open\_top15} and \fl{open\_bottom15} give the two
+orders of quantifiers explicitly.
+\item \fl{GridGap}, \fl{TailBound} and \fl{LowerGap} prove the grid
+inequalities. \fl{Phase}, \fl{PhaseStep} and \fl{FinitePhase}
+give the two controllers. \fl{Tags}, \fl{Tail} and \fl{Window}
+verify the observation laws, including terminal answers other than
+$y_0$. The finite and infinite upper bounds in \fl{FullSpectrum}
+and \fl{StateTrade} use~\eqref{eq:alloc}. The logarithmic estimate
+is deduced from rational bounds.
+\item \fl{Anchors} and \fl{WitnessLength} implement the affine
+identities and triangular tests. \fl{TailEntry} counts the two
+additional directions. In \fl{FirstCost} the statements
+\fl{first\_contact} and \fl{first\_endpoint} prove
+Theorem~\ref{thm:barrier}. This part uses a separate build including
+the early and middle test certificates.
+\item The smaller allocation of Section~\ref{sec:small}, the
+polynomial explanation for the zero part of Table~\ref{tab:body}
+and the refinements of Sections~\ref{sec:extra} and~\ref{sec:obs}
+are mathematical arguments. The finite rational calculations can be checked separately
+from Lean. The formal endpoints concern rational policies. The
+nonattainment argument over the reals uses the same finite
+factorizations and inequalities.
+\end{itemize}
+
+The classification covers every rational interval in the stated
+range as an \emph{example}. It leaves open which other endpoints
+can occur in equivalence classes of rational machines. Another
+question is the leading state cost at a missing endpoint. The lower
+bound has slope one in $N$. The direct construction leaves a gap in
+that slope. Finally, imposing a target sampling law on the continuation
+would change the question. The binary response used here is an
+additional restriction chosen to expose the hidden probability.
+
+\medskip
+\noindent\textit{Development note.} AI assistance was used in proof
+development, software, checks and writing. The formal statements and
+reproduction instructions specify the scope of the checks.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{agarwal} S. Agarwal and A. Thakkar,
+\href{https://arxiv.org/abs/2602.23805}{Localising stochasticity in
+weighted automata}, arXiv:2602.23805, 2026.
+\bibitem{cp} J. W. Carlyle and A. Paz,
+\href{https://doi.org/10.1016/S0022-0000(71)80005-3}{Realizations
+by stochastic finite automata}, J. Comput. System Sci. \textbf{5}
+(1971), 26--40.
+\bibitem{denis} F. Denis and Y. Esposito,
+\href{https://arxiv.org/abs/cs/0602093}{Rational stochastic
+languages}, arXiv:cs/0602093, 2006.
+\bibitem{fiorini} S. Fiorini, V. Kaibel, K. Pashkovich and D. O. Theis,
+\href{https://arxiv.org/abs/1111.0444v2}{Combinatorial bounds on
+nonnegative rank and extended formulations}, arXiv:1111.0444v2, 2012.
+\bibitem{hrubes} P. Hrube\v{s},
+\href{https://doi.org/10.1016/j.ipl.2012.02.009}{On the nonnegative
+rank of distance matrices}, Inform. Process. Lett. \textbf{112}
+(2012), 457--461.
+\bibitem{kiefer} S. Kiefer, A. S. Murawski, J. Ouaknine, B. Wachter and
+J. Worrell, \href{https://people.mpi-sws.org/~joel/publications/langeqprobaut11.pdf}{Language equivalence for probabilistic automata},
+CAV, 2011.
+\bibitem{fifteen} I. Yunusov,
+\emph{Optimal reads and state bounds for online sample histograms},
+companion manuscript, 2026.
+\bibitem{private} I. Yunusov,
+\emph{Hidden read probabilities in exact online sampling},
+companion manuscript with a shared supplement, 2026.
+\end{thebibliography}
+\end{document}

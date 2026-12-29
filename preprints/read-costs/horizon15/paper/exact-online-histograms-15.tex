@@ -1,0 +1,1361 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{143B58}
+\definecolor{water}{HTML}{04645D}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=water,urlcolor=water,
+ pdftitle={Optimal reads and state bounds for online sample histograms},
+ pdfsubject={Finite-horizon exact sampling under partial observation},
+ pdfkeywords={streaming algorithms, reservoir sampling, finite automata, Lean 4},
+ pdfauthor={Ilmar Yunusov}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\skipmass}{\mathcal S}
+\newcommand{\readmass}{\mathcal R}
+\newcommand{\id}{\mathrm{id}}
+\addtolength{\textwidth}{2em}
+\addtolength{\oddsidemargin}{-1em}
+\addtolength{\evensidemargin}{-1em}
+\addtolength{\textheight}{30pt}
+\addtolength{\topmargin}{-15pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\title[Optimal reads and state bounds]{Optimal reads and state bounds for\\online sample histograms}
+\author{Ilmar Yunusov}
+\date{29 December 2026}
+\keywords{Online sampling, partial observation, minimax excess, Hankel rank, Lean 4}
+\thanks{\copyright\ 2026 Ilmar Yunusov. Text and data under CC BY 4.0. Code under MIT}
+\begin{abstract}
+A sampler must decide whether to read each letter before learning if the
+stream stops there. At a stop it must reproduce the histogram law of a
+uniform sample of positions drawn without replacement. Can one sampler
+match the optimal one-step read probabilities of an observer who knows
+the entire past, even after skipping letters?
+For five letters and five draws we construct a finite rational policy
+that attains this bound at every position through fifteen.
+Seven sparse certificates describe it up to relabeling.
+We give Lean proofs of this construction and four finite state bounds.
+A price bound on patterns of skipped positions forces positive worst excess
+by position $48$, independently of the size of the state space.
+For $m\ge2$ letters and $K\ge1$ draws we compute the rank of the
+matrix of stopped answer laws. The resulting state lower bound is
+within a factor of two of the reservoir construction.
+For five letters and five draws, exact answers through fifteen require
+at least $756$ states. Including the last decision in the tests gives a
+lower bound of $1\,210$ states for zero excess. With at most $1\,024$
+states, exact answers force worst cumulative excess above $1/10\,000$.
+\end{abstract}
+\maketitle
+\markboth{Ilmar Yunusov}{OPTIMAL READS AND STATE BOUNDS}
+
+\section{The cost of a missing observation}
+Reservoir sampling handles uniform sampling without replacement when the
+stream length is unknown~\cite{vitter}. Here the requested output forgets
+the selected positions. This distinction can save reads. For instance,
+suppose that after five observations each of five letters has appeared once.
+If the stream stops at six, omitting a uniformly chosen position leaves
+the original histogram with probability $2/6$, whichever letter arrived.
+The sampler can give that answer on a skip of probability $1/3$. It needs
+a read with probability only $2/3$, whereas the new position belongs to
+a uniform sample of five with probability $5/6$. The difficulty is to
+continue after such a skip.
+
+Let $A$ be a finite alphabet of size $m\ge2$. The input word is fixed
+independently of the private randomness. At each position a machine first
+chooses whether to pay one unit to learn the letter. A skipped letter is
+lost. The stop signal is revealed after this choice. At a stop, the machine
+returns an answer and terminates. Otherwise it updates its private state.
+Exactness is required for every fixed input and every stopping position.
+All information retained between positions, including any clock and
+persistent random choices, belongs to the state. The same transition and
+output laws apply at every position. There is no prescribed coupling of
+hypothetical answers at different stops.
+
+For a nonempty prefix with count vector $z$, select $\min(K,|z|)$ positions
+uniformly. Equal letters at different positions remain distinct during
+selection. Counting subsets separately for each letter gives the answer law
+\[
+ P_z(y)=\frac{\prod_{i\in A}\binom{z_i}{y_i}}{\binom{|z|}{\min(K,|z|)}},
+ \qquad |y|=\min(K,|z|).
+\]
+All other histograms have mass zero. We take $K\ge1$ throughout.
+
+\section{An attained minimum}
+Write $z(w)$ for the counts of the past word $w$, and $e_a$ for a unit count.
+Define the common part and its complementary mass by
+\[
+ C_w(y)=\min_{a\in A} P_{z(w)+e_a}(y),\qquad b(w)=1-\sum_y C_w(y).
+\]
+Let $c_\pi(w)$ be the probability of reading the next letter after $w$,
+averaged over the machine's private randomness. For a fixed word $v$, let
+$v_{<i}$ denote its first $i-1$ letters. Set
+\[
+ E_\pi(v)=\sum_{i=1}^{|v|}\bigl(c_\pi(v_{<i})-b(v_{<i})\bigr),\quad
+ \Delta_{m,K}(D)=\inf_\pi\max_{v\in A^D}E_\pi(v).
+\]
+The infimum ranges over exact policies through $D$ with a finite state
+space. All probabilities, including those of the initial distribution and
+the read decision, are rational. The number of
+states has no common upper bound.
+
+With no common state limit the finite-horizon value agrees with the
+read objective in Paper A of~\cite{collection}. Indeed, the finite paths
+of observations and decisions form a tree. Use reach masses for its
+nodes, a common skip child and equally weighted read children, one
+for each possible letter. For each fixed incoming letter the skip
+mass and the mass on its read child sum to the parent's mass.
+On stopping, split each child's mass over answer histograms.
+Exactness and the bound on cumulative excess are linear in these
+masses. Conversely, normalizing on reached nodes gives a finite
+policy with the transcript and its length stored in the state.
+The rational linear program has a rational optimum. For every fixed
+larger horizon $D'$ one can extend a policy through $D$ by including
+a counter up to $D'$ in the state. For $D\ge1$ at position $D$ replace the unused
+continuation law by an internal draw from the stop law after the
+same decision and observation. Fill vacant slots and use the standard
+reservoir update thereafter. This preserves the required histogram
+law. An indefinite extension by this argument uses an unbounded
+counter. At $D=0$ the empty sum is zero.
+When counting states, the treatment of time matters.
+Section~\ref{time} considers a free clock explicitly.
+
+
+\begin{lemma}\label{lower}
+For every past $w$ of length below $D$, $c_\pi(w)\ge b(w)$.
+Equality determines the joint masses of the decision and the answer.
+\end{lemma}
+\begin{proof}
+Let $\skipmass_w(y)$ denote the mass of skipping and answering $y$ on a
+stop. The choice precedes the letter and the skip branch never sees it.
+Thus $\skipmass_w$ is the same for every incoming $a$. With $\readmass_{w,a}$
+the corresponding read mass, exactness gives
+$\skipmass_w+\readmass_{w,a}=P_{z(w)+e_a}$. Nonnegativity gives
+$\skipmass_w\le C_w$ coordinatewise. Since $c_\pi(w)=1-\sum_y\skipmass_w(y)$,
+equality holds exactly when $\skipmass_w=C_w$. The read mass is then
+$P_{z(w)+e_a}-C_w$ for every $a$.
+\end{proof}
+
+Given the entire past, the two measures in the equality case directly
+supply a one-step procedure by normalization. Implementing them simultaneously
+with the information available after earlier skips is the main assertion.
+
+\begin{theorem}\label{main}
+For $m=K=5$ there is a single legal finite rational policy, exact through
+position fifteen, with $c_\pi(w)=b(w)$ for every $|w|<15$. In particular,
+\[
+ \Delta_{5,5}(D)=0\qquad (0\le D\le15),
+\]
+and the minimum is attained for each $D$.
+\end{theorem}
+
+We prove the theorem by a certificate construction. Sections~\ref{sparse}
+and~\ref{orbits} reduce the claim to local checks. Section~\ref{data}
+specifies the witnesses. Sections~\ref{space}--\ref{gap} quantify what
+must be remembered. Section~\ref{onset} bounds the first horizon
+of positive excess. Section~\ref{verify} describes the formal checks. The first five letters must all be read, since different incoming letters
+then give distinct point masses on answers. The quantity that vanishes
+is the excess over the one-step bound.
+
+\section{A sparse certificate}\label{sparse}
+After the first five letters the machine sorts their multiplicities,
+recording a fixed tie-breaking permutation. Consider a suffix problem
+with these sorted initial counts. A true context $x$ records counts $z_x$,
+a time level, and the child $x_a$ for each incoming $a$. We use $x$ as an
+index for checking distributions. Its value need not be known to every
+state of the machine. The context set is finite. The root has the sorted
+initial counts and level zero. Levels zero through eight are nonterminal,
+and level nine is the last decision. All masses, multiplicities and
+scales are rational.
+
+\subsection{Rows and occupancy}
+For each partially informed state $p$ in a finite set $P$, choose a
+scale $d_p>0$. Give a skip answer vector $S_p$ and a skip continuation
+vector $U_p$ on $P$. For every letter $a$ give a read answer vector
+$R_{p,a}$ and a read continuation vector $V_{p,a}$ on $P$. All entries
+are nonnegative rationals. With $|f|$ denoting total mass, require
+\[
+ |S_p|=|U_p|=s_p,\qquad |R_{p,a}|=|V_{p,a}|=d_p-s_p .
+\]
+The chance of skipping in state $p$ is $s_p/d_p$ before either the
+letter or the stop signal can affect it. Normalize the chosen answer or
+transition by its mass. A zero-mass branch is never taken. The row indexed
+by $p$ is shared by all contexts.
+
+At context $x$ prescribe a nonnegative multiplicity $m_{xp}$ for each $p$,
+and set
+\[
+ \Pr_x(p)=m_{xp}d_p,\qquad F_x=1-\sum_{p\in P}m_{xp}d_p>0.
+\]
+Only a separate fully informed state stores $x$ itself, with mass $F_x$.
+Initially all multiplicities vanish. A partial state cannot enter the
+fully informed component. The checks use sparse lists of nonzero entries
+with repeated keys interpreted by addition.
+
+\subsection{Recovering the missing row}
+Let $C_x$ denote the common part at counts $z_x$. Define the fully
+informed answer masses without storing another answer table,
+\begin{align*}
+ S_x^*&=C_x-\sum_p m_{xp}S_p,\\
+ R_{x,a}^*&=P_{z_x+e_a}-C_x-\sum_p m_{xp}R_{p,a}.
+\end{align*}
+Require coordinatewise nonnegativity. The two totals add to $F_x$ for
+every $a$. On a nonterminal step specify a nonnegative vector $g_x$ on
+$P$ with $|g_x|=|S_x^*|$. This is the fully informed skip continuation.
+It must be common to all letters. For each destination $p$ define
+\begin{align*}
+ u_{xap}&=\sum_{q\in P}m_{xq}\bigl(U_q(p)+V_{q,a}(p)\bigr),\\
+ f_{xap}&=m_{x_a p}d_p-u_{xap}-g_x(p).
+\end{align*}
+Check $f_{xap}\ge0$ separately for every $a,p$. On a read, send $f_{xap}$
+to $p$ and $F_{x_a}$ to the fully informed child. Require $z_{x_a}=z_x+e_a$
+and an increase of one in the level.
+
+\begin{lemma}\label{flow}
+These conditions implement the prescribed occupancies and attain the
+one-step bound at every required prefix.
+\end{lemma}
+\begin{proof}
+By the partial row balances, $\sum_p u_{xap}=1-F_x$. Consequently
+\[
+ \sum_p f_{xap}+F_{x_a}
+ =1-(1-F_x)-|g_x|=|R_{x,a}^*|.
+\]
+The fully informed row balances on both branches. It chooses to skip
+with probability $|S_x^*|/F_x$. Given the prescribed occupancy, the
+factors $d_p$ and $F_x$ cancel the divisors in the normalized rows.
+The mass reaching $p$ is exactly $u_{xap}+g_x(p)+f_{xap}=m_{x_a p}d_p$.
+The only remaining mass goes to the fully informed child. This proves
+the occupancy claim by induction from the root. The definitions of
+$S_x^*$ and $R_{x,a}^*$ give precisely the answer masses in
+Lemma~\ref{lower}. At the last decision the continuation is unused.
+Mass-preserving self-loops can complete the rows there.
+\end{proof}
+
+\section{Transport by simultaneous permutations}\label{orbits}
+Let $G$ be a finite group of pairs of permutations of $A$ and $P$.
+It acts on histograms by relabeling coordinates. Require that partial
+rows be equivariant, including their scales. For example, for $h\in G$,
+\[
+ R_{hp,ha}(hy)=R_{p,a}(y),\qquad V_{hp,ha}(hq)=V_{p,a}(q),
+\]
+and the analogous identities hold for skips. The action must preserve
+the destinations as well as the outputs.
+
+A fully informed state stores a representative $r$ and a frame $h$ taking
+physical coordinates into those of $r$. For a representative and label
+$b$, the witness gives a child $t(r,b)$ and a change of frame $\gamma(r,b)$.
+For the mass that remains fully informed after reading $a$, the child is
+\[
+ (r,h)\longmapsto\bigl(t(r,h a),\ \gamma(r,h a)h\bigr).
+\]
+Pull counts, multiplicities and grants back from the representative.
+For example $m_{(r,h),p}=m_{r,hp}$. In the identity frame the capacity
+at child index $p$ is therefore looked up at $\gamma(r,a)p$ in the
+child's stored vector. Pulling a list back uses the inverse permutation
+on its keys.
+
+\begin{lemma}\label{orbit}
+It suffices to check Lemma~\ref{flow} at each $(r,1)$, including the
+specified changes of frame on its outgoing edges.
+\end{lemma}
+\begin{proof}
+Evaluate the checks for $(r,h)$ at physical indices $a,p,y$.
+Relabeling by $h$ takes the target law and its common part to those
+for $r$, because the position sample is unchanged. Reindexing the sums
+over $P$ gives the same answer and partial flow contributions at
+$ha,hp,hy$ by row equivariance. The child index becomes
+$\gamma(r,ha)(hp)$, as required by the composition above. This also
+transports the count and level checks. All inequalities and balances
+thus follow from the identity frame. Partial rows still depend only
+on the private index and any letter learned by reading.
+\end{proof}
+
+No freeness or minimality assumption on the representatives is needed.
+In the formal construction the allowed pairs are those preserving partial
+rows in both directions. Each proposed generator exchanges adjacent
+letters and supplies an involution on $P$. The checker proves the
+involution law and verifies the row equations on $p\le hp$, including
+fixed points. Applying the same involution recovers the other half.
+An edge may use any certified product of generators.
+
+
+\section{The seven witnesses}\label{data}
+
+The following counts refer to the index sets in this construction.
+The first column gives the sorted initial multiplicities. $P$ counts
+partial rows. $X$ counts fully informed contexts before reduction,
+$R$ counts their representatives, and the last column counts edges
+out of nonterminal representatives.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Start & $P$ & $X$ & $R$ & Edges\\
+\midrule
+$50000$ & 24\,288 & 10\,692 & 765 & 1\,210\\
+$41000$ & 87\,108 & 33\,012 & 6\,611 & 7\,645\\
+$32000$ & 293\,538 & 98\,532 & 18\,601 & 20\,255\\
+$31100$ & 293\,538 & 98\,532 & 26\,724 & 28\,290\\
+$22100$ & 298\,753 & 102\,186 & 27\,776 & 33\,550\\
+$21110$ & 298\,753 & 102\,186 & 19\,364 & 24\,070\\
+$11111$ & 298\,753 & 102\,186 & 1\,285 & 1\,870\\
+\midrule
+Total & 1\,594\,731 & 547\,326 & 101\,126 & 116\,890\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Counting the tables}
+At level $t=0,\ldots,9$, a fully observed suffix is represented by
+counts on an initial block of length $h$ and an ordered transcript
+of length $d=t-h$. For the first four starts take $h=\min(t,b)$
+with $b=7,6,5,5$ respectively. For the last three starts take $h=0$
+for $t\le5$ and $h=5$ thereafter. Thus the transition to level six can
+combine the first five observations while keeping the sixth marker
+separate. A partial index retains a submultiset of the block and may
+record a skip in a transcript position. At level $t$ the index counts are
+\[
+  X_t=\binom{h+4}{4}5^d,\qquad
+  P_t=\binom{h+5}{5}6^d-X_t .
+\]
+Indeed the retained counts sum to at most $h$. Adding the number
+forgotten as a slack coordinate makes the sum exactly $h$.
+Removing the fully informed indices gives $P_t$.
+
+For $x$ and $p$ at the same level $t$, with true block counts $c$
+and retained counts $u\le c$, put
+$M_{xp}=\prod_i\binom{c_i}{u_i}$ if the partial transcript is obtained
+by masking positions of the true transcript. Use zero otherwise.
+This counts subsets of observed positions with the given retained data.
+The full subset corresponds to $x$ itself, so
+$\sum_p M_{xp}=2^t-1\le511$.
+
+Let $H_z$ be the permutations of the alphabet preserving the sorted
+start $z$. For $\sigma\in H_z$ write $f(\sigma)$ for the number of fixed
+letters and $\mathcal C(\sigma)$ for its cycles. Then
+\[
+ R_t=\frac1{|H_z|}\sum_{\sigma\in H_z}
+   f(\sigma)^d [u^h]\prod_{C\in\mathcal C(\sigma)}
+      \frac1{1-u^{|C|}} .
+\]
+A fixed transcript uses fixed letters only, with one empty transcript
+when $d=0$. A fixed histogram has constant entries along each cycle.
+This proves the summand. In the sum of stabilizer sizes each orbit
+contributes $|H_z|$, giving the formula. Thus the edge count is
+$5\sum_{t=0}^8 R_t$. Before reduction it is $5\sum_{t=0}^8 X_t$,
+or $595\,380$ over all seven starts.
+
+\subsection{Finding the witnesses}
+The balances and capacities become linear once the representation
+and occupancy multipliers are fixed. The search used floating-point
+linear programming to propose active constraints. We initialized free
+variables by rounding the numerical solution to a $10^{-12}$ grid in
+search units. We recovered pivot variables by exact elimination and
+back substitution. Violated inequalities
+could be imposed as equalities in a further attempt. The resulting
+tables are checked from scratch. Failure of this search would say
+nothing about infeasibility.
+
+\subsection{Exact arithmetic}
+Each table has a positive integer unit $U$. The partial scales and row
+entries are integers. The decoder divides the stored multiplicities and
+grants by $U$ to obtain $m_{xp}=M_{xp}/U$ and $g_x(p)$ in Section~\ref{sparse}. The checker uses all $\binom94=126$ possible
+histograms of size five and encodes each output coordinate as a digit
+in base $2^{128}$. A digit is below $2^{108}$ and the sum of active
+integer multiplicities is below $2^{18}$. Their weighted sum in any
+one coordinate is below $2^{126}$, preventing carries. Guard bits
+and an exact addition identity ensure that truncated subtraction
+cannot hide a deficit. The six answer blocks represent one skip and
+five possible reads.
+
+A positional pairing suffices if every demand entry has a distinct
+supply entry of at least its mass at the same destination. Otherwise the checker may sum
+entries by destination. A proposed dictionary must invert the key map
+on both supports. These are sufficient tests. Rejection alone cannot
+prove impossibility. On the $50000$ table a control redirects a skip
+transition while preserving its total. The destination check rejects it.
+A second control reverses two noncommuting exchanges and fails the
+frame check.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Each of the seven data sets supplies a ten-decision suffix
+certificate by Lemmas~\ref{flow} and~\ref{orbit}. Read the first five
+letters, outputting the observed histogram if stopped. Otherwise choose
+the certificate by their sorted counts. Map subsequent reads into the
+sorted alphabet and transport answers back through the inverse
+permutation. The seven partitions of five exhaust the possible starts.
+This gives one policy independent of the future stopping position.
+It attains the bound at every prefix of length below fifteen.
+Summing gives zero excess on every word of length at most fifteen,
+including the empty sum. Lemma~\ref{lower} gives nonnegativity for
+each competitor.
+\end{proof}
+
+There is also a direct way to count the indices of the expanded policy.
+Before the fifth letter, store the histogram of the past. After the fifth,
+store its histogram and an index for the corresponding suffix table.
+A fixed tie rule determines the relabeling from that histogram. With
+$X$ fully informed indices and $P$ partial ones, the resulting count is
+\[
+  \binom95 + \sum_z \frac{5!}{|H_z|}\,(P_z^{\rm rows}+X_z)
+   = 42\,628\,815 .
+\]
+Here the sum ranges over the seven sorted starts, and $P_z^{\rm rows}$
+denotes the partial row count in the table. The calculation uses the
+direct expansion. Each fully informed row is indexed by the concrete
+context itself. Its transfers are checked separately in those
+coordinates, so a separate frame is unnecessary. The orbit proof
+in Lean uses frames and asserts existence without an explicit
+cardinality. In the direct expansion, 26 bits encode the state retained
+between steps, including any persistent random choices. They exclude
+transition tables, temporary computation and fresh randomness.
+We do not minimize the realization.
+
+\section{How many states does exactness require?}\label{space}
+
+A finite policy may keep time in its state. We count that information.
+All transition and output laws depend only on the current state and the
+permitted observations. A free external clock would change the question.
+
+Let $T\ge0$ and $L\ge1$. The rows of $H_{T,L}$ are words $w$ of
+length at most $T$, including the empty word. A column is a pair $(v,y)$
+with $1\le |v|\le L$ and $1\le |y|\le K$. Write
+\[
+  H_{T,L}(w;(v,y))=P_{z(wv)}(y).
+\]
+The continuation $v$ ends at a stop. Its length is positive because an
+answer is requested only after a new input position. Short answers can affect the rank. For example, with $L=1$ and
+$K\ge2$, discarding them sets every row with $t<K-1$ to zero,
+where $t$ is the length of the past.
+
+The factorization of prefix--suffix matrices through state space is
+classical in automata theory~\cite{cp,ayache}. Here each row distribution
+over private states after $w$ multiplies the column of probabilities of
+the test $(v,y)$ from each state. Thus a policy exact through $T+L$ has
+at least $\operatorname{rank} H_{T,L}$ states, regardless of its read
+cost. This factorization also works with real probabilities.
+
+Write $N_i=\binom{i+m-1}{m-1}$, the number of histograms of size $i$,
+and $B=\sum_{i=0}^{K-1}N_i=\binom{K+m-1}{m}$.
+
+\begin{theorem}\label{rank}
+For $m\ge2$, $K\ge1$ and $T\ge K-1$ the rank over $\mathbb Q$ or $\mathbb R$ is
+\[
+ \operatorname{rank} H_{T,L}
+ = B + N_K\min\{T-K+1,L\}.
+\]
+\end{theorem}
+
+\begin{proof}
+Histories with the same counts have identical rows. Keep one of each.
+For each history histogram $x$ of size $t<K-1$, the test with one
+new letter $a$ and output $x+e_a$ gives a unit column. Its answer size
+is below $K$, so the whole word must be sampled. These rows add
+$B-N_{K-1}$ to the rank. On the remaining rows $t\ge K-1$, every
+answer has size $K$.
+
+\smallskip
+\noindent\textit{Counting selected subsets.}
+Fix a letter $a$. Write $x$ and $b$ from now on for the vectors of
+counts \emph{other than $a$} in the past and in a continuation of length
+$j$. The omitted counts are determined by $t,j$. For a multi-index
+$\alpha$ put $B_\alpha(x)=\prod_i\binom{x_i}{\alpha_i}$ and
+$s=|\alpha|$. For each continuation, replace the probability columns
+by the normalized moments of the corresponding answer vector $Y'$,
+\[
+ M_{\alpha,b,j}(x,t)
+ = \frac{\mathbb E B_\alpha(Y')}{\binom Ks}
+ = \frac{B_\alpha(x+b)}{\binom{t+j}s},
+ \qquad 0\le s\le K .
+\]
+Indeed each particular $s$-subset of positions is in the sample with
+probability $\binom Ks/\binom{t+j}s$. This change of columns is
+invertible. The matrix $B_\alpha(y')$ on vectors of size at most $K$
+is triangular in total degree, with ones on its diagonal.
+
+\smallskip
+\noindent\textit{Separating counts from time.}
+Set $g_d(n)=1/\binom nd$ for $n\ge d$. The column space is spanned
+exactly by the following functions, with $d=|u|$,
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Degree & Functions & Shifts\\
+\midrule
+$0$ & $1,\quad 1/(t+i)$ & $1\le i\le L$\\
+$1\le d<K$ & $B_u(x)\,g_d(t+i)$ & $0\le i\le L$\\
+$d=K$ & $B_u(x)\,g_K(t+i)$ & $1\le i\le L$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To see inclusion, expand $B_\alpha(x+b)$ as
+$\sum_{u\le\alpha}B_u(x)B_{\alpha-u}(b)$. A nonzero term has
+$s-d\le j$. Repeated use of
+\[
+  g_{r+1}(n)=\frac{r+1}{r}\bigl(g_r(n-1)-g_r(n)\bigr),\qquad r\ge1,
+\]
+reduces $g_s(t+j)$ to shifts of $g_d$ between $j-(s-d)$ and $j$
+when $d>0$. For $d=0$ and $s>0$ stop at $g_1$. Its smallest possible
+shift is $j-s+1\ge1$. For $s=0$ the moment is constant.
+
+Conversely, appending $j$ copies of $a$ gives all positive shifts for
+$d>0$. Fix another letter $c$. Subtract the moment with continuation $a$
+from that with continuation $c$, both of length one and index $u+e_c$
+for $d<K$. Pascal's identity gives $B_u(x)g_{d+1}(t+1)$. For $d>0$
+the difference formula now supplies the shift zero. For degree zero,
+replacing one $a$ by $c$ in a continuation of any length $j$ gives
+$1/(t+j)$ by the same subtraction with index $e_c$.
+
+\smallskip
+\noindent\textit{The dimension in time.}
+For each fixed $t$, the functions $B_u(x)$ with $|u|\le\min(t,K)$
+are independent by the same triangularity argument. Higher degrees
+vanish. It remains to count the time functions separately for each $u$.
+
+For $d\ge1$, the $n$ consecutive shifts $g_d(z+i)$, $0\le i<n$,
+are independent on any $n$ distinct integer points $z\ge d$.
+Multiply each row by
+$Q(z)=\prod_{k=1-d}^{n-1}(z+k)$. The resulting column polynomials
+have degree at most $n-1$. At $z=-r$, $0\le r<n$, the polynomial
+for $i<r$ vanishes and the one for $i=r$ does not. Hence they form a
+basis, and evaluation at the stated points is invertible. This argument
+applies after translating the first shift. For degree zero use $1$
+and $1/(t+i)$ for $1\le i<n$, multiply by $\prod_{i=1}^{n-1}(t+i)$
+and evaluate successively at the poles of the original fractions.
+
+Put $h=\min\{T-K+1,L\}$. Each $u$ of degree below $K$ contributes
+$h+1$ dimensions. Degree $K$ vanishes at $t=K-1$ and contributes $h$
+per index, including zero when $T=K-1$. There are $N_{K-1}$ indices
+of degree below $K$ and $N_K-N_{K-1}$ of degree $K$. Adding the early
+rows gives $B-N_{K-1}+(h+1)N_{K-1}+h(N_K-N_{K-1})=B+hN_K$.
+\end{proof}
+
+\begin{corollary}\label{spacebounds}
+Let $s_{m,K}(D)$ be the minimum number of private states for exact
+answers through $D\ge K$, with no constraint on the number of reads.
+Then
+\[
+  B+N_K\left\lceil\frac{D-K}{2}\right\rceil
+  \ \le\ s_{m,K}(D)\ \le\ B+(D-K)N_K .
+\]
+\end{corollary}
+\begin{proof}
+Maximizing $\min(T-K+1,L)$ subject to $T+L\le D$ gives the left
+side. For the upper bound keep the full histogram up to time $K-1$.
+At times $K,\ldots,D-1$ keep the time and the histogram of a uniform
+reservoir of size $K$. At position $n>K$ include the new letter with
+probability $K/n$, removing a letter chosen proportionally to its
+current multiplicity. On inclusion read the new letter. This implements
+uniform replacement of a reservoir position~\cite{vitter}. Each old
+$K$-subset survives with probability $(n-K)/n$. Each set containing
+the new position can be obtained from $n-K$ old subsets, each with
+replacement probability $1/n$. Induction gives uniformity. Use the
+updated histogram at a stop, so no additional state after time $D$
+is required.
+\end{proof}
+
+For $m=K=5$ and $D=15$, the bounds are $756$ and $1\,386$. Thus a
+state identifier for exact answers alone needs at least ten bits and
+eleven suffice. The rank does not determine the minimum size of a
+stochastic realization. Imposing zero excess may require more states.
+Neither bit count includes transition tables or the cost of random bits.
+
+\section{Stronger state lower bounds for optimal reads}\label{joint}
+
+Now take $m=K=5$. The answer columns alone ignore what was read.
+For an exact policy of zero worst excess through $D$, every term of
+$E_\pi(v)$ vanishes. Indeed every past of length below $D$ extends
+to a word of length $D$, and all the terms are nonnegative.
+By Lemma~\ref{lower} we know a second set of observables.
+
+For each nonempty word $u a$, let $f(ua)$ be the vector indexed by
+decision and answer, with components
+\[
+  f_{\rm skip,y}(ua)=C_u(y),\qquad
+  f_{\rm read,y}(ua)=P_{z(u)+e_a}(y)-C_u(y).
+\]
+Only the last decision is recorded. All earlier decisions are averaged
+out. Write $J_{T,L}(w;(v,b))=f_b(wv)$ with the same word ranges as in
+$H_{T,L}$ and with $b$ ranging over these joint outcomes. Summing the
+two decisions recovers $H_{T,L}$. Conversely $H_{T,L}$ together with
+the skip columns spans $J_{T,L}$. Put $r(T,L)=\operatorname{rank}J_{T,L}$
+and $r(-1,L)=0$.
+
+\begin{theorem}\label{signed}
+For $m=K=5$, every exact policy with zero worst excess through $D\ge1$
+needs at least
+\[
+  d_D=\sum_{t=0}^{D-1}
+         \bigl(r(t,D-t)-r(t-1,D-t)\bigr)
+\]
+private states. This number is exactly the least dimension of a linear
+representation of the prescribed observations through $D$ of the form
+\[
+   f_b(a_1\cdots a_j)=
+   \alpha M_{a_1}\cdots M_{a_{j-1}} o_{a_j,b},\qquad 1\le j\le D,
+\]
+where the entries may have either sign.
+\end{theorem}
+
+The output is attached to the last transition. In particular no
+post-stop state is charged. The sum of rank increments is related to
+minimum-rank completion of triangular arrays of blocks~\cite{woerdeman}.
+One also needs a common set of letter transitions. We give the construction
+directly. See~\cite{petreczky} for related partial realization questions.
+
+\begin{proof}
+Let $U_t$ be the span of the row vectors reached after words of length
+at most $t$, and $U_{-1}=0$. In a policy the vectors are distributions,
+the $M_a$ are the continuation matrices averaged over the two decisions,
+and the $o_{a,b}$ are one-step joint observation probabilities.
+The test map $F_L$ sends a row vector to the values of all tests of
+lengths $1,\ldots,L$. For $t+L\le D$ it sends $U_t$ onto the row
+space of $J_{t,L}$. Therefore
+\[
+  \dim U_t-\dim U_{t-1}\ge r(t,L)-r(t-1,L).
+\]
+Take $L=D-t$ and sum. This proves the lower bound for either model.
+
+For equality in the linear model, visit lengths $t=0,\ldots,D-1$
+in order. On tests through length $D-t$, the rows already selected span
+the earlier rows, since restricting tests preserves spanning.
+Select enough length-$t$ words to extend that span to the whole current
+row space. This adds exactly the $t$th summand. Keep one coordinate per
+selected word. The empty word is selected since the one-step masses sum
+to one. Start in its coordinate.
+
+At a selected $w$, set $o_{a,b}[w]=f_b(wa)$. When $|w|<D-1$, express
+the row of $wa$ on tests through length $D-|w|-1$ as a combination
+of selected rows of lengths at most $|w|+1$. Use the coefficients
+as row $w$ of $M_a$. Fill unused rows with unit vectors.
+By induction on $|v|$, from each selected coordinate $w$ the construction
+gives $f_b(wv)$ for $1\le |v|\le D-|w|$. This holds by definition
+for $|v|=1$. For $v=au$ with $u$ nonempty, every coordinate used in
+the combination admits $u$ as a test. Induction and the defining row
+identity give the claim.
+
+All coefficients can be rational. Each used row sums to one by testing
+one letter and summing the outcomes. Entries of the continuation
+matrices can be negative, so equality in this linear model does not
+give a policy with $d_D$ states.
+\end{proof}
+
+The same argument for the answer vectors alone gives an exact signed
+dimension for all $m\ge2$, $K\ge1$ and $D\ge K$. For $t<K$ the
+increments are $N_t$ by the early unit columns and Theorem~\ref{rank}.
+For $K\le t\le D-1$ they are $N_K$ when $t-K+1\le D-t$, and zero
+otherwise. Thus the signed dimension equals the lower bound in
+Corollary~\ref{spacebounds}. The two signed dimensions at horizon $15$
+for five letters and five draws differ strictly. The corresponding
+intervals for stochastic policies still overlap.
+
+\subsection{Computing the increments}
+For an answer of size below five the skip column is zero. For an answer
+of size five missing some letter $a$, appending that $a$ attains the
+minimum because the numerator is unchanged. Its skip column is already
+an answer column for the continuation with last letter replaced by $a$.
+This leaves just $y=\mathbf 1=(1,1,1,1,1)$.
+
+Write $x$ for the past histogram, $t=|x|$, and $p$ for the counts
+in the continuation \emph{before} its last letter. Put $z=x+p$.
+For $t+|p|+1\ge5$ the remaining skip probability is
+\begin{equation}\label{extra}
+ C_{x,p}=\frac{\prod_i z_i+\min_a\prod_{i\ne a} z_i}
+                {\binom{t+|p|+1}{5}} .
+\end{equation}
+The minimum is the product of the four smallest entries, including
+zeros. All earlier entries of this column are zero. There is one such
+column per $p$ with $|p|<L$.
+
+Collapse identical histories to one row per histogram for the prescribed
+law. In each layer $6\le t\le T$ write $x=(t-|u|,u)$ with four free
+coordinates. For $6\le|\beta|\le t$ take the forward difference
+\[
+   (\mathcal D g)_{t,\beta}
+   =\sum_{u\le\beta}(-1)^{|\beta|-|u|}
+       \left(\prod_{i=1}^{4}\binom{\beta_i}{u_i}\right)g(t-|u|,u).
+\]
+These functionals are independent. In order of increasing total degree
+each has a new leading coefficient one. They annihilate all polynomials
+of degree at most five in a layer, by repeated one-variable differences.
+In particular they kill the ordinary answers and the first term of
+\eqref{extra}. Write $A_{x,p}$ for the second term with its denominator.
+
+For $6\le T\le L+4$ the nullity of $\mathcal D$ is
+$\sum_{t=0}^5N_t+126(T-5)=126(T-3)$, exactly the rank of the answer
+matrix by Theorem~\ref{rank}. Thus its kernel is the answer column space,
+and
+\[
+  r(T,L)=126(T-3)+\operatorname{rank}(\mathcal D A).
+\]
+The following finite ranks use integer arithmetic. For each layer multiply
+by the least common multiple of its denominators. Eliminate a leading
+entry using an integer multiple of an earlier pivot row and a nonzero
+integer multiple of the current row. Dividing by the common divisor of
+the entries preserves rank over the rationals. The script
+\textit{Bounds/joint.py} constructs the matrices and performs these steps.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$T$ & $L$ & Rows of $\mathcal D A$ & Columns & Rank of $\mathcal D A$ & $r(T,L)$\\
+\midrule
+6 & 8 & 84 & 792 & 84 & 462\\
+6 & 7 & 84 & 462 & 80 & 458\\
+7 & 8 & 288 & 792 & 284 & 788\\
+7 & 7 & 288 & 462 & 280 & 784\\
+7 & 6 & 288 & 252 & 222 & 726\\
+8 & 7 & 657 & 462 & 445 & 1\,075\\
+8 & 6 & 657 & 252 & 247 & 877\\
+8 & 5 & 657 & 126 & 126 & 756\\
+9 & 6 & 1\,246 & 252 & 252 & 1\,008\\
+9 & 5 & 1\,246 & 126 & 126 & 882\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $(6,8)$ the rows have full histogram rank, so the same holds
+for $T\le6$, $L\ge8$ by restriction. At $(9,5)$ the extra
+columns are independent modulo the ordinary columns. Restricting to
+a subset of those tests preserves this independence, as does adding
+rows. Thus for $T\ge9$ and $1\le L\le5$ the rank is
+$\operatorname{rank} H_{T,L}+\binom{L+4}5$ and is independent of $T$.
+All the remaining increments in Theorem~\ref{signed} can now be read
+from the table.
+
+\begin{corollary}\label{states}
+For $m=K=5$, exact zero-excess policies require at least $1\,065$ states through
+position $14$ and at least $1\,210$ through position $15$.
+\end{corollary}
+\begin{proof}
+The two sums reduce to
+\begin{align*}
+ d_{14}&=462+(784-458)+(877-726)+(882-756)=1\,065,\\
+ d_{15}&=788+(1\,075-784)+(1\,008-877)=1\,210 .
+\end{align*}
+\end{proof}
+At horizon $15$ the state identifier therefore needs at least eleven
+bits for optimal reads. The exact stochastic minimum remains open.
+
+\subsection{What changes with a free clock?}\label{time}
+
+The preceding bounds charge for everything retained from one position
+to the next. Consider instead a machine that receives the current
+position for free. Its \emph{width} is the number of private states
+it needs at any one time. Transitions and outputs may now depend on time.
+
+\begin{theorem}\label{clock}
+With a free clock, for five letters and five draws the minimum width
+for exact answers is $126$ at horizons $14$ and $15$. With zero excess,
+the respective widths are at least $358$ and $450$. The last two
+numbers are attained by time-dependent signed linear representations
+of the prescribed joint observations.
+\end{theorem}
+
+\begin{proof}
+Fix a time $t<D$. Keep only pasts of length exactly $t$ and use all
+tests through length $D-t$. Each resulting rank is a lower bound since
+one distribution of the current private state must support every test.
+In the signed model the largest such rank suffices. At each time
+choose a basis of current rows. Express each one-letter extension of
+a basis word in the next basis, and use its coefficients for the
+transition. Emit the prescribed one-letter observations directly from
+each basis word. The induction in Theorem~\ref{signed} applies at
+successive times. Pad the coordinates to the maximum width if needed.
+
+For $t\ge5$ the ordinary rank is exactly $126$. The answer columns
+are polynomials of degree at most five in four free counts. For a
+matching minor, append a fixed letter $a$. Index pasts by
+$(t-|u|,u)$ and answers by $(5-|v|,v)$, with the first coordinate
+for $a$ and $|u|,|v|\le5$. An entry vanishes unless $v\le u$, and
+the diagonal is positive. For $t<5$ there are at most $70$ different
+rows. Conversely the ordinary reservoir uses only $126$ private states
+when time is free. Before it fills, pad the observed histogram to size
+five with copies of $a$. The clock tells how many copies to remove,
+including on an early stop. Thus no extra states are needed.
+
+For the joint observations, a layer $t\le7$ contributes at most $330$
+by row count. At $t\ge9$ there are at most
+$126+\binom{D-t+4}{5}$ independent columns by \eqref{extra}, at most
+$252$ and $378$ at the two horizons. At $t=8$ the differences
+$\mathcal D$ on this layer have nullity $126$. The additional rank
+is the rank of the single-layer matrix $\mathcal D A$. Integer
+elimination in \textit{Bounds/layers.py} gives
+\[
+\begin{array}{c|c|c|c|c}
+ D & D-8 & \text{size of }\mathcal D A &
+     \operatorname{rank}(\mathcal D A)&\text{joint rank}\\ \hline
+ 14 & 6 & 369\times252 &232&358\\
+ 15 & 7 & 369\times462 &324&450 .
+\end{array}
+\]
+Thus this layer attains the largest rank in each case.
+\end{proof}
+
+There is a strict memory cost for attaining the read bound in the
+free-clock model. For example, eight private bits suffice for exact
+answers but cannot realize zero excess through position $15$.
+A signed realization need not specify a legal read strategy.
+Even nonnegative transitions would have to contain a common
+skip submeasure, since no new letter is seen on a skip. For instance,
+updating the full past histogram deterministically from
+$(1,1,1,1,1)$ gives five disjoint possible next states, whereas
+the required skip mass there is $1/3$.
+
+Paper B of~\cite{collection} locates the first change in optimal
+width for a free clock when $m=K\ge3$. At horizon $K+3$ zero excess
+requires $\Theta(K^2)$ states in addition to the reservoir histograms.
+For five letters this occurs already at position eight.
+
+\section{A positive cost for a ten-bit state}\label{gap}
+
+We return to the original convention in which the state includes
+time. The answer laws remain exact and the decision probabilities
+may depart from their one-step optima.
+
+\begin{theorem}\label{margin}
+For $m=K=5$, every exact policy through $15$ with at most $1\,024$ private
+states satisfies
+\[
+  \epsilon:=\max_{|v|=15} E_\pi(v)>\frac{1}{10\,000}.
+\]
+This holds also for real transition probabilities.
+\end{theorem}
+
+The units are expected extra reads over the entire word. Whether exact
+answers alone can be achieved with $1\,024$ states is open.
+
+\begin{proof}
+\textit{Available dimension.}
+Use the spaces $U_t$ from Theorem~\ref{signed} with the ordinary tests
+of length at most six. By Theorem~\ref{rank},
+\[
+  \dim U_9-\dim U_8\ge
+  \operatorname{rank}H_{9,6}-\operatorname{rank}H_{8,6}=756-630=126 .
+\]
+Thus $\dim U_8\le898$. Keep one word of each histogram as past.
+To the columns of $H_{8,7}$ add one actual skip-and-$\mathbf 1$ test per
+$p$ with $|p|\le6$. For $p=(i,u)$, fix a word $v_u$ with counts $u$
+on the last four letters. Use $v_u a^i$ as the continuation prefix,
+where $a$ is the first letter, then probe with one more $a$.
+The same tests work for all rows, so the combined rank is at most
+$898$ by state factorization. The ordinary part has rank $630$.
+
+Restrict to the $1\,035$ rows of lengths $6,7,8$. Let $B$ be block
+diagonal in these lengths, with entries $\binom{x}{y}=\prod_i
+\binom{x_i}{y_i}$ in each block, $|x|=t$, $|y|=5$.
+Its $126$ columns per layer span the polynomials of degree at most five
+on that layer. Indeed for $|v|\le5$ counting nested subsets gives
+\[
+  \sum_{|y|=5}\binom{x}{y}\binom{y}{v}
+     =\binom{x}{v}\binom{t-|v|}{5-|v|}.
+\]
+Use $v$ with first coordinate zero and triangularity in the four
+remaining coordinates. In particular $B$ has rank $378$.
+
+\smallskip
+\noindent\textit{Weights.}
+Use diagonal row and column weights $R=\operatorname{diag}(r_x)$ and
+$W=\operatorname{diag}(w_p)$. For each total sort the five coordinates
+of each histogram in nonincreasing order, then list the distinct
+resulting tuples in increasing lexicographic order. The digits below
+give the respective weights in that order. Omit the zero-weight tests,
+leaving $426$ columns.
+\[
+\begin{array}{cl}
+ r_x\ (|x|=6,7,8)&1222262523\quad 2334862444422\quad 243447224693582124\\
+ w_p\ (|p|=0,\ldots,6)&9\quad5\quad48\quad334\quad33368\quad0345630\quad0232487700
+\end{array}
+\]
+
+Let $S$ denote the actual skip-and-$\mathbf 1$ matrix on these rows
+and columns, and $C$ the prescribed one in \eqref{extra}. Let $\Pi$
+project orthogonally onto the complement of the column space of
+$R^{1/2}B$. Row selection followed by weighting and projection kills
+all ordinary columns. Hence
+\[
+ \operatorname{rank}(\Pi R^{1/2} S W^{1/2})\le898-630=268,
+ \qquad \Pi R^{1/2} C=\Pi R^{1/2} A ,
+\]
+where $A$ is the second term of \eqref{extra}.
+
+\smallskip
+\noindent\textit{A common word for several probes.}
+Suppose $\epsilon\le\eta=10^{-4}$. Fix a row $x$ and a tail $u$.
+All the probes for $p=(i,u)$ occur along one word extending the chosen
+past, with the last probe by position fifteen. By Lemma~\ref{lower}
+each deficit $C_{x,p}-S_{x,p}$ is nonnegative and at most the one-step
+excess at its position. It vanishes unless $x+p$ is positive in every
+coordinate. Write $J$ for the retained $p=(i,u)$ satisfying this condition.
+Then $d_p=(C_{x,p}-S_{x,p})/\eta$ satisfies $\sum_{p\in J}d_p\le1$.
+
+Set $k=(|J|-2)_+$ and $h_{x,p}=(w_p-k)/(2w_p)$ for $p\in J$, with
+$h_{x,p}=0$ off the support. Since $d_p^2\le d_p$ and
+$w_p(1-2h_{x,p})=k$ on $J$, we have
+\[
+ \sum_{p\in J}w_p(d_p-h_{x,p})^2
+ \le k+\sum_{p\in J}\frac{(w_p-k)^2}{4w_p}.
+\]
+Put $T=A-\eta h$. By orthogonal contraction, summing over rows and
+tails gives
+\begin{align*}
+ \|\Pi R^{1/2}(T-S) W^{1/2}\|_F^2
+ &\le\eta^2\sum_{x,u}r_x
+    \left(k+\sum_{p\in J}\frac{(w_p-k)^2}{4w_p}\right)\\
+ &=\eta^2\frac{419\,476\,807}{840}<\frac1{200}.
+\end{align*}
+
+\smallskip
+\noindent\textit{Lower bound on the same error.}
+Write $\lambda_i$ in decreasing order for the eigenvalues of
+$G=(R^{1/2}T W^{1/2})^\top\Pi (R^{1/2}T W^{1/2})$.
+By the rank bound and Eckart and Young~\cite{ey}, the squared error
+is at least $\sum_{i>268}\lambda_i$. Indeed, restrict the error to the
+kernel of $\Pi R^{1/2} S W^{1/2}$. Its squared norm there is a weighted
+sum of the $\lambda_i$ with weights in $[0,1]$ summing to at least
+$426-268$. Giving the smallest eigenvalues weight one minimizes that sum.
+
+The following counts bound from below the number of eigenvalues
+strictly above $b\,10^{-7}$.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrrrrrr@{}}
+\toprule
+$b$ & 1175 & 1074 & 926 & 773 & 492 & 291 & 227 & 156 & 106 & 38\\
+Count & 279 & 283 & 293 & 299 & 320 & 329 & 334 & 355 & 366 & 383\\
+\bottomrule
+\end{tabular}
+\end{center}
+Multiplying each threshold by the increment in the count from the
+previous column, starting at $268$, yields the contradiction
+\[
+  \sum_{i>268}\lambda_i>50\,293\cdot10^{-7}>\frac1{200}.
+\]
+
+\smallskip
+\noindent\textit{Integer verification.}
+Set $Q=180\,180\,000$, $s=2^{64}$ and $Z=[B,\ QTW]$. For each threshold
+form the integer matrix
+\[
+ K_b=sZ^\top R Z-sQ^2 b\,10^{-7}\operatorname{diag}(0_{378},W).
+\]
+Indeed $Q$ is divisible by all denominators in $A$ and by $20\,000$.
+Eliminating the positive definite leading block gives the Schur
+complement $sQ^2 W^{1/2}(G-b\,10^{-7}I)W^{1/2}$. Its positive count
+equals the required count since the retained weights are positive.
+
+The script \textit{Bounds/gap.py} checks the upper sum and the
+spectral inequalities. At a nonzero leading entry $a$ of a block
+$\bigl(\begin{smallmatrix}a&u^\top\\u&H\end{smallmatrix}\bigr)$,
+congruence contributes $\mathbf 1_{\{a>0\}}$ and leaves
+$H-uu^\top/a$. For dimension $d$ of $H$ replace this last matrix by
+\[
+            H-\left\lfloor uu^\top/a\right\rfloor-d I_d
+\]
+with entrywise floors. The symmetric matrix of fractional parts has
+operator norm at most $d$ by its Frobenius norm. This replacement can
+only decrease the positive count, also for negative pivots. If the
+pivot vanishes, drop that row and column without credit. All $378$
+leading pivots are positive in this computation, and their steps
+are independent of the threshold subtraction on the trailing block.
+\end{proof}
+
+\section{Why equality fails on a longer stream}\label{onset}
+
+The previous state lower bounds leave open the possibility of
+attaining the local minimum forever with enough memory. We rule it
+out by pricing events on a single word. Each price has two uses.
+Changing some unobserved letters bounds its expected cost from above.
+Counting decision patterns then forces a violation of the one-step
+optimum on a related word.
+
+\begin{theorem}\label{th:onset}
+We have $\Delta_{5,5}(48)>3.7888\cdot10^{-10}$. In particular, if
+$D_5^+$ is the first positive horizon, then $16\le D_5^+\le48$.
+\end{theorem}
+
+\begin{proof}
+Fix an exact policy and let $\delta$ be its worst cumulative excess.
+Run it on
+\[
+           w=a^{10}b^{10}c^{10}y^{18},
+           \qquad A=\{a,b,c,y,x\}.
+\]
+Write $C_t=\binom t5$ and $e_t$ for local excess on this word.
+For $t>5$ the read probability is $5/t+e_t$. In fact $x$ is
+absent, so the common part consists exactly of samples omitting the
+incoming position.
+
+Couple runs by a private random tape, with randomness also available
+for hypothetical stops. At $t>5$ a \emph{probe} replaces the
+current letter by $x$ and stops. It has the same decision to read.
+A skip cannot return an answer containing $x$. A read returns such
+an answer except on mass $e_t$, since the probe returns $x$ with
+probability $5/t$. Replacing letters at fixed skipped positions
+preserves the observations on those tapes. All support statements
+are up to null events, of which we use only finitely many.
+
+\smallskip
+\noindent\textit{Prices for a block of equal letters.}
+We use two blocks, $c$ after a prefix of length $B=20$ and $y$
+after $B=30$. At each $t$ in a block let $n=t-B-1$ and let $z$
+count the skips in its preceding $n$ positions. Record the outcome
+$f$ as follows.
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+$0$ & skip,\\
+$1$ & read, with probe answer different from $\mathbf 1$,\\
+$2$ & read, with probe answer $\mathbf 1$.
+\end{tabular}
+\end{center}
+Only the second block can have $f=2$, since $y$ is absent on
+the earlier probes.
+
+Fix $k$ of the preceding $n$ block positions. For $f=0,1$ consider
+the event of this outcome, all $k$ specified positions skipped, and
+a probe answer containing $f$ copies of $x$ and $q$ copies of the
+block letter. Its probability is bounded above by
+\[
+ H(t,f,k,q)=
+ \frac{\binom{n-k}q}{C_t}
+ \left(\binom B{5-f-q}-
+       10^3\mathbf 1_{\{B=30,\, f=q=1\}}\right).
+\]
+For a skip, change the specified positions to $x$. The answer cannot
+use them. For a read, fix each possible answer in turn. As the answer
+contains $x$ but is not $\mathbf 1$, some letter other than $x$ is
+absent from it. Change the specified positions to this missing letter.
+Thus only subsets avoiding those positions can yield that answer.
+Summing the resulting bounds excludes precisely the all-distinct case
+when it is possible. It would use one $a$, one $b$ and one $c$
+in addition to $x$ and $y$, giving the subtraction above.
+Also $q\le n-z$ on each such tape, by changing all earlier skips in
+the block to a different letter.
+
+\smallskip
+\noindent\textit{A finite price table.}
+Let $S_t$ be the set of preceding skips in the current block.
+The $909$ rows of \textit{Bounds/prices-48.txt} give a positive
+integer $p(t,f,J,q)$ for each listed quadruple, with a set $J$
+of the $n$ preceding block positions encoded as a bit mask, earliest
+position in the low bit. All unlisted prices are zero. Put $d=709$ and
+\[
+ m_t(f,S)=\min_{0\le q\le\min(5-f,n-|S|)}
+               \sum_{J\subseteq S}p(t,f,J,q),\qquad f=0,1 .
+\]
+For an outcome $f_t=0,1$ charge $m_t(f_t,S_t)$. A read with
+$f_t=2$ cancels the price $m_t(1,S_t)$ and is charged zero. Let $R$
+be the sum of the charges less $d$ for each skip in positions
+$31,\ldots,46$ and less a constant $d$.
+
+When the probe returns $f$ copies of $x$ on outcome $f=0,1$, the
+minimum is at most the sum at the actual $q$. Each term in that
+sum has the probability bound $H(t,f,|J|,q)$ proved above.
+The remaining read mass $e_t$ costs at most $\max_S m_t(1,S)$
+per unit. Since $\max_S m_t(1,S)+d\mathbf 1_{\{31\le t\le46\}}\le5d$
+and a skip has probability $1-5/t-e_t$, this gives
+\begin{align*}
+ \mathbb E R &\le -d\gamma+5d\delta,\\
+ \gamma&=1+\sum_{t=31}^{46}(1-5/t)-
+             \frac1d\sum_{\rm rows}p\,H(t,f,|J|,q)
+      =\frac{3992849941451964517}{3692811014303212882080}.
+\end{align*}
+
+\smallskip
+\noindent\textit{The last canceled price.}
+For skips $T$ in the $c$ block let $P(T)$ be its total charge.
+In the $y$ block temporarily count every read at price $m_t(1,S_t)$,
+including canceled prices. Deduct $d$ per skip through position $46$.
+Three properties follow by evaluating the displayed minima on the
+$2^{10}$ and $2^{18}$ binary decision strings for the respective blocks.
+\begin{enumerate}
+\item The minimum of $P(T)$ is $6d$.
+\item The minimum score of the $y$ block before cancellations is $-5d$.
+\item Strictly after any read with positive price, the rest of the
+$y$ block has nonnegative score before cancellations. A positive read
+price at position $48$ requires skips at both $46$ and $47$.
+\end{enumerate}
+Thus $R<0$ implies there is a last canceled positive price, say at $t$.
+The remaining score is nonnegative.
+Before $t$ consider only the skips of price zero in positions
+$31,\ldots,46$. Write $V$ for this set and $r=|V|$.
+Every other skip in this interval costs at least $d$ and pays
+for its own deduction, by the price table. Hence
+\begin{equation}\label{debt}
+                    0<-R\le (1+r)d-P(T),\qquad r\ge6 .
+\end{equation}
+Call a set of $y$ positions free if skipping just these positions in
+the block incurs zero charge on each of them. Every subset of $V$ is
+free, since $m_t(0,S)$ is nondecreasing under inclusion of $S$.
+When $r=6$ and $t=48$, the skip at $47$ must also cost zero. A positive
+price would cost at least $d$, enough to make $R\ge0$. The skip at
+$46$ then has price zero, as one verifies on the $2^{15}$ patterns
+preceding position $46$. Thus $V\cup\{47\}$ in this case is free
+and contains $46,47$.
+
+\smallskip
+\noindent\textit{Charging ten changes to one word.}
+Fix a set of ten positions in the two blocks. Change those letters
+to $x$ in $w$, producing a single word $w'$.
+Use the set at $t$ only when all ten positions were skipped
+strictly before $t$ and at most ten $y$'s remain in the changed
+past. Then $x$ is a most frequent letter there. An incoming $x$
+minimizes the probability of $\mathbf 1$, since its increment in the
+product of the counts is minimal. The probe at $t$ on $w'$ still
+reads and answers $\mathbf 1$ on the tapes in question. This event
+has mass at most the local excess at that past by Lemma~\ref{lower}.
+The local excess does not depend on the incoming letter. Summing
+over all applicable $t$ for this fixed set thus costs at most
+$\delta$, using the single word $w'$ with its original continuation.
+
+\smallskip
+\noindent\textit{A finite covering argument.}
+Assign weights to ten-sets $A\cup Y$, with $A$ in the $c$ block
+and $Y$ free in the $y$ block. For the main classes $k=0,\ldots,4$
+take $|A|=k$, $|Y|=10-k$ and $Y\subseteq\{31,\ldots,46\}$.
+An extra class, denoted by $*$, has $|A|=3$ and $|Y|=7$ with
+$\{46,47\}\subseteq Y\subseteq\{31,\ldots,47\}$.
+The weight $g_k(A)$ is independent of $Y$. For $k\le3$ use
+\[
+                g_k(A)=\max\{0,(11-k)d-P(A)\}.
+\]
+The remaining weights are in \textit{Bounds/cover-48.txt}. Each of its
+$295$ rows gives the size and bit mask of $A$ and $180$ times the
+weight, with sizes four and three denoting classes $4$ and $*$,
+respectively. Missing entries are zero.
+
+Write $h_k=\sum_{A\subseteq T} g_k(A)$ with the indicated size
+restriction in each class and put
+$B_r=\sum_{k=0}^3 h_k\binom r{10-k}$. For every $T$ and
+$0\le r\le16$, direct enumeration checks both inequalities
+\[
+ B_r+h_4\binom r6\ \ge (1+r)d-P(T),\qquad
+ \begin{cases}
+     h_* & r=6,\\
+     B_r & r\ne6
+ \end{cases}
+ \ \ge (1+r)d-P(T).
+\]
+For $t\le47$ take $Y\subseteq V$ and use the first inequality.
+At least six of at most sixteen previous $y$'s are changed.
+For $t=48$ use the second inequality. At least seven $y$'s must
+be changed. For $r=6$ take $Y=V\cup\{47\}$ and otherwise use
+the first four classes with $Y\subseteq V$. Thus applicable sets
+cover the right hand side of \eqref{debt}. Summing the fixed-set
+bounds gives $\mathbb E R\ge-N\delta$, where $N$ is the total weight.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Class & 0 & 1 & 2 & 3 & 4 & $*$\\
+\midrule
+Free choices of $Y$ & 5436 & 9666 & 11928 & 11084 & 7917 & 2926\\
+$\sum_A g_k(A)$ & 709 & 7090 & 30827 & 73134 & $184541/2$ & $259067/18$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The scalar product gives $N=36\,419\,869\,883/18$.
+Combining the bounds yields $\delta\ge d\gamma/(N+5d)>3.7888\cdot10^{-10}$.
+All finite inequalities in this proof are reproduced by
+\textit{Bounds/onset.py}.
+\end{proof}
+
+\section{Verification and scope}\label{verify}
+The accompanying archive contains the Lean~4 development using
+Mathlib~\cite{lean,mathlib}. The declaration \textit{simultaneous15}
+asserts the common-policy result. Its corollary \textit{allFifteen}
+includes the minimum at each shorter horizon. Omitting the namespace,
+the specialization \textit{delta15} has type
+\[
+  \mathrm{IsLeast}\;(\mathrm{Minimax.achieved}\;
+           (\mathrm{boxLaw}\; 5\; 5)\;15)\;0 .
+\]
+Here \textit{achieved} is the set of attainable worst-case excess values,
+so the statement gives existence as well as a lower bound.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Obligation & Source file\\
+\midrule
+Uniform sample of positions & \textit{CF6753/Law.lean}\\
+One coin for both stopping outcomes & \textit{CF6753/Protocol.lean}\\
+Optimality of the common part & \textit{CF6753/Model.lean}\\
+Residual answers and transfers & \textit{Sparse/Decoder.lean}\\
+Occupancy and induction & \textit{Sparse/Lift.lean}, \textit{CF6753/Checker.lean}\\
+Changes of coordinates & \textit{Sparse/OrbitFrame.lean}\\
+One policy for all prefixes & \textit{proofs/Attainment.lean}\\
+Seven instances and the minimum & \textit{proofs/Through15.lean}\\
+Triangular tests of the state space & \textit{Bounds/Separation.lean}\\
+Unrestricted state lower bounds & \textit{Bounds/StateCount.lean}\\
+Optimal-read state bounds & \textit{Bounds/tight/prove.py} generates the proofs\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row refers to generated modules \textit{Bounds.Tight14} and
+\textit{Bounds.Tight15}. Their statements are checked against the policy
+definitions in \textit{Bounds/Audit.lean}.
+
+\subsection{Data and proof terms}
+The seven witnesses contain $58\,170\,602$ rational records.
+The archive uses an exact integer representation. Each table fixes
+a positive integer $R$ such that $U=72\,072\cdot 10^{12}R$ and
+each stored fraction $p/q$ satisfies $q\mid 10^{12}R$. It encodes the
+integer $p\,10^{12}R/q$, hence a mass $p/(72\,072q)$ when normalized
+by $U$. Divide the integer by $R$, retaining both quotient and remainder.
+This gives a common decimal grid with an exact correction term.
+Repeated keys share prefixes and repeated masses use backward references
+within a frame.
+
+In the ordered tail the archive omits $4\,726\,107$ weights.
+These are the positive skip entries from fully informed contexts.
+Their keys are retained. For output $y$ the decoder uses
+\[
+  U C_x(y)-\sum_p M_{xp} S_p(y).
+\]
+This is $U$ times the required residual skip mass in Section~\ref{sparse},
+since $m_{xp}=M_{xp}/U$. Partial rows are expanded by the symmetries
+of the start. Multiple descriptions of an entry by relabeling must agree.
+The compressed files occupy $90\,247\,279$ bytes. A separate round trip
+reproduced all $4\,179\,673\,922$ bytes of the original JSON arrays.
+The gzip wrappers are outside the comparison.
+
+The generator proposes tables, permutations and transition dictionaries.
+It also proposes closed proof terms for finite intervals. The endpoints
+of each interval occur in its type. A proof of a leaf reduces the stated
+Boolean predicate in the kernel. Joining adjacent intervals yields coverage
+of the entire index set. The acceptance theorem concerns the resulting
+Lean objects. Correctness of the search algorithm and uniqueness of the
+serialized representation are unnecessary.
+
+\subsection{Scope of the checks}
+The development uses Lean~4.19.0 and Mathlib~4.19.0. The checker
+rebuilds the common library and regenerates $10\,526$ certificate
+modules from the seven inputs. A small front end retains checked
+declarations in memory. Each subsequent batch sees the transitive
+closure of its declared imports. The kernel checks new proofs as they
+are added. Ordinary imports, including Mathlib, rely on Lean's
+standard loading mechanism. The procedure does not independently
+recheck imported library proofs.
+
+The three attainment statements above and the four state bounds
+at horizons $14$ and $15$ were checked in Lean. Each reports precisely
+\textit{propext}, \textit{Classical.choice} and \textit{Quot.sound}
+as axioms. The computational proofs use kernel reduction. Neither
+the floating-point search nor a native decision procedure is assumed
+correct by these theorems.
+
+The general rank formula, computed joint ranks, minimal signed
+dimensions, count of expanded indices, free-clock results, quantitative
+gap and upper bound on the first positive horizon are outside the
+Lean statements. The compact packing arithmetic and the transfer from
+the mathematical protocol to its Lean definitions are explained in
+ordinary mathematics. The finite calculations in Sections~\ref{joint}--\ref{onset}
+use integer and rational arithmetic. The independent lower-bound
+certificates in Lean assume no computed rank or eigenvalue.
+
+\subsection{Independent certificates for the state lower bounds}
+
+To check the bounds without formalizing general matrix rank, take
+histories $w_0,\ldots,w_{n-1}$ and functions $q_i$ on private states.
+Require
+\[
+  \langle \Pr_{w_j},q_i\rangle=0
+       \quad\Longleftrightarrow\quad j\ne i,\qquad j\le i .
+\]
+Here $\Pr_w$ denotes the reached state distribution. If a nonzero
+linear relation among these rows existed, evaluating it on $q_i$ for
+its last nonzero coefficient would give a contradiction. Equivalently,
+eliminate one pivot state at a time. The latter argument is used in
+\textit{Bounds/Separation.lean}. Only the indicated triangle of tests
+has to fit within the horizon.
+
+For the unrestricted lower bound $756$, the tests are small integer
+combinations of ordinary answers. They use pasts through length nine
+and continuations through length five. For the bounds in
+Corollary~\ref{states}, we also allow the skip event with answer
+$\mathbf 1$. The formal proof in \textit{Bounds/Joint.lean} derives
+its mass from zero worst excess, without prescribing the other
+decisions along the way.
+
+The joint tests can be dense. The following device checks a whole
+triangle using two integer dot products per row. Let $a_{jr}$ be the
+probability of elementary test $r$ on row $j$, multiplied by $72\,072$.
+This common scale clears all answer denominators through position $15$.
+For each elementary test give two nonnegative integers $P_r,N_r$.
+For increasing bit offsets $\ell_i$, the coefficient of test $r$ in
+$q_i$ is
+\[
+       \lfloor P_r/2^{\ell_i}\rfloor-\lfloor N_r/2^{\ell_i}\rfloor .
+\]
+Thus a test keeps all higher bits. For any query beyond the horizon
+on row $j$, both quotients at $\ell_j$ must be zero.
+
+Let $M$ be a bit mask containing every bit set in any $P_r$ or $N_r$.
+For $m'$ elementary tests require, at each $\ell=\ell_0,\ldots,\ell_{n-1}$,
+\[
+   72\,072\,m'\,(M\bmod 2^\ell)<2^\ell .
+\]
+Because $0\le a_{jr}\le72\,072$, discarding the low $\ell$ bits
+commutes with forming the dot product. Indeed the sum of all discarded
+contributions is bounded by the left side. For $r$ beyond the horizon
+a bounded dummy value is harmless since its two coefficients vanish.
+Compare the two dot products on row $j$, shifted by $\ell_j$ and
+by $\ell_{j+1}$. Require inequality at the first shift and equality
+at the second, with a final offset for the last row. Further shifts
+preserve equality, proving all the required zeros.
+The archive specifies the integer combinations by a list of pivot
+positions for each horizon. Fraction-free elimination of the elementary
+test columns regenerates the coefficients. Correctness requires only
+the final comparisons. This argument is formalized in
+\textit{Bounds/Shift.lean}.
+The mask, the bound on discarded bits, admissible query lengths and
+both comparisons are checked on the actual inputs.
+
+
+The stopping position and the word are fixed independently of the
+private randomness. We make no claim for stops chosen by observing the
+machine's private choices, or for zero excess at position sixteen.
+A bound on state count alone gives no execution-time guarantee.
+
+\medskip
+\noindent\textit{Development note.} AI assistance was used in proof
+development, verification code and manuscript preparation. The formal
+statements and recheck instructions specify the machine-checked claims.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{ayache} S. Ayache, R. Eyraud and N. Goudian,
+\href{https://proceedings.mlr.press/v93/ayache19a.html}{Explaining black boxes on sequential data using weighted automata},
+PMLR \textbf{93} (2019), 81--103.
+\bibitem{cp} J. W. Carlyle and A. Paz,
+\href{https://doi.org/10.1016/S0022-0000(71)80005-3}{Realizations by stochastic finite automata},
+J. Comput. System Sci. \textbf{5} (1971), 26--40.
+
+\bibitem{ey} C. Eckart and G. Young,
+\href{https://doi.org/10.1007/BF02288367}{The approximation of one matrix by another of lower rank},
+Psychometrika \textbf{1} (1936), 211--218.
+\bibitem{lean} L. de Moura and S. Ullrich,
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language},
+CADE-28, 2021, 625--635.
+\bibitem{mathlib} The mathlib Community,
+\href{https://leanprover-community.github.io/papers/mathlib-paper.pdf}{The Lean mathematical library},
+CPP, 2020, 367--381.
+\bibitem{petreczky} M. Petreczky and J. H. van Schuppen,
+\href{https://arxiv.org/abs/1010.5160}{Partial-realization theory and algorithms for linear switched systems: A formal power series approach},
+arXiv:1010.5160 (2010).
+\bibitem{vitter} J. S. Vitter,
+\href{https://doi.org/10.1145/3147.3165}{Random sampling with a reservoir},
+ACM Trans. Math. Software \textbf{11} (1985), 37--57.
+\bibitem{collection} I. Yunusov,
+\href{https://doi.org/10.5281/zenodo.25738437}{Exact online sample
+histograms under partial observation}, version 1.0, Zenodo, 2026.
+Paper A, \emph{The read complexity of exact online sample histograms}.
+Paper B, \emph{The state cost of optimal reads in online histogram sampling}.
+\bibitem{woerdeman} H. J. Woerdeman,
+\href{https://doi.org/10.1016/0024-3795(89)90695-2}{Minimal rank completions for block matrices},
+Linear Algebra Appl. \textbf{121} (1989), 105--122.
+\end{thebibliography}
+\end{document}

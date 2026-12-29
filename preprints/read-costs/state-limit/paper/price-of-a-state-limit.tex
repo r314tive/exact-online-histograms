@@ -1,0 +1,2284 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{navy}{HTML}{143B58}
+\definecolor{sea}{HTML}{04645D}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=sea,urlcolor=sea,
+ pdfauthor={Ilmar Yunusov},
+ pdftitle={The price of a state limit in exact online sampling},
+ pdfsubject={State complexity of exact sampling with a public clock},
+ pdfkeywords={streaming algorithms, sampling, probabilistic automata, partial observation}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\HH}{\boldsymbol{1}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\skipmass}{\mathcal S}
+\newcommand{\readmass}{\mathcal R}
+\newcommand{\tg}[1]{\mathrm{#1}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.2em}
+\addtolength{\textwidth}{2em}
+\addtolength{\oddsidemargin}{-1em}
+\addtolength{\evensidemargin}{-1em}
+\addtolength{\textheight}{30pt}
+\addtolength{\topmargin}{-15pt}
+\raggedbottom
+\begin{document}
+\title[The price of a state limit]{The price of a state limit\\in exact online sampling}
+\author{Ilmar Yunusov}
+\date{29 December 2026}
+\keywords{Streaming algorithms, sampling without replacement, probabilistic automata, state complexity}
+\thanks{\copyright\ 2026 Ilmar Yunusov. Text and data under CC BY 4.0. Code under MIT}
+
+\begin{abstract}
+A sampler can decline to inspect a letter before it learns whether
+the stream ends there. At a stop it must reproduce the histogram of
+a uniform sample of $K$ positions without replacement. We study the
+cost in expected reads of a limit on the number of private states.
+There are $K$ letters and the position is public. At horizon $K+3$,
+for $K\ge3$, the least worst cumulative excess above the one-step
+bounds is exactly $4/((K+1)(K+2)(K+3))$ on an interval of widths of
+order $K^2$ starting at the minimum width for exact answers.
+For five letters this value is $1/84$ throughout widths $126$ to
+$133$. To attain zero excess we show that at least $162$ states
+are necessary and 179 suffice. The lower bound uses tests of the
+last read after two prescribed letters. We reduce a support constraint
+on arbitrary stochastic policies to a finite covering problem, then
+use the test values to show that equality would force the same
+group probabilities across different input orders.
+The upper bound is an explicit rational machine.
+\end{abstract}
+\maketitle
+\markboth{Ilmar Yunusov}{THE PRICE OF A STATE LIMIT}
+
+\section{The cost of restricting the state}
+
+A reservoir sampler can keep just the counts in its current sample
+if the user asks for a histogram. There is also scope to save reads.
+For example, take five letters observed once each, and a sample of
+size five. At the next position the sampler can return the all-ones
+histogram with probability $1/3$ without seeing the new letter.
+Indeed either occurrence of the repeated letter could have been
+omitted. A sampler maintaining the positions themselves would omit
+the newest position only with probability $1/6$.
+
+The difficulty is to continue after declining this observation.
+Can extra states help, and how many states must one add before even
+a small improvement becomes possible? We consider this question
+at the first horizon where the two objectives separate.
+
+\subsection{The model}
+Let $\A$ be an alphabet of size $K\ge2$ and let $D$ be a horizon.
+At each position $n\le D$ a machine, given $n$ and a private state,
+decides whether to read the incoming letter. It learns a letter only
+on reading it. The stop signal is then revealed. On a stop it samples
+an answer. On continuation it samples a next state. Either distribution
+may depend on the decision and, on a read, the letter. Neither skip
+distribution may depend on the letter. The decision probabilities
+are the same in both experiments. All persistent randomness is part
+of the state. The word and stopping position are fixed independently
+of the machine's private randomness.
+
+The \emph{width} is the largest number of private states at any one
+time, including the initial time. The position is free. We count
+neither the descriptions of the distributions nor fresh random bits.
+Write $|z|=\sum_i z_i$ and $\binom zy=\prod_i\binom{z_i}{y_i}$ for
+nonnegative integer count vectors. On every word with counts $z$ at
+the stop the required answer law is
+\[
+ P_z(y)=\binom zy\Big/\binom{|z|}{k},\qquad
+   |y|=k=\min(K,|z|).
+\]
+It is zero on other answers. This is the law of a uniform sample of
+positions, with different occurrences of the same letter counted
+separately. We prescribe one marginal at each stop.
+
+For a fixed past with counts $z$ put $C_z(y)=\min_i P_{z+e_i}(y)$,
+where $e_i$ denotes the $i$th unit vector. The joint probability
+of skipping and answering $y$ is independent of the incoming letter,
+so it is at most $C_z(y)$. Thus the read probability is at least
+$1-\sum_y C_z(y)$. Knowing the past, one can attain this probability
+in one step by normalizing the joint masses on each branch.
+\begin{equation}\label{joint}
+ \skipmass_z(y)=C_z(y),\qquad
+ \readmass_{z,i}(y)=P_{z+e_i}(y)-C_z(y).
+\end{equation}
+Equality forces these very masses by coordinatewise domination.
+An exact policy has \emph{zero excess} if equality holds at every
+past of length less than $D$. This is equivalent to zero worst
+cumulative excess over words of length $D$ by nonnegativity.
+
+Hereafter $K\ge3$, $D=K+3$, $N=\binom{2K-1}K$ and
+$D_s=\binom{K+s}{K}$. For an exact policy write $\epsilon$ for the
+largest sum of excess read probabilities along a word of length $D$.
+Each summand uses the probability of reading at that fixed prefix,
+averaged over all earlier decisions. Let $E_K(w)$ be the minimum
+$\epsilon$ at width at most $w$ and let $w_K$ be the minimum width
+at zero excess. We allow arbitrary real probabilities. At a fixed
+width the parameters are finitely many probability vectors.
+Exactness cuts out a closed set and the cost is continuous, so a
+feasible minimum is attained.
+
+\begin{theorem}\label{main}
+The smallest feasible width is $N$. On the interval
+\[
+ N\le w < N+\frac{K(K+1)}4
+ \qquad\text{we have}\qquad E_K(w)=\frac{2}{3D_3}.
+\]
+In particular the excess on this interval is asymptotic to $4/K^3$.
+For five letters we have the following bounds. The table on the right
+also gives the width needed for zero excess on two smaller alphabets.
+\[
+\begin{array}{c|c}
+\text{width }w& E_5(w)\\ \hline
+126\text{--}133 &1/84\\
+134\text{--}145 &>31/3192\\
+146\text{--}155 &>1/10\,000\\
+156\text{--}161 &>0\\
+162\text{--}178 &[0,1/84]\\
+w\ge 179 &0
+\end{array}
+\quad
+\begin{array}{c|cc}
+ K&\text{lower}&\text{upper}\\ \hline
+ 3&19&28\\
+ 4&53&75\\
+ 5&162&179
+\end{array}
+\]
+\end{theorem}
+The interval for widths 162 to 178 just records monotonicity
+and nonnegativity. The exact transition to zero remains open.
+
+\subsection{Relation to earlier bounds}
+The model and the baseline reservoir argument below are
+from~\cite{collection}, in particular the second paper in that
+collection. That paper gives $136\le w_5\le281$ and
+$E_5(w)>1/1792$ for feasible $w\le135$. It also shows an additive
+cost of order $K^2$ in width for zero excess. Its proof identifies
+histograms for which two consecutive skips constrain the support of
+future answers. We adapt this argument to retain the amount by
+which an optimal joint law is missed. We then examine which states can
+supply a correction when one letter is absent. Finally, at zero
+excess, we charge shared states by testing the probability of reading
+and giving one particular answer on the last letter. The construction
+at the other end of the interval uses a new decomposition of the
+continuation laws. No state symmetry or assumption that the past is
+remembered only through its counts is made in any lower bound.
+
+Several ingredients have precedents. Vitter~\cite{vitter}
+studies how to maintain a sample of positions in one pass.
+At a fixed sample size, the sampling-histogram mechanism of Liu,
+Wang and Xia~\cite[Algorithm~2]{lwx} has the output law used here.
+They study a privacy question. Here the policy must decide whether
+to inspect a position before it learns whether to stop. The sum
+of the pointwise minima of the answer laws is their Doeblin
+coefficient. The corresponding erasure interpretation is
+classical~\cite{MS}. We ask when one policy with a fixed state
+budget can realize those common masses throughout the stream.
+
+A table of prefix and suffix probabilities factors through the
+distribution of internal states, as in the theory of stochastic
+automata~\cite{cp}. Zhao~\cite{zhao} studies the cost of using a
+common family of stochastic transition matrices for partial trace
+specifications. In our model transitions may depend on the position.
+At a given position and state, all incoming letters must share the
+same skip branch. For $K=5$ the signed width of the exact answer
+and last-decision laws at this horizon is $131$~\cite{collection}.
+The gap from stochastic width requires more than this rank test.
+
+The support argument in Section~\ref{rect} is related to rectangle
+coverings for nonnegative rank~\cite[Section~2.4]{fkpt}. A state
+contributes a product of an occupation and a continuation probability.
+We first use the zeros of these nonnegative tests to restrict which
+entries a state could supply. Our subsequent subtractions can leave
+a state with signed coordinates. We therefore track the possible
+corrections explicitly. Only the occupations and the specified
+diagonal must remain nonnegative in the final row comparison.
+
+\smallskip\noindent\textit{Guide to the proof.}
+Section~\ref{positive} proves the interval of exact costs for all $K$.
+For the five-letter bounds with positive numerical constants, see
+Sections~\ref{diagonal} and~\ref{robustsection}. The zero-excess
+bound uses Sections~\ref{rect}, \ref{valuerank} and~\ref{fullrows}.
+The machines in Section~\ref{examples} can be checked independently
+of these lower bounds.
+
+\subsection{A policy at minimum width}
+\begin{lemma}\label{ordinary}
+The least width for exact answers is $N$, and this width attains
+zero excess through $K+2$.
+\end{lemma}
+\begin{proof}
+At any layer of length $K\le t<D$ append a fixed letter and stop.
+The matrix of answer probabilities, with past words as rows and
+answers as columns, factors through the private states at this layer.
+With the fixed letter first, choose one past of each type
+$(t-|p|,p)$ and take answers $(K-|q|,q)$ for $|p|,|q|\le K$.
+These vectors have $K-1$ free counts. A nonzero entry requires
+$q\le p$ and the diagonal is positive. Thus the matrix has rank
+$N$. Every such layer needs at least $N$ states.
+
+Read the first $K$ positions. Before the reservoir is full, pad the
+observed histogram with a fixed letter. The clock tells how many
+copies to remove. At $n>K$ skip with probability $(n-K)/n$ and
+otherwise replace a uniformly chosen occurrence by the incoming
+letter. Each old $K$-subset survives with probability $(n-K)/n$.
+Each subset containing the new position comes from $n-K$ old
+subsets by replacements of probability $1/n$ apiece. Induction
+therefore gives uniform subsets. It suffices to keep the reservoir
+histogram and return the updated histogram on stopping.
+
+Now modify this rule at the all-ones reservoir $\HH$. Increase
+the skip probability by $1/n$. On a read remove a uniform occurrence
+among the letters different from the new one. Exactly one of the
+original replacements would have changed nothing for any incoming
+letter. The law of the updated histogram is therefore unchanged.
+
+At a past $z$ of size $n-1\ge K$ put
+$P(z)=\prod_i z_i$ and $F(z)=\min_i\prod_{j\ne i}z_j$. The desired
+skip mass at $\HH$ is
+\begin{equation}\label{extra}
+         C_z(\HH)=\bigl(P(z)+F(z)\bigr)/\binom nK .
+\end{equation}
+For $y\ne\HH$ an incoming letter absent from $y$ attains the minimum.
+The required mass $\binom zy/\binom nK$ is supplied by the
+ordinary skip. The extra mass the modification supplies at $\HH$ is
+\[
+  \frac{P(z)}{n\binom{n-1}K}
+       =\frac{P(z)}{(n-K)\binom nK}.
+\]
+It equals $F(z)/\binom nK$ at $n=K+1,K+2$. Both are zero when a
+letter is missing. Otherwise $\max_i z_i=n-K$ at these two steps.
+Before and at $K$ all reads are forced by the distinct point masses
+for different incoming letters. This proves the assertion.
+\end{proof}
+
+\section{Quantitative bounds from two consecutive skips}\label{positive}
+
+Call the letters at positions $K+1,K+2,K+3$ respectively $a,b,c$.
+The first and second layers in what follows are those after $a$ and
+$b$. Write $N+f_1,N+f_2$ for the numbers of reachable states there.
+For distinct letters $i,j$ put
+\[
+ u=\HH,\quad h_{ij}=u-e_i+e_j,\quad
+ \mathcal H=\{h_{ij}:i\ne j\}.
+\]
+Write $\mathcal B$ for the remaining size-$K$ histograms apart from $u$.
+Each misses at least two letters. We set $M=K+3$.
+
+\subsection{Support and availability}
+A state is reached on a past if it has positive probability there.
+Any answer possible at a reached state must occur in the required
+distribution on that input. Thus a possible skip answer must fit in
+every reaching past, by intersection over all incoming letters. At
+zero excess every read answer must contain the incoming letter.
+The latter restriction need not hold at positive excess.
+
+On the layer after $K+s$ letters, $s=1,2$, call a state
+\emph{available for $h$} if for every count vector $v$ of size $s$
+there is some past with counts $h+v$ reaching it. For $h=h_{ij}$
+only $h$ is then possible on a skip. On input $i$ the possible answers
+are confined to $h$, $u$ and
+\[
+             y_g=h-e_g+e_i=h_{gj},\qquad g\notin\{i,j\}.
+\]
+Indeed each must fit in $h+e_i$. A state reached on a skip of $a$
+from $h$ is available there, and a state reached on two successive
+skips is available in the second layer. We use only the probabilities
+of deciding to skip, which agree on stopping and continuing. The
+answer retained in a stop experiment need have no specified coupling
+to the state chosen in a continuation experiment.
+
+For either layer let $S_y$ be the joint probability of skipping and
+answering $y$, evaluated at a state or averaged on a past as indicated.
+If $\epsilon<1/D_3$, every entry with positive optimal skip probability
+stays positive on the corresponding past, by \eqref{extra} and the
+integer binomial numerators. Fix a nonempty proper subset $J$ of the
+alphabet. There are at least as many states with positive skip
+probability and union of missing letters exactly $J$ as there are
+histograms with missing set $J$. Here the union is taken over all
+pasts reaching the state. To see this, take the past $y+s e_d$ for
+each such histogram, with $d$ the least present letter. On skip columns
+of that same support the resulting matrix is triangular with positive
+diagonal when ordered by count off $d$. A different possible answer
+has strictly smaller count off $d$. A contributing state can miss no
+further letter, so the matrix factors through the asserted states.
+The argument applies also to the full support. We will use the
+same triangular argument for submatrices obtained by restricting both
+indices to the same set of histograms.
+
+\subsection{A charge for a missing mark}
+\begin{theorem}\label{positivegap}
+For $K\ge3$, if $f_1+f_2<K(K-1)$, then
+\[
+  D_3\epsilon\ge
+  \min\left\{\frac12,\frac{2(K-2)}{3(K-1)}\right\}.
+\]
+If $2(f_1+f_2)<K(K-1)$, then $D_3\epsilon\ge 2/3$.
+The modified reservoir of Lemma~\ref{ordinary} attains
+$D_3\epsilon=2/3$ at width $N$.
+\end{theorem}
+
+\begin{proof}
+At a fixed past the actual skip vector is the optimal vector
+in \eqref{joint} minus a nonnegative vector. Its mass is the local
+excess, and the same vector is added to the optimal joint read vector
+for each incoming letter. Assume $\epsilon<1/D_3$, as the other case
+is immediate. Every positive optimal skip entry on the two layers is
+at least $1/D_3$, so all aggregate skip supports persist.
+
+We change the support count of~\cite{collection} as follows. For each state and each $h=h_{ij}$ let $T_h$
+be the probability of answering $h$ on input $i$, summed over both
+decisions. Include $h$ in the state's support for marking whenever
+$T_h>0$. Include $u$ exactly when the skip mass at $u$ is positive.
+Every member of the resulting set must be contained in every past
+reaching the state. Indeed $h$ omits the tested letter $i$.
+The $|\mathcal B|$ states counted on pasts missing at least two letters
+have empty marking sets and positive skip probability. The past
+$h+s e_j$ still forces a singleton for each $h$, with positive skip
+mass at $h$, and a further state is needed for $u$.
+
+Give two marks to $h$ for each extra singleton $\{h\}$. If a state's
+entire marking set is a pair in $\mathcal H$, give one mark to each
+member. For a state with zero skip probability and empty marking set,
+mark the histograms $h$ for which it is available and can answer
+some $y_g$ on $i$, giving two marks for a
+unique such $h$ and one to each if there are two.
+Availability for $h$ now restricts the marking set to a subset of
+$\{h\}$, by intersection over all $h+v$. If an available
+state admits $y_g$ on $i$ and is also available for $h'$, then
+$h'\ge y_g-e_i=h-e_g$. Thus the last rule can apply only to
+$h_{ij}$ and $h_{gj}$, and a shared state admits no other $y$ on $i$. Thus the total number of marks
+is at most $2(f_1+f_2)$.
+
+Fix $h=h_{ij}$ with at most one mark in all, taking an unmarked $h$
+under the stronger width hypothesis. Write $\zeta,\tau$ for its first
+and second layer mark counts, so $\zeta+\tau\le1$. Call the unique
+singletons $p,q$, respectively. In either layer $K+s$, designate one
+exceptional $g\notin\{i,j\}$ if $h$ has a mark there. Use the index
+$g$ of the marked pair $\{h,h_{ig}\}$ or of the always-reading state
+shared with $h_{gj}$ admitting only $y_g$ among the $y$'s on $i$.
+If the marked pair has another form, any $g$ will do.
+For every other $g$ the singleton supplies the entire probability
+of $h$ on input $i$ after $h+s e_g$, since only $h,h_{ig}$ can
+occur in a marking set there. The same holds after $h+s e_j$ without
+exception.
+
+Fix one initial word with histogram $h$ and write $a,b,c$ for its
+next letters. Put $T=T_h(p)>0$. For each regular first-layer $g$,
+compare $h$ and $y_g$ on $b=i$ after $a=g$. Their total probabilities
+are $2/D_2$ and $1/D_2$. Thus the probability of $y_g$ in $p$ on $i$
+is at most $T/2$.
+
+Let $x$ be the mass entering $p$ on the first skip, independent of
+$a$, and put $W=xT$. On $a=b=c=i$ let $\lambda$ be the first excess
+plus the second excess on the answer set consisting of $u$ and the
+first exceptional $y_g$ if present. All states reached after a first
+skip are available for $h$. Except for $p$ they must read and on $i$
+can answer only in this set. Its optimal joint read mass is
+$(1+\zeta)/D_2$. On paths entering $p$ via the first skip, all remaining answers
+are $h$ on either decision and the regular $y_g$ on a read. Consequently
+\[
+ \frac1{K+1}
+ \le \lambda+\frac{1+\zeta}{D_2}+\frac{K-\zeta}{2}W,
+ \qquad
+ W\ge \frac{(K-2\zeta)/D_2-2\lambda}{K-\zeta}>0.
+\]
+The strict inequality uses $\lambda<1/D_3$ and $M\ge6$.
+In particular $p$ is available for $h$ and skips only to answer $h$.
+
+Write $s>0$ for the skip probability in $p$ and $Q$ for its
+continuation distribution on a skip. All states in $Q$ are available
+for $h$ since its two preceding skips are independent of $a,b$.
+On $c=i$ write $H,U,R_g$ for the probabilities in $Q$ of $h,u,y_g$,
+respectively, summed over decisions. They sum to one. For each
+regular second-layer $g$, only $q$ can contribute to $R_g$ in $Q$.
+After $h+2e_g$ on $i$, the total probabilities of $h$ and $y_g$
+are $3/D_3$ and $1/D_3$, with all of the former supplied by $q$.
+It follows that $R_g\le H/3$.
+
+After $a=j$ the occupation of $p$ times $T$ equals $3/D_2$.
+On continuation the occupation times $s$ enters $Q$. Taking
+$b=c=i$ gives total probability $3/D_3$ at $h$ and hence
+$(s/T)H\le 3/M$. If the second layer has an exceptional $g$, the
+first has none. After $a=g$ the occupation of $p$ times $T$ then
+equals $2/D_2$. Taking $b=g,c=i$ gives total probability $1/D_3$
+at $y_g$, so $(s/T)R_g\le 3/(2M)$. Thus
+\[
+ \frac{s}{T}(1-U)
+ \le \frac{3+K-2-\tau+3\tau/2}{M}
+ =1-\frac{2-\tau/2}{M}.
+\]
+
+Return to $a=b=c=i$. The optimal joint read mass at $h$ on the
+second step is zero, as is that at $u$ on the third. The latter
+answer in $Q$ must be on a read by availability. These costs are
+disjoint from those counted in $\lambda$. With
+$\beta=(2-\tau/2)/M$ this gives
+\[
+ \epsilon\ge\lambda+x(T-s)+xsU\ge\lambda+\beta W
+ \ge \left(1-\frac{2\beta}{K-\zeta}\right)\lambda+
+       \frac{\beta(K-2\zeta)}{(K-\zeta)D_2}.
+\]
+The coefficient of $\lambda$ is positive. Since $D_3/D_2=M/3$,
+the pairs $(\zeta,\tau)=(0,0),(1,0),(0,1)$ give respectively
+$2/3$, $2(K-2)/(3(K-1))$, and $1/2$ as lower bounds on $D_3\epsilon$.
+
+Finally the modified reservoir has no earlier excess. At the last
+step only the answer $u$ can have a skip deficit. By \eqref{extra}
+the deficit vanishes unless the past has two doubles and all other
+counts one. There the desired and actual skip masses are $6/D_3$
+and $16/(3D_3)$, respectively. Such pasts exist for every $K\ge3$.
+\end{proof}
+
+\subsection{Which first-layer states can carry a correction?}
+
+Put $d=K(K-1)$, $\eta=D_3\epsilon$ and
+$\gamma=\min\{1/2,2(K-2)/(3(K-1))\}$.
+The following bounds use a signed test inside a stochastic realization.
+
+\begin{theorem}\label{forcedgroups}
+For $K\ge3$ write $f=\max(f_1,f_2)$.
+\begin{itemize}
+\item If $\eta<2/3$, then $f\ge K(K+1)/4$.
+Consequently the minimum $\eta$ at any width
+$N\le w<N+K(K+1)/4$ is exactly $2/3$.
+\item If $\eta<\gamma$, then
+\[
+ f\ge \frac d2+\frac d{4K-6}.
+\]
+\end{itemize}
+\end{theorem}
+\begin{proof}
+In every case $\eta<2/3$. Use the marks in Theorem~\ref{positivegap}, with one convention.
+In the first layer ignore states never reached on a past with a
+missing letter. Reserve one such state with positive skip mass at $u$.
+All the arguments for the marks still apply. The pasts forcing the
+singletons and the regular comparisons all miss $i$, and every state
+available for $h_{ij}$ is reached on a past missing $i$.
+The $|\mathcal B|$ reserved states still come from pasts missing
+at least two letters.
+Thus each $h$ needs at least one mark when $\eta<2/3$, and at least
+two marks when $\eta<\gamma$, counting both layers.
+
+\smallskip
+\noindent\textit{A test on the first layer.}
+For each first-layer state $r$ define
+\[
+ \begin{aligned}
+ \Delta_b(r)={}&D_3\Pr_r(\text{skip and answer }u
+     \text{ at the last step after continuing on }b)\\
+       &-\tfrac43D_2\Pr_r(\text{answer }u\text{ on }b).
+ \end{aligned}
+\]
+The first term averages over both decisions on $b$.
+At any first-layer past with counts $z$ let $\Delta_b[z]$ denote the average
+over its reached states, using a fixed representative word whenever
+needed. By \eqref{extra} and exactness,
+\[
+ \Delta_b[z]= F(z+e_b)-P(z+e_b)/3-\xi_b,
+ \qquad 0\le\xi_b\le\eta .
+\]
+When $r$ is reached on a past missing $i$, both probabilities
+vanish for $b\ne i$. Indeed even the last skip cannot answer $u$
+when a letter is still missing. Thus $\Delta(r)$ is supported on
+$i$ alone, and is zero if the state is reached with two different
+letters missing, even on different pasts. In particular it vanishes
+on the reserved $\mathcal B$ states and on always-reading states
+marked for two different histograms, since those have different holes.
+
+\smallskip
+\noindent\textit{Counting by the missing letter.}
+Fix $i$ and use the $K-1$ letters $j\ne i$ as vertices.
+Put $j$ in $L_i$ for an extra singleton for $h_{ij}$ or an
+always-reading state marked for that histogram alone.
+Each such state uses one extra first-layer state and gives two marks.
+It can be used on a past missing $i$ only when $j$ is doubled or
+more. For the always-reading case this follows because some answer
+$y_g=h_{gj}$ on $i$ is possible.
+A pair state $\{h_{ij},h_{ig}\}$ gives the edge $jg$.
+These are the only two-member marking sets on a past missing $i$.
+
+Call $i$ exceptional if an unmarked extra first-layer state, reached
+on a past missing $i$, has $\Delta_i\ne0$.
+Write $B$ for the number of exceptional letters, and $E$ for the
+number of extra states never reached on a past with a missing letter.
+The $B$ witnesses are distinct, and none is counted by $E$.
+They use at least $B+E$ extra states without giving any marks.
+
+Suppose $i$ is not exceptional and $j\notin L_i$.
+On $C_{ij}=h_{ij}+e_j$ only the reserved singleton for $h_{ij}$
+can make a nonzero contribution to $\Delta_i$.
+It is occupied with positive probability, so its $\Delta_i$ is
+nonpositive since $\Delta_i[C_{ij}]\le0$.
+For distinct $j,g\notin L_i$, on $h_{ij}+e_g$ we have instead
+$\Delta_i[h_{ij}+e_g]\ge2/3-\eta>0$. Hence the edge $jg$ is
+necessary. With $m=K-1-|L_i|$ this requires at least
+\[
+   K-1-m+\binom m2\ge K-2
+\]
+extra states belonging to this $i$. They are distinct across
+different $i$. Consequently
+\begin{equation}\label{forced:first}
+ f_1\ge E+B+(K-B)(K-2).
+\end{equation}
+
+Write $G_j=u+e_j$. If $E=0$ there is exactly one state reached
+only on full-support pasts, the reserved state for $u$, and it
+supplies all skips at $u$ on every $G_j$.
+For nonexceptional $i$ its $\Delta_i$ must be nonpositive, by
+$\Delta_i[G_i]\le0$. Indeed a state reached on a past missing
+$i$ and also on $G_i$ cannot have a nonempty marking set, and
+an always-reading state marked for $h_{ij}$ would require a double
+$j\ne i$ on $G_i$. States reserved for $\mathcal B$ and states
+reached with another letter missing have $\Delta_i=0$.
+For $j\ne i$ we have $\Delta_i[G_j]\ge2/3-\eta>0$.
+If $j\notin L_i$, only the reserved singleton could contribute
+besides the state for $u$, and its contribution is nonpositive
+by $C_{ij}$. Thus $L_i$ must contain all $K-1$ vertices.
+When $E=0$, the nonexceptional term $K-2$ in
+\eqref{forced:first} can therefore be replaced by $K-1$.
+
+If every $h$ needs two marks, $B+E\le f_1+f_2-d\le 2f-d$.
+For $E=0$, the strengthened form of \eqref{forced:first} gives
+$f\ge d-(K-2)(2f-d)$, hence $f\ge d(K-1)/(2K-3)$.
+For $E\ge1$, the original form gives
+\[
+ f\ge 1+K(K-2)-(K-3)(2f-d-1),
+ \qquad f\ge\frac d2+\frac{d-4}{4K-10}
+              \ge\frac d2+\frac d{4K-6}.
+\]
+The last comparison reduces to $(K-2)(K-3)\ge0$.
+This proves the second assertion.
+
+If every $h$ needs one mark, the forced states in a nonexceptional
+group supply at least
+$K-1-m + m\max\{m-2,0\}\ge K-3$
+marks beyond one per vertex. The vertices in $L_i$ each receive at
+least two, and each other vertex receives at least $m-1$.
+Counting also the unused marks gives
+\[
+ 2(f_1+f_2)\ge d+(K-B)(K-3)+2B+2E.
+\]
+For $K\ge5$ this is at least $d+2K$. For $K=4$, if $f\le4$
+then \eqref{forced:first} would give $B=4$, contradicting the last
+display. For $K=3$ use \eqref{forced:first} directly.
+This proves the first assertion.
+
+\end{proof}
+
+\section{The cost of allowing fewer than twenty extra states}\label{diagonal}
+We specialize to the five-letter problem. A useful test appends two
+identical letters and asks for a read and the all-ones answer at the
+second. This event is forced to be rare after a first skip. At
+other pasts it has positive probability even at zero excess.
+
+Call a state free if the union of missing letters is empty, in
+group $i$ if the union is $\{i\}$, and shared otherwise. We count
+only reachable states. Write $F_0$ for the number of free states.
+Only these states can skip to answer $u$, so $F_0\ge1$ whenever
+$\epsilon<1/D_3$.
+
+\begin{theorem}\label{thm:projection}
+For $K=5$, if $56\epsilon\le 31/57$, the first
+layer has at least $145+F_0$ reachable states. In particular
+$E_5(w)>31/3192>1/103$ for $126\le w\le145$.
+\end{theorem}
+\begin{proof}
+Put $H=31/57$ and $c_0=3H/2=31/38$.
+Fix a letter $i$, and put $V_0=\A\setminus\{i\}$.
+In group $i$ use the total answer columns $T_j,A$ at $b=i$ for
+$h_{ij},u$, respectively. Let $Z_t$ be 56 times the joint probability
+of reading and answering $u$ on $c=t$ after continuing on $b=i$,
+averaged over both decisions on $b$. On a past missing only $i$,
+the columns $T_j,A,Z_i$ receive contributions only from group $i$.
+
+Use the rows $C_j=h_{ij}+e_j$, $P_{jg}=h_{ij}+e_g$ and
+$G_j=u+e_j$ for distinct $i,j,g$. Row means are evaluated on a
+fixed word with those counts. The formulas hold on every such word.
+In the subscript $z$ we retain the word, even when naming a row by its counts. Write $\delta_z$ for 56 times the last skip deficit at $u$ after
+row $z$ and $b=i$. This number is independent of the last letter
+$t$. By~\eqref{extra},
+\[
+\begin{array}{c|rrrr}
+ &21T_j&21T_g&21A& Z_i\\ \hline
+ C_j&3&0&3&2+\delta_{C_j}\\
+ P_{jg}&2&2&4&2+\delta_{P_{jg}}\\
+ G_j&1&0&4&\delta_{G_j}.
+\end{array}
+\]
+Throughout, $0\le\delta_z\le H$.
+
+A singleton in the group has precisely one positive $T$ column.
+Reserve for each $j$ a singleton $p_j$ reached on $C_j$ and
+skipping to answer $h_{ij}$ with positive probability. The skip
+support bound supplies these states since $H<1$.
+A possible answer $h_{ij}$ on $i$ needs $j$ doubled on every
+reaching past, so $C_j$ excludes all other positive $T$ columns. Two positive $T$ columns
+give an edge, and no third is possible. Assign each extra singleton
+to its vertex. Among the remaining states assign each one having
+a possible answer other than $u$ on $i$ to a vertex doubled in that
+answer. The count at $i$ is at most one by reachability with $i$
+missing. The chosen vertex must be doubled on every reaching past.
+The unassigned states left over answer $u$ surely on $i$.
+
+Let $e,v,y$ count edges, assignments and sure-$u$ states, and let
+$L$ be the set of assigned vertices. Put $s=\sum_{t\in V_0}s_{it}$,
+where $s_{it}$ counts the states with missing union $\{i,t\}$
+beyond the six reserved by the triangular support bound. We prove
+\[
+                          e+v+y+s/2\ge4.                 \tag{*}
+\]
+
+\smallskip\noindent\textit{First skips.}
+For each $j$ fix an initial word with histogram $h=h_{ij}$.
+A state reached on its first skip occurs for all $a$. On $b=i$ its
+only possible answers are $h,u,h_{gj}$ for $g\ne i,j$, and its
+only possible skip answer is $h$. If it is shared, reachability
+with another letter $t$ missing forces the sole answer $h_{tj}$
+on $i$, and it cannot skip. Its missing union is exactly $\{i,t\}$.
+For fixed $i$ it serves only this $j$, the doubled letter of its answer. Let $B_t$ count such
+distinct states of type $\{i,t\}$ over the four fixed words, and
+$B=\sum_t B_t$. Since the six reservations skip with positive
+probability, $B_t\le s_{it}$. Call $t$ regular if $B_t=s_{it}$.
+Let $a_j$ count these shared states serving $j$ plus the edges
+incident to $j$. Thus $\sum a_j=B+2e$. A vertex is good if
+$j\notin L$ and $a_j=0$.
+
+For $j\notin L$ with $a_j\le1$ let $T=T_j(p_j)$ and let $x$ be
+the unconditional mass entering $p_j$ on the first skip. Put
+$q=21xT$. The row $G_j$ gives $q\le1$. Designate an exceptional
+$g\ne i,j$ using its index from the edge or shared state if present.
+For every other $g$, only $p_j$ can answer $h_{gj}$ on this
+branch and does so with probability at most $T/2$. Indeed on
+$P_{jg}$ all of $T_j$ comes from $p_j$, while the total probability
+of $h_{gj}$ is $1/21$. On $a=b=i$ the answers $u$ and the exceptional
+answer on this branch must be reads, with combined ideal read mass
+$2/21$. Charging the first and second deficits gives
+\[
+ 7/2\le 2+2q+3H/8,\qquad q\ge 3/4-3H/16>0.
+\]
+In particular $p_j$ is reached on the first skip. For good $j$
+there is no need to designate an exception, and all three $T/2$
+bounds hold. Its first skip enters only $p_j$ and sure-$u$ states.
+
+For every $j\notin L$, even when $a_j>1$, put $T=T_j(p_j)$.
+On $C_j$ the only group states possible are $p_j$, with occupation
+$3/(21T)$, and the sure-$u$ states. When $a_j\le1$ this
+occupation is $3x/q$. Write $R_t[z]$ for the
+group contribution to $Z_t$ on a row $z$, and put
+\[
+ U_{jt}=\frac{3}{21T}Z_t(p_j),\qquad
+ Y_{mt}=Z_t(m)/56,\qquad
+ R_t[C_j]=U_{jt}+\sum_m v_{jm}Y_{mt}.
+\]
+Here $m$ runs over the sure-$u$ states and $v_{jm}$ is 56 times
+its occupation on $C_j$. Put $V_j=\sum_m v_{jm}$.
+When $j,k$ are outside $L$ with no edge between them, the group
+on $P_{jk}$ contains only $p_j,p_k$ and sure-$u$ states. The two
+singleton occupations are two thirds of those on the corresponding
+$C$ rows. By the $A$ column the total scaled sure-$u$ occupation
+is $2(V_j+V_k)/3$. Consequently the vector
+\[
+ E^{jk}=\tfrac23(R[C_j]+R[C_k])-R[P_{jk}]
+\]
+lies in the linear span of the differences $Y_m-Y_{m'}$, and
+\[
+ E^{jk}_i=\tfrac23+\tfrac23(\delta_{C_j}+\delta_{C_k})-\delta_{P_{jk}}>0.
+\]
+Also $U_{jk}\le c_0$, since the total $Z_k$ on $P_{jk}$ is
+$\delta_{P_{jk}}$.
+
+Suppose $(\ast)$ fails. If $y=0$, a vertex $j$ outside $L$ with
+$a_j\le1$ has $A(p_j)=T$, by the $C_j$ row. On the first skip
+the only other possible state is shared and can give only the
+exceptional answer on $i$. Thus $u$ on this branch costs exactly
+$q$ in units of $1/21$. Write $\nu$ for 56 times the first deficit
+plus 56 times the second deficit at the exceptional answer on $a=b=i$.
+The bounds on the two regular answers give
+\[
+ 7/2\le 1+3q+3\nu/8,\qquad q\ge 5/6-\nu/8.
+\]
+But $2\le U_{ji}$ and $qU_{ji}/3=xZ_i(p_j)\le H-\nu$ on $a=b=c=i$.
+It follows that $H\ge 5/9+11\nu/12$, a contradiction.
+Hence $2e+s+2v\ge 8$.
+If $y=1$, the positive
+$i$ coordinate of $E^{jk}$ forces all edges outside $L$. Then
+$e+v+y\ge\binom{m}{2}+4-m+1\ge4$ with $m=4-|L|$.
+
+\smallskip\noindent\textit{An exact contribution from the group.}
+For a regular $t$ we use
+\[
+ H_t=Z_t-7\sum_{\mathrm{miss}(q')=\{i,t\}}
+    \Big(\prod_{d\ne i,t}q'_d\Big)\Pr(q'\text{ on }b=i).
+\]
+Both decisions are included. Each such $q'$ must fit in every
+reaching past. Any state reached with another letter missing vanishes from
+this test by support. At a row missing precisely $i,t$, the mean of
+$H_t$ is zero. Indeed the mean $Z_t$ is the product of the
+three present counts, since the last skip cannot answer $u$.
+The other mean is the same by distinguishing one occurrence of
+each present letter and omitting one of the three remaining
+positions.
+
+Consider rows $C_j$ or $P_{jk}$ with the indicated vertices
+outside $L$, of incidence at most one and with no edge between
+them in the two-vertex case. Suppose none of the $B_t$ shared
+states serves any indicated vertex. We claim
+\[
+ R_t[C_j]=\delta_{C_j}+\mathbf 1_{t\ne j},\qquad
+ R_t[P_{jk}]=\delta_{P_{jk}}+\tfrac23\mathbf 1_{t\notin\{j,k\}}.
+ \tag{3.1}
+\]
+Only the group and the pair $\{i,t\}$ can contribute to $H_t$.
+No group state used here can answer $q'$ on $i$, by the first
+skip restriction on the singletons. The $B_t$ states require a
+different vertex doubled, so are absent.
+
+There are exactly six other states in the pair. For each of the
+six $q'$ choose a letter $d$ doubled in $q'$ and use row $q'+e_d$.
+For a triple column this row admits only that column. For a
+two-double column it admits only that column and the triple at
+$d$. A state supplying the skip at a diagonal column of one such
+row cannot supply a different diagonal column on its own row,
+since in at least one direction the column does not fit.
+These six distinct states exhaust the six, and each has a
+positive diagonal skip. In particular every other possible
+contributor among them must have its own diagonal column fitting
+the row.
+
+Restrict to columns doubled only at indicated vertices. On the
+corresponding rows $q'+e_d$ the $B_t$ states are absent as well.
+The zero row means force $H_t=0$ first on the triple states
+and then on the two-double states in this restriction. These are
+the only pair states that could contribute on the original rows.
+This proves that the group supplies the entire mean of $H_t$.
+When $t$ is doubled this mean is just $\delta_z$. Otherwise the
+total $Z_t$ is $2+\delta_z$, and the subtracted term is $1$ or
+$4/3$, obtained by omitting the sole $t$. This proves (3.1).
+
+In particular, when (3.1) applies to both $C$ rows and their $P$
+row, $E^{jk}_t=E^{jk}_i$. This holds whether or not $t$ is one
+of $j,k$.
+
+\smallskip\noindent\textit{A good vertex.}
+Write $d$ for 56 times the first deficit and $w_m$ for 56 times
+the mass entering sure-$u$ state $m$ on the first skip at a good
+$j$. Put $W=\sum_m w_m$, $r=A(p_j)/T$, and let $\mu$ be $d$ plus
+56 times the second deficit at $u$ on $a=b=i$.
+The $A$ column on $C_j$ and the three $T/2$ bounds give
+\[
+ V_j=8(1-r),\qquad
+ W\ge (8/3)(7/2-q(5/2+r))-d,\qquad V_j-3W/q\le3d/q.
+\]
+The ideal joint read at $u$ on $a=b=i$ is $1/21$. Thus
+$7/2\le1+5q/2+3\mu/8$ and $q\ge1-3\mu/20$.
+On $a=b=c=i$ the ideal last joint read at $u$ vanishes. Hence
+\[
+ xZ_i(p_j)+\sum_m w_mY_{mi}\le H-\mu,\qquad
+ U_{ji}\le3(H-\mu)/q\le3H.                         \tag{3.2}
+\]
+
+We also need a lower bound. Let $\rho$ be the skip probability
+of $p_j$ and $b_j=56\cdot3(T-\rho)/(21T)$, the scaled contribution
+of this state to the middle read at $h_{ij}$ on $C_j$. Its ideal
+mass is zero. For the skip continuation of $p_j$ the probabilities
+of $h_{ij},h_{gj}$ on $c=i$, multiplied by $\rho/T$, are at most
+$3/8,3/16$, respectively. Use $a=j,b=i$ with occupation $3/(21T)$
+and final total $3/56$ for the former. Use $a=b=g$ with occupation
+$2/(21T)$ and final total $1/56$ for the latter. The remaining
+answer after two skips is $u$, which requires a read by availability.
+As $3/8+3(3/16)=15/16$, this gives $b_j+U_{ji}\ge1/2$.
+On $P_{jk}$ the same middle read costs $2b_j/3$, so
+\[
+                  U_{jk}\le c_0-b_j.                \tag{3.3}
+\]
+Indeed $p_j$ contributes $2U_{jk}/3$ to $Z_k$ when averaged
+over both middle decisions, and the ideal last joint read at
+$u$ is zero. The two deficits are at different steps.
+
+\smallskip\noindent\textit{Two sure-$u$ states.}
+Suppose $y=2$. Choose a good regular $t$ and a distinct $j$
+outside $L$ with $a_j\le1$ not served by a $B_t$ state, if possible.
+Then (3.1) gives $E^{jt}_t=E^{jt}_i>0$. The space of differences
+has dimension at most one, so $Y_{mi}-Y_{mt}=\beta$ is constant
+over $m$. Applying the good-vertex estimates at $t$ gives
+\[
+ 2=R_i[C_t]-R_t[C_t]
+   =U_{ti}-U_{tt}+V_t\beta
+   \le U_{ti}+\frac3q\sum_m w_mY_{mi}+\frac{3d}q
+   \le 3H/q<2.
+\]
+For $\beta\ge0$ use $\beta\le1$, and for $\beta<0$ drop the
+nonpositive term.
+
+Here is the choice of vertices. For $e+v=1$ we have $s\le1$.
+At most $2e+v+B$ vertices fail to be good and at most $s-B$
+are irregular, leaving a good regular $t$. Among the three others
+at most one is assigned or has $a_j\ge2$ and at most one is
+served by a $B_t$ state. For $e+v=0$ we have $s\le3$ and again
+a good regular $t$ exists. If there is a second good vertex take
+that vertex as $j$. Otherwise $B=s=3$ with one shared state at
+each of the other vertices. The only obstruction is that all three
+are of type $\{i,t\}$. Take two of those other vertices $j,k$.
+They have $s_{ij}=s_{ik}=0$, and (3.1) yields
+$E^{jk}_j=E^{jk}_k=E^{jk}_i>0$. Hence $Y_{mj}-Y_{mk}$ is
+constant. But on $C_j$ the sure-$u$ contribution to $Z_k-Z_j$
+is at least $1-c_0>0$, and on $C_k$ it is at most $c_0-1<0$.
+This is impossible.
+
+\smallskip\noindent\textit{Three sure-$u$ states.}
+If $y=3$, then $e=v=0$, $s\le1$. At least $4-s\ge3$ vertices
+are both good and regular. Choose three of them, forming $J$.
+For any $j,k\in J$, $j\ne k$, formula (3.1) applies to all
+$t\in J$. Consequently $E^{jk}$ restricted to $\{i\}\cup J$
+is a nonzero constant vector in the space of differences.
+Project by $Y\mapsto(Y_i-Y_t)_{t\in J}$. The three projected
+vectors have a space of differences of dimension at most one.
+For $j,t\in J$, put
+\[
+ D_{mt}=Y_{mi}-Y_{mt},\qquad
+ M_{jt}=\sum_m v_{jm}D_{mt}=1+\mathbf 1_{j=t}-U_{ji}+U_{jt}.
+\]
+Each row has a strict maximum on its diagonal since $U_{jt}\le31/38$
+for $t\ne j$, and $M_{jj}\ge2-3H=7/19$. In particular $V_j>0$.
+
+For each $j$ use the chosen initial word at $j$ followed by
+$a=j$ when evaluating $C_j$. Thus $v_{jm}\ge w_m$ at this row.
+For each $j$ let $\bar Y$ be the average of the $Y_m$ with weights
+$w_m/W$ at $j$, using any one of them if $W=0$. Define
+\[
+ A_j'=U_{ji}+V_j\bar Y_i,\qquad B_{jt}'=U_{jt}+V_j\bar Y_t.
+\]
+We claim
+\[
+ A_j'\le3H,\qquad B_{jt}'\le3H-U_{jt}\quad(t\ne j).
+\]
+Indeed, keeping the slack in the bound for $W$ gives
+$qV_j-3W\le3d-28(1-q)$. By (3.2),
+\[
+ q A_j'\le 3(H-\mu)+\max\{0,3d-28(1-q)\}
+ \le 3H-20(1-q)\le 3Hq,
+\]
+since $3\mu\ge \max\{3d,20(1-q)\}$. Also $V_j\le 8$, so
+$V_j-3W\le 3d$. On the word starting with the fixed initial
+word at $j$ and followed by $a=t,b=i,c=t$, the contribution
+$2U_{jt}/3$ of $p_j$ to the last read at $u$ and the contributions
+from first skips entering sure-$u$ states give
+\[
+ 2U_{jt}/3+\sum_m w_mY_{mt}\le H-d.
+\]
+This proves the claim. In addition
+\[
+\begin{aligned}
+ V_j-2+U_{ji}&\ge\sum_m v_{jm}(1-Y_{mi})\ge W-\sum_m w_mY_{mi}\\
+ &\ge V_j/3-d+20(1-q)/3-H+\mu+qU_{ji}/3.
+\end{aligned}
+\]
+Here $V_j\le8$ gives $V_j-3W\le3d-20(1-q)$. Since $\mu\ge d$
+and $U_{ji}\le3H$, we obtain $V_j\ge2+a_0/2-U_{ji}$, where
+$a_0=2-3H=7/19$. In particular $W\ge a_0/2$, since
+$3W\ge V_j-3d+20(1-q)\ge V_j+U_{ji}-3H$ by (3.2).
+Also $V_j\ge M_{jj}-M_{jt}\ge1-U_{jt}$ for $j\ne t$,
+since the $Y$ coordinates lie in $[0,1]$.
+
+The vectors
+\[
+ L_{jt}=M_{jt}-V_j(\bar Y_i-\bar Y_t)
+      =1+\mathbf 1_{j=t}-A_j'+B_{jt}'
+\]
+lie in the space of differences. Then
+\[
+ L_{jj}\ge a_0,\qquad L_{jt}\ge -(1-a_0)+U_{jt},\qquad
+ L_{jt}-L_{jj}\le 1-a_0-U_{jt}\quad(t\ne j).
+\]
+Thus this space has dimension one. A direction $l$ spanning it
+has no zero coordinate. All its coordinates are distinct, since
+the differences of two columns take opposite signs on the corresponding
+normalized rows $M_j/V_j$ and $M_t/V_t$.
+
+Use local labels and choose the sign so the indices $p,r,s$ satisfy
+$l_p<l_r<l_s$ and $l_r>0$. Put
+$l_r=\lambda l_p+(1-\lambda)l_s$, $0<\lambda<1$.
+Then $D_{mr}-\lambda D_{mp}-(1-\lambda)D_{ms}=\beta$ is constant
+over $m$. Applying this relation to the three rows gives
+\[
+\begin{aligned}
+ \beta V_r &=1+U_{rr}-\lambda U_{rp}-(1-\lambda)U_{rs},\\
+ U_{pr}&\ge\lambda+(1-\lambda)U_{ps}+\beta V_p,\\
+ U_{sr}&\ge 1-\lambda+\lambda U_{sp}+\beta V_s.
+\end{aligned}
+\]
+Since $\lambda L_{rp}+(1-\lambda)L_{rs}=L_{rr}$,
+the bounds on $L_{rt}-L_{rr}$ give $\beta V_r\ge a_0$. Thus $\beta\ge b_0=a_0/8=7/152$.
+Write $X=|l_p|/l_s$ and $Y=l_r/l_s\in(0,1)$.
+In particular $\beta V_s\le\lambda(1-U_{sp})-a_0/2$
+by (3.3).
+
+Suppose $l_p<0$. For $(j,t)=(p,s),(s,p)$ the ratios $l_t/l_j$
+are negative and their product is one. Both have magnitude at most
+$(1-a_0)/a_0$ by the bounds on $L$, so
+$L_{jt}\le-a_0^2/(1-a_0)$. Thus $B'_{jt}\le1-a_0/(1-a_0)$,
+and $V_j\ge1-U_{jt}$ implies $1-\bar Y_t\ge a_0/(1-a_0)$.
+Using $v_{jm}\ge w_m$ at $C_j$ gives
+\[
+ V_j\ge 1-U_{jt}+W(1-\bar Y_t)
+ \ge 1-U_{jt}+\frac{a_0^2}{2(1-a_0)}>11/10-U_{jt}.
+\]
+Here $\lambda=(1-Y)/(1+X)$. Since $L_{pr}=-YL_{pp}/X$, we have
+$U_{pr}\le1-a_0-a_0Y/X$ and consequently
+$\beta V_p\le (1-\lambda)(1-a_0-a_0/X-U_{ps})$.
+Also $L_{rp}=-XL_{rr}/Y$ and $L_{rs}=L_{rr}/Y$ give
+$1-U_{rp}\ge a_0(1+X/Y)$ and $1-U_{rs}\ge a_0/Y$.
+Using $V_r\le8$ and the two improved bounds on $V_p,V_s$ yields
+\[
+ \frac{2-Y}{20Y}< \frac{11\beta}{10(1-\lambda)}
+ \le\min\left\{1-a_0-\frac{a_0}{X},
+                 \frac{\lambda-a_0/2}{1-\lambda}\right\}.
+\]
+Indeed $11a_0/80>1/20$, and $(C-u)/(11/10-u)\le C/(11/10)$
+for $0\le u\le C\le1$. Thus
+\[
+ \frac{140Y}{259Y-38}<X<
+ \frac{Y(272-361Y)}{51Y+38},\qquad X\le12Y/7,
+\]
+where all denominators are positive. This requires
+$Y>359/777>23/50$ and $4921Y^2-4054Y+824<0$,
+but the quadratic is positive and increasing from $23/50$.
+
+Suppose $l_p>0$. Then $X<Y$ and $Y=1-\lambda(1-X)$.
+Since $\lambda\le U_{pr}\le1-a_0/2$, we have $1-\lambda\ge b_0$.
+Hence $U_{pr}\ge\lambda+b_0$ by $V_p\ge1-U_{ps}$.
+Applying the bounds on $L_{pt}-L_{pp}$ to $t=r,s$ gives
+\[
+ a_0(1-\lambda)(1-X)\le X(1-a_0-\lambda-b_0),
+ \qquad 1-U_{ps}\ge a_0/X.
+\]
+The quantity $D_{mp}-XD_{ms}=\kappa$ is constant over $m$.
+By the row at $p$,
+\[
+ \kappa V_p=(1-X)M_{pp}+X(M_{pp}-M_{ps})
+ \ge a_0(2-X).
+\]
+Thus $\kappa\ge b_0(2-X)$. The row at $s$ gives
+\[
+ U_{sp}=1-(1-X)T_0+XU_{ss}+\kappa V_s,
+ \qquad T_0=2-U_{si}\in(0,3/2+b_s].
+\]
+Using (3.3) and $V_s\ge T_0$ yields
+\[
+ 1-a_0/2-b_s\ge U_{sr}
+ \ge1-\lambda(1-X)T_0+
+      \bigl(\lambda b_0(2-X)+b_0\bigr)T_0.
+\]
+Since $(a_0/2+b_s)/T_0\ge a_0/3$, we get
+\[
+ \lambda(1-X)\ge b_0+a_0/3+\lambda b_0(2-X)
+ >1/6+7\lambda(2-X)/228.
+\]
+Combining with the upper bound from the row at $p$ gives
+\[
+ \frac{38}{214-221X}<\lambda\le\frac{145X-56}{208X-56}.
+\]
+The denominators are positive by the preceding strict inequality
+and $X\ge a_0$. This requires
+$32045X^2-35502X+9856<0$, whose discriminant is $-2950076$.
+This proves $(\ast)$.
+
+Summing $(\ast)$ over the five groups and adding the 105 reservations
+for at least two missing letters and the $F_0\ge1$ free states
+gives $105+5(4+4)+F_0=145+F_0$. Compactness at fixed feasible
+width proves the strict cost bound.
+\end{proof}
+
+\section{A support bound for zero excess}\label{rect}
+We now use the last read at an arbitrary letter $t$ after the letter
+$i$. The diagonal case $t=i$ detects states that cannot be reached
+on a first skip. The other cases tell us which pasts these states
+can share.
+
+\begin{theorem}\label{rectanglewidth}
+At zero excess the first layer alone has size at least $19,53,156$
+for $K=3,4,5$, respectively.
+\end{theorem}
+
+\subsection{Accounting by missing letters}
+Use the groups of Section~\ref{diagonal}. Fix $i$ and use the set
+$V=\A\setminus\{i\}$ as vertices. A vertex is doubled in a past
+when its count is at least two. The pasts missing only $i$ are
+\[
+ C_j=h_{ij}+e_j,\qquad P_{jg}=h_{ij}+e_g\quad(j\ne g,\ j,g\in V).
+\]
+Their doubled sets are $\{j\}$ and $\{j,g\}$. We refer to such a
+past by its doubled set $B$. Each row calculation is valid on every
+word of the indicated type.
+
+Let $s_{it}$ count the states with union of missing letters
+$\{i,t\}$ beyond the $\binom{K-1}2$ states reserved by the triangular
+skip matrix in Section~\ref{positive}. This number is nonnegative.
+Write $n_i$ for the number of states in group $i$. Charge a shared
+state in excess of this reservation equally to its two missing letters,
+and ignore any surplus for larger missing sets. This gives
+\[
+ f_1\ge F_0-1+\sum_i c_i,\qquad
+ c_i=n_i-(K-1)+\tfrac12\sum_{t\in V}s_{it}.
+\]
+In this formula $K-1$ is the number of histograms missing only $i$.
+
+\subsection{Testing a continuation}
+For a state after $a$ define the following joint probabilities, averaged
+over both decisions on the intervening letter $b$. We use
+\[
+ Z_{it}=D_3\Pr(\text{read and answer }u\text{ on }c=t
+                        \text{ after continuing on }b=i).
+\]
+As before, $S_y$ refers to a skip and answer $y$ on the middle letter
+$b$. For $t\in V$ define
+\[
+ H_i=Z_{ii},\qquad
+ H_t=Z_{it}-\frac{D_2}{3}
+       \sum_{\mathrm{miss}(q)=\{i,t\}}\left(\prod_{\ell\ne i,t}q_\ell\right)S_q.
+\]
+Here $\mathrm{miss}$ is the set of absent letters. At a state reached
+with any other letter missing both terms in $H_t$ vanish. The diagonal
+test $H_i$ vanishes if any letter other than $i$ can be missing.
+
+On a past $z$ missing exactly $i,t$, the mean of $Z_{it}$ is
+$\prod_{\ell\ne i,t}z_\ell$. This product also equals the mean
+of the subtracted term. To count the latter, distinguish one occurrence
+of each present letter. Among the remaining three positions omit one
+to get a size-$K$ sample with those distinguished occurrences.
+Equivalently sum $\binom zq\prod_{\ell\ne i,t}q_\ell$ over $q$
+and divide by three. Thus the mean of $H_t$ is zero on this block.
+
+On the one-hole rows, formula~\eqref{extra} gives
+\begin{equation}\label{profiles}
+ \begin{aligned}
+ H[C_j]&=\bigl(2,(\mathbf 1_{t\ne j})_{t\in V}\bigr),\\
+ H[P_{jg}]&=\bigl(2,(\tfrac23\mathbf 1_{t\notin\{j,g\}})_{t\in V}\bigr).
+ \end{aligned}
+\end{equation}
+Indeed $Z_{it}$ has mean zero at a doubled $t$ and two otherwise.
+For a vertex $t$ that is not doubled, the subtracted term is
+$3/3$ or $4/3$, obtained by omitting the sole $t$. If $t$ is doubled
+that term is zero. In particular every state used on a row with
+$t$ doubled must have $Z_{it}=0$.
+
+\subsection{States reached on the first skip}
+A state in group $i$ has a set $D'$ of vertices doubled in
+\emph{every} reaching past. This set has size at most two.
+If $D'$ is empty then the state must answer $u$ on $i$. The count at $i$ is at most one by reachability with $i$ missing,
+and no other count can exceed one. It must do so on a read.
+
+On a skip of $a$ from $h_{ij}$ a state is reached independently of
+$a$. Every such state has all $Z_{it}=0$. Choose $a=t$, including
+$t=i$. After $b=i$ the past is full and $t$ is a most frequent
+letter. Thus the last joint read mass at $u$ is zero. Moreover the
+state can skip on $b$ only to answer $h_{ij}$, so $H=0$.
+Call such a state a \emph{receiver} at $j$ if it belongs to group
+$i$ and $D'=\{j\}$. Any other group-$i$ state on this skip has
+empty $D'$, since it occurs on $C_j$.
+
+Let $r$ be the number of vertices without a receiver. If there is
+none at $j$, the only possible first-skip destinations besides empty
+$D'$ states are shared states with missing union $\{i,t\}$ for
+$t\in V\setminus\{j\}$. These must read on $b$, and on $i$ can
+answer only $h_{tj}$, by availability and the missing $t$.
+For $a=b=i$ the joint read masses at $u$ and at each $h_{tj}$
+are $1/D_2$ each. The first skip has mass $(K+2)/(2D_2)$.
+For $K=3$ this forces $r=0$. For $K=4,5$ absence of a receiver
+requires an empty $D'$ state and all $K-2$ shared types.
+For this fixed $i$ such a shared state serves only one $j$, since
+its answer $h_{tj}$ specifies $j$.
+
+Set aside one such shared state per required type and absent
+receiver, leaving surplus $s'_{it}$ in the pair block. These states
+supply neither $S$ nor $H_t$, so the triangular argument still gives
+$s'_{it}\ge0$. This count is performed separately in each direction
+of a pair. In group $i$ set aside one receiver at each vertex
+having one. There remain $d=n_i-(K-1)+r$ group states. In particular
+\begin{equation}\label{charged}
+ 2c_i=2d+\sum_{t\in V}s'_{it}+(K-4)r
+          \ \ge\ 2d+\sum_{t\in V}s'_{it}.
+\end{equation}
+
+\subsection{Which entries must the group cover?}
+For each of the $d$ remaining states draw a rectangle with parameters
+\[
+ D'\subseteq T\subseteq V,\qquad
+ T=\{t\in V:Z_{it}=0\}.
+\]
+Indeed every group state occurs on a past missing $i$, and its
+doubled vertices are in $T$. The possible rows of the rectangle
+are $D'\subseteq B\subseteq T$. Allow it to cover a diagonal entry
+on each of these rows, and an entry in each column $t\notin T$.
+This enlarges the actual support if some of those paths have
+probability zero.
+
+Every diagonal must be covered, by $H_i=2$ in~\eqref{profiles}.
+Also the sets $D'$ of the remaining states must cover all vertices.
+For otherwise the receiver set aside at some $j$ would supply the
+entire skip probability at $h_{ij}$ on $C_j$ and every $P_{jg}$.
+Indeed such a skip requires a doubled $j$ and all letters other
+than $i$ present on every reaching past. The receiver would skip with
+positive probability. Let $Q$ be its continuation distribution
+on that skip. There is a path of two skips from $h_{ij}$ to $Q$,
+so on $c=i$ only $h_{ij},u,h_{gj}$ are possible. The answer $u$
+is impossible on a skip from $Q$ and forbidden on a read for
+$a=b=c=i$. On $C_j$ the mass sent to $Q$ is $3/D_2$. Taking
+$b=c=i$ gives probability $3/D_3$ at $h_{ij}$ in total, so the
+probability from $Q$ is at most $D_2/D_3$. On $P_{jg}$ the mass is
+$2/D_2$ and taking $b=g,c=i$ bounds the probability of $h_{gj}$ from
+$Q$ by $D_2/(2D_3)$. These bounds sum to $3K/(2(K+3))<1$.
+
+For each $t\in V$ define $e_t$ to be the larger of the following
+two numbers, counting only rows with $t\notin B$. We compare
+\begin{itemize}
+\item the number of uncovered entries in column $t$ on singleton rows,
+\item one if any pair row is uncovered there, and zero otherwise.
+\end{itemize}
+We claim $s'_{it}\ge e_t$. First, if $s'_{it}=0$, the triangular
+matrix on pasts missing exactly $i,t$ factors through precisely
+$\binom{K-1}2$ remaining states with that missing union. Its occupation
+matrix is square and invertible. The zero means of $H_t$ force
+$H_t=0$ on each such state. Thus in~\eqref{profiles} only group $i$
+can supply a positive contribution to $H_t$. This requires
+$Z_{it}>0$, and so all the required entries are covered.
+
+For the stronger count on singleton rows, each uncovered $C_j$ in
+column $t$ needs a state with missing union $\{i,t\}$ and positive
+$H_t$, since the required mean is one. Such a state cannot occur also
+on $C_k$ with $k\ne j$. The only answer on $b=i$ fitting both pasts
+with that input is $u$, impossible with $t$ missing on another
+reaching past. We show that these distinct states cost one unit
+each \emph{in addition to} the reserved number.
+
+A size-$K$ histogram missing just $i,t$ has either one triple
+or two doubles. Write $q_j$ for the triple at $j$. On $C_j$ a skip
+answer of this support could only be $q_j$. On $q_j+e_j$ the only
+skip answer of this support is again $q_j$, with positive mass,
+and $H_t$ has mean zero. Hence some state with $S_{q_j}>0$ has
+$H_t\le0$, as a negative term could come only from this skip column.
+Reserve one such state for each $j\notin\{i,t\}$. They are distinct
+and cannot supply a two-double column. Reserve the remaining
+$\binom{K-2}2$ states by the triangular submatrix on the two-double
+columns. None can occur on any $C_j$. This proves the claim without
+assuming that the machine uses a particular basis of skip rows.
+
+By~\eqref{charged} we have proved
+\begin{equation}\label{rectcost}
+                       2c_i\ge 2d+\sum_{t\in V}e_t .
+\end{equation}
+For $K=5$ the following lemma gives $c_i\ge6$. Thus $f_1\ge30$
+and the first layer has at least $156$ states.
+
+\subsection{The four-vertex covering problem}
+
+\begin{lemma}\label{fourrect}
+Let $V$ have four vertices. For every $B\subset V$ of size one or two
+require a row, with a diagonal entry and one entry for each $t\notin B$.
+A rectangle $(D,T)$, $D\subseteq T\subseteq V$, $|D|\le2$, covers the
+diagonal of rows $D\subseteq B\subseteq T$ and their entries $t\notin T$.
+Suppose $d$ rectangles cover all diagonals and their sets $D$ cover $V$.
+For each $t$ let $e_t$ be the maximum of the number of uncovered
+one-vertex entries in column $t$ and the indicator of any uncovered
+two-vertex entry there. Then
+\[
+                        2d+\sum_t e_t\ge12 .
+\]
+We will need a little more information about the case $d=5$.
+For $d\le4$ the same inequality holds counting only the uncovered
+singleton entries. For $d=5$ suppose all singleton entries are
+covered except possibly the entry from $x$ to $b_0$, where
+$x\ne b_0$. There are distinct $j,g,t$, with $t\ne b_0$, such that
+\begin{itemize}
+\item the pair row $P_{jg}$ is uncovered in column $t$,
+\item each of the entries from $j$ to $g$ and from $g$ to $j$
+is covered by exactly one rectangle and neither is the exception,
+\item every rectangle with $D=\varnothing$ has $T$ meeting $\{j,g\}$.
+\end{itemize}
+Moreover, if all singleton entries are covered and $d=5$, there is
+one rectangle with $D=\varnothing$ and $|T|\ge3$, one single at each
+vertex and no pair. Here a single or a pair refers to the size of $D$.
+\end{lemma}
+\begin{proof}
+Write $C_j,P_{jk}$ for the rows $\{j\},\{j,k\}$.
+Call rectangles empty, single or paired according to $|D|$.
+A single at $j$ has $D=\{j\}$. Let $a$ count empty rectangles
+and let $L$ be the set of vertices without a single, of size $p$.
+Then $d\ge a+4-p+\lceil p/2\rceil$, since the pairs must cover $L$.
+Each $j\in L$ must lie in the $T$ of some empty rectangle.
+Let $F_j$ record the empty rectangles with $j\in T$ for each vertex.
+For $j\in L$ the entry of $C_j$ in column $k\ne j$ is uncovered
+exactly when $F_j\subseteq F_k$.
+
+First let $d\le4$. With no empties we have exactly four singles.
+Each two-vertex diagonal forces one uncovered one-vertex entry,
+giving at least six. With one empty, $p\ge2$.
+If $p\ge3$ we have at least six uncovered entries within $L$, enough
+since $d\ge3$. If $p=2$, the two vertices of $L$ form the sole pair.
+The empty rectangle contains $L$ in its $T$. If it contains a third
+vertex, four one-vertex entries are uncovered from $L$. Otherwise
+the four diagonals between $L$ and its complement force four uncovered
+entries from the complement. With two empties $p=4$, $d=4$.
+There are at least four ordered inclusions among the four nonempty
+$F_j$ in a two-element set. Indeed, with just singleton sets this
+follows by counting equal pairs. A full set gives three incoming
+inclusions and some two sets are equal, giving at least one more.
+
+It suffices to prove the additional assertions for $d=5$.
+Indeed, if $\sum e_t\le1$, take $b_0$ to be the one column with
+any gap, or choose it arbitrarily if there is none. There can be at
+most one gap on singleton rows, so we can take $x$ as stated. The
+additional assertions give an uncovered entry in a different column,
+a contradiction. The case $d\ge6$ is immediate.
+
+Let $d=5$ and allow the single exception from $x$ to $b_0$.
+With no empty rectangles at least three vertices have just one
+single. For each of their mutual pairs except possibly one paired
+rectangle, the diagonal forces an uncovered singleton entry.
+That gives at least two. With three empty rectangles $p=4$.
+Four nonempty subsets of a three-element set have at least two
+ordered inclusions. This is immediate with a repeated or a full set.
+Otherwise, of $r$ singletons and $4-r$ doubletons, at most
+$\min(r,4-r)$ cross pairs are incomparable. This again leaves at least
+two uncovered entries. More than three empty rectangles are impossible.
+
+With one empty, write $A$ for its $T$. We have $p\le1$, since two
+vertices in $L$ would give two uncovered entries. For $p=1$ the
+sole pair meets $L$, and $|A|\le2$ by the entries from $L$.
+Each pair outside $A$ forces a further uncovered entry, giving
+$|A|-1+\binom{4-|A|}{2}\ge2$ in total.
+For $a=1,p=0$ write $A$ for the empty rectangle's $T$.
+There are four singles. Pairs outside $A$ force uncovered
+one-vertex entries, so $|A|\ge2$ and $|A|\ge3$ if none is uncovered.
+For $|A|\ge3$ take a triple in $A$. Among its three pairs choose
+$\{j,g\}\ne\{x,b_0\}$ whose remaining vertex $t$ is not $b_0$.
+At most two choices are excluded. Both crossing entries are covered
+by their respective singles alone. Thus neither single covers
+$P_{jg}$, and the empty rectangle cannot cover its column $t$.
+
+If $|A|=2$, the two outside vertices force the exception,
+so those vertices are $x,b_0$. Neither outside single can include
+a vertex of $A$ in its $T$, since this would force another gap.
+The diagonals with the outside vertices therefore put both $x,b_0$
+in the $T$ of each inside single. For $j\in A$ take $g=b_0,t=x$.
+The crossing entries are covered uniquely by the empty rectangle
+and the single at $b_0$, respectively. The required pair entry
+is uncovered.
+
+With two empties, $p\ge2$. Any three nonempty subsets of a two-element
+set have at least two ordered inclusions, so $p=2$.
+Write $L=\{j,k\}$. These form the sole pair.
+If $F_j,F_k$ are incomparable, each is a different singleton.
+At most one of the two remaining vertices can belong to any empty
+rectangle's $T$. For the other its single must include both $j,k$
+to cover the diagonals with them, giving two uncovered entries.
+In the remaining case, the two nonempty incidence sets are
+strictly comparable, forcing the unique exception. Thus
+$L=\{x,b_0\}$, with $F_x=\{1\}$ and $F_{b_0}=\{1,2\}$ after naming
+the empty rectangles. The other vertices $g,t$ are outside the first
+$T$. Their singles must include $x$ for their diagonals with $x$,
+so both vertices must lie in the second $T$ to cover their singleton
+entries in column $x$. Neither single can include $b_0$ since this
+would leave another gap in that column.
+The first empty rectangle alone covers
+the entry from $b_0$ to $g$, and the single at $g$ alone covers
+the reverse entry. Taking $j=b_0$ gives the claim, since the second
+empty rectangle includes $t$. This case and the case $|A|=2$
+require an actual exception.
+\end{proof}
+
+\subsection{The smaller alphabets}
+\begin{proof}[Completion of Theorem~\ref{rectanglewidth}]
+Call $t$ regular if $s'_{it}=0$. On all such columns and the diagonal
+the profiles in~\eqref{profiles} come entirely from the $d$ remaining
+states of group $i$. Use the notation of the preceding lemma for the
+rectangles of this group.
+
+For $K=3$, suppose $2c_i\le5$. There must be two rectangles, since
+one cannot cover both one-vertex diagonals and both vertices.
+An empty and a pair leave both one-vertex entries uncovered,
+so both rectangles are singles. Covering the pair diagonal requires
+at least one to have $T=V$, leaving an uncovered entry.
+Thus the other has $T$ equal to its own vertex $j$ and cannot occur
+on $P_{jg}$. The receiver at $j$ supplies the whole $2/D_2$ skip
+mass at $h_{ij}$ on $P_{jg}$. Use this same row for both comparisons
+on its skip continuation. Taking $b=c=i$ gives the bound $D_2/D_3$
+on the probability of $h_{ij}$, since the final numerator is two.
+Taking $b=g,c=i$ gives $D_2/(2D_3)$ for $h_{gj}$.
+Their sum is $3/4$, impossible. Thus $c_i\ge3$.
+
+For $K=4$, suppose $2c_i\le8$. At least three rectangles are needed.
+Two singles cannot cover the vertices, two pairs cannot cover the
+singleton diagonals, and one empty rectangle leaves two more
+rectangles necessary for the vertices. A single and a pair also
+leave at least one uncovered singleton diagonal.
+With three singles the three pair diagonals force three uncovered
+one-vertex entries. The other possibility with three rectangles is
+one empty and two nonempty rectangles, leaving at least two vertices
+without singles. The empty rectangle's $T$ contains these vertices.
+If it contains all three vertices, at least four one-vertex entries
+are uncovered. Otherwise the two without singles form the sole pair.
+The remaining single must cover both crossing diagonals, giving two
+uncovered entries in addition to the two already forced between
+vertices without singles. Thus $d=4$ and $s'_{it}=0$ for every $t$.
+
+All three off-diagonal columns are regular after the debit.
+The corrected row vectors have rank four. Indeed the three $C_j$
+are independent, and
+\[
+ H(P_{jg})-\tfrac23(H(C_j)+H(C_g))=-\tfrac23(1,1,1,1)
+\]
+is outside their span. Thus all four remaining group states have
+nonzero profiles, and their occupations are linear functions of $H$.
+No receiver is missing, since that would also require an empty state
+with zero profile. For every state requiring a doubled vertex the
+displayed difference of occupations vanishes by taking the pair
+avoiding that vertex. In particular no pair state is possible.
+There must be a remaining single at each vertex by the coverage of the vertex set
+by the remaining states. The nonzero displayed difference then requires the last
+state to be empty, with profile a nonzero multiple of $(1,1,1,1)$.
+Its first entry is nonnegative, so all four entries are positive.
+This forbids it on every $C_j,P_{jg}$ since some vertex is doubled.
+Thus $c_i\ge9/2$. Summing gives $10+3\cdot3=19$ and
+$35+4\cdot9/2=53$ respectively.
+\end{proof}
+
+\section{A positive cost below width 156}\label{robustsection}
+\begin{theorem}\label{quantitative156}
+For $K=5$, an exact policy with fewer than $156$ states after
+the sixth letter has $\epsilon>1/10\,000$.
+\end{theorem}
+\begin{proof}
+Suppose $\eta=56\epsilon\le7/1250$ and set $\tau=2/5$.
+Use the accounting, notation and probes of Section~\ref{rect},
+with one change. In each subtracted term in $H_t$ replace $S_q$ by
+the \emph{total} probability of answering $q$ on $b=i$.
+Since $q_i=0$, the same past restrictions and triangular matrices
+apply and this probability has the exact prescribed mean.
+On the two-hole rows missing $i,t$, after $b=i$ a skip at $u$ is
+impossible. Thus $Z_{it}$ is exact and $H_t$ still has mean zero.
+On $C_j,P_{jg}$ each entry of~\eqref{profiles} is a lower bound,
+with error at most $\eta$. In particular $Z_{it}$ has mean at most
+$\eta$ when $t$ is doubled, and at most $2+\eta$ in every column.
+Indeed each optimal skip vector loses a nonnegative vector of mass
+at most $\epsilon$, added to the joint read law on every input.
+
+Fix $i$. Call a state low when all five $Z_{it}$, including $Z_{ii}$,
+are at most $\tau$. On the first skip from a fixed word of type
+$h_{ij}$ at most $5\eta/\tau$ unconditional mass can reach states
+that are not low. For each $t$ take $a=t$, when the optimal final
+read mass at $u$ on $b=i,c=t$ vanishes. The first-skip
+subdistribution is common to all five choices.
+
+Use only low receivers and let $r$ count vertices without one.
+At each such vertex the low first-skip mass is at least
+\[
+ 1/6-\epsilon-5\eta/\tau\ge1/6-\epsilon-7/100>2/21+\epsilon
+\]
+using $\eta\le7/1250$.
+This mass goes to empty $D'$ states or shared states as before.
+They all read on $i$ and return respectively $u$ or the corresponding
+$h_{tj}$. The extra answer $h_{ij}$ permitted on a read at positive
+excess is excluded here by the further missing letter in a shared state.
+At $a=b=i$ any two of these answers have total joint read mass at
+most $2/21+\epsilon$. Thus at least two low shared types occur,
+and three if no low empty state occurs.
+
+Set aside one low receiver where possible. If there is a low empty
+state in group $i$, set aside two low shared states of distinct types
+per absent receiver. Otherwise set aside three. Call this number
+$m$ and denote the remaining surpluses by $s'_{it}\ge0$.
+These shared states are distinct for fixed $i$ and supply none
+of the total two-hole columns, since their answer on $i$ is $h_{tj}$.
+They have $0\le H_t\le\tau$ in their direction. As in~\eqref{charged},
+with $d=n_i-4+r$ we have
+\[
+               2c_i=2d+\sum_{t\in V}s'_{it}+(m-2)r.
+\]
+Assume $2c_i<12$, so $d\le5$.
+
+For each remaining group state let
+\[
+ L=\max_{t\in\A}Z_{it},\quad
+ T=D'\cup\{t\in V:Z_{it}\le\max(\tau,L/50)\}.
+\]
+Thus $L$ includes the diagonal coordinate $i$.
+The absolute threshold controls the mass on a first skip. The
+relative threshold limits the contribution of states whose rectangle
+excludes the current row.
+Their $D'$ cover all vertices. Otherwise the receiver set aside at
+some $j$ must supply all skips at $h_{ij}$ on $C_j,P_{jg}$.
+Its own skip probability $s$ is at least $3/21-\epsilon$.
+For its skip continuation $Q$ the exact answer supports still give
+only $h_{ij},u,h_{gj}$ on $c=i$, with $u$ possible only on a read.
+The comparisons on $C_j,P_{jg}$ from Section~\ref{rect} yield
+\[
+  1-Q(u)\le
+  \frac{3/56}{3/21-\epsilon}
+  +3\frac{1/56}{2/21-\epsilon}<0.94 .
+\]
+Then $Z_{ii}\ge56sQ(u)>\tau$, contrary to a low receiver.
+
+Call a one-vertex entry from $j$ to $t$ exceptional if a remaining
+state of missing union $\{i,t\}$ with $H_t>0$ occurs on any word of
+type $C_j$. There are at most $s'_{it}$ such entries in column $t$.
+Indeed the distinctness and the three triple and three two-double
+reservations of Section~\ref{rect} apply verbatim with total
+two-hole columns and the exact zero mean of $H_t$.
+
+Fix a word of row $B$. In the reached group states $D'\subseteq B$.
+A remaining rectangle excludes the row only if some $g\in B$ has
+$L<50Z_{ig}$. Thus the total contribution of all such states to
+any tested $Z$ is at most $50|B|\eta$. Including the low states,
+an uncovered diagonal would have mean at most
+$\tau+100\eta<2$, a contradiction.
+
+If a nonexceptional entry on $C_j$ is uncovered, an eligible
+remaining rectangle has $Z_{it}\le\tau+L/50$ for the tested $t$,
+since $t$ is outside $B$ and hence outside $D'$. The same bound
+holds for low states. Any other shared contribution to $H_t$ is
+nonpositive. From the ideal means and the error bound,
+\[
+ \mathbb E L\le \sum_{g\in\A}\mathbb E Z_{ig}
+             \le 2(5-|B|)+5\eta .
+\]
+Thus the mean on the singleton row would be at most
+\[
+ A=\tau+50\eta+(8+5\eta)/50\le0.84056<1 .
+\]
+Both coverage requirements persist on dropping a low empty rectangle.
+
+The $d\le4$ part of Lemma~\ref{fourrect} uses only the uncovered
+one-vertex entries, so it already gives a contradiction for $d\le4$.
+Nor can there be a low empty rectangle, since dropping it leaves
+at most four rectangles with the same vertex coverage. Thus $d=5$
+and $m=3$. If $r>0$, then $r=1$ and all $s'_{it}=0$.
+All one-vertex entries are covered. By Lemma~\ref{fourrect}
+there are four singles and one empty rectangle with $|T|\ge3$.
+At the vertex $j$ without a receiver its single alone must supply
+the skips at $h_{ij}$ on each $P_{jg}$. Its weight there is at least
+$2/21-\epsilon>\eta/\tau$. Hence its $T$ contains every $g$.
+The empty rectangle would have to cover all entries from $j$,
+requiring $T=\{j\}$ for that rectangle, a contradiction.
+
+We are left with $r=0$ and $\sum_t s'_{it}\le1$.
+Choose $b_0$ as the surplus column if it exists, arbitrarily otherwise, and
+$x$ so that the only possible exceptional entry is from $x$ to $b_0$.
+In all other columns the entire two-hole block has $H_t=0$ state
+by state, by the square triangular factorization with no removals.
+
+Use $j,g,t$ of Lemma~\ref{fourrect}. On $C_j$ the unique
+rectangle covering the entry in column $g$ must itself supply
+weighted $Z_{ig}$ at least $1-A\ge 0.15944$,
+by the same estimate as for an uncovered entry.
+Its weighted $Z_{it}$ is at most $2+\eta$. Dividing out its common
+positive occupation shows that on this state
+\[
+                        Z_{it}\le13 Z_{ig}.
+\]
+The reverse crossing gives the analogous bound with $j$ in place
+of $g$. On $P_{jg}$ a rectangle used with $g\notin T$ has $j\in T$,
+by $D'\subseteq T$ and the assertion about empty rectangles.
+It therefore covers the crossing from $j$ to $g$ and is precisely
+the unique rectangle just bounded. The same holds with $j,g$
+exchanged. Every eligible rectangle has $Z_{it}\le\tau+L/50$
+on this uncovered entry. The shared states give zero in $H_t$,
+since $t\ne b_0$. With the two crossing bounds we obtain
+\[
+ \tfrac23\le H_t[P_{jg}]
+    \le\tau+(6+5\eta)/50+26\eta
+    \le0.66616<\tfrac23 .
+\]
+Thus $c_i\ge6$ for each $i$, proving the theorem.
+\end{proof}
+
+\section{Using the values of the tests}\label{valuerank}
+
+In the four-vertex problem, a cover need not respect the ratios
+between entries in a row. We now use these ratios to improve
+the lower bound. This step is a finite computer-assisted proof.
+
+\begin{theorem}\label{finer}
+For five letters and zero excess, the first layer has at least
+$161+F_0-1$ reachable states.
+\end{theorem}
+\begin{proof}
+Fix $i$ and use the exact tests of Section~\ref{rect}. We will rule out
+$2c_i\le13$. Write $M$ for the ten rows of $3H$ in~\eqref{profiles},
+with the diagonal indexed by $i$. Thus
+\[
+ M_{B,i}=6,\qquad
+ M_{B,t}=\begin{cases}
+ 0&t\in B,\\
+ 4-|B|&t\in V\setminus B .
+ \end{cases}
+\]
+Choose one word of each type $B$. Each row is a nonnegative
+combination of state vectors, with the occupation probabilities as
+coefficients. The state vectors themselves can have negative entries.
+Their diagonal entries are always nonnegative.
+
+\smallskip\noindent\textit{Where the pair blocks can enter.}
+Fix $t\in V$ and consider the states of missing union $\{i,t\}$
+left after the removals in~\eqref{charged}. For such a state $r$
+let $F(r)$ be the set of letters in $V\setminus\{t\}$ doubled in
+every reaching past. This set is nonempty. An answer possible on
+$b=i$ must omit $t$ and have at most one $i$, since each can be
+missing on some reaching past. The answer has size five, so some
+other letter is doubled. This letter must already be doubled on
+every reaching past.
+
+There is one skip column with missing set $\{i,t\}$ for each
+one- or two-element subset $J$ of $V\setminus\{t\}$, indexed by
+its doubled set. Select a past missing $i,t$ by adding one occurrence
+of a doubled letter to this column. Its positive skip entry
+requires a state with $F(r)=J$. Indeed the column forces all letters
+of $J$ to be doubled and the selected past has no others doubled.
+Reserve these six distinct states. For each of the $s'_{it}$ remaining
+states choose one $x\in F(r)$ and record the ordered pair $(x,t)$.
+
+If $t\notin B$ and $B$ contains no recorded $x$ for this $t$, the
+pair block contributes exactly zero in column $t$ on row $B$.
+To see this, on each of the selected pasts indexed by a nonempty
+$J\subseteq B$ only reserved states with $F(r)\subseteq J$ can
+contribute to $H_t$. Other missing sets cannot contribute and the
+removed states give zero. In order of increasing $|J|$ the occupation
+matrix on these reserved states is triangular with positive diagonal.
+The means of $H_t$ are zero on these pasts. Hence each corresponding
+state value is zero. On row $B$ itself only these reserved states
+of the block are possible. For $t\in B$ both terms of $H_t$ vanish
+on every contributing state, by the zero mean of $Z_{it}$ and
+the absence of a two-hole skip column omitting $t$ there.
+
+Consequently we can relax the problem by allowing an arbitrary
+signed correction in coordinate $t$ on all rows $B$ with
+$x\in B$, $t\notin B$, for every recorded $(x,t)$. We call such an
+entry open. Each correction is represented by the coordinate vector
+$e_t$ with an arbitrary scalar on each permitted row.
+
+\smallskip\noindent\textit{The group vectors.}
+Use the $d$ remaining rectangles $(D',T)$. The group vector $v=3H$
+of a state vanishes at every $t\in T$ after the following refinement.
+If any subtracted two-hole skip column is positive, its doubled set
+is contained in $D'$. The only possible one-hole row in this case
+has exactly that doubled set. A triple in the column forces the
+triple in the row, and two doubles force both doubles. Therefore
+we can take $T=D'$ here. At every doubled vertex both terms are
+zero. In every other case $H_t=Z_{it}$, so the original $T$ works.
+We can also set $T=D'$ for any paired rectangle since there is just
+one possible row for it. These choices preserve all actual uses of
+the states.
+
+There are now 53 possible rectangles. There are 15 nonempty choices
+of $T$ with $D'$ empty, 32 choices with $|D'|=1$ and six pairs.
+For each state some row is possible, so $T$ is nonempty.
+A repeated rectangle could be dropped without changing the coverage
+or the union of the $D'$. This would contradict Lemma~\ref{fourrect}
+since the cost would be at most 11. Thus only distinct rectangles
+are needed. By~\eqref{charged}, $d\le6$ and the number of ordered
+pairs recorded is at most $13-2d$. Repetitions give no extra
+freedom, and one may add arbitrary pairs to reach this number.
+
+\smallskip\noindent\textit{Finite elimination.}
+For each set of $d$ rectangles cover all the vertices by the $D'$
+and all diagonals by the rectangles. Choose $13-2d$ distinct ordered
+pairs of different vertices from the twelve possibilities. Require
+each positive entry off the diagonal to be open or covered by a
+rectangle. On row $B$ the eligible group vectors are those with
+$D'\subseteq B\subseteq T$. Apply the following tests.
+\begin{enumerate}
+\item Keep linear equations $6v_t=a v_i$ for each vector, starting
+with $a=0$ on $T$. A unique eligible group vector on $B$ must have
+positive diagonal and satisfy this equation with $a=M_{B,t}$
+at each entry that is not open. Reject contradictory values.
+\item At a nonopen entry for which all eligible vectors have known
+values $a$, the target $M_{B,t}$ must lie between their minimum
+and maximum. Indeed, weighting by the occupations times $v_i/6$
+gives a convex combination. A vector with $v_i=0$ and a known
+equation contributes zero in this coordinate.
+\item For every subset $A$ of the group and correction vectors of
+size at most four, take all target rows whose permitted vectors
+belong to $A$. Their rank cannot exceed $|A|$. At equality each
+vector in $A$ must lie in their row span. Intersect these linear
+restrictions with the preceding equations on each group vector.
+If the resulting space is a line with nonzero diagonal, record the
+implied ratios $6v_t/v_i$ whenever integral. Repeat the interval
+test.
+\end{enumerate}
+
+The following counts are over labelled sets. The supplement's
+\textit{profile\_rank.py} uses integer elimination, with no division
+except exact division. A singleton entry left uncovered requires
+its own ordered pair, which permits an early rejection.
+\[
+\begin{array}{r|r|r}
+ d &\text{rectangle sets}&\text{choices passing coverage with pairs}\\ \hline
+ 1&53&0\\
+ 2&1\,378&0\\
+ 3&23\,426&0\\
+ 4&292\,825&0\\
+ 5&2\,869\,685&3\,712\\
+ 6&22\,957\,480&4\,416
+\end{array}
+\]
+Of the $8128$ choices, $2028$ fail the unique-vector equations,
+$5764$ fail the first interval test, $120$ violate the rank bound
+and $216$ fail the last interval test. None survives. The last $336$ choices also admit a shorter test, implemented
+independently in \textit{profile\_compare.py}. Take a singleton
+row $B$ and a pair row $C$. Suppose that for each group state
+eligible on $C$ there is some column $t$ with positive required
+entries on both rows, neither open, such that this state alone
+can contribute there on either row. The same state value then
+gives 3 on $B$ and 2 on $C$. Its occupation on $C$ is exactly
+two thirds of its occupation on $B$. Summing the nonnegative
+diagonal contributions on $C$ gives at most four, a contradiction.
+Such a pair of rows exists in all $336$ cases. The comparison
+also works if repeated rectangles and smaller sets of corrections
+are included in the enumeration.
+
+Hence
+$2c_i\ge14$ for every $i$. Summing gives
+$126+5\cdot7+F_0-1$ as claimed.
+\end{proof}
+
+The minimum at fixed feasible width is attained. Thus $E_5(w)>0$
+also for $156\le w\le160$. The finite rank argument gives no
+explicit uniform estimate for these last five widths.
+
+\section{Eliminating equality using full-support pasts}\label{fullrows}
+
+The preceding tests use mostly words with missing letters. To exclude
+equality we have to compare different orders of a word in which
+every letter occurs. The state law can depend on that order. The key step proves
+that under equality the total mass of a group cannot depend on it.
+
+\begin{theorem}\label{noequal}
+For five letters and zero excess, the first layer has at least
+$162$ reachable states.
+\end{theorem}
+
+\begin{proof}
+Suppose it has $161$. Then $F_0=1$, every $2c_i=14$ and there is
+no surplus with three or more missing letters. The proof of
+Theorem~\ref{finer} excludes even a \emph{reduced} charge of at
+most 13, counting the group rectangles twice and the distinct
+ordered pairs once. In particular $r=0$ by~\eqref{charged}.
+Every vertex has a receiver. Set one aside at each vertex, denoting
+it by $R_j$. Each surplus state in a pair block must give a
+distinct tag $(x,t)$ in the notation of Section~\ref{valuerank}.
+
+Call a group state empty if $D'=\varnothing$. An empty state
+cannot have $H=0$, since deleting it would preserve both vertex
+coverage and the representation and give reduced charge at most 12.
+No shared state can occur on a first skip from $h_{ij}$. Such a
+state would have missing union $\{i,t\}$, skip probability zero and
+$H_t=0$. Remove it in direction $i$ before choosing the six
+reservations. The pivot arguments and every profile equation
+still hold, with reduced charge at most 13. Thus all the first
+skip mass $1/6$ from $h_{ij}$ goes to receivers of group $i$ at $j$.
+
+For an empty state use $T=\{t:Z_{it}=0\}$. For a nonempty one
+take the union of the doubled sets $B$ of all one-hole pasts
+reaching it. This still contains $D'$ and every $t$ in it gives
+zero in both terms of $H_t$, since there is a reaching row with
+$t$ doubled. All previous tests therefore apply. Each receiver
+has $T=V$. For fixed $i$ we make all choices of receivers,
+tags and masks once for all orders. We use averages over \emph{all} words on a row $C_j$
+or $P_{jk}$, so a state used anywhere on that row has positive
+occupation in its average. We treat each word of type $G_j=u+e_j$
+separately.
+
+\subsection*{Two restrictions at equality}
+Every vertex $j$ must occur in $D'$ of a remaining state with
+$|T|\ge2$. Otherwise $R_j$ supplies the entire skip mass $2/21$
+at $h_{ij}$ on every $P_{jg}$. As in Section~\ref{rect}, its skip
+continuation on $c=i$ can answer only $h_{ij}$ or the three
+$h_{gj}$. The first is bounded by $21/56$ using $b=c=i$ on
+$P_{jg}$, the others by $21/(2\cdot56)$ each using $b=g,c=i$.
+Their sum is at most $15/16$.
+
+Let $S$ be the probability of skipping $b$. On every past with a
+missing letter its mean is $2/7$. On states whose missing union
+has size at least three, $S=2/7$ individually. Indeed the
+triangular skip submatrices of Section~\ref{positive}, ordered
+also by decreasing size of the missing set, give a square invertible
+occupation matrix at equality. A row can use only a state missing
+at least the letters absent from the row. Apply this matrix to
+$S-2/7$. In a pair block the same triangular argument, now on the
+subsets of $B\setminus\{t\}$ as in Section~\ref{valuerank}, shows
+that $S=2/7$ on its occupants of a row $B$ avoiding all its tags.
+Here the larger missing unions already give zero in $S-2/7$.
+
+Consequently, if $B$ contains no recorded $x$ in any column,
+including columns $t\in B$, the group itself has mean skip
+probability $2/7$. Some remaining eligible
+state must have nonempty $D'$. Otherwise each $j\in B$ has only
+one receiver, since a second would be eligible on $B$. The first
+skip sends $1/6$ to $R_j$ and the middle skip at $h_{ij}$ on
+$G_j$ has mass $1/21$. Thus $S(R_j)\le2/7$. Empty states have
+$S=0$ and must have positive total occupation to supply the diagonal,
+a contradiction.
+
+\subsection*{The finite list}
+The script \textit{equality.py} repeats the cover, unique-vector,
+interval and row comparison tests at reduced charge 14 with the
+first restriction above. It allows repeated rectangles.
+The counts before identifying permutations are
+\[
+\begin{array}{c|rrrr}
+d&\text{cover}&\text{unique vector}&\text{interval}&\text{comparison}\\ \hline
+4&50&0&0&0\\
+5&21726&10098&312&186\\
+6&78684&62844&5088&720\\
+7&10073&10073&4303&405
+\end{array}
+\]
+Smaller $d$ give no covers. Of the $1311$ survivors, $516$ pass
+the skip-rate restriction, forming $38$ orbits. This quotient just
+renames the four vertices, with no symmetry assumed of a policy.
+
+Use hexadecimal masks, with vertices $1,2,4,8$. A row is the mask
+of $B$. A two-digit state code lists $D',T$ in that order. The
+four digits of a tag list give the sets of $x$ for columns
+$1,2,4,8$. Sort state codes within a configuration, take the
+lexicographically least relabelling and number the resulting
+representatives from zero in increasing order. The cases used
+individually below are
+\[
+\begin{array}{r|c|l}
+ \text{index}&\text{tags}&\text{states}\\ \hline
+ 0&0000&03\quad 0d\quad17\quad2e\quad46\quad8b\quad8c\\
+ 1&0000&07\quad0b\quad0d\quad1f\quad26\quad4c\quad8a\\
+ 2&0000&07\quad0b\quad0d\quad1f\quad2e\quad4e\quad8e\\
+ 3&0003&0b\quad0d\quad0e\quad33\quad47\quad8f\\
+ 9&0012&05\quad0a\quad0f\quad33\quad4e\quad8d\\
+14&0084&03\quad0d\quad0e\quad1d\quad2f\quad cc\\
+15&0084&03\quad0d\quad0e\quad1f\quad2f\quad cc\\
+18&0084&0d\quad0e\quad0f\quad13\quad23\quad cc
+\end{array}
+\]
+In all comparisons use $3H$. Call a cell closed when it
+admits no correction. Each positive closed off-diagonal
+target is 3 on a singleton row and 2 on a pair row.
+
+\smallskip\noindent\textit{Seven group vectors.}
+These are exactly indices 0 to 2. At index 0 the state $03$ alone
+supplies columns 4 and 8 on row 2. It therefore supplies the same
+positive value in both. On row 3 it alone supplies column 4, so
+also fills column 8. State $17$ has positive entry in column 8 by
+row 5 and cannot be used on row 3. Only $03$ is left there, with
+two thirds of its occupation on row 2, insufficient for the diagonal.
+
+At index 1 compare rows 2 and 6. Only $26$ supplies column 1 on
+both, so its occupation scales by $2/3$. Column 8 has only $26$
+and $07$ on these rows. The latter has positive entry by row 1
+and thus its occupation also scales by $2/3$. These are all the
+eligible vectors on row 6, again insufficient.
+
+At index 2 the state $07$ alone supplies column 8 on rows 2 and 4.
+Let its common diagonal contribution be $h$. On row 6 it supplies
+$2h/3$ on the diagonal. On rows 2 and 4 column 1 comes solely
+from $2e$ and $4e$, respectively. Each therefore has ratio of
+diagonal to column 1 at most $(6-h)/3$. Together they supply 2
+in column 1 on row 6, giving diagonal at most 4 in total.
+
+
+\subsection*{Transferring the first skip across orderings}
+On a first skip from $u$ the destination is reached on some word of each type $G_j$
+and has all $Z_{it}=0$ by taking $a=t$. A shared state cannot be
+such a destination. For any two different letters in its missing
+union, a possible answer on the first of them has at most one copy
+of that letter and none of the second, forcing some other letter to
+be doubled on every reaching past. A state of group $i$ would be
+empty with $H=0$, already excluded. Thus this skip goes to the unique
+free state $f$. Only $f$ can skip to answer $u$ at the middle step.
+On every $G_j$ this mass is $3/21$, so the occupation of $f$ is
+constant and at least $1/3$ by the first skip from $u$. State $f$
+cannot read and answer $u$ on $b=i$, by the zero joint read on
+$G_i$. Group $j$ cannot occur on $G_j$, since it would be empty
+and have to read and answer $u$ on $b=j$.
+
+Fix $i\ne j$. Write $A$ for the answer probability at $u$ on
+$b=i$, and $T_j$ for the skip probability at $h_{ij}$. The latter
+also equals the total answer probability there. The contributions
+of group $i$ alone, in units of $1/21$, are
+\[
+ \begin{array}{c|rrr}
+       & T_j&T_k&A\\ \hline
+   G_j &1&0&1\\
+   C_j &3&0&3\\
+   P_{jk}&2&2&4
+ \end{array}
+\]
+Indeed on $G_j$ the free state supplies three of the four units
+at $u$ and cannot skip to $h_{ij}$ by reachability on all $G$ rows.
+Other missing letters exclude contributions to these columns.
+
+Among the 35 remaining orbits there is at most one additional
+state $Q_j$ with $D'=\{j\}$ for each $j$. When referring to the
+diagonal of a state we mean $Z_{ii}$. Every group-$i$ state on
+$G_j$ has zero diagonal and is eligible on $C_j$. Its $D'$ is
+empty or $\{j\}$, and for empty states $j\in T$ follows from the
+zero mean of $Z_{ij}$ on $G_j$. Thus only $R_j,Q_j$ and eligible
+empty states can enter. If $Q_j$ is absent, at least one eligible
+empty state must have zero diagonal. Indeed only $R_j$ then
+supplies $T_j$ on $C_j$, and an empty state is needed for the
+positive diagonal there. Thus $A(R_j)<T_j(R_j)$, requiring an
+empty state on $G_j$ as well.
+
+We show that the total occupation of group $i$ is the same on
+all words of type $G_j$. This suffices to give a lower bound of
+$1/6$ by the first skip on a word ending with $a=i$. If there is
+no $Q_j$ of zero diagonal, $T_j$ determines the occupation of $R_j$
+and $A$ determines the total occupation of the empty states.
+If $Q_j$ has zero diagonal but no eligible empty state has zero
+diagonal, $A,T_j$ determine both occupations. Indeed if these two
+columns were dependent on $R_j,Q_j$, the positive equal totals on
+$G_j$ would imply pointwise equality on both states. This would
+exclude empty states on $C_j$, where they must supply the diagonal.
+
+It remains to examine simultaneous zero diagonals at $Q_j$ and
+an eligible empty state. Enumerate the subsets of remaining states
+with zero diagonal, excluding an empty $0f$ of zero diagonal,
+requiring an eligible positive diagonal on every row and imposing
+the condition above for every absent $Q_j$. The only possible
+pairs of index and vertex are
+\[
+ (3,8),\ (9,4),\ (9,8),\ (14,1),\ (15,1),\ (15,2),\
+ (18,1),\ (18,2).
+\]
+Here and below the script checks the eligibility and column
+conditions of the comparisons.
+
+\smallskip\noindent\textit{Indices 3, 14 and 15.}
+In the following table the named state alone supplies the diagonal
+on both rows and alone supplies the indicated column on the first.
+\[
+ \begin{array}{cc|cccc}
+  \text{index}&j&\text{first row}&\text{second row}&
+       \text{column}&\text{state}\\ \hline
+  3&8&1&9&2&0d\\
+  14&1&4&5&2&0d\\
+  15&1&1&5&2&0d\\
+  15&2&2&6&1&0e
+ \end{array}
+\]
+The occupation must be the same on both rows. Its contribution 3
+would exceed the second target 2. Any further possible supplier
+there has $D'\ne T$, hence no subtracted skip term, so cannot
+compensate.
+
+\smallskip\noindent\textit{Index 9.}
+Take $j=4$ and compare rows 2, 4 and 6. Only $0f$ supplies the
+diagonal on these rows, with the same positive occupation $p$.
+On row 6 the group contains only $0f$, $4e$, $R_2$ and $R_4$.
+By column 1 the occupation of $4e$ is two thirds of that on row 4.
+The same factor holds for $R_2,R_4$ relative to rows 2 and 4 by
+$T_2,T_4$, respectively. In particular $T_4(R_4)>0$ since only
+$R_4$ can supply it on row 5. Thus the group contribution at $A$
+on row 6 is at most $p+\tfrac23(6/21-2p)<4/21$, impossible.
+For $j=8$ exchange $1,2$ and $4,8$ simultaneously.
+
+\smallskip\noindent\textit{Index 18.}
+Write $Q_1,Q_2$ for states $13,23$. On rows 1, 2 and 3 there is
+no tag meeting the row. Hence the group has mean $S=2/7$ there.
+All its skips on those rows answer $h_{i1}$ or $h_{i2}$, since
+each eligible nonempty state has $D'\ne T$. The group totals at
+$S$ and $A$ therefore agree. It follows that
+\[
+                     W=1-A-\tfrac52 S
+\]
+has zero group total on all three rows. It vanishes on empty
+states. For $j=1,2$ the first skip from $h_{ij}$ goes entirely
+to $R_j$ since $T(Q_j)\ne V$. On $G_j$ this gives
+$A(R_j),S(R_j)\le2/7$, so $W(R_j)\ge0$. Also $S(R_j)>0$ by
+rows 5 and 6, respectively.
+
+On row $j$ only $Q_j$ supplies column 4. On row 3 only these two
+states supply it. Both are used there with positive occupation
+because their sets $T$ are the unions of the actual doubled sets.
+For example, only row 3 can put vertex 2 into $T(Q_1)$.
+Let $\lambda_j$ be the occupation of $Q_j$ on row 3 divided by
+that on row $j$. Then $\lambda_1+\lambda_2=2/3$, with both
+terms positive. From the zero total of $W$ on row 3 subtract the
+totals on rows 1 and 2 multiplied by $\lambda_1,\lambda_2$.
+The $Q_j$ terms cancel. By the $T_j$ columns this leaves
+\[
+              \sum_{j=1,2}\frac{2-3\lambda_j}{21 S(R_j)}
+                              W(R_j)=0.
+\]
+Both coefficients are positive, so $W(R_j)=0$. Rows 1 and 2
+then give $W(Q_j)=0$ as well. Hence on $G_j$ the group occupation
+is $(1+5/2)/21=1/6$. This finishes the transfer.
+
+\subsection*{Using all four groups at once}
+On every $G_j$ the four groups with $i\ne j$ now have occupation
+at least $1/6$ each. Together with the free state this exhausts
+all probability. Thus each group has occupation exactly $1/6$.
+On a word ending with $a=i$ the whole occupation of group $i$
+comes from the first skip. If there is no $Q_j$, or its set $T$
+is not $V$, that skip goes only to $R_j$ and gives
+\[
+                  A(R_j)=T_j(R_j)=2/7.
+\]
+The case of no $Q_j$ contradicts the strict inequality on $C_j$
+above. This excludes 19 of the 35 orbits.
+
+In each remaining case the entire list consists of the
+four additional singletons and either one or two empty states.
+In particular there is no state with $|D'|=2$. Write $W'=A-\sum_{j\in V}T_j$. Its group
+total on every $C,P$ row is zero and its value on each empty
+state is one.
+
+In all 12 cases with two empty states there are vertices $j,k$
+such that neither singleton $Q_j,Q_k$ has $T=V$, an empty state
+is required on each of $C_j,C_k$, and neither empty state is
+eligible on $P_{jk}$. The middle condition is checked by finding
+a positive closed column in $T(Q_j)$ on $C_j$ and likewise for $k$.
+Only the empty states can supply these entries.
+Thus $W'$ is strictly negative on both $Q_j,Q_k$ and zero on
+$R_j,R_k$. Neither $Q$ state can then occur on $P_{jk}$,
+contradicting its positive diagonal.
+
+In the last four cases $d=5$. There is one empty state $E$, and no
+$Q_j$ has $T=V$. Write $v$ for the state vector $3H$. The zero
+total of $W'$ allows us to eliminate $E$, replacing every
+$v(Q_j)$ by
+\[
+                        v(Q_j)-W'(Q_j)v(E).
+\]
+The receivers give zero. On $C_j$ only the modified vector at $j$
+remains. Each of the four tags opens two of the twelve positive
+off-diagonal cells on pair rows. Thus some pair $P_{jk}$ has a
+closed positive column $t$. This column is closed on $C_j,C_k$
+as well, so for both modified vectors the entry there equals
+half the diagonal. Their combination on $P_{jk}$ must give
+3 in this column instead of 2. This excludes equality.
+\end{proof}
+
+By compactness $E_5(w)>0$ up to and including $w=161$ at feasible
+widths. The argument does not give a numerical gap at width 161.
+
+\section{Rational machines}\label{examples}
+
+For $K=3,4,5$ we give the following upper bounds. The state counts
+are taken just before $a,b,c$, respectively. The last column concerns
+a second objective, defined below. Every row has zero read excess.
+\[
+\begin{array}{llrrrc}
+\toprule
+K&\text{witness}&\text{before }a&\text{before }b&\text{before }c&
+  \text{preparation deficit}\\ \midrule
+3&\textit{small3} &10&28&28&1/5\\
+4&\textit{small4} &35&75&63&3/35\\
+5&\textit{machine179}&126&179&176&17/252\\
+5&\textit{single181}&126&181&171&2/63\\
+5&\textit{weighted181}&126&181&171&2/63\\
+\bottomrule
+\end{array}
+\]
+
+\subsection{Finite verification of the upper bounds}
+The certificates in the supplement give the full rational arrays.
+Here is the finite test and why it suffices. Read the first $K$
+letters and remember their histogram using the padding convention
+of Lemma~\ref{ordinary}. At the next three decisions the tables
+give, for each state $r$,
+\[
+ s_r(y),\quad p_{r,x}(y),\qquad
+ v_r(q),\quad t_{r,x}(q).
+\]
+The first two arrays are the joint skip and read masses on stopping,
+the last two their counterparts on continuation to state $q$.
+There are no continuations at the horizon. Check nonnegativity and,
+for every incoming $x$, the identities
+\[
+ |s_r|+|p_{r,x}|=1,\quad
+ |v_r|=|s_r|,\quad |t_{r,x}|=|p_{r,x}|.
+\]
+Vertical bars denote total mass. A single $s_r$ and a single $v_r$
+serve for all letters. These conditions implement the local rule.
+Draw the decision with probability $|s_r|$ of skipping. Given the
+decision, draw from the corresponding normalized measure after
+learning whether to stop. Zero branches need no draws.
+
+For each initial histogram start with a point mass on its indexed
+state. From any state distribution $\pi$ and past counts $z$ check
+\begin{equation}\label{checkjoint}
+ \sum_r\pi_r s_r=C_z,\qquad
+ \sum_r\pi_r p_{r,x}=P_{z+e_x}-C_z
+      \quad(x\in\A).
+\end{equation}
+For each continuation replace $\pi$ by
+$\sum_r\pi_r(v_r+t_{r,x})$ and $z$ by $z+e_x$.
+Induction on the length of the suffix proves the required joint laws
+on all words. Here we may identify the initial permutations because
+these particular machines store only the counts at time $K$.
+We keep all ordered suffixes distinct.
+
+For each file the number of stops checked is $N(K+K^2+K^3)$,
+respectively $390$, $2940$ and $19\,530$ at the three alphabet sizes.
+One implementation enumerates positional samples and propagates
+probabilities forward with rational arithmetic. A second computes
+the conditional stop laws backwards and compares them with binomial
+products using integer scales. Both tests give equality in all cases.
+The files are the witnesses. The generators and the construction
+details below explain how they were obtained. No solver result or
+floating point comparison enters the proof.
+
+\subsection{How to count preparation}
+On a read, remove one occurrence of $x$ from the answer. This is
+possible at any reachable state by~\eqref{checkjoint}. Can the
+machine pick the remaining histogram $w$ \emph{before} learning $x$
+and then just return $w+e_x$ if stopped? For any family $p$ of
+joint read masses put
+\[
+                 B(p)=\sum_w\min_{x\in\A}p_x(w+e_x).
+\]
+This is the maximum unconditional probability of such a prepared
+read. Each coordinate is bounded by the minimum, and the machine
+can assign exactly these masses before inspection. The residual is
+a flexible read. On continuation, use the same normalized transition
+on both kinds of read, so this refinement preserves every later law.
+
+For fixed past and state distribution the preparation deficit is
+\[
+                 B\Big(\sum_r\pi_r p_r\Big)-\sum_r\pi_r B(p_r).
+\]
+It compares the best probability with the past known to the best
+with just the state. The first $K$ letters can be prepared using the
+padded counts. The array computations give zero deficit also at $a$
+and $b$, and the displayed maxima at $c$. They therefore give the
+worst cumulative deficits as well. The lower bound of~\cite{collection},
+Paper B, among all exact zero-excess policies even with unlimited
+memory is
+\[
+              \frac{(K-1)^2\max(6-K,0)}{3(K-2)D_3}.
+\]
+It is attained in all rows except \textit{machine179}. The rows
+give no separation between the two minimum widths.
+
+\subsection{Saving two states before the middle letter}
+We explain the five-letter construction. Number the letters from
+zero. An ordinary state with reservoir $y$ at $b$ uses two skip
+units at $y$ and $y_d$ read units at $y-e_d+e_b$, in sevenths.
+At $u$ move the read unit with $d=b$ to the skip. At $a$ use the
+same rule in sixths with one basic skip unit. To continue after $a$,
+we distinguish the following labels.
+\[
+\begin{array}{rl}
+105 & O_y,\quad y\in\mathcal B,\\
+20+20 & A_{ij},V_{ij},\quad i\ne j,\\
+25 & X_{it},\quad i,t\in\A,\\
+1 & M_0\quad\text{for the all-ones reservoir},\\
+8 & C_{j0},C_{j1},\quad j\ne0 .
+\end{array}
+\]
+The subscript on $M_0$ is just a label. The $O_y$ and $M_0$ use
+the ordinary stop rules. Every $X_{it}$ reads and answers
+$u-e_i+e_b$ at $b$. The index $t$ affects continuation. For
+$A_{ij},V_{ij}$ scale the ordinary stop rule of $h_{ij}$ to 56 units.
+From the read mass at $u-e_i+e_b$ subtract
+\[
+ \begin{array}{c|cc}
+     &A_{ij}&V_{ij}\\ \hline
+ j=0&15&10\\
+ j\ne0&0&15
+ \end{array}
+\]
+and normalize what remains. This coordinate had 16 units.
+
+From an initial $h_{ij}$ let the first skip go to a distribution
+$L_{ij}$, where we identify a state with its point mass and put
+\[
+ L_{ij}=A_{ij}\quad(j\ne0),\qquad
+ L_{i0}=(41A_{i0}+15X_{ii})/56.
+\]
+At $u$ the first skip uses two units of $M_0$, and elsewhere in
+$\mathcal B$ one unit of $O_y$. Thus the skip is fixed before $a$.
+It remains to embed these masses in a total distribution of six
+units for each actual $a$. The residual specifies the first read
+transition.
+
+If the resulting counts $z$ still miss a letter, take $z_d$ copies
+of $y=z-e_d$ for every $d$ present. Use $O_y$ for $y\in\mathcal B$.
+For $y=h_{ij}$ apportion each two copies by the following rule,
+now in units of $1/56$ of a copy.
+\[
+\begin{array}{c|rrrr}
+ & A_{ij} & V_{ij} & X_{ii} & X_{it}\ \text{for each }t\notin\{i,j\}\\ \hline
+ j=0 &41&46&10&5\\
+ j\ne0 &56&41&0&5
+\end{array}
+\]
+Each line sums to 112. With a single missing letter $i$ and two
+doubled letters, transfer five units from each $X_{it}$, $t\ne i$,
+to $X_{ii}$. This leaves the immediate stop law unchanged. With
+a triple at zero and a single missing letter $i$, the three copies
+of $h_{i0}$ already give 15 units of $X_{ii}$, sufficient for the
+first skip.
+
+On full support, $z=u+e_j$. For $j=0$ take
+\[
+                          2M_0+\sum_{i\ne0} L_{i0}.
+\]
+This works for all initial reservoirs leading here. For $j\ne0$
+write $T=\A\setminus\{0,j\}$. Use
+\[
+ \begin{cases}
+  2M_0+A_{0j}+3C_{j1} & \text{from } u \text{ or }h_{0j},\\
+  \sum_{i\in T} A_{ij}+3C_{j0}& \text{from }h_{ij},\ i\in T .
+ \end{cases}
+\]
+At a stop on $b$ the row $C_{j1}$ is the uniform mixture of the
+ordinary rows for the three $h_{ij}$ with $i\in T$. The other row
+$C_{j0}$ averages the ordinary rows for $u,u,h_{0j}$. In both cases
+the immediate stop law therefore agrees with that from the six
+ordinary copies. The special treatment of zero saves precisely the
+two additional $C$ labels that would be needed for that letter in
+this construction.
+
+\subsection{How the continuation can accommodate the first skip}
+The last layer uses 126 rows indexed by stop histograms $y$,
+35 pure prepared rows with old parts supported on at least three
+letters, and 15 flexible rows. Each row indexed by $y$ combines
+one skip unit at $y$ with $y_d/3$ prepared units at $y-e_d$ for
+each $d$ present for which this old part has support at most two.
+Normalize the combined row. In particular these 126 rows need not
+always skip.
+
+A constraint that explains the flexible rows occurs for $A_{i0}$.
+In the scale of its 41 units, 16 units of continuation must be
+common to all $b$. Six are available at the terminal skip $h_{i0}$.
+Put $U_i=u-e_i$ and $E_{id}=h_{i0}-e_d$ for $d\notin\{i,0\}$.
+Take $8/3$ prepared units at each of these three $E_{id}$ and
+use two flexible units with the following masses at the last read.
+\[
+\begin{array}{c|ccc}
+ & c=i&c=0&c\notin\{i,0\}\\ \hline
+ U_i&0&1&4/3\\
+ E_{id}&2/3&1/3&(1-\mathbf1_{\{c=d\}})/3
+\end{array}
+\]
+Each column totals two. Including the prepared part, the mass at
+$E_{id}$ is $10/3$ on $c=i$ and $8/3$ on $c=d$. The corresponding
+row with $d$ in place of $i$ uses the same $E_{di}=E_{id}$.
+Together they fit the six units at that coordinate. A complementary
+row of mass $4/3$ is obtained by subtracting this two-unit table
+from the constant masses $4/3$ at $U_i$ and $2/3$ at each $E_{id}$.
+It is nonnegative. This illustrates how two flexible rows can
+jointly implement a fixed old-part distribution.
+
+For the full construction the relabellings fixing zero and preserving
+the partition into pairs $\{1,2\},\{3,4\}$ reduce the 240 combinations
+of an $A,V,C$ label and $b$ to 42 representative coefficient rows.
+The generator \textit{machine179.py} expands them, checks consistency
+and normalizes. For a middle label $r$, let $d_{r,b}$ be the total
+distribution on terminal states. The available common mass
+$\sum_q\min_b d_{r,b}(q)$ must cover $|s_r|$. This is sufficient
+as well. Allocate that much from the coordinatewise minima in a
+fixed order for $v_r$ and assign $d_{r,b}-v_r$ to $t_{r,b}$.
+The numerical arrays were found with the aid of linear programming
+and verified as exact rationals.
+
+\subsection{Variants}
+For \textit{single181} no letter is treated as zero in the preceding
+sense. For each $j$ distinguish $s=j+1$ modulo five and use two
+$C$ labels with groups $\{s\}$ and $\A\setminus\{s,j\}$.
+The construction always uses the second line of both allocation
+tables and has ten flexible rows at the last layer.
+In \textit{weighted181}, with $T=\A\setminus\{s,j\}$, use the
+following two distributions in sixths and change the continuation
+rows accordingly.
+\[
+ W=2M_0+\tfrac43 A_{sj}+\tfrac83 C_{j1},\qquad
+ W'=\sum_{i\in T}A_{ij}+\tfrac34 A_{sj}+\tfrac94 C_{j0}.
+\]
+Use $W$ from $u$, $W'$ from $h_{ij}$ with $i\in T$ and
+$(3W+4W')/7$ from $h_{sj}$. The last mixture contains exactly
+one copy of $A_{sj}$, as required for the first skip.
+Among the $3150$ ordered choices of initial histogram, $a$ and $b$,
+the worst deficit $2/63$ occurs ten times in \textit{single181}.
+The weighted construction lowers five of those deficits to $10/441$
+and preserves the remaining profile.
+
+Restoring the multiplicities of the initial histograms, the weighted
+version improves exactly $1500$ of the $390\,625$ input words and is
+equal on all the others. For example, take $00234100$.
+Each improved class has initial counts $u+e_j-e_s$, then $a=s,b=j$
+and arbitrary $c$. The first five letters have $5!/2$ arrangements
+and there are five choices each for $j$ and $c$.
+
+Even equal counts at the last decision need not imply equal
+preparation. For \textit{machine179}, the words $00123400$ and
+$00123040$ have the same counts before the last zero. They exchange
+$a$ and $b$. Their deficits are $17/252$ and $5/336$, respectively.
+Both have zero read excess.
+
+The smaller alphabets use a different reduction of the construction
+in~\cite{collection}. Two ordinary continuation laws can be shared
+when the split still leaves the common skip mass. For example, with
+three copies of an ordinary law $O$ and one prescribed law $A$ for
+a first skip, use $(3O-A)/2$ twice for the remaining copies. The
+identity alone would not ensure positivity or the common mass.
+The generator checks both constraints. For four letters it further
+combines prepared rows of support one with the terminal skips.
+Together with the lower bounds, the five finite checks complete
+the proof of Theorem~\ref{main}.
+
+\section{Open questions}
+
+For five letters can a machine of width 162 meet all the read
+minima? A surplus of one state permits several ways to break
+the equalities in Section~\ref{fullrows}. It would be useful to
+determine which of them can hold simultaneously for all five letters. At the opposite end, can a
+machine of width 179 also attain the minimum preparation deficit?
+These questions distinguish restrictions on the support of a
+distribution from restrictions on its masses.
+
+The public position matters here. For a machine required to represent
+time in its private state, identifying a label at two different
+positions forces the entire future rule at that label to agree.
+The layer sizes in this paper cannot simply be used as state bounds
+for that model. Neither count measures running time or the storage
+of a transition table.
+
+\medskip
+\noindent\textit{Verification note.} The upper bounds use
+finite rational certificates. The lower bounds in
+Sections~\ref{valuerank} and~\ref{fullrows} use finite enumerations. The other lower
+bounds have proofs in the text, with additional checks in the
+supplement. These proofs have not been formalized in a proof assistant.
+AI assistance was used in proof development, implementation,
+testing and preparation of the manuscript.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{cp} J. W. Carlyle and A. Paz,
+\href{https://doi.org/10.1016/S0022-0000(71)80005-3}{Realizations by stochastic finite automata},
+J. Comput. System Sci. \textbf{5} (1971), 26--40.
+\bibitem{fkpt} S. Fiorini, V. Kaibel, K. Pashkovich and D. O. Theis,
+\href{https://arxiv.org/abs/1111.0444v2}{Combinatorial bounds on nonnegative rank and extended formulations},
+arXiv:1111.0444v2 (2012).
+\bibitem{lwx} A. Liu, Y.-X. Wang and L. Xia,
+\href{https://arxiv.org/abs/2107.01559v4}{Smoothed differential privacy},
+arXiv:2107.01559v4 (2023).
+\bibitem{MS} A. Makur and J. Singh,
+\href{https://doi.org/10.1109/TIT.2024.3367856}{Doeblin coefficients and related measures},
+IEEE Trans. Inform. Theory \textbf{70} (2024), no.~7.
+\href{https://arxiv.org/abs/2309.08475v2}{Full version}.
+\bibitem{vitter} J. S. Vitter,
+\href{https://doi.org/10.1145/3147.3165}{Random sampling with a reservoir},
+ACM Trans. Math. Software \textbf{11} (1985), 37--57.
+\bibitem{collection} I. Yunusov,
+\href{https://doi.org/10.5281/zenodo.25738437}{Exact online sample
+histograms under partial observation}, version 1.0, Zenodo, 2026.
+Paper A, \emph{The read complexity of exact online sample histograms}.
+Paper B, \emph{The state cost of optimal reads in online histogram sampling}.
+\bibitem{zhao} Y. Zhao,
+\href{https://arxiv.org/abs/2609.19707v4}{Local optimality does not compose:
+Invariant simplices and the complexity of shared probabilistic automata},
+arXiv:2609.19707v4 (2026).
+\end{thebibliography}
+\end{document}

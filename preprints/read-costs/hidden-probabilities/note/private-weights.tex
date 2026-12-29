@@ -1,0 +1,869 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{143B58}
+\definecolor{water}{HTML}{04645D}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=water,urlcolor=water,
+ pdftitle={Hidden read probabilities in exact online sampling},
+ pdfsubject={Identification from stopped laws and compression of exact certificates},
+ pdfkeywords={Online sampling, partial observation, group actions, identifiability, Lean 4},
+ pdfauthor={Ilmar Yunusov}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\rd}{\mathcal R}
+\newcommand{\sk}{\mathcal S}
+\newcommand{\st}{\mathcal T}
+\newcommand{\Res}{\mathop{\mathrm{Res}}}
+\newcommand{\SSk}{\mathrm{SS}}
+\newcommand{\SR}{\mathrm{SR}}
+\newcommand{\RS}{\mathrm{RS}}
+\newcommand{\RR}{\mathrm{RR}}
+\newcommand{\fl}[1]{\emph{#1}}
+\addtolength{\textwidth}{2em}
+\addtolength{\oddsidemargin}{-1em}
+\addtolength{\evensidemargin}{-1em}
+\addtolength{\textheight}{47pt}
+\addtolength{\topmargin}{-15pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\title[Hidden read probabilities]{Hidden read probabilities\\in exact online sampling}
+\author{Ilmar Yunusov}
+\date{29 December 2026}
+\keywords{Online sampling, partial observation, group actions, identifiability, Lean 4}
+\thanks{\copyright\ 2026 Ilmar Yunusov. Text and data under CC BY 4.0. Code under MIT}
+\begin{abstract}
+Optimal sampling can fix the law of the final read and the answer on every
+word while leaving the read probabilities in a private state undetermined.
+We compute the rank of the observable read table after removing the new
+letter from the answer. We then characterize the discrepancies between
+two private entries that are consistent with the whole observable table.
+If the prefix was necessarily read, a two-point refinement realizes the
+full local interval without changing any future observation. A single
+potential skip can cut that interval in half. For five letters and five
+draws we determine the joint range of two such discrepancies and the
+probability of two consecutive skips through horizon fifteen. A separate
+orbit calculation explains why an equality shared by more than 38 million
+certificate entries cannot in general be inferred from local symmetry.
+Exploiting the equality and exact balance gives a lossless representation
+of seven witnesses in 74\,624\,644 bytes. We include Lean proofs and a
+reproducible census of the witnesses.
+\end{abstract}
+\maketitle
+\markboth{Ilmar Yunusov}{HIDDEN READ PROBABILITIES}
+
+\section{An equality with three different explanations}
+A stream consists of letters. On each arrival a sampler may pay to read
+the new letter. It learns only afterwards whether this was the last
+arrival. At a stop it must reproduce the histogram of a uniform sample
+of positions without replacement. This problem is related to reservoir
+sampling~\cite{vitter}. Allowing a different choice of positions with the
+same histogram law can reduce the cost of reading~\cite{collection}.
+
+Consider a past word $00112$ and a sample of size five. On the sixth
+arrival the sampler can skip with probability $1/6$ and give the old
+histogram $22100$. Here and below a string used for a histogram lists its
+counts in alphabet order. On a read of $0$, the joint probability of the
+read and answer $22100$ is $1/3$ at minimum cost. On a read of $1$, the
+corresponding joint probability for $13100$ is again $1/3$. Subtracting
+the incoming letter leaves $12100$ in both answers.
+
+There are three questions about such equalities. Can an observer deduce
+them from optimality? Must they hold in the individual private states of
+the sampler? Can an implementation safely store just one number for both
+entries? These questions lead to different tests. At the example above,
+optimality forces equality of the two observable probabilities. Yet there
+are optimal implementations with disjoint private supports for the two
+entries. They agree on the joint law of the last decision and the answer
+on \emph{every} word, even if the implementation is run beyond its
+required horizon. For a particular implementation an exact comparison
+can still justify storing a single number.
+
+We first compute the observable law. We next solve the two-entry problem
+for a whole read table and give conditions under which the solution
+extends to a machine. In the case of five letters and five draws,
+Theorem~\ref{thm:joint} gives the exact correction when a previous letter
+can be missing. The last two sections analyze one way of storing the
+resulting witnesses. The distinction between observation and storage is
+important for both the proof and its reproduction.
+
+\section{The observer's experiment}\label{sec:model}
+Let $A$ be an alphabet of $m\ge2$ letters, $K\ge1$ the sample size, $S$
+a finite set of states and $Y=\{0,\ldots,K\}^{A}$ the answer set.
+All probabilities in the sampling problem are rational. Intervals of
+probabilities are understood to contain their rational points. A fixed
+input word is independent of the private randomness. A policy has an
+initial distribution on $S$. At state $s$ it specifies four nonnegative
+arrays
+\[
+  S_s(y),\quad R_s(a,y),\quad B_s(t),\quad D_s(a,t).
+\]
+The first two are the joint masses of a skip or a read and a terminal
+answer $y$. The last two are the joint masses of the same decisions and
+a next state $t$ on continuation. For each $s$ there is a number $r_s$
+such that
+\[
+ \sum_y S_s(y)=\sum_t B_s(t)=1-r_s,\qquad
+ \sum_y R_s(a,y)=\sum_t D_s(a,t)=r_s\quad(a\in A).
+\]
+This is exactly the constraint that the choice precedes the stop signal
+and the incoming letter. The letter can affect only the read branches.
+The state includes all retained information, including any finite clock. No joint
+distribution of answers at different hypothetical stops is prescribed.
+
+Write $\mu_w$ for the state distribution after continuing past the word
+$w$, so $\mu_{wa}=\mu_w(B+D_a)$. A terminal experiment on $wa$ gives
+\[
+ \sk_w(y)=\sum_s\mu_w(s)S_s(y),\qquad
+ \rd_w(a,y)=\sum_s\mu_w(s)R_s(a,y).
+\]
+We write $p\sim q$ for equality of these two functions on all finite
+inputs. The observer sees the last decision together with the answer.
+Earlier decisions are hidden. The machines may have different state sets.
+Equivalence is defined even for words on which correctness is not required.
+
+For a count vector $x$, put $|x|=\sum_i x_i$, $W_x(y)=\prod_i
+\binom{x_i}{y_i}$ and $k=\min(K,|x|)$. The target law at a stop is
+\[
+ P_x(y)=\ind_{\{|y|=k\}}\,W_x(y)/\binom{|x|}{k}.
+\]
+Indeed, positions carrying equal letters remain distinct when drawing
+the sample. Write $x(w)$ for the counts of $w$ and $e_a$ for a unit vector.
+The policy is exact through $D$ if $\sk_w+\rd_w(a,\cdot)=P_{x(w)+e_a}$
+whenever $|w|<D$. Define
+\[
+ C_w(y)=\min_a P_{x(w)+e_a}(y),\qquad b(w)=1-\sum_y C_w(y).
+\]
+Since $\sk_w\le C_w$ coordinatewise, the read probability
+$r(w)=\sum_s\mu_w(s)r_s$ is at least $b(w)$. Equality forces
+$\sk_w=C_w$ and fixes $\rd_w$ by subtraction. Define the worst excess
+\[
+ W(p,D)=\max_{|v|=D}\sum_{i=0}^{D-1}
+       \bigl(r(v_{1:i})-b(v_{1:i})\bigr).
+\]
+Every prefix can be extended to length $D$. Thus an exact policy has zero
+worst excess precisely when it meets all these lower bounds. We call such
+a policy \emph{tight through $D$}. We use the existence of a finite rational
+policy tight through $15$ for $m=K=5$ from~\cite{fifteen}. The supplement
+reconstructs that result from seven witnesses and uses one further
+occupancy test on one of them.
+
+\section{What removing the current letter reveals}
+Fix a prefix $w$ of length $n$, $n+1\ge K$, and put $x=x(w)$,
+$L=\binom{n+1}K$. An old histogram $z$ has total $K-1$. Consider the
+matrix $M_{az}=\rd_w(a,z+e_a)$. The change of column labels is made
+separately in each row.
+
+\begin{theorem}\label{thm:rank}
+Suppose $K\le m$ and the read cost at $w$ attains the lower bound with
+exact answers. Write $\gamma=\min_j\prod_{i\ne j}x_i$. Then
+\begin{equation}\label{eq:old}
+ L M_{az}=W_x(z)-\ind_{\{z+e_a=\ind\}}\gamma ,
+\end{equation}
+where $\ind$ denotes the all-ones vector. Every positive read answer
+contains the incoming letter. The matrix has rank one except when $K=m$
+and all letters have occurred in $w$, in which case it has rank $m$.
+In particular, any $z$ with a repeated letter has identical entries
+across actions.
+\end{theorem}
+\begin{proof}
+For $|y|=K$, Pascal's rule gives
+\[
+ L P_{x+e_a}(y)=W_x(y)+
+ \begin{cases} W_x(y-e_a),& y_a>0,\\0,& y_a=0.\end{cases}
+\]
+The second term has minimum zero unless every coordinate is positive.
+Since $K\le m$, the only possible exception is $y=\ind$, where the
+minimum is $\gamma$. Subtracting the common part proves~\eqref{eq:old}
+and the support assertion. In the absence of a correction the common
+row is nonzero because one can select $K-1$ past positions.
+
+In the exceptional case take the $m$ columns $z=\ind-e_j$ and write
+$d_j=\prod_{i\ne j}x_i\ge\gamma>0$. The scaled submatrix is
+$\ind d^\top-\gamma I$. A linear dependence with row coefficients
+$\alpha_j$ and sum $s$ would give $s d_j=\gamma\alpha_j$ for each $j$.
+Since $\sum_j d_j>\gamma$, summing forces $s=0$, then every
+$\alpha_j=0$.
+\end{proof}
+
+For example, after $01234$ with five draws, $\gamma=1$ and the scaled
+square submatrix consists of ones off the diagonal and zeros on it.
+Removing the new letter from the answer need not remove the dependence
+on its value. Equation~\eqref{eq:old} concerns the observed averages.
+It makes no assertion about the individual arrays $R_s$.
+
+\section{How far two private entries can disagree}\label{sec:local}
+For two distinct cells $(a,y)$ and $(b,z)$ define their
+\emph{private discrepancy} at $w$ by
+\begin{equation}\label{eq:gap}
+ G_w((a,y),(b,z))=\sum_s\mu_w(s)|R_s(a,y)-R_s(b,z)|.
+\end{equation}
+The absolute value precedes the average. This statistic is zero exactly
+when the entries agree in each reached state. A strict requirement on a
+pair means that both entries must be positive in every reached state.
+It imposes no positivity condition on other entries.
+
+\begin{lemma}\label{lem:two}
+Let $P$ be a nonnegative table with constant row sum $r$ and let $u,v$
+be the entries at two distinct cells. Over all finite mixtures with
+mean $P$, where component $i$ is nonnegative with constant row sum $r_i$ that may
+depend on $i$, the possible mean absolute differences are precisely
+\begin{equation}\label{eq:two}
+ |u-v|\le d\le\min(u+v,2r-u-v).
+\end{equation}
+Two components of row sum $r$ suffice. Both can have pair sum $u+v$ and
+absolute difference $d$. Under the strict requirement one adds exactly
+$d<u+v$. This lemma holds over any linearly ordered field.
+\end{lemma}
+\begin{proof}
+For component values $U,V$, the inequalities $|U-V|\le U+V$ and
+$|U-V|\le(r_i-U)+(r_i-V)$ give the two upper bounds upon averaging.
+The triangle inequality gives the lower bound. If both entries are
+positive on every component of positive weight the first upper bound
+is strict.
+
+At the lower bound use $P$ itself. Otherwise put
+\[
+ h=(u+v+d)/2,\qquad l=(u+v-d)/2,\qquad
+ \theta=(d+u-v)/(2d).
+\]
+Use $(h,l)$ with weight $\theta$ and $(l,h)$ with weight $1-\theta$.
+Then $0\le l\le h\le r$ and both means are correct. In a shared row
+leave the other entries alone. In distinct rows rescale each row's
+remaining entries proportionally to give it total $r$. For example, an
+entry other than the distinguished one in the first row is multiplied
+by $(r-U)/(r-u)$, whose mean is one. If $u=r$ or $v=r$ the two bounds
+already coincide. All other rows are unchanged. The strict condition
+is precisely $l>0$.
+\end{proof}
+
+After division by $r>0$ the two numerical endpoints also occur in the
+classical Fr\'echet bounds for the probability of disagreement of two
+Bernoulli variables with prescribed means, by taking the symmetric
+difference of their events~\cite{puccetti}. Here the mixture has to
+reproduce every entry of the table. The construction also has to work
+in the presence of continuation transitions.
+
+\begin{theorem}\label{thm:insert}
+Suppose every strict prefix of $w$ has read probability one under a
+policy $p$. In the whole class of finite policies equivalent to $p$,
+the possible values of~\eqref{eq:gap} are exactly~\eqref{eq:two} with
+$r=r(w)$, $u=\rd_w(a,y)$ and $v=\rd_w(b,z)$. The same statement holds
+with the strict condition. At most $|w|+2$ additional state indices
+suffice.
+\end{theorem}
+\begin{proof}
+Necessity follows by mixing the reached rows. For sufficiency, add one
+index for each proper prefix of $w$ and two indices for the components
+of Lemma~\ref{lem:two}. At a matching prefix $u'$ use the mean stop
+arrays of $p$ there. The read is certain, so the machine knows whether
+the match continues. On the first mismatch $c$ return to $p$ with
+distribution $\mu_{u'c}$. On completing the match enter the two
+indices with the mixing probabilities. For $w$ empty use this mixture
+as the initial law.
+
+At these indices keep the mean skip array and both mean continuation
+arrays from $w$. Use the two different read arrays only for stopping.
+The component row sums are $r$, so the rows remain legal. After a
+continuation on $c$ the old distribution $\mu_{wc}$ is restored, and
+all subsequent steps use $p$ unchanged. This verifies equivalence at
+every length.
+\end{proof}
+
+The certain-read hypothesis holds for the first $\min(K,D)$ decisions of
+any sampler exact through $D$ on an alphabet of at least two letters. The distinct
+deterministic answers for two incoming letters have no common part.
+For $m=K=5$ let
+\[
+ w_*=00112,\qquad
+ U=G_{w_*}\bigl((0,22100),(1,13100)\bigr).
+\]
+At minimum cost $r=5/6$ and both cells have mean $1/3$. Thus
+$0\le U\le2/3$ in every such equivalence class. At $U=2/3$ the cells
+are never positive together. One can see the entire interval with a
+fair coin. For $0\le t\le1/3$ transfer $\pm t$ from $31100$ to $22100$
+in row $0$, and the same signed amount from $13100$ to $22100$ in
+row $1$. These four entries all start at $1/3$. The nominated pair
+becomes $(1/3\pm t,1/3\mp t)$ and $U=2t$.
+
+\section{An exact price region}\label{sec:excess}
+The preceding question also makes sense when one permits excess reads.
+For an exact policy write $\epsilon=r(w_*)-5/6$ and let
+\[
+ L_m(D)=\max_{|v|=D}\sum_{i=0}^{D-1}(1-b(v_{1:i}))
+ \qquad(K=m).
+\]
+This is the worst excess of an always-read policy. We first compute it,
+including the maximizing words.
+
+\begin{proposition}\label{prop:peak}
+For $n\ge m$ write $n=mq+j$, $0\le j<m$, $s=\max(0,j-1)$. Put
+\[
+ A_m(n)=\frac{\binom n m+q^{m-1-s}(q+1)^s}{\binom{n+1}m},
+ \qquad A_m(n)=0\quad(n<m).
+\]
+Then $L_m(D)=\sum_{n=0}^{D-1}A_m(n)$. The maximizing words are exactly
+those whose length-$n$ prefixes have counts differing by at most one
+for $m\le n<D$.
+\end{proposition}
+\begin{proof}
+For $n\ge m$ the proof of Theorem~\ref{thm:rank} gives
+$1-b(w)=(\binom n m+\gamma)/\binom{n+1}m$. The sum of the $W_x(y)$
+counts all $m$-subsets of the past. The product defining $\gamma$ omits
+a largest count. With $\rho=(q+1)/q$, the inequality
+$t\le q\rho^{t-q}$ holds for every integer $t\ge0$, with equality
+only at $q,q+1$. For $t>0$ this follows by comparing consecutive
+terms of $t\rho^{-t}$. The retained $m-1$ counts sum to at most
+$n-\lceil n/m\rceil=(m-1)q+s$. Multiplying the inequalities gives the
+claimed product bound. Equality requires the omitted count to be
+$\lceil n/m\rceil$ and all the others to be $q$ or $q+1$. These
+conditions are sufficient as well.
+
+Cycling through the alphabet achieves equality at every prefix.
+Consequently any maximizer of the sum has equality at every term.
+The final letter itself does not enter the test.
+\end{proof}
+
+\begin{theorem}\label{thm:price}
+For $m=K=5$, $6\le D\le15$, the joint range of $W=W(p,D)$, $\epsilon$
+and $U$ over exact policies is given by
+\begin{equation}\label{eq:region}
+ 0\le\epsilon\le1/6,\qquad
+ \epsilon\le W\le L_5(D),\qquad \epsilon\le U\le2/3+\epsilon .
+\end{equation}
+Strictness for the pair replaces only the last upper bound by a strict
+one. In particular $L_5(15)=126089/24024$. At a prescribed feasible $W$
+the possible $U$ run from $0$ to $2/3+\min(W,1/6)$, with the same rule
+for the upper endpoint.
+\end{theorem}
+\begin{proof}
+At $w_*$ the only possible skip answer is $22100$. Its mass is
+$1/6-\epsilon$. Hence the two read entries have means
+$1/3+\epsilon,1/3$ and their row sum is $5/6+\epsilon$.
+Theorem~\ref{thm:insert} gives exactly the last interval of
+\eqref{eq:region} within \emph{any} class with those means.
+Nonnegative excess at every prefix gives $W\ge\epsilon$.
+
+Start with a tight policy through $D$. Convert a fraction of each
+skip into a read whose result is ignored. Transfer the same fraction
+of its stop and continuation arrays to every read row. This preserves
+the answers and state distributions. Use fraction $6\epsilon$ at $w_*$
+and fraction $t\in[0,1]$ elsewhere. To distinguish the one visit to
+$w_*$ use the same prefix indices as in Theorem~\ref{thm:insert}.
+The two component rows there can be chosen after the transfer. They
+restore the original reach on continuation, so seven extra indices
+suffice for both changes.
+
+For each word $v$ of length $D$ the excess is now $a_v+t b_v'$, where
+$a_v=\epsilon$ if $v$ begins with $w_*$ and $0$ otherwise, and $b_v'$
+is the sum of the original skip probabilities at all prefixes other
+than $w_*$. The slopes are nonnegative. At $t=0$ the maximum is
+$\epsilon$. At $t=1$ it is $L_5(D)$ since a cyclic maximizing word
+avoids $w_*$. Taking the least $(W-a_v)/b_v'$ over positive slopes
+therefore gives a rational $t\in[0,1]$ attaining exactly $W$.
+
+In fact only two affine functions are needed. Write $M=L_5(D)$.
+The maximum is
+\[
+ \max(tM,\epsilon+tH), \qquad
+ H=\begin{cases}0,&D=6,\\ M-8/21,&D\ge7.\end{cases}
+\]
+Among words starting with $w_*$ the slope excludes $A_5(5)=1/3$.
+At length six at least one letter is still missing, so the common
+mass is $2/7$ instead of $A_5(6)=1/3$. These are the only losses
+needed. Append $3,4$ and thereafter a least frequent letter, cutting
+off at $D$. Every tested prefix from length seven is balanced.
+Thus one can take $t=W/M$ when $H=0$ and
+$t=\min(W/M,(W-\epsilon)/H)$ otherwise.
+
+Projection uses
+$\epsilon=\max(0,U-2/3)$ in the closed case. In the strict case use
+$\epsilon=0$ when $U<2/3$ and otherwise take a rational point above
+$U-2/3$ and at most $\min(W,1/6)$. The value of $L_5(15)$ follows by
+summing Proposition~\ref{prop:peak}.
+\end{proof}
+
+\section{A skip changes the interval}\label{sec:joint}
+Fix $m=K=5$. Put $t=00000$ and $y_b=4e_0+e_b$. After $t$, denote the
+letters at positions six and seven by $a,b$. Define
+\[
+ X=\Pr(\text{skip both positions six and seven after }t),\qquad
+ V=G_{t1}\bigl((0,y_0),(1,y_1)\bigr).
+\]
+The probability of this joint event is independent of $a,b$. The old histogram for both cells
+of $V$ is $40000$. We use $X$ for a probability, as distinct from the
+past count vector $x(w)$. For a policy $p$, write
+$I(p)=\{X(q):q\sim p\}$, allowing any finite rational policy $q$.
+
+\begin{theorem}\label{thm:joint}
+For each $7\le D\le15$ the joint range of $(U,X,V)$ over policies tight
+through $D$ is
+\begin{equation}\label{eq:joint}
+ 0\le U\le 2/3,\qquad 0\le X\le 1/21,\qquad 0\le V\le 1/7+2X.
+\end{equation}
+One equivalence class of policies tight through $15$, on one fixed
+finite state set, suffices to realize the entire region. In the class
+of any given policy $p$ tight through $15$ the only additional condition
+is $X\in I(p)$. Strictness for either pair deletes its upper endpoint,
+independently of strictness for the other.
+\end{theorem}
+
+In particular the greatest $V$ is $5/21$. Ignoring the continuation
+from the preceding position would give $10/21$ from Lemma~\ref{lem:two}.
+We give the proof in three steps to separate the necessary constraint
+from the use of a specific witness.
+
+\subsection{The mass shared by five histories}
+For any tight policy through seven the skip probability after $t$ is
+$q=1/6$. After $ta$ it is $s=2/7$. Pascal's identity gives
+\begin{equation}\label{eq:coords}
+\begin{array}{c|cc}
+  &\sk_{ta}(y_0)&\rd_{ta}(b,y_b)\quad\text{for every }b\\ \hline
+ a=0    &2/7&5/7\\
+ a\ne0  &1/21&5/21 .
+\end{array}
+\end{equation}
+For instance, in the second row there are five ways to choose four
+zeros from the past and a single way to choose five. The denominator
+is $\binom75=21$.
+
+Decompose $\mu_{ta}=\beta+\alpha_a$, where $\beta=\mu_tB$ has mass
+$q$ and $\alpha_a=\mu_tD_a$ has mass $1-q$. The nonnegative
+submeasure $\beta$ is common to all five histories. In the first row
+of~\eqref{eq:coords} the indicated cells exhaust their respective
+decision masses. Thus in every state reached under $\mu_{t0}$ all
+skips answer $y_0$ and all reads of $b$ answer $y_b$. The conclusion
+holds on $\beta$ as well. In particular
+\[
+ X=\sum_i\beta(i)(1-r_i)\le \sk_{t1}(y_0)=1/21.
+\]
+The two cells defining $V$ coincide on $\beta$, with total contribution
+$q-X$ to each mean. On $\alpha_1$ the remaining mean of each is
+$5/21-(q-X)=1/14+X$. Their sum bounds the discrepancy, strictly if
+both are positive throughout this positive-mass branch. This proves
+the upper bounds in~\eqref{eq:joint}. The bounds on $U$ came from
+Theorem~\ref{thm:insert}.
+
+\subsection{Reconstructing the first two decisions}
+Fix a continuation policy after $t$ that is tight at six and seven.
+Denote by $\nu_{ab}$ its state
+law after the next two letters. Suppose for some $x\in[0,1/21]$ there
+are nonnegative measures $N,F_a,L_b$ with masses
+\begin{equation}\label{eq:room}
+ \|N\|=x,\qquad \|F_a\|=s-x,\qquad \|L_b\|=q-x,\qquad
+ N+F_a+L_b\le\nu_{ab}\quad(a,b\in A).
+\end{equation}
+Here and below $\|\cdot\|$ denotes total mass on nonnegative measures.
+Give the four decision patterns the following continuation measures,
+with $m_0=1-q-s=23/42$.
+\[
+\begin{array}{c|c|c}
+\text{pattern} &\text{measure after seven}&\text{mass}\\\hline
+\SSk& N &x\\
+\SR & L_b&q-x\\
+\RS & F_a&s-x\\
+\RR & \nu_{ab}-N-F_a-L_b&m_0+x
+\end{array}
+\]
+The dependence on letters in each row is permitted by its decisions.
+
+At position six keep the prescribed mean stop law. On continuation
+route a skip to one new state and a read of $a$ to a separate branch
+for $a$. We describe their rows at position seven as unnormalized
+measures, dividing by the incoming branch masses $q$ and $1-q$ when
+implementing them. On the first branch give $x$ to skip and answer
+$y_0$, and $q-x$ to read $b$ and answer $y_b$. On the second branch
+subtract these arrays from the prescribed means after $ta$. The
+remainders are nonnegative by~\eqref{eq:coords}. Their skip and read
+totals agree with the table of continuation measures.
+
+On the branch that read $a=1$, the read table now has row sum $m_0+x$.
+The nominated entries both equal $1/14+x$. Lemma~\ref{lem:two} gives
+any discrepancy in $[0,1/7+2x]$ since
+$2(1/14+x)\le m_0+x$. Choose the corresponding mixture when entering
+this branch. Keep skip and continuation rows unchanged in the two
+components. Scaling a branch row by its incoming mass scales the
+discrepancy by exactly that mass. Thus the construction realizes
+$X=x$ and the requested $V$, including the strict version below the
+upper bound. All stop arrays agree in mean and, after continuing
+past seven, the distribution $\nu_{ab}$ has been restored. Two
+indices per possible read letter, one for the unknown letter and one
+initial index suffice before returning to the given suffix machine.
+
+For any $p$ in the theorem the four actual path measures of $p$ after
+$t$ supply~\eqref{eq:room} at $x=X(p)$. The first three measures
+depend only on the indicated letters and have the displayed totals
+by the decision marginals. Starting instead with any $q'\sim p$ gives
+the same construction at $x=X(q')$. Both five-letter prefixes $t$ and
+$w_*$ are recognized with certainty. The modification at $w_*$ can
+therefore be made independently on its own branch. This proves the
+class-by-class assertion.
+
+\subsection{One class covering the entire range}
+One more property of the witness for initial count vector $50000$ from
+\cite{fifteen} is useful. Among its states after two suffix letters are
+six distinct indices $z,d_0,\ldots,d_4$ such that
+\begin{equation}\label{eq:75}
+ \nu_{ab}(z)\ge 1/21,\qquad
+ \nu_{ab}(d_a)\ge
+ \begin{cases}17/42,&a=b,\\5/21,&a\ne b,\end{cases}
+ \qquad \nu_{ab}(d_b)\ge1/6 .
+\end{equation}
+These are 75 rational comparisons on the decoded witness.
+In \fl{LayerIn.lean} the indices in the first summand of the state
+space are $1$ and $2+a$, starting at zero. The statement \fl{spot}
+is checked by kernel reduction. The lemma \fl{first} verifies that
+the same witness satisfies the full suffix test through ten decisions.
+This extra calculation can be confined to a single initial type.
+
+For every $x$ in the desired interval take
+\[
+ N=x\delta_z,\quad L_b=(1/6-x)\delta_{d_b},\quad
+ F_a=(5/21)\delta_{d_a}+(1/21-x)\delta_z .
+\]
+When $a=b$ the demand at $d_a$ is at most $5/21+1/6=17/42$.
+All the inequalities in~\eqref{eq:room} now follow. Install this
+suffix policy after $t$ and use a fixed tight policy elsewhere.
+Reconstruction changes only the probabilities on a fixed set of indices.
+Together with the independent two-point construction at $w_*$ it
+realizes~\eqref{eq:joint} in one class, on one finite state set, and
+through $15$. Restricting the performance requirement to $D\ge7$
+does not change any of the necessary inequalities. This completes
+the proof of Theorem~\ref{thm:joint}.
+
+\begin{corollary}\label{cor:interval}
+For any $p$ tight through $15$, $I(p)$ is a nonempty interval in
+$\Q\cap[0,1/21]$. Every such class allows $U\in[0,2/3]$ and
+$V\in[0,1/7]$ jointly at its original $X$.
+\end{corollary}
+\begin{proof}
+Mix two equivalent machines at initialization by a rational coin and
+run them on disjoint state sets. The terminal laws agree, and the
+probability of two skips is the same convex combination of their
+probabilities. The second assertion follows from Theorem~\ref{thm:joint}.
+\end{proof}
+
+Tightness determines the entire terminal experiment through $15$.
+The distinction between two such classes can only be seen by testing
+them later. In the companion paper~\cite{intervals} a binary terminal response
+on arbitrarily long continuations of $00000$ suffices to realize
+intervals with open endpoints. Every finite depth still admits those
+excluded endpoints. There is
+no sampling requirement after $15$ in that construction.
+
+\section{When symmetry alone forces equality}\label{sec:orbit}
+A witness often lists only one entry of each orbit under a relabeling
+of letters. Diagonal orbit sharing is a familiar way of imposing
+equivariance~\cite{ravan}. Group actions also permit reductions of
+Markov chains~\cite{boyd}. Here there is a further proposed reduction.
+Can one erase the action index from a normalized table? We isolate the
+precise role of nonnegativity and the row-sum constraint.
+
+Let a group $G$ act on a nonempty action set $A$ and a finite nonempty
+response set $Z$ of size $M$. A table $p$ has nonnegative entries, row
+sums one and $p(ga,gz)=p(a,z)$. It is \emph{tied} if $p(a,z)$ is
+independent of $a$. Equivalently, it is the pullback of a function on
+$Z/G$. Color each cell by its orbit under the diagonal action. Write
+$(a,z)\equiv(b,t)$ for equal colors and set
+\[
+ s(a,z)=|G_a z|,\qquad G_a=\{g:ga=a\}.
+\]
+Thus $s(a,z)$ counts occurrences of the cell's color in its row.
+Call a cell a \emph{corner} if its row and its column each contain
+at least two colors.
+
+\begin{theorem}\label{thm:orbit}
+Over any linearly ordered field, the greatest directed gap
+$p(a,z)-p(b,z)$ is
+\begin{equation}\label{eq:pair}
+ \begin{cases}
+ 0,&(a,z)\equiv(b,z),\\[2pt]
+ 1/s(a,z)-\ind_{\{s(b,z)=M\}}/M,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+All tables are tied if and only if either every $G_z$ acts transitively
+on $A$ or every $G_a$ acts transitively on $Z$. Equivalently there is
+no corner. If there are corners, let $k$ be the least $s(a,z)$ over
+them. Then $2k\le M$. The absolute gaps attained over all tables and
+all choices of two cells in a column form exactly $[0,1/k]$, or
+$[0,1/k)$ for tables with every entry positive.
+\end{theorem}
+\begin{proof}
+Normalization bounds $p(a,z)$ by $1/s(a,z)$ and forces $1/M$ in a
+monochromatic row. For distinct colors $C$ of $(a,z)$ and $D$ of
+$(b,z)$, in every row containing $C$ put the uniform law on its
+$C$-cells. In every remaining row put the uniform law on its non-$D$
+cells if there are any, and otherwise use the full row. Group elements
+carry these choices onto one another. The table attains~\eqref{eq:pair}.
+
+If there is a nonmonochromatic column and a nonmonochromatic row,
+their intersection is a corner. Otherwise either all columns are
+monochromatic, giving direct equality, or all rows are monochromatic,
+giving the uniform law. These two alternatives are the stabilizer
+conditions in the statement.
+
+A corner $(a,z)$ has a different-colored corner in its column. Indeed
+choose $b$ with $(b,z)$ of a different color. If its row is
+monochromatic, choose $t$ with $(a,t)$ of a different color from
+$(a,z)$. There is $g\in G_b$ with $gz=t$. The cell $(g^{-1}a,z)$
+has the color of $(a,t)$, and its row is a translate of a
+nonmonochromatic row. This proves the assertion. The transposed
+argument supplies a second corner of a different color in the
+original row. Its color class and the first one each occupy at least
+$k$ cells there, giving $2k\le M$.
+
+At a minimizing corner use the column companion in~\eqref{eq:pair}
+to attain $1/k$. For any positive directed difference the column has
+two colors. The larger cell is either a corner, of value at most
+$1/k$, or lies in a uniform row. In a strictly positive table the
+smaller entry is positive. Mixing an extremizer with the uniform
+table gives every intermediate difference with the asserted endpoint
+behavior.
+\end{proof}
+
+The minimum cannot in general be taken over every cell. For
+$1\le k\le M/2$ let a cyclic group of order $2k$ act by parity on two
+rows, regularly on $2k$ columns and trivially on the rest. The regular
+columns give corners with $s=k$. Any extra fixed column has $s=1$ but
+is monochromatic. This also realizes every permissible integer $k$.
+
+There are two useful qualifications.
+If we only test a proper invariant subset of columns and do not prescribe
+its row totals, the complement supplies a different color in each tested
+row. Thus only the column condition matters there.
+If instead a fixed positive mass is assigned to the block in every row,
+normalize the block and apply Theorem~\ref{thm:orbit}, then multiply
+the gap by that mass. For a finite action set let
+\[
+ r=|(A\times Z)/G|,\quad u=|A/G|,\quad v=|Z/G|.
+\]
+Normalized equivariant tables have affine dimension $r-u$. There is
+one independent equation per row orbit, on disjoint variables, and
+the uniform table is in the relative interior. Tied tables have
+dimension $v-1$. The codimension of the additional equalities is
+therefore
+\begin{equation}\label{eq:dim}
+                 r-u-v+1.
+\end{equation}
+
+For $Z$ a $G$-invariant set of old four-letter histograms on five
+letters the score $z_a$ is invariant under simultaneous relabeling.
+Each column has at least two scores since $4$ is not divisible by $5$.
+If there are two distinct histograms, some coordinate distinguishes
+them, giving a corner. In this case the minimum over all cells does
+equal the minimum over corners, since a noncorner has an entire row
+of one color. With a single histogram all normalized entries are
+forced. Another direct test uses
+\[
+ H(a,z)=|Z|z_a-\sum_{t\in Z}t_a.
+\]
+It is invariant, with zero row and column sums. For $|Z|>1$ it is
+nonzero. A sufficiently small multiple perturbs the uniform table
+away from the tied subspace even if column sums are fixed. These
+are tests for a local table. The conditions for realizing it inside a
+machine can be stronger, as Section~\ref{sec:joint} shows.
+
+\section{A lossless representation of seven witnesses}\label{sec:codec}
+\subsection{Which tables are counted}
+In the proof through fifteen the first five letters are read.
+Sorting their counts gives seven initial types $c$. The remaining
+ten positions are represented partly by a block of retained counts
+$g$ and partly by an ordered record $h$ of read letters and skip marks.
+We count the $X$-records in the file format whose final action is
+a read. The file label has no relation to the probability of two skips.
+A context is a canonical representative of the retained data $(c,g,h)$
+before this action. The stabilizer preserves $c$ and $g$ and fixes each letter
+appearing in $h$. The skip mark is fixed. A read of $a$ with answer
+$y$ uses the old histogram $z=y-e_a$. We count positive weights on
+one representative of each diagonal orbit. The audit checks the
+relabeling convention, the availability of the old counts and the
+absence of duplicate representatives.
+
+There are $70$ possible old histograms. Of these $65$ have a repeat.
+For each context let $Z$ consist of the repeated old histograms having
+a positive weight for some action, including all their relabelings
+under the stabilizer. The following two conditions were checked on the
+witnesses, without assuming them from Theorem~\ref{thm:rank}.
+\begin{enumerate}
+\item Every diagonal orbit in $A\times Z$ occurs exactly once.
+\item On this block the weight depends only on the orbit of $z$ in $Z$.
+\end{enumerate}
+The second condition permits storing one seed per orbit in $Z/G$.
+The first ensures that zeros do not become positive values upon expansion.
+The encoder also checks the order within each run. When repeated
+columns of a context occur again, it requires the same seeds and
+values. It retains enough information to reproduce the record order. Frames can split a context. The first pass collects partial skip weights. The
+second visits every frame in order and carries a dictionary of seeds
+across frame boundaries.
+
+\begin{table}[htbp]
+\caption{Repeated old histograms in ordered read records. Contexts have
+nonempty $Z$. The last column counts all bytes of the corresponding
+witness, including records outside these blocks.}\label{tab:census}
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Type & Contexts & Diagonal orbits & Seeds & Sum of \eqref{eq:dim} & Bytes\\
+\midrule
+$50000$ &2\,065&92\,869&21\,304&65\,750&266\,097\\
+$41000$ &19\,468&1\,625\,063&342\,744&1\,214\,877&3\,898\,338\\
+$32000$ &61\,488&6\,348\,553&1\,321\,382&4\,807\,373&11\,632\,632\\
+$31100$ &85\,094&10\,290\,397&2\,106\,262&7\,867\,515&19\,231\,011\\
+$22100$ &85\,036&11\,063\,768&2\,260\,002&8\,487\,318&21\,241\,477\\
+$21110$ &61\,438&8\,281\,907&1\,707\,685&6\,354\,560&16\,793\,082\\
+$11111$ &4\,997&507\,474&111\,605&381\,748&1\,562\,007\\
+\midrule
+Total &319\,586&38\,210\,031&7\,870\,984&29\,179\,141&74\,624\,644\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The full census has $319\,590$ active read contexts. Four have no
+repeated block. Expanding the diagonal orbits of the others gives
+$42\,537\,375$ cells. In only 53 nonempty blocks is $|Z|=1$.
+For the remaining $319\,533$ blocks the counts for $k=1,3,4$ in
+Theorem~\ref{thm:orbit} are $319\,511$, $18$ and $4$, respectively.
+Consequently local symmetry and a fixed common block mass do not
+force the observed equality in any of these $319\,533$ blocks.
+The codimension in Table~\ref{tab:census} is summed in the direct
+product of the local normalized table spaces. Global balance and
+continuation constraints couple the tables. The sum does not count
+free parameters of optimal policies.
+
+The five squarefree columns have a different behavior. Among
+$264\,875$ active blocks, $100\,363$ are tied, $22$ admit a common
+strictly positive diagonal subtraction from a table with identical
+rows, and $164\,490$ have a column with unequal off-diagonal entries.
+The comparison includes zeros after orbit expansion. Indeed, if the
+off-diagonal entries in each column agree, equality of row sums forces
+a single diagonal adjustment. The orbit stage keeps a separate logical weight for each of the
+$3\,667\,060$ squarefree records. These may share an integer slot or
+be recovered by balance equations.
+
+\subsection{Integer reconstruction}
+All sizes in this section count bytes of the seven data files together,
+including their headers. They exclude the verification program. The
+original $58\,170\,602$ rational records occupy $4\,179\,673\,922$
+bytes in their uncompressed JSON representation and $520\,036\,476$
+bytes in the original gzip files. An earlier representation~\cite{fifteen}
+occupies $90\,247\,279$ bytes. It reconstructs $4\,726\,107$ terminal
+skip weights by subtracting all proper partial contributions from the
+known common mass. Storing the repeated seeds and the appropriate
+support and ordering information reduces this to $79\,111\,565$ bytes.
+
+There is further redundancy among distinct integer slots. The last
+transport step processes each of 37 frames separately. It repacks
+literal keys where present and uses exact linear equations to omit
+integer values in 26 frames. For instance, each squarefree block has
+equal row totals because the repeated contributions cancel. With
+orbit multiplicities included, subtracting two row totals gives an
+integer equation in slot values. Several entries may refer to a single
+slot. Combine their coefficients before choosing the largest index
+with nonzero coefficient. Keep at most one equation for this index
+and decode the selected indices in increasing order. For further
+equations involving stopping and continuation totals, exclude every
+previously used dependency from consideration as a new target.
+A final pass recovers selected partial rows from shorter histories.
+
+More precisely, omit an integer $w_j$ only after testing the equation
+$\sum_i c_iw_i=t$ on the actual inputs, with $c_j\ne0$. All terms
+other than $j$ are available when the decoder reaches this equation.
+Thus $(t-\sum_{i\ne j}c_iw_i)/c_j$ is uniquely determined, and the
+decoder checks exact divisibility and the mass range. Induction proves
+the recovery of all omitted values. On this corpus $192\,571$ of
+$13\,604\,571$ fresh slots are omitted, including $155\,780$ by
+squarefree equations. A frame need not contain the whole of a row.
+One proposed read equality for type $21110$ failed because of a term
+in an earlier frame. Its target was retained explicitly. The encoder
+also keeps a partial row when its dependencies are incomplete or its
+equation fails.
+
+The remaining weights are represented by integer quotients and sparse
+reduced remainders against a type-specific scale. Quotients have a
+compressed array of bit lengths and a separate packed string of the
+bits below their leading one. An integer zero or one requires no such
+bits. Together with a change of LZMA2 settings this gives the final
+$74\,624\,644$ bytes, a reduction of $85.65\%$ relative to the gzip
+inputs. The changes were measured together. We do not infer a rate for
+other instances or a lower bound on the number of bits needed.
+
+\subsection{What the checks establish}
+For the seven inputs we compared all 37 intermediate uncompressed
+frames and the entire decoded JSON, including record order and the
+spelling of fractions, byte for byte with their earlier versions.
+No claim is made about reproducing gzip headers. The encoding need not
+be unique. In particular the packed low bits lie outside the checksum
+of the XZ stream. Verify the digest of each \emph{whole} file against
+the distribution manifest before use.
+
+The supplement includes the seven compact inputs and a description
+of the decoding order in \fl{FORMAT.md}. The programs in \fl{codec}
+include \fl{audit\_new.py} for the stabilizer and support census
+and \fl{squares.py} for the squarefree test. Reference lengths and digests allow independent
+comparison without redistributing the much larger original files.
+The census is an exact integer computation. Its counts and the
+byte sizes are empirical properties of a fixed corpus.
+
+The Lean development separates the following statements.
+\begin{itemize}
+\item \fl{ObservableLaw} proves the entry formula and the row
+dependence dichotomy. \fl{TwoRows}, \fl{ObservedSplit} and
+\fl{PrivateCoin} give the two-component construction, its insertion
+into a machine and the concrete pair at $00112$.
+\item \fl{Excess} and \fl{Peak} compute the price region and the
+maximizing prefixes. The two-slope shortcut in the proof of
+Theorem~\ref{thm:price} is a separate calculation. \fl{PairTrace}, \fl{Capacity}, \fl{Refill},
+\fl{Bridge}, \fl{Splice}, \fl{EveryClass} and \fl{Mixture}
+establish the hidden constraint and its realizations.
+\item \fl{OrbitCost} treats the group action, the directed optimum and
+the attainable gaps over linearly ordered fields. The dimension count
+and the corpus census are separate arguments.
+\item \fl{LayerIn} binds the six indices in~\eqref{eq:75} to a
+specific decoded certificate. \fl{Bias15} combines it with the original
+sampling theorem. Its statements \fl{region15}, \fl{exact\_triple} and
+\fl{joint15} specify the endpoint conventions and quantifiers.
+\end{itemize}
+The programs which decode files and emit proof inputs need not be
+assumed to implement a correct compression algorithm to deduce
+existence from the resulting kernel-checked declarations. A different
+decoded witness that satisfies all those declarations would still
+prove the existence theorem. A claim of lossless reproduction, in
+contrast, depends on the independent byte comparisons.
+
+\medskip
+\noindent\textit{Development note.} AI assistance was used in proof
+development, software, checks and writing. Reproduction instructions
+and the formal statements specify the scope of the checks.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{boyd} S. Boyd, P. Diaconis, P. Parrilo and L. Xiao,
+\href{https://web.stanford.edu/~boyd/papers/symmetry.html}{Symmetry
+analysis of reversible Markov chains}, Internet Math. \textbf{2}
+(2005), 31--71.
+\bibitem{puccetti} G. Puccetti and R. Wang,
+\href{https://doi.org/10.1214/15-STS525}{Extremal dependence concepts},
+Statist. Sci. \textbf{30} (2015), 485--517.
+\bibitem{ravan} S. Ravanbakhsh, J. Schneider and B. P\'oczos,
+\href{https://proceedings.mlr.press/v70/ravanbakhsh17a.html}{Equivariance
+through parameter-sharing}, Proc. 34th Int. Conf. Machine Learning,
+PMLR \textbf{70} (2017), 2892--2901.
+\bibitem{vitter} J. S. Vitter,
+\href{https://doi.org/10.1145/3147.3165}{Random sampling with a reservoir},
+ACM Trans. Math. Software \textbf{11} (1985), 37--57.
+\bibitem{collection} I. Yunusov,
+\href{https://doi.org/10.5281/zenodo.25738437}{Exact online sample
+histograms under partial observation}, version 1.0, Zenodo, 2026.
+\bibitem{fifteen} I. Yunusov,
+\emph{Optimal reads and state bounds for online sample histograms},
+companion manuscript, 2026.
+\bibitem{intervals} I. Yunusov,
+\emph{Open intervals of hidden probabilities in finite stochastic machines},
+companion manuscript with a shared supplement, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,66 @@
+{
+  "50000": {
+    "P": 24288,
+    "X": 10692,
+    "representatives": 765,
+    "edges": 1210,
+    "concreteEdges": 12210,
+    "symmetry": 72864
+  },
+  "41000": {
+    "P": 87108,
+    "X": 33012,
+    "representatives": 6611,
+    "edges": 7645,
+    "concreteEdges": 33810,
+    "symmetry": 174216
+  },
+  "32000": {
+    "P": 293538,
+    "X": 98532,
+    "representatives": 18601,
+    "edges": 20255,
+    "concreteEdges": 98910,
+    "symmetry": 587076
+  },
+  "31100": {
+    "P": 293538,
+    "X": 98532,
+    "representatives": 26724,
+    "edges": 28290,
+    "concreteEdges": 98910,
+    "symmetry": 587076
+  },
+  "22100": {
+    "P": 298753,
+    "X": 102186,
+    "representatives": 27776,
+    "edges": 33550,
+    "concreteEdges": 117180,
+    "symmetry": 597506
+  },
+  "21110": {
+    "P": 298753,
+    "X": 102186,
+    "representatives": 19364,
+    "edges": 24070,
+    "concreteEdges": 117180,
+    "symmetry": 597506
+  },
+  "11111": {
+    "P": 298753,
+    "X": 102186,
+    "representatives": 1285,
+    "edges": 1870,
+    "concreteEdges": 117180,
+    "symmetry": 1195012
+  },
+  "total": {
+    "P": 1594731,
+    "X": 547326,
+    "representatives": 101126,
+    "edges": 116890,
+    "concreteEdges": 595380,
+    "symmetry": 3811256
+  }
+}
