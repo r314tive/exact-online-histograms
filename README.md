@@ -15,7 +15,7 @@ At each step, compare the sampler's probability of reading the next letter with 
 | Paper | Main question |
 | --- | --- |
 | [A. The read complexity of exact online sample histograms](preprints/01-read-complexity.pdf) · [LaTeX](preprints/supplement/paper/01-read-complexity.tex) | How many extra reads does incomplete information force? For two letters and two draws, the smallest worst-case cumulative excess is zero through four positions and 1/15 of an expected read through five. For fixed alphabet size $m$ and sample size $K$ with $2\le m\le K$, it grows logarithmically with the horizon. |
-| [B. The state cost of optimal reads in online histogram sampling](preprints/02-state-cost.pdf) · [LaTeX](preprints/supplement/paper/02-state-cost.tex) | How many states does a sampler need to attain every read minimum? With $K$ letters, $K$ draws and the position known, one state per possible size-$K$ histogram suffices through position $K+2$. For $K\ge 3$, extending this guarantee through position $K+3$ requires $\Theta(K^2)$ additional states. |
+| [B. The state cost of optimal reads in online histogram sampling](preprints/02-state-cost.pdf) · [LaTeX](preprints/supplement/paper/02-state-cost.tex) | How many states does a sampler need to attain every read minimum? With $K$ letters, $K$ draws and the position known, one state per possible histogram of size $K$ suffices through position $K+2$. For $K\ge 3$, extending this guarantee through position $K+3$ requires $\Theta(K^2)$ additional states. |
 
 The word and stopping position are fixed independently of the sampler's private randomness. The costs count inspections and states. Both papers are preprints for independent review. AI tools assisted with proof development, code and writing.
 
