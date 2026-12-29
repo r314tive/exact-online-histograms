@@ -1,6 +1,6 @@
 # Read costs, memory and hidden probabilities in exact online sampling
 
-[Ilmar Yunusov](https://orcid.org/0009-0007-7851-8036) · [SHA-256 for the seven distribution files](zenodo-v1.sha256)
+[Ilmar Yunusov](https://orcid.org/0009-0007-7851-8036) · [Zenodo v1.0](https://doi.org/10.5281/zenodo.25758249) · [BibTeX](collection.bib) · [SHA-256 for the seven Zenodo files](zenodo-v1.sha256)
 
 | Paper | Source | Supplement |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Exact online sample histograms under partial observation
 
-[Ilmar Yunusov](https://orcid.org/0009-0007-7851-8036) · [Papers A–B](https://doi.org/10.5281/zenodo.25738437) · [Papers C–F](preprints/read-costs/) · [179-state solution](#the-179-state-machine)
+[Ilmar Yunusov](https://orcid.org/0009-0007-7851-8036) · [Papers A–B](https://doi.org/10.5281/zenodo.25738437) · [Papers C–F](https://doi.org/10.5281/zenodo.25758249) · [179-state solution](#the-179-state-machine)
 
 A sampler sees a stream one letter at a time. At each position it chooses whether to read the letter **before** learning the letter or whether the stream stops there. At a stop after $n$ letters it must return the histogram of a uniform sample of $\min(n,K)$ positions without replacement, where $K$ is the sample size. The input and the stop are fixed independently of the sampler's private randomness.
 
@@ -42,12 +42,12 @@ The first five positions follow a fixed rule. Read each letter and keep the runn
 
 ## Reproduction and citation
 
-| Collection | Files in this repository |
+| Zenodo collection | Files in this repository |
 | --- | --- |
 | [A–B · Exact online sample histograms under partial observation](https://doi.org/10.5281/zenodo.25738437) | [Supplement](preprints/supplement/) · [BibTeX](preprints/collection.bib) · [SHA-256](preprints/zenodo-v1.sha256) |
-| [C–F · Read costs, memory and hidden probabilities in exact online sampling](preprints/read-costs/) | [Verification guide and sources](preprints/read-costs/) · [Rebuild the archives](preprints/read-costs/build-archives.py) · [SHA-256](preprints/read-costs/zenodo-v1.sha256) |
+| [C–F · Read costs, memory and hidden probabilities in exact online sampling](https://doi.org/10.5281/zenodo.25758249) | [Verification guide and sources](preprints/read-costs/) · [Rebuild the archives](preprints/read-costs/build-archives.py) · [BibTeX](preprints/read-costs/collection.bib) · [SHA-256](preprints/read-costs/zenodo-v1.sha256) |
 
-The supplements are unpacked here. The first collection is archived on Zenodo.
+For a specific result, cite the collection and give the paper title and section or theorem number. Each collection contains the PDFs and ZIP supplements. The supplements are unpacked here.
 
 Use a fresh checkout or the GitHub source archive. The supplements are verified byte for byte. If Git has already converted files to CRLF, updating an existing checkout may leave those files unchanged. To get a separate copy with the original line endings, run
 
