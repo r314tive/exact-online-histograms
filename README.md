@@ -17,9 +17,9 @@ The word and stopping position are fixed independently of the sampler's private 
 
 ## Can you beat 281 states?
 
-With five letters, five draws and the position available for free, the minimum width for meeting every one-step read minimum through position eight lies **between 136 and 281 states**. The construction uses layers of 126, 281 and 206 states. Improving the upper bound requires reducing the largest layer.
+With five letters, five draws and the position available for free, the minimum width for meeting every one-step read minimum through position eight lies **between 136 and 281 states**. The construction uses layers of 126, 281 and 206 states. A machine with at most 280 states in every layer would improve the upper bound. A proof that 137 or more are necessary would improve the lower bound.
 
-[Problem and JSON format](preprints/supplement/clock/CHALLENGE.md) · [Independent checker](preprints/supplement/clock/challenge.py) · [Reference generator](preprints/supplement/clock/export.py)
+[Open problem #1](https://github.com/r314tive/exact-online-histograms/issues/1) · [Problem and JSON format](preprints/supplement/clock/CHALLENGE.md) · [Independent checker](preprints/supplement/clock/challenge.py) · [Reference generator](preprints/supplement/clock/export.py)
 
 ## Reproduce the finite results
 
