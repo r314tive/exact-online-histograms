@@ -1,0 +1,34 @@
+AAAAA gaps 0 0 0 0 0 total 0
+AAAAB gaps 0 0 0 0 0 total 0
+AAABA gaps 0 0 0 0 0 total 0
+AAABB gaps 0 0 0 0 0 total 0
+AABAA gaps 0 0 0 0 0 total 0
+AABAB gaps 0 0 0 0 0 total 0
+AABBA gaps 0 0 0 0 1/15 total 1/15
+AABBB gaps 0 0 0 0 1/15 total 1/15
+ABAAA gaps 0 0 0 0 0 total 0
+ABAAB gaps 0 0 0 0 0 total 0
+ABABA gaps 0 0 0 0 1/15 total 1/15
+ABABB gaps 0 0 0 0 1/15 total 1/15
+ABBAA gaps 0 0 0 0 1/15 total 1/15
+ABBAB gaps 0 0 0 0 1/15 total 1/15
+ABBBA gaps 0 0 0 0 0 total 0
+ABBBB gaps 0 0 0 0 0 total 0
+BAAAA gaps 0 0 0 0 0 total 0
+BAAAB gaps 0 0 0 0 0 total 0
+BAABA gaps 0 0 0 0 1/15 total 1/15
+BAABB gaps 0 0 0 0 1/15 total 1/15
+BABAA gaps 0 0 0 0 1/15 total 1/15
+BABAB gaps 0 0 0 0 1/15 total 1/15
+BABBA gaps 0 0 0 0 0 total 0
+BABBB gaps 0 0 0 0 0 total 0
+BBAAA gaps 0 0 0 0 1/15 total 1/15
+BBAAB gaps 0 0 0 0 1/15 total 1/15
+BBABA gaps 0 0 0 0 0 total 0
+BBABB gaps 0 0 0 0 0 total 0
+BBBAA gaps 0 0 0 0 0 total 0
+BBBAB gaps 0 0 0 0 0 total 0
+BBBBA gaps 0 0 0 0 0 total 0
+BBBBB gaps 0 0 0 0 0 total 0
+PASS 4800 decisions, shared information states 640 940
+PASS 160 laws, worst additive gap 1/15 AABBB exact minimum 49/15

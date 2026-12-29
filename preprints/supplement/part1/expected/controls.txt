@@ -1,0 +1,9 @@
+rejected negative primal variable
+rejected negative primal variable
+rejected negative primal variable
+rejected negative primal variable
+rejected objectives differ: 3125000000000000021/21000000000000000000 vs 25/168
+rejected primal inequality row 357, residual -1/1000000000000000000
+rejected objectives differ: 25/168 vs 47619047619047619/320000000000000000
+rejected negative dual variable at row 0
+PASS 8 negative controls

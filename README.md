@@ -1,4 +1,39 @@
-# Exact online histograms
+# Exact online sample histograms under partial observation
+
+**Ilmar Yunusov · Two preprints · 29 December 2026**
+
+A stream starts with `AB`. You want the letter counts in a uniform sample of two positions. If the third letter is `x`, two of the three possible pairs have histogram `AB` and one has histogram `xx`. You can skip the letter with probability 2/3 and return `AB`. Otherwise read it and return `xx`. The catch is that you only learn whether the stream stops **after** you decide to read or skip. What happens if it continues?
+
+[Try the five-position example in English or Russian](preprints/supplement/five-letters.html) by downloading the HTML file and opening it locally. It shows all 30 equally likely runs of one policy.
+
+## The two preprints
+
+| Paper | Main question |
+| --- | --- |
+| [A. The read complexity of exact online sample histograms](preprints/01-read-complexity.pdf) · [LaTeX](preprints/supplement/paper/01-read-complexity.tex) | How many extra reads does incomplete information force? For two letters and two draws, the first loss is 1/15 of an expected read at position five. For a fixed alphabet size $m$ and sample size $K$ with $2\le m\le K$ the minimax loss grows logarithmically. |
+| [B. The state cost of optimal reads in online histogram sampling](preprints/02-state-cost.pdf) · [LaTeX](preprints/supplement/paper/02-state-cost.tex) | What must a sampler remember to meet every one-step read minimum? With $K$ letters and $K$ draws, doing so through position $K+3$ costs $\Theta(K^2)$ states beyond the number of possible histograms. |
+
+The word and stopping position are fixed independently of the sampler's private randomness. The costs count inspections and states. Both papers are preprints for independent review. AI tools assisted with proof development, code and writing.
+
+## Can you beat 281 states?
+
+With five letters, five draws and the position available for free, the minimum width for meeting every one-step read minimum through position eight lies **between 136 and 281 states**. The construction uses layers of 126, 281 and 206 states. Improving the upper bound requires reducing the largest layer.
+
+[Problem and JSON format](preprints/supplement/clock/CHALLENGE.md) · [Independent checker](preprints/supplement/clock/challenge.py) · [Reference generator](preprints/supplement/clock/export.py)
+
+## Reproduce the finite results
+
+From the repository root, with CPython 3.11 or later and its standard library, run
+
+```sh
+python3 -IBS preprints/supplement/verify.py
+```
+
+The script checks file digests, runs four suites and cross-checks the tables and example. Look for `PASS both papers and all four suites`. The general theorems use the arguments in the manuscripts. The Lean proof below covers a separate finite result.
+
+[Supplement guide](preprints/supplement/README.md) · [Related work](preprints/supplement/RELATED.md) · [Rights for the two preprints and supplement](preprints/supplement/RIGHTS.md) · [MIT for original code](preprints/supplement/MIT.txt)
+
+## Earlier Lean 4 proof through position 14
 
 [Research note (PDF)](paper/histograms.pdf) · [LaTeX source](paper/histograms.tex) · [Main theorems](proofs/Through14.lean) · [Certificates](certificates)
 

@@ -1,0 +1,2114 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{navy}{HTML}{143B58}
+\definecolor{sea}{HTML}{04645D}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=sea,urlcolor=sea,
+ pdfauthor={Ilmar Yunusov},
+ pdftitle={The read complexity of exact online sample histograms},
+ pdfsubject={Read complexity of uniform-sample histograms},
+ pdfkeywords={streaming algorithms, exact sampling, minimax excess}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ex}{\Delta_{m,K}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\px}[1]{\left[#1\right]_+}
+\newcommand{\alg}{Algorithm~R}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\HH}{\boldsymbol{1}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\cost}{\mathcal C}
+\addtolength{\textwidth}{2em}
+\addtolength{\oddsidemargin}{-1em}
+\addtolength{\evensidemargin}{-1em}
+\addtolength{\textheight}{30pt}
+\addtolength{\topmargin}{-15pt}
+\raggedbottom
+\begin{document}
+\title[Online sample histograms]{The read complexity of exact\\ online sample histograms}
+\author{Ilmar Yunusov}
+\date{29 December 2026}
+\keywords{Reservoir sampling, hypergeometric law, query complexity, online algorithms}
+\thanks{\copyright\ 2026 Ilmar Yunusov. Text and data under CC BY 4.0. Code under MIT}
+\begin{abstract}
+A one-pass algorithm decides whether to inspect each letter before it
+learns whether the word ends there. At every fixed stop its output
+must have the histogram law of a uniform sample of up to $K$ positions
+without replacement. How much does missing information about the past
+cost? We measure the worst cumulative excess in expected reads over
+the one-step minima given the entire past. On an alphabet of size
+$m>K$, a reservoir sampler attains every minimum. For fixed
+$2\le m\le K$ the minimax excess through position $D$ is
+$\lambda_{m,K}\log D+O_{m,K}((1+\log D)^{3/4})$, with a positive,
+computable coefficient. For a binary pair we prove
+$0.160724<\lambda_{2,2}<0.495942$. The first positive excess in this
+case is $1/15$ at position five. On the diagonal $m=K$, the rule
+predicting onset at $2K+1$ holds for $K=2,3,4$ and fails at $K=5$.
+For every $K\ge10^4$ we construct policies attaining all minima
+through position $\lfloor 2.08K\rfloor$.
+\end{abstract}
+\maketitle
+\markboth{Ilmar Yunusov}{READ COMPLEXITY OF EXACT SAMPLING}
+
+\section{Introduction}
+
+Suppose the first two letters of a binary stream are $AB$ and the third
+is $x$. A uniform pair of positions has histogram $AB$ with probability
+$2/3$ and $xx$ with probability $1/3$. A sampler can therefore read $x$
+with probability $1/3$, even though a uniform pair includes the third
+position with probability $2/3$. What happens if the stream continues?
+A saved read leaves a permanent gap in the sampler's knowledge. We quantify
+how much that gap costs over a sequence of possible stopping times.
+
+\subsection{Access and output}
+Fix an alphabet $\A$ of size $m\ge2$ and an integer $K\ge1$.
+Every finite word is admissible. At position $i$ a policy sees the index
+for free. It can read the current letter once at unit cost or skip it
+irrevocably. It learns whether the stream has ended only after losing
+access to that position. Apart from its private randomness the policy has
+only its previous decisions and the symbols it read. Storage and local
+computation are free.
+
+At a stop on a word $w$ of length $i$ with count vector $c$, the required
+output is a histogram $g$ of size $k=\min(i,K)$ with distribution
+\begin{equation}\label{eq:law}
+ P_w(g)=\binom{i}{k}^{-1}\prod_{a\in\A}\binom{c_a}{g_a}.
+\end{equation}
+All binomial coefficients outside their natural range are zero.
+We also write $P_c$ for $P_w$ when only the counts matter.
+The law must hold for every fixed word. The contract prescribes only
+the marginal at each stop. The identities of sampled positions and
+the joint law of hypothetical answers at different stops are unrestricted.
+
+\subsection{A local benchmark}
+For a prefix $w$ of length $i-1$, let $q_i^M(w)$ be the probability that
+policy $M$ reads position $i$. It is independent of the next letter.
+Let $r_i(w)$ be the minimum possible read probability in the single decision
+problem where the entire prefix is given and the sampler must answer
+correctly for every current letter. Both probabilities are over private
+randomness. Only $r_i$ necessarily depends on the past through counts alone.
+Write
+\begin{align}
+ \delta_i^M(w)&=q_i^M(w)-r_i(w),\qquad
+ p_i=\min\{1,K/i\},\notag\\
+ \ex(D)&=\inf_M\ \max_{w\in\A^D}
+             \sum_{i=1}^{D}\delta_i^M(w_{<i}). \label{eq:value}
+\end{align}
+Each $\delta_i^M$ is nonnegative. The policy may be designed for the
+horizon $D$ but receives no advance notice of the actual stop. We require
+correctness also beyond $D$, which costs nothing in the objective
+(Section~\ref{sec:lp}). The value is nondecreasing in $D$.
+We use natural logarithms. For $m=1$ the histogram is deterministic
+and all reads can be omitted.
+
+\begin{theorem}[Cumulative excess]\label{th:main}
+For every $D\ge1$, $\ex(D)=0$ if $m>K$ or $D\le K+1$.
+For every fixed pair $2\le m\le K$,
+\[
+                 \ex(D)=\Theta_{m,K}(\log D)\qquad(D\to\infty).
+\]
+For every $m\ge2$ the minimum worst-case expected number
+of reads is exactly $\sum_{i=1}^D p_i$.
+\end{theorem}
+
+The order of subtraction and maximization matters. A constant word forces
+the full reservoir price, yet on this word \alg{} pays no excess. To prove
+the logarithmic lower bound we construct a fixed word from the policy's
+probabilities. The word is chosen independently of its realized random tape.
+
+\subsection{How far can local optimality extend?}
+Return to the binary pair. On $AABBB$ the required probability of a
+final answer containing $B$ is $9/10$. Each such answer requires a
+first observed $B$. Had every read attained its one-step minimum,
+the three opportunities to see a first $B$ could carry probabilities
+at most $2/3$, $1/6$ and zero. There is a deficit of $1/15$.
+Section~\ref{sec:binary} proves this bound and exhibits a policy
+attaining it on the worst word. The first four positions admit
+simultaneous optimality.
+
+In general the onset is sensitive even to the alphabet size.
+Our formula at $K+2$ (Theorem~\ref{th:two}) gives, for example,
+\[
+ \Delta_{5,8}(10)=2/45,\qquad
+ \Delta_{6,8}(10)=0,\qquad
+ \Delta_{7,8}(10)=1/45.
+\]
+A finite rational program (Section~\ref{sec:lp}) settles any fixed
+horizon. On the diagonal $m=K$, the evidence for an onset at $2K+1$
+ends at $K=4$. We give a finite counterexample and a separate
+construction for all sufficiently large $K$ (Theorem~\ref{diag}).
+
+\subsection{The cost over a long stream}
+Sections~\ref{sec:local} and~\ref{sec:log} prove
+Theorem~\ref{th:main}. The lower bound forces repeated read
+decisions on intervals where invisibly changing a letter reverses
+the local advantage of skipping it. To identify the leading
+coefficient we compare multiplicative horizons in both directions.
+Independent thinning preserves the sampling law after averaging,
+whereas repeating letters distorts it. An explicit correction of
+the latter law gives a computable rate of convergence in
+Theorem~\ref{coefficient}. In the binary pair problem we obtain
+sharper numerical bounds by comparing overlapping windows for the
+lower bound and running small finite policies at random positions
+for the upper bound (Theorem~\ref{main}).
+
+\subsection{Related work}
+Vitter~\cite{Vitter} describes Waterman's \alg{} and analyzes
+the expected number of admissions in reservoir sampling. Dai, Hu and Yi~\cite[Theorem 3.3]{DHY} lower-bound
+the cost of maintaining a uniform sample of real items among possible
+dummy items. That argument uses the need to admit the current item
+with its prescribed probability. Here distinct sets of positions can
+produce the same answer. Concise samples~\cite{GM} already exploit
+repeated values in sample storage. The sampling-histogram mechanism of
+Liu, Wang and Xia~\cite[Algorithm 2]{LWX} has the output law
+\eqref{eq:law} and is studied there through privacy loss.
+
+The one-step optimum below is the erasure characterization of the
+Doeblin coefficient~\cite[eq.~(1)]{MS}. Ben-David et al.\
+\cite[Theorem 11 and Lemma 12]{BBGM} simulate queries controlled by a
+hidden bit, achieving a total variation bound on the probability of
+querying it. Here a different symbol expires at each step. The general
+phenomenon that pairwise optimal couplings can conflict is also
+known~\cite{AS}. For prescribed joint laws a coupling can maximize
+agreement of the pair and of one projection simultaneously~\cite[Theorem 5]{MS}.
+Requiring both projections as well can fail~\cite[Remark 10]{PW}.
+Our constraint is equality of decisions on inputs that
+agree at all inspected positions. This temporal constraint persists
+even though there is no specified coupling of answers across stops.
+Related work on causal distance~\cite{BD} minimizes disagreement under
+a sequential coupling of random bits. Our input is a fixed word, and
+the cost is the number of symbols revealed.
+
+\section{The cost of a single read}\label{sec:local}
+
+For a family of distributions $L=(L_a)_{a\in\A}$ on a common finite set
+write $\ell_L(g)=\min_a L_a(g)$ and $d(L)=1-\sum_g\ell_L(g)$.
+The function $d$ is convex, since a coordinatewise minimum is concave.
+For a fixed prefix $w$, set $L_a=P_{wa}$.
+
+\begin{lemma}[Common mass]\label{lem:local}
+The one-step price is $r_i(w)=d(L)$. For any correct policy there is
+one nonnegative measure $e$ of total mass $\delta_i^M(w)$ such that,
+for every $a$ and $g$,
+\begin{equation}\label{eq:event}
+ \Pp_{wa}(R_i,\ \widehat g_i=g)=L_a(g)-\ell_L(g)+e(g),
+\end{equation}
+where $R_i$ denotes reading and $\widehat g_i$ the output if stopped at $i$.
+\end{lemma}
+\begin{proof}
+The subprobability $s(g)$ of skipping and returning $g$ is independent
+of $a$. Hence $s\le\ell_L$. With the prefix given, one can allocate
+$\ell_L$ to a skip and $L_a-\ell_L$ to a read, drawing from each
+normalized measure on its branch of positive mass. This attains $d(L)$.
+For a general policy take $e=\ell_L-s$.
+\end{proof}
+
+For $i\le K$, the full histograms for distinct last letters are disjoint,
+so every policy reads. For $i>K$, let $U$ be the law of a sample of $K$
+old positions, and $V_a$ the law of $K-1$ old positions plus letter $a$.
+With $c$ the old counts,
+\begin{equation}\label{eq:local}
+ L_a=(1-p_i)U+p_i V_a,\quad
+ r_i=p_i d(V),\quad
+ V_a(g)=\frac{\prod_z\binom{c_z}{g_z-\ind\{z=a\}}}{\binom{i-1}{K-1}} .
+\end{equation}
+
+\begin{proposition}\label{prop:cover}
+For $i>K$, $r_i=p_i$ exactly when $m>K$ or some $c_a=0$.
+\end{proposition}
+\begin{proof}
+A histogram in every support of $V_a$ must contain all letters and
+satisfy $g_a\le c_a$ for each $a$, by choosing a different current
+letter. Conversely, when every letter is present and $m\le K$, choose
+one old position of each type and extend to $K$ old positions. Removing
+an occurrence of any specified type proves the required common support.
+\end{proof}
+
+To realize the upper bound $p_i$ simultaneously, fill the reservoir and
+then draw an independent uniform integer in $[i]$ at step $i$. Only for
+integers at most $K$ read the letter and replace the indicated slot.
+This is \alg{} with the decision preceding inspection~\cite{Vitter}.
+An old subset survives with probability $1-K/i$. A subset containing
+$i$ has $i-K$ possible predecessors, each with a unique successful
+replacement of probability $1/i$. Induction gives the uniform subset law.
+
+A constant word and Proposition~\ref{prop:cover} prove the assertion
+on worst-case reads. For $m>K$ this algorithm attains every local price.
+At $K+1$ the first $K$ letters are known, so Lemma~\ref{lem:local} applies
+directly. In all cases we have, for $D\ge K$,
+\begin{equation}\label{eq:upper}
+ 0\le \ex(D)\le \sum_{i=K+1}^{D} K/i \le K\log(D/K).
+\end{equation}
+
+\section{Why the excess grows logarithmically}\label{sec:log}
+
+A local advantage can disappear when a skipped letter is changed.
+To use this observation repeatedly we need to rule out policies that
+concentrate a large number of reads on a small set of random tapes.
+We first bound that concentration on a short interval.
+
+Fix a policy and suppress its superscript. Use one tape for continuing
+decisions and separate random seeds for the hypothetical output at
+each stop, conditional on the state at that time. Couple all input
+words by these same random variables. Changing skipped symbols preserves
+the entire observed history up to the point considered, by induction.
+The statement also holds for a policy with arbitrary hidden state, since
+we fix its private randomness. For an interval $I$ let $N_I$ count its
+reads and put $Z_I(w)=\sum_{i\in I}\delta_i(w_{<i})$.
+
+\begin{lemma}[Repeat reads]\label{lem:repeat}
+For any fixed word and $I=(t,t+b]$ with $t\ge K$,
+\begin{equation}\label{eq:repeat}
+ \E (N_I-1)_+\le Z_I(w)+C(b/t)^2,\qquad
+ C=K^2+m\binom K2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $z=b/t$ and let $V$ be the family in \eqref{eq:local} based on
+the first $t$ symbols. Just before the $j$th step in $I$, the sample
+of $K-1$ past positions avoids the first $j-1$ positions of $I$ except
+with probability at most $(K-1)(j-1)/t$. Conditional on avoidance its
+law is the original one. Convexity of $d$ and $0\le d\le1$ give
+\begin{equation}\label{eq:sumr}
+ \sum_{i\in I}r_i(w_{<i})
+ \le \frac Kt\sum_{j=1}^b\left(d(V)+\frac{(K-1)(j-1)}t\right)
+ \le Kz\,d(V)+\binom K2 z^2 .
+\end{equation}
+
+Consider also the constant continuations $a^b$ after the same $t$
+positions. Until the first read in $I$ the policy sees exactly the
+same history on all of them and on the actual word. Thus the event of no read
+in $I$ contributes a common submeasure to the terminal laws $W_a$
+of these continuations, and $\Pp(N_I>0)\ge d(W)$.
+
+Let $H$ count positions in $I$ in a uniform terminal sample.
+Write $\pi_j=\Pp(H=j)$ and $\pi_{\ge2}=\Pp(H\ge2)$.
+We have $W_a=\pi_0 U+\pi_1 V_a+B_a$ with each $B_a$ of mass
+$\pi_{\ge2}$. At each histogram evaluate $W$ at a minimizer of
+$V$ and bound its remaining term by $\sum_a B_a$ at that histogram.
+Summing gives
+\[
+ d(W)\ge \pi_1 d(V)-(m-1)\pi_{\ge2}.
+\]
+The hypergeometric factorial moments give
+\[
+ \E H=\frac{Kz}{1+z},\qquad
+ \E H(H-1)=\frac{K(K-1)b(b-1)}{(t+b)(t+b-1)}
+ \le K(K-1)z^2.
+\]
+Hence $\pi_1\ge \E H-\E H(H-1)\ge Kz-K^2z^2$ and
+$\pi_{\ge2}\le\binom K2z^2$. Subtract the lower bound on
+$\Pp(N_I>0)$ from $\E N_I=Z_I(w)+\sum_{i\in I}r_i(w_{<i})$
+and apply \eqref{eq:sumr}.
+\end{proof}
+
+\begin{theorem}[Explicit bound]\label{th:epoch}
+Suppose $2\le m\le K$. With $C$ from Lemma~\ref{lem:repeat}, set
+\[
+ \alpha=\frac{K^{1-K}}9,\qquad
+ J=\left\lceil\frac{2C(3K-1)^2}{\alpha}\right\rceil,\qquad
+ \eta=\frac{\alpha}{2(1+4^J)} .
+\]
+Then every $D\ge1$ satisfies
+\begin{equation}\label{eq:lower}
+ \ex(D)\ \ge\ \eta
+ \max\left\{0,\left\lfloor\log_{3K}\frac{D}{4J}\right\rfloor\right\}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Fix a prefix of arbitrary content and length $n\ge4J$ divisible by $J$.
+We construct an extension to $3Kn$ for which the excess on
+$I=(n,3Kn]$ is at least $\eta$. This is the only step that must
+work uniformly in the initial prefix.
+
+\smallskip
+\noindent\textit{Force reads with a specified answer.}
+Choose distinct letters $x,y$ and any histogram $h$ of size $K$
+with all coordinates positive and $h_x=1$. Put
+$u=3h-2e_x+e_y$, where $e_a$ is a unit vector.
+The entries of $u$ sum to $3K-1$ and each is at least one.
+Append symbols to reach counts $nu$ at time $(3K-1)n$.
+This is possible since every original count is at most $n$.
+Append $n$ copies of $x$ and denote this full word by $w$.
+Call the final $n$ steps the test interval $S$.
+
+\begin{center}
+\setlength{\tabcolsep}{6pt}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & First $n$ & Next $(3K-2)n$ & Last $n$ \\
+\midrule
+$w$ & arbitrary & complete counts to $nu$ & $x^n$\\
+$w'$ & same & change $2n$ prepared $y$'s to $x$ & $x^n$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Just before each test step $i$ we have $n\le c_x<2n$ and
+$c_y=(3h_y+1)n$. Formula \eqref{eq:local} yields
+\[
+ \frac{V_y(h)}{V_x(h)}
+ =\frac{h_y c_x}{c_y+1-h_y}\le\frac23,\qquad
+ V_x(h)\ge\frac{(3n)^{K-1}}{(3Kn)^{K-1}}=K^{1-K}.
+\]
+Indeed $n\ge K$, and $\binom{N}{j}\ge(N/j)^j$ for $1\le j\le N$
+by the product formula. Every $a\ne x$ has $c_a\ge3nh_a$.
+Let $E_i$ be the event of reading at $i$ and returning $h$ if stopped
+there. By \eqref{eq:event} and $p_i\ge1/(3n)$,
+\begin{equation}\label{eq:demand}
+ \sum_{i\in S}\Pp_w(E_i)\ge
+ \sum_{i\in S}p_i\big(V_x(h)-V_y(h)\big)\ge\alpha .
+\end{equation}
+
+\smallskip
+\noindent\textit{Limit the number of earlier reads.}
+Split $I$ into $J$ consecutive intervals $I_j$ of equal length.
+On each tape, occurrences of $E_i$ preceded by at least $J$ reads
+in $I$ number at most
+\[
+ (N_I-J)_+\le\sum_{j=1}^J (N_{I_j}-1)_+ .
+\]
+Each interval has length $(3K-1)n/J$ and begins after at least $n$
+old positions. By Lemma~\ref{lem:repeat} the expected count of these
+occurrences is at most
+\begin{equation}\label{eq:heavy}
+ Z_I(w)+C(3K-1)^2/J\le Z_I(w)+\alpha/2 .
+\end{equation}
+The count uses only actual read decisions. No independence of the
+hypothetical outputs is needed.
+
+\smallskip
+\noindent\textit{Reverse the local comparison.}
+Among the $Y$ copies of $y$ appended before $S$, choose a uniform
+subset of size $2n$, independently of the tape, and replace them by
+$x$ to form $w'$. We have $Y\ge(3h_y+1)n-n\ge3n$.
+For each test step the new counts satisfy $c'_x\ge3n$ and
+$c'_a\le3nh_a$ for all $a\ne x$. They dominate $h$ coordinatewise.
+For any such counts the weights $V'_a(h)$ are proportional to
+$h_a/(c'_a+1-h_a)$. Since $c'_a+1\le h_a(c'_x+1)$ for $a\ne x$,
+the letter $x$ is now a minimizer. By \eqref{eq:event},
+\begin{equation}\label{eq:supply}
+ \sum_{i\in S}\Pp_{w'}(E_i)\le Z_I(w')\quad
+ \text{for every realization of }w'.
+\end{equation}
+
+Fix a tape on $w$ with $E_i$ and fewer than $J$ earlier reads in $I$.
+If $l<J$ of the eligible $Y$ positions were read, the probability of
+leaving them all intact is
+\[
+ \frac{\binom{Y-l}{2n}}{\binom{Y}{2n}}
+ =\prod_{j=0}^{l-1}\left(1-\frac{2n}{Y-j}\right)
+ \ge \left(1-\frac{2n}{3n-J}\right)^l \ge 4^{-J}.
+\]
+On that event the tape gives the same history through $i$ and the
+same answer. The adaptive set of reads was fixed on the original
+word before drawing the subset. Integrating over tapes and summing
+over $i$ bounds the contribution from these occurrences by
+$4^J\E_{w'} Z_I(w')$, using \eqref{eq:supply}.
+Together with \eqref{eq:demand} and \eqref{eq:heavy} this gives
+\[
+             \alpha/2\le Z_I(w)+4^J\E_{w'}Z_I(w').
+\]
+Some deterministic extension therefore incurs at least $\eta$.
+
+If $D<4J$, nonnegativity suffices. Otherwise start with any $4J$ letters and iterate this construction with
+$n\leftarrow3Kn$ while the next block fits. All divisibility conditions
+persist. Complete the word arbitrarily. Nonnegativity of the remaining
+excess gives \eqref{eq:lower}.
+\end{proof}
+
+This proves Theorem~\ref{th:main} together with \eqref{eq:upper}.
+For a single fixed policy valid at every horizon the construction even
+gives one infinite input whose prefixes satisfy the bound simultaneously.
+The constant is very small. For $m=K=2$ these choices give $J=5400$.
+The bound settles the order for fixed parameters and gives little
+numerical information at moderate horizons.
+
+\section{An exact formula two steps after filling}\label{sec:finite}
+
+The first $K$ reads reveal the full count vector $c$. The two remaining
+symbols will be denoted $u,v$. A policy that skips $u$ must handle all
+choices of $u$ with a single rule for the next step. This constraint can
+be evaluated by comparing a short list of histograms.
+
+Measure probabilities in units of $1/T$ and define
+\[
+ T=\binom{K+2}2,\quad d=\min_a c_a,\quad
+ A=\binom{d+2}2,\qquad B=\frac{(d+1)(K-d)}2 .
+\]
+Here $d$ is a scalar count. We use $d(L)$ only with an explicit argument.
+For each $v$ and $a\ne v$ put
+\begin{align*}
+ w_{va}&=\min\left\{\frac{c_a+1}{2},\
+                         \min_{u\notin\{v,a\}}(c_u+1)\right\},\\
+ H_{va}&=c_a\min\{w_{va},(c_v+2-w_{va})_+\},\qquad
+ Y_v=\frac{(c_v+1)(c_v-2d)_+}{2}.
+\end{align*}
+The minimum of the empty set is $+\infty$.
+
+\begin{theorem}[Two remaining letters]\label{th:two}
+For $m\ge2$ and $K\ge1$ define
+\[
+  \rho(c)=\left[B-\min_{v\in\A}
+             \left(Y_v+\sum_{a\ne v}H_{va}\right)\right]_+ .
+\]
+The optimum conditional on the initial counts is $\rho(c)/T$. Thus
+\begin{equation}\label{eq:short}
+              \ex(K+2)=\frac{1}{T}\max_{\sum c_a=K}\rho(c),
+              \qquad c\in\mathbb Z_{\ge0}^m .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Fix an initial word with counts $c$. We use $cuv$ in subscripts for its
+extension. The first skip can output only $c$, since the new letter is
+unknown. Its maximum scaled mass is
+$T(d+1)/(K+1)=A+B$. Define
+\[
+ L_{uv}(g)=T P_{cuv}(g),\qquad
+ G_u(g)=\min_z L_{uz}(g),\qquad R_{uv}=L_{uv}-G_u .
+\]
+The second skip has measure $G_u-E_u$ for some $E_u\ge0$ of mass
+$T\delta_{K+2}(cu)$, by Lemma~\ref{lem:local}. The second read consequently
+has measure $R_{uv}+E_u$.
+
+\smallskip
+\noindent\textit{Necessary mass constraints.}
+Skipping both letters permits only $c$ and has mass at most
+$\min_{u,v}L_{uv}(c)=A$. Skipping $u$ and reading $v$ produces a measure
+$F_v$ independent of $u$. Its support must satisfy $g\le c+e_v$
+coordinatewise, since any letter could have been skipped.
+Thus only $c$ and $h_a=c-e_a+e_v$ with $a\ne v$ and $c_a>0$ are possible.
+For each $u$ we have $F_v\le R_{uv}+E_u$.
+
+For $c$, the diagonal mass $L_{vv}(c)$ equals $\binom{c_v+2}{2}$,
+whereas $L_{uv}(c)=(c_u+1)(c_v+1)$ for $u\ne v$. Subtraction gives
+$R_{vv}(c)=Y_v$, including when $c_v$ is minimal. Consequently
+$F_v(c)\le Y_v+E_v(c)$.
+
+For $h_a$ and $u\ne v$, the choice of a second letter different from
+$v$ makes $h_a$ impossible, so $G_u(h_a)=0$ and $E_u(h_a)=0$.
+Counting the two omitted positions gives
+\[
+ L_{uv}(h_a)=
+ \begin{cases}
+  c_a(c_v+2) & u=v,\\
+  \binom{c_a+1}{2} & u=a,\\
+  c_a(c_u+1) & u\notin\{a,v\}.
+ \end{cases}
+\]
+The off-diagonal minimum is $c_aw_{va}$. Symmetry of $L_{uv}$ in
+$u,v$ gives $R_{vv}(h_a)=c_a(c_v+2-w_{va})_+$. Therefore
+$F_v(h_a)\le H_{va}+E_v(h_a)$. Only one error measure $E_v$ is
+needed for the entire sum. Adding the two branches of the first skip,
+\[
+ A+B-T\delta_{K+1}(c)
+ \le A+Y_v+\sum_{a\ne v} H_{va}+T\delta_{K+2}(cv).
+\]
+Choose the minimizing $v$. This proves the lower bound on $cvv$.
+
+\smallskip
+\noindent\textit{A policy attaining the bound.}
+Skip the first letter with scaled mass $A+f$ where $f=B-\rho(c)$.
+If stopped there, return $c$ on a skip and use the residual distribution
+on a read. If the stream continues, allocate mass $A$ to skipping
+both and returning $c$. On the remaining first-skip mass $f$, read
+$v$ and choose any submeasure of $\min_u R_{uv}$ of mass $f$.
+
+To see that this is possible, set $D_v=\min_{u\ne v}R_{uv}(c)$.
+The total mass of $\min_u R_{uv}$ is
+\[
+                   \sum_{a\ne v}H_{va}+\min(Y_v,D_v).
+\]
+For $u\ne v$, $G_u(c)\le(c_u+1)(d+1)$ by choosing a least
+frequent second letter, including the case where that letter is $u$.
+Thus $D_v\ge(c_v-d)(d+1)$. If $c_v\le2d$, then $Y_v=0$.
+Otherwise $(d+1)/2\le w_{va}\le d+1$ and
+$H_{va}\ge c_a(d+1)/2$, so
+\[
+ \sum_{a\ne v}H_{va}+D_v
+ \ge (d+1)\big((K-c_v)/2+c_v-d\big)\ge B .
+\]
+In either case there is capacity at least $f$.
+
+On paths that read $u$, assign the remaining second-skip measure
+$G_u-A\ind_{\{c\}}$ and the remaining second-read measure
+$R_{uv}-F_v$. Both are nonnegative. Their total masses are independent
+of $v$ and add up to $T-A-f$. The decision therefore precedes seeing
+$v$. Normalizing the measures on positive branches gives a policy
+with all excess at the first step. The initial word was arbitrary and
+fully observed, so the policies can be combined.
+\end{proof}
+
+\begin{corollary}[When two steps suffice]\label{cor:criterion}
+For $2\le m\le K$ let
+\[
+       s=\max\{0,m-1-\lfloor(K-m+1)/2\rfloor\}.
+\]
+Then $\ex(K+2)>0$ exactly when $K=m+1$ or $K/2>s$.
+\end{corollary}
+\begin{proof}
+When $d=0$ and some letter other than $v$ has count zero,
+$H_{va}=c_a$ for each $a\ne v$ and $Y_v\ge c_v$.
+There is no deficit. If $v$ alone is absent, $B=K/2$, $Y_v=0$
+and $H_{va}$ is one for $c_a=1,2$ and zero otherwise.
+Among $m-1$ positive counts, the smallest possible number of ones
+and twos is $s$. Start with all ones and spend two extra copies on
+each count raised to three. Any remaining copies can be allocated
+without increasing this number. This proves the second test.
+
+Suppose now that $K/2\le s$. Then $K\le2m-2$, so a full-support
+vector has $d=1$ and at least two ones. Here $B=K-1$.
+For $c_v=1$ we have $1\le w_{va}\le2$ and $H_{va}\ge c_a$.
+For $c_v\ge2$, a unit count remains outside $\{v,a\}$ whenever
+$c_a>1$. Thus $H_{va}\ge 2c_a-1$ also for $c_a=1$.
+The deficit is at most
+\[
+ B-Y_v-\sum_{a\ne v}H_{va}
+ \le 2(c_v-1)-Y_v-(K-m)\le 2-(K-m).
+\]
+The last inequality follows by substituting $c_v\ge2$. Here
+$K-m\ge1$, so positivity requires $K=m+1$. In that case $c_v=2$
+and all other counts one give deficit one.
+\end{proof}
+
+At $m=K$, $s=K-1$ and the value is zero. At $K=8$ the corollary
+already gives the sign pattern in the introduction. Table~\ref{tab:two}
+shows exact values for several parameter pairs.
+
+\begin{table}[ht]
+\caption{Exact cumulative excess at $D=K+2$. A dash means $m>K$,
+where the value is identically zero.}\label{tab:two}
+\centering
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+$K\backslash m$ & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+2 & 0 & --- & --- & --- & --- & --- & ---\\
+3 & $3/20$ & 0 & --- & --- & --- & --- & ---\\
+4 & $2/15$ & $1/15$ & 0 & --- & --- & --- & ---\\
+5 & $5/42$ & $1/14$ & $1/21$ & 0 & --- & --- & ---\\
+6 & $5/28$ & $3/28$ & $1/28$ & $1/28$ & 0 & --- & ---\\
+7 & $1/6$ & $7/72$ & $5/72$ & $1/72$ & $1/36$ & 0 & ---\\
+8 & $7/45$ & $4/45$ & $1/15$ & $2/45$ & 0 & $1/45$ & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{A bound from the first observed copy}\label{sec:binary}
+
+A separate argument can give informative lower bounds on short
+individual words. Let $w=ux^{D-n}$, where $u$ has length $n\ge K$
+and contains no $x$. At each $i>n$ take $L^{(i)}_a=P_{w_{<i}a}$ and set
+\[
+ b_i=\sum_{g:\,g_x\le1}
+       \big(L^{(i)}_x(g)-\ell_{L^{(i)}}(g)\big).
+\]
+
+\begin{proposition}\label{prop:first}
+For every correct policy on this fixed word,
+\[
+ \sum_{i=n+1}^D\delta_i(w_{<i})\ \ge\
+ 1-\frac{\binom nK}{\binom DK}-\sum_{i=n+1}^D b_i .
+\]
+\end{proposition}
+\begin{proof}
+With probability at least $1-\binom nK/\binom DK$ the final histogram
+contains $x$. This requires reading an $x$, since changing all skipped
+copies to another letter would otherwise give the same answer on a word
+containing no $x$. At the first read of $x$, stopping
+must give $g_x\le1$ by the same comparison. These support restrictions
+hold almost surely, by a finite union over possible inputs.
+By \eqref{eq:event} the probability of a first read of $x$ at $i$
+is at most $b_i+\delta_i(w_{<i})$. Sum the disjoint events.
+\end{proof}
+
+For $m=K=2$ let $w=A^nB^{D-n}$ and $j=i-1-n$. The local price is
+$\max(n,j)/\binom i2$, by comparing the three output masses.
+The read mass required for $BB$ is at least $j/\binom i2$.
+Thus $b_i=(n-j)_+/\binom i2$. For $D\ge2n$ we obtain
+\begin{equation}\label{eq:binary}
+ \Delta_{2,2}(D)\ge 2(H_{2n}-H_n)-1-\frac{\binom n2}{\binom D2},
+ \qquad H_t=\sum_{j=1}^t\frac1j .
+\end{equation}
+Indeed, writing $s=n+j$ gives
+$b_i=4n/[s(s+1)]-2/(s+1)$ for $0\le j<n$, and zero thereafter.
+This bound tends to $2\log 2-1$ as $n\to\infty$ and $D/n\to\infty$.
+It already gives $1/15$ at $(n,D)=(2,5)$ and $1/10$ at $(2,6)$.
+
+\begin{theorem}\label{th:small}
+For two letters and a sample of size two the value is zero through
+horizon four and equals $1/15$ at horizon five.
+\end{theorem}
+\begin{proof}
+The zero case follows from Corollary~\ref{cor:criterion}.
+Equation~\eqref{eq:binary} proves the lower bound. We give the matching
+policy in Table~\ref{tab:policy}. Name the first observed letter $A$
+and the other possible letter $B$. Write $u,v,z$ for letters three
+through five. In an output, juxtaposition denotes an unordered pair.
+
+Use thirty equiprobable labels. After $AB$, read $u$ on ten labels
+and return $uu$ there, otherwise $AB$. Read $v$ on five labels
+in each group. After $AA$, read $u$ on twenty labels and return
+$Au$ there, otherwise $AA$. Read $v$ on five labels that skipped
+$u$ and on ten or five of the other twenty according as $u=A$
+or $u=B$. Within each row partition the labels according to the final
+two columns before seeing $z$.
+
+\begin{table}[ht]
+\caption{A policy for horizon five. The two bits indicate reads of
+$u,v$. A condition selects a row using observed letters. The last two
+columns give label counts and outputs.}\label{tab:policy}
+\centering\small
+\begin{tabular}{@{}llrccc@{}}
+\toprule
+Start & Reads and condition & Size & Output 4 & Skip 5 & Read 5\\
+\midrule
+$AB$ & 00 & 15 & $AB$ & $12\,AB$ & $3\,zz$\\
+ & 01 & 5 & $vv$ & $3\,vv$ & $2\,vz$\\
+ & 10 & 5 & $uu$ & $3\,uu$ & $2\,uz$\\
+ & 11, $u=v$ & 5 & $uv$ & $3\,uu$ & $2\,uz$\\
+ & 11, $u\ne v$ & 5 & $uv$ & $4\,AB$ & $1\,zz$\\
+\midrule
+$AA$ & 00 & 5 & $AA$ & $3\,AA$ & $2\,Az$\\
+ & 01, $v=A$ & 5 & $Av$ & $4\,AA$ & $1\,Az$\\
+ & 01, $v=B$ & 5 & $Av$ & $4\,AB$ & $1\,zz$\\
+ & 10, $u=A$ & 10 & $Au$ & $6\,AA$ & $4\,Az$\\
+ & 10, $u=B$ & 15 & $Au$ & $12\,AB$ & $3\,zz$\\
+ & 11, $(u,v)=(A,A)$ & 10 & $Av$ & $5\,AA$ & $5\,Az$\\
+ & 11, $(u,v)=(A,B)$ & 10 & $Av$ & $8\,AB$ & $2\,zz$\\
+ & 11, $(u,v)=(B,A)$ & 5 & $vv$ & $2\,AA$ & $3\,Az$\\
+ & 11, $(u,v)=(B,B)$ & 5 & $vv$ & $3\,BB$ & $2\,Bz$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Summing the applicable rows gives, for $a$ copies of $A$ and $b$ of
+$B$ at a stop $i=3,4,5$, the count vector
+$30(\binom a2,ab,\binom b2)/\binom i2$ in order $AA,AB,BB$.
+For example after $AABB$ the rows are 00, 01 with $v=B$, 10 with
+$u=B$ and 11 with $u=v=B$. For $z=B$ the counts are $(3,18,9)$.
+All earlier read probabilities meet the local price. At step five,
+for $0,1,2,3,4$ old copies of a fixed alphabet letter,
+the read counts are $12,9,8,9,12$ against $12,9,6,9,12$.
+Hence the largest excess is $2/30$.
+\end{proof}
+
+The minimum on the single word $AABBB$, under correctness on all
+words, is $16/5+1/15=49/15$ reads. The reservoir price is $107/30$.
+The ratio $98/107$ concerns inspections of symbols alone.
+
+\section{Exact computation at arbitrary horizons}\label{sec:lp}
+
+We give a finite rational program, using reach probabilities as in
+realization plans~\cite[Theorem 4.1]{VS}. Suppose $D>K$. Conditional
+on a fixed initial word with counts $c$, let $d_0=D-K$.
+A suffix transcript $h$ over $\A\cup\{\star\}$ records read letters
+and a star for each skip. Write $h\sim w$ if $h$ and the suffix $w$
+have equal length and agree at each read position.
+A common tape reaches $h$ on exactly the same event for every
+compatible suffix. Let $f_h$ be its probability, and $s_h,l_h$
+the skip and read masses at a nonterminal node. Require
+\begin{equation}\label{eq:flow}
+ f_\emptyset=1,\quad s_h+l_h=f_h,\quad f_{h\star}=s_h,\quad
+ f_{ha}=l_h\quad (a\in\A).
+\end{equation}
+The same read mass goes to each child because the children are evaluated
+on different inputs. At each nonempty transcript let $o_{h,g}$ be the
+mass of reaching it and giving answer $g$ if stopped. Require
+\begin{equation}\label{eq:out}
+ \sum_g o_{h,g}=f_h,\qquad
+ \sum_{h\sim w} o_{h,g}=P_{cw}(g)\quad (1\le |w|\le d_0).
+\end{equation}
+All variables are nonnegative. Minimize $t$ subject to these constraints
+and, for every suffix $w$ of length $d_0$,
+\begin{equation}\label{eq:obj}
+ \sum_{j=0}^{d_0-1}\left(\sum_{h\sim w_{1:j}}l_h
+                -r_{K+j+1}(cw_{1:j})\right)\le t\le d_0 .
+\end{equation}
+
+\begin{proposition}\label{pr:program}
+The maximum of the program optima over initial count vectors equals
+$\ex(D)$. It is rational and attained.
+\end{proposition}
+\begin{proof}
+Every correct policy yields these masses with a feasible choice of $t$.
+Conversely a reachable transcript reads with probability $l_h/f_h$ and
+answers a stop with probabilities $o_{h,g}/f_h$. Induction recovers
+the prescribed masses and \eqref{eq:out} gives exactness.
+Past $D$ draw the terminal histogram internally and continue with
+\alg{}, replacing a uniformly chosen occurrence on admission.
+This transition depends on a reservoir only through its multiplicities,
+so it preserves the required histogram law. For $D<K$ simply continue
+filling the sample first.
+
+The first $K$ letters are known, and all words with given counts have
+the same continuation problem. This permits combining optimal policies
+for each initial vector. The feasible set is a nonempty bounded rational
+polytope by \alg{} and \eqref{eq:flow}--\eqref{eq:obj}.
+\end{proof}
+
+\subsection{Certificates}
+There are $\sum_{j=0}^{d_0}(m+1)^j$ suffix transcripts per initial
+vector. We remove impossible outputs, since the histogram cannot
+contain more occurrences of any symbol than the initial counts plus
+the inspected occurrences. Changing skipped symbols proves this claim.
+At a fully read suffix the output masses are determined by subtraction
+in \eqref{eq:out}. For a fully read parent, the flow equations follow
+by subtracting all other compatible parent flows from the unit total.
+The reduced program keeps nonnegativity of the residuals and expresses
+cost through skip masses. It omits the redundant upper bound on $t$
+at the optimum.
+
+In the resulting system $Ax\ge b$, $Bx=d$, $x\ge0$ with objective
+$e_1^\top x$, a certificate consists of a feasible $x$ and multipliers
+$y\ge0,z$ satisfying
+\[
+ A^\top y+B^\top z\le e_1,\qquad b^\top y+d^\top z=e_1^\top x.
+\]
+Weak duality proves optimality using rational arithmetic alone.
+Table~\ref{tab:lp} lists selected results. Every entry includes all
+initial vectors up to permutation. For $2\le m\le K\le8$ at $K+2$,
+the certificate values and Theorem~\ref{th:two} agree on all 257
+initial vectors across the grid, counted up to alphabet permutations.
+
+\begin{table}[ht]
+\caption{Certified minima beyond $K+2$. Each row fixes $m=K$.
+Columns are absolute horizons $D$. A dash means no value is reported
+in this table.}\label{tab:lp}
+\centering
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+$m=K$ & 5 & 6 & 7 & 8 & 9\\
+\midrule
+2 & $1/15$ & $1/10$ & $25/168$ & $514/2955$ & $334307947/1595528190$\\
+3 & --- & 0 & $9/280$ & $5/126$ & ---\\
+4 & --- & --- & 0 & 0 & $1/630$\\
+5 & --- & --- & --- & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{When the diagonal pattern breaks}\label{finite}
+
+\begin{theorem}[Diagonal thresholds]\label{diag}
+The least $D$ with $\Delta_{K,K}(D)>0$ equals $2K+1$ for
+$K=2,3,4$, whereas $\Delta_{5,5}(11)=0$. Moreover,
+\[
+       \Delta_{K,K}(\lfloor 2.08K\rfloor)=0
+                   \quad\text{for all integers } K\ge10^4.
+\]
+\end{theorem}
+
+The first three onset values follow from Table~\ref{tab:lp}, monotonicity
+and Theorem~\ref{th:small}. This section handles the next size.
+Section~\ref{large} gives an independent proof for large $K$.
+
+Use the transcript notation of Section~\ref{sec:lp} and write
+$o_h(g)=o_{h,g}$. By Lemma~\ref{lem:local}, attaining every price
+is equivalent to saturating the common skip mass at every prefix.
+For each partial suffix $w$ with $0\le |w|<D-K$ this says
+\begin{equation}\label{sat}
+ \sum_{h\sim w} o_{h\star}(g)
+       =\min_{a\in\A}P_{c+\operatorname{counts}(w)+e_a}(g).
+\end{equation}
+The supplied sparse witnesses store only $o_h$ for histories containing
+a star. Permutations preserving $c$ act on letters and histogram
+coordinates simultaneously. Expand the orbits and fill every fully
+observed history by subtraction in \eqref{eq:out}.
+
+\begin{table}[ht]
+\caption{Exact policy certificates for $m=K=5$, $D=11$.
+Each row covers all orders and renamings of the initial multiset.
+Entries count positive orbit representatives before expansion.}
+\centering
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Initial counts & Entries & Suffix words & Excess\\
+\midrule
+$(5,0,0,0,0)$ & 2,767 & 19,530 & 0\\
+$(4,1,0,0,0)$ & 81,648 & 19,530 & 0\\
+$(3,2,0,0,0)$ & 101,068 & 19,530 & 0\\
+$(3,1,1,0,0)$ & 167,186 & 19,530 & 0\\
+$(2,2,1,0,0)$ & 185,498 & 19,530 & 0\\
+$(2,1,1,1,0)$ & 155,442 & 19,530 & 0\\
+$(1,1,1,1,1)$ & 2,069 & 19,530 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two independent checkers use integer arithmetic after clearing
+denominators. One expands the stars one coordinate at a time and
+compares \eqref{sat} at every histogram, using \eqref{eq:law}. The other
+enumerates combinations of positions and all compatible histories
+and checks the resulting prices. They verify nonnegativity, all
+136,710 nonempty stopped suffixes and all 391,909 transcript nodes.
+There are $7\cdot5\sum_{j=0}^5 6^j=326{,}585$ flow identities.
+This proves the finite assertion of Theorem~\ref{diag} with the
+accompanying data. The witnesses at eleven are just long enough to
+disprove the proposed rule. An earlier Lean development
+\cite{h14} establishes zero excess through fourteen with a larger
+certificate. We use eleven here so the finite counterexample can be
+checked with a smaller, self-contained supplement. Neither result
+identifies the first positive horizon. Verifying the witnesses
+requires no optimization software.
+
+\section{A longer interval of zero excess}\label{large}
+
+Throughout this section $m=K\ge10^4$. We prove the second assertion
+of Theorem~\ref{diag} without the numerical witnesses. The proof
+constructs a schedule and assigns a distribution to each possible
+stop. The schedule retains a small but sufficient probability of
+having read the entire prefix. That event permits correction of the
+other conditional distributions by subtraction.
+
+\subsection{Notation and a uniform bound}
+Let $c$ be the initial counts, $\HH$ the all-ones vector and $j$ the
+index in the suffix, $1\le j\le1.08K$. Put
+\[
+ C_j=\binom{K+j}K,\qquad P_j=\frac K{K+j},\qquad
+ \alpha_t=\prod_{j=1}^t P_j=\frac{K^t}{t!\,C_t}.
+\]
+Given old counts $z$ at step $j$, let $A_j=\prod_a z_a/\max_a z_a$.
+The only common output of the families $V_a$ in \eqref{eq:local}
+can be $\HH$. Its minimum unnormalized count is $A_j$.
+Thus the optimal skip law consists of $(1-P_j)P_z$ plus
+$A_j/C_j$ at $\HH$. The optimal read law for $x$ is $P_j V_x$
+with the same mass removed at $\HH$. Here $P_z$ denotes
+\eqref{eq:law}, distinguished from the scalar $P_j$ by its vector index.
+Since $n\le2^{n-1}$ for every positive integer $n$, $A_j\le2^{j-1}$.
+
+Define $u_i=i/K$ for $i\le K$ and $u_i=1/2$ thereafter. For either
+product $W_t=\prod_{i\le t}(3-u_i)$ or $\prod_{i\le t}(2+u_i)$ we use
+\begin{equation}\label{prod}
+ D_t=\frac{(t+1)!\,W_t}{K^{t+1}}\le\frac{54}{K^3},
+ \qquad 2\le t\le1.08K.
+\end{equation}
+Up to $K$ the successive ratios are increasing, since the functions
+$(t+2)(3-(t+1)/K)$ and $(t+2)(2+(t+1)/K)$ increase there.
+It suffices to check the endpoints. At two the bound is immediate.
+At $K$, comparing the sum of $\log i$ to an integral gives
+$\log((K+1)!/K^{K+1})\le-K+1+\log(K+1)$.
+The integrals of $\log(3-x)$ and $\log(2+x)$ on $[0,1]$
+both equal $\log(27/4)-1<0.91$. Their right endpoint sums on a
+mesh of size $1/K$ are at most $K$ times this integral plus
+$\log(3/2)$. Thus $D_K\le e^3 K e^{-0.09K}$.
+Subsequent ratios are at most $2.5(1.08+1/K)<2.71<e$.
+Now $D_t\le e^3 K e^{-0.01K}$ for $K\le t\le1.08K$ and
+$e^{K/100}\ge (K/100)^{20}/20!\ge100K^4$.
+This proves \eqref{prod}. The bound holds also with $2^t$ in
+place of either product.
+
+\subsection{Read decisions}
+Let $B$ be the set of old suffix indices actually read. Call a history
+full when $B$ contains all old indices, and partial otherwise.
+Let $f_t$ be the probability of the full history through suffix
+position $t$ on the fixed word. The following rules apply in order.
+
+\begin{enumerate}
+\item If $c=\HH$ and $B=\emptyset$, read with probability
+$\pi_j=(K-1)/(K+j)$, including at the first suffix position.
+\item On any other partial history use $P_j$.
+\item On the remaining full histories use
+$P_j-a_j/(C_j f_{j-1})$, with $a_j=A_j-\ind\{c=\HH\}$.
+\end{enumerate}
+
+At a full history the word is known, so both $A_j$ and $f_{j-1}$
+can be computed. The reduction of $f_j/\alpha_j$ relative to
+$f_{j-1}/\alpha_{j-1}$ is at most
+$e_j=A_j j!/K^j$, also at the exceptional first step.
+Here $e_1\le1/K$ and $e_j\le KD_j/(2(j+1))\le9/K^2$ for $j\ge2$.
+The cumulative reduction is at most $11/K$. Inductively
+$f_j\ge\alpha_j/2$ and the reduction in the conditional read
+probability on any full history at $j\ge2$ is at most $18/K^2$.
+
+For $c=\HH$, the empty history through $j-1$ has probability
+$j/C_{j-1}$. Its extra skip contribution is $1/C_j$.
+Thus in every case the total extra skip over the reservoir rule
+is exactly $A_j/C_j$. With independent uniforms for the decisions,
+the interval above $P_j$ is a regular skip. On it use the previous
+hypothetical answer. On an extra skip return $\HH$.
+The regular skip is independent of the past, giving the desired
+skip measure by induction.
+
+\subsection{What must be allocated on a read}
+Write $t=j-1$, $N=\binom{K+t}{K-1}$ and $w_s=\binom K{s+1}$,
+zero for $s\ge K$. Divide the read submeasure by $P_{t+1}$.
+For a set $S\subseteq[t]$ of $s$ old suffix indices, $w_s$ initial
+subsets complete $S$ to $K-1$ positions. Each choice has mass $1/N$.
+Call a choice forbidden if adding the current letter $x$ gives $\HH$.
+All other choices occur in full in the desired normalized measure.
+The restriction to nonforbidden choices applies only to partial histories.
+At $t=0$ use the entire prescribed read measure at the sole full history,
+including when $c=\HH$. In the allocation below $t\ge1$.
+For every $U\subseteq[t]$ the numbers $F_S$ of forbidden choices satisfy
+\begin{equation}\label{forbid}
+ F_S\le\min(w_s,2^{s+1}),\qquad
+             \sum_{S\subseteq U} F_S\le 2^{|U|+1}.
+\end{equation}
+For the first inequality we must find $K-1-s$ specified distinct
+letters among $K$ initial positions. For the second we must find
+$K-1$ distinct letters among $K+|U|$ positions. In each case multiply
+the available multiplicities and use $n\le2^{n-1}$.
+
+Generate an auxiliary subset $H\subseteq B$ using the same decision
+uniforms and smaller thresholds. Its law $b$ will be independent of
+the suffix word. Apart from the exceptional empty history when
+$c=\HH$, we allocate mass $b(H)$ to choices using only
+$S\subseteq H$ and initial indices, allowing unused capacity at
+$H=[t]$. The rule at $H$ can use the initial word, the letters
+observed at $H$ and $x$. For each fixed input its total allocation
+must be bounded by the available nonforbidden measure.
+
+Indeed, where a partial history uses $P_{t+1}$ its normalized
+contribution at any given $H$ has mass
+$\Pp(H,\ B\ne[t])\le b(H)$. Use the conditional allocation given
+$H$ there. The exceptional empty history will be accounted for
+directly. The event $H=[t]$ implies a full actual history. On all
+full histories together use the residual law after subtracting the
+actual partial contributions averaged over their auxiliary sets.
+This residual is computable from the full word. Its mass is correct
+because the schedule already fixes the optimal read probability.
+This argument needs a separate allocation at each time, with no
+consistency requirement between hypothetical answers.
+
+For two positive measures of equal mass on subsets, normalize and
+expose coordinates in order $t,\ldots,1$. If whenever the exposed
+supply tail contains the demand tail the conditional inclusion
+probability for supply is at least that for demand, shared uniforms
+give a coupling $S\subseteq H$. We will use the conditional law of
+$S$ given $H$. This part of the allocation depends only on index sets.
+
+\subsection{Initial counts different from all ones}
+
+Use independent auxiliary inclusions with probabilities $P_i-20/K^2$.
+These are below the actual conditional probabilities by the schedule
+bound. For $t=1$ ignore $H$ at
+this stop. The empty actual history has mass $1/(K+1)\le(K-2)/N$
+and can use initial choices alone. Now suppose $t\ge2$.
+
+At each $S$ reserve $R_s=\min(w_s,2^{s+1})$ choices including
+all forbidden ones, filling in a fixed order. Allocate each reserved
+choice fractionally to $U\supseteq S$ with weights
+\[
+       d(S,U)=\prod_{i\notin U}u_i\prod_{i\in U\setminus S}(1-u_i).
+\]
+These weights sum to one. Write
+\[
+ M_U=N^{-1}\sum_{S\subseteq U}R_s d(S,U),\qquad
+ L_U=\min\left(M_U,\frac{2^{|U|+1}}N\prod_{i\notin U}u_i\right).
+\]
+By \eqref{forbid}, at least $M_U-L_U$ is admissible at $H=U$.
+Allocate this amount from the reserved pieces in a fixed order
+using the observed letters at $U$ and $x$. Discard $\sum_U L_U$
+from the supply at $H=[t]$. What remains has exactly the total
+of the base capacities $(w_s-R_s)/N$.
+
+To check feasibility, the product of $1-20/(K^2P_i)$ is at least
+$1-42(1.08)/K\ge1/2$. The odds of absence are at least
+$i/K\ge u_i$. Thus
+\begin{align*}
+ b(U)&\ge(\alpha_t/2)\prod_{i\notin U}u_i,\\
+ NM_U&\le 2\prod_{i\in U}(3-u_i)\prod_{i\notin U}u_i,\qquad
+ N\sum_U L_U\le2\prod_{i=1}^{t}(2+u_i).
+\end{align*}
+Since $1/(N\alpha_t)=(t+1)!/K^{t+1}$, \eqref{prod} bounds both
+$M_U/b(U)$ and $(\sum_U L_U)/b([t])$ by $216/K^3$.
+Each atom therefore loses at most a $432/K^3$ fraction, so each
+remaining conditional inclusion probability is at least
+$P_j-21/K^2$ in reverse order.
+
+For a uniform old subset, given $r$ selected later indices, the
+conditional inclusion probability at $j$ is $p=(K-1-r)/(K+j)$.
+The base capacities reweight by $v_s=1-R_s/w_s$ on positive $w_s$.
+Given exclusion of $j$, replace a uniformly chosen one of the
+$K-1-r$ earlier or initial selections by $j$. For $K-1-r>0$ this
+gives the conditional uniform law given inclusion and changes $s$
+by zero or one. Otherwise there is no demand for inclusion.
+
+Where $v_{s+1}>v_s$, the ratio $R_s/w_s$ is at most $2/K$, and
+for $s\ge1$ at most $4/\binom K2$. Indeed the successive ratios of
+$2^{s+1}/w_s$ equal $2(s+2)/(K-s-1)$ and increase.
+A zero weight cannot be followed by a positive one on this range.
+The conditional odds are multiplied by the ratio of expected new
+and old weights. This multiplier is at most $1+2.01/K$, and
+at most $1+9/K^2$ for $r\ge1$. For $r=0$ and $j>K/2$, the ratio
+of probabilities of $s=1$ to $s=0$ under exclusion is
+$(j-1)(K-1)/2\ge K^2/5$. Since $v_1\ge1/2$, the increase from
+the $s=0$ exception contributes at most $20/K^3$ to the multiplier,
+giving at most $1+10/K^2$ in this case.
+
+An odds multiplier $1+u$ raises a probability by at most $u/4$.
+For $j\le K/2$ we have $P_j-p\ge2/(3K)>2.01/(4K)+21/K^2$.
+For $j>K/2$ the margin is at least
+$1/(2.08K)>10/(4K^2)+21/K^2$. The reverse coupling therefore
+allocates the remaining base capacities as required.
+
+\subsection{Initial counts all one}
+
+Here $H$ is a Markov chain of indicators, with $H_0=0$ and
+\[
+ \Pp(H_i=1\mid H_{<i})=(K-1+\gamma H_{i-1})/(K+i),
+ \qquad \gamma=1/4 .
+\]
+This is feasible since the margin over $\pi_i$ when $B$ is
+nonempty is at least $1/(2.08K)-18/K^2$. Until the first read
+the actual and auxiliary events coincide. Their empty probability
+at time $t$ is $(t+1)/C_t=K/N$. Its normalized read mass is
+$(K-1)/N$, precisely the admissible initial-only mass. For $t=1$
+this covers all partial histories.
+
+For $t\ge2$ and nonempty $S$ with $w_s>0$, reserve one choice,
+including the forbidden one if present. Discard the reserved total
+from the full auxiliary atom. Its probability is at least
+$\alpha_t(1-1/K)^t\ge\alpha_t/4$ using
+$\log(1-1/K)\ge-1/(K-1)$. The relative deduction is at most
+$4\cdot2^t/(N\alpha_t)\le216/K^3$. Remaining nonempty supply
+and capacities $(w_s-1)_+/N$ on nonempty $S$ have equal totals.
+
+Before these changes let $\lambda_j=\Pp(H_j=1)$.
+We have $\lambda_j=\pi_j+\gamma\lambda_{j-1}/(K+j)$,
+$\lambda_j\ge1/3$ and $\lambda_{j-1}\ge\lambda_j$ for $j\ge2$,
+since $(K-1)/(K+j-1)\ge(K-1+\gamma)/(K+j)$.
+The reverse conditional inclusion probability depends only on the
+next indicator. Its minimum, when that indicator is zero, is
+\[
+ \frac{\lambda_j(1-\gamma/(j+2))}
+        {1-\lambda_j\gamma/(j+2)} .
+\]
+For $j\ge2$ its excess over $\pi_j$ is
+\[
+ \frac{\gamma[\lambda_{j-1}-\lambda_j(j+1)/(j+2)]}
+      {(K+j)(1-\lambda_j\gamma/(j+2))}
+ \ \ge\ \frac{1}{12(K+j)(j+2)}.
+\]
+At $j=t$ the marginal itself satisfies the bound.
+Conditioning on nonemptiness can only raise inclusion given a tail.
+The full-atom deduction can lower it by at most $216/K^3$.
+The margin is at least $1/(30K^2)-216/K^3$, or
+$1/(50K)-216/K^3$ at $j=2$.
+
+For a demand tail with $r\ge1$, reweighting by $1-1/w_s$ on
+positive $w_s$ raises the uniform probability
+$\pi_j-r/(K+j)$ by at most $1/K^2$. Indeed an increase requires
+$w_{s+1}>w_s$ with $s\ge1$, hence $w_s\ge\binom K2$ and the
+odds multiplier is at most $1+3/K^2$. For $r=0$ and $j\ge2$
+deleting the empty subset and one choice per other subset increases
+the probability by at most the deleted fraction
+\[
+       (K+2^j)\big/\binom{K+j}{K-1}.
+\]
+This is at most $7/K^2$ at $j=2$. For $j\ge3$ the first term
+is at most $24/K^3$, and the second at most $54/K^3$
+by \eqref{prod} and $\binom{K+j}{K-1}\ge K^{j+1}/(j+1)!$.
+All increases lie below the supply margins, so reverse coupling
+works down through coordinate two.
+
+At coordinate one an empty supply tail forces inclusion by
+nonemptiness. Otherwise the reverse formula gives a probability at least
+\[
+ \pi_1-(1-\pi_1)\gamma/(3-\gamma)-216/K^3
+ \ \ge\ \pi_1-1/[4(K+1)] .
+\]
+When $r\ge1$ this exceeds demand by at least $1/[2(K+1)]$.
+Use a common uniform here too. A defect is possible only if $S=\{1\}$
+and $1\notin H$. Its total mass is at most $3/K$ times the demand
+mass of $\{1\}$, since given an empty demand tail the last inclusion
+is certain.
+
+For every $k\ge2$, given demand tail $\{k\}$, the probability of
+omitting index one is
+\[
+       \frac{w_1-1}{w_1+w_2-2}\le\frac{w_1}{w_1+w_2}
+                             =\frac{3}{K+1}.
+\]
+By the inclusion gap, at least one sixth of the demand mass of
+$\{k\}$ is paired with an $H'$ containing both $1$ and $k$.
+For each defective pair take any $k\in H$ and exchange its singleton
+assignment with an equal amount of these good pairs. All singleton
+masses are equal and $3/K<1/6$, so the available mass suffices even
+if all defects use the same $k$. Now $\{k\}\subseteq H$ and
+$\{1\}\subseteq H'$. The exchange preserves both marginals and uses
+only index sets. This completes the proof of Theorem~\ref{diag}.
+
+\section{Scaling the horizon by independent thinning}\label{forward}
+
+Return to arbitrary fixed $m,K\ge2$ and abbreviate
+$F(D)=\Delta_{m,K}(D)$, with $F(0)=0$. Proposition~\ref{pr:program}
+gives an optimizer for each horizon above $K$. Extending it by
+\alg{} gives $0\le F(b)-F(a)\le\sum_{a<i\le b}p_i$ for
+$0\le a\le b$. For horizons at most $K$ simply read every letter.
+
+\begin{theorem}[Effective coefficient]\label{coefficient}
+For $m,K\ge2$ define $A=m^2K^2$ and $U=1+K^2+K+2KA$.
+With $E(M)$ as in \eqref{error}, the following limit, supremum and infimum
+agree, using natural logarithms and integer horizons.
+\begin{equation}\label{variational}
+ \lim_{D\to\infty}\frac{F(D)}{\log D}
+ =\sup_{M\ge2}\frac{F(M)-E(M)}{\log M}
+ =\inf_{M\ge2}\frac{F(M)+U}{\log M}
+ =:\lambda_{m,K}.
+\end{equation}
+The coefficient is computable uniformly in $m,K$, and
+$F(D)=\lambda_{m,K}\log D+O_{m,K}((1+\log D)^{3/4})$.
+\end{theorem}
+
+
+For $2\le m\le K$ strict positivity follows from Theorem~\ref{th:main}.
+The power of the logarithm in the error bound is sufficient to specify
+the coefficient by converging certified intervals. It gives a very
+expensive approximation procedure. The two inequalities behind this
+result compare horizons $bM$ and $M$ while charging the initial segment
+of length $b$ only once.
+
+\begin{lemma}[Independent thinning]\label{thin}
+Keep each position of a fixed word independently with probability
+$q\in(0,1]$. Conditional on retaining $t$, let $J$ be its rank and
+$S$ its retained past. With $A=m^2K^2$,
+\begin{equation}\label{thinprice}
+ q\,\E r_J(S)\le r_t+\frac{KA}{t\sqrt{tq}} .
+\end{equation}
+Over $t>r\ge1$ the sum of the error terms is at most $2KA/\sqrt{rq}$.
+\end{lemma}
+\begin{proof}
+For $t\le K$ the claim follows from $r_t=1$. Otherwise write
+$d_t$ for the factor in \eqref{eq:local} and define $d_J$ on the retained
+prefix analogously for $J>K$. Use $d_J=1$ for $J\le K$, so that
+$r_J\le Kd_J/J$ throughout.
+
+Given $J=j>K$, the retained past is a uniform subset of size $j-1$.
+Its empirical frequencies have expected total variation distance
+at most $m/(2\sqrt{j-1})$ from the original frequencies, by the
+hypergeometric coordinate variances and Cauchy--Schwarz.
+Compare the two background samples of size $K-1$ by passing to
+independent draws in each population. The chance of an index
+collision on either side is at most $\binom{K-1}2/(j-1)$.
+A coupling of the independent draws therefore bounds the expected
+total variation distance of the background laws by
+\[
+  \frac{(K-1)m}{2\sqrt{j-1}}+
+  \frac{2\binom{K-1}2}{j-1}.
+\]
+Taking $d$ increases this bound by a factor at most $m$.
+Indeed a positive difference of pointwise minima is bounded by the
+sum of the positive coordinate differences over letters.
+Consequently $\E[d_J\mid J=j]\le d_t+A/\sqrt{j+1}$, also true
+for $j\le K$ by the choice of $A$.
+
+For $X\sim\operatorname{Bin}(t,q)$, the binomial identity
+$q\,\Pp(J=j)/j=\Pp(X=j)/t$ holds for $1\le j\le t$.
+Now $\E[1/(X+1)]\le1/((t+1)q)$ by direct summation.
+Applying Cauchy--Schwarz gives \eqref{thinprice}, and integration
+of $t^{-3/2}$ gives the sum bound.
+\end{proof}
+
+\begin{proposition}\label{upper}
+For positive integers $b,M$,
+\[
+                 F(bM)\le F(b)+F(M)+U .
+\]
+\end{proposition}
+\begin{proof}
+Independently mark positions with probability $1/b$. Run an optimizer
+for $b$ on the original word, extended with \alg{}, until the $K$th
+mark. Independently run an optimizer for $M$ on marked positions
+only, also with reservoir extension. At a stop use the original answer
+if there are fewer than $K$ marks and the marked answer otherwise.
+Conditional on the number of marks, their locations form a uniform
+subset. A uniform $K$-subset of that subset is uniform on the original
+prefix. This proves exactness. Requests for the same letter share one read.
+
+Charge the original process through $b$ by its benchmarks plus $F(b)$.
+The original extension costs at most $K^2$ in expectation since
+$p_i\le K/b$ there and the mean time to the $K$th mark is $Kb$.
+Marked reads through $b$ cost at most one in expectation.
+After $b$, charge the marked process its own benchmarks plus $F(M)$
+and at most $K$ in expected extension cost. Indeed, the expected
+number of marks is $M$ and each extension probability is at most
+$K/M$. All these bounds hold for earlier stops by nonnegativity
+of excess. Lemma~\ref{thin} with $r=b$, $q=1/b$ replaces the
+marked benchmarks after $b$ by the original ones at cost at most
+$2KA$. Adding the terms gives $U$.
+\end{proof}
+
+\section{A reverse product inequality}\label{reverse}
+
+Repeating each input letter $b$ times has the right scale but changes
+the law. Two copies of a rare letter can now be sampled even when
+the original word contains it only once. To correct this change
+exactly we first work with a known prefix containing sufficiently
+many copies of each letter. We then construct such a prefix by sampling
+without conditioning the working stream on its contents.
+
+\subsection{Correction at block endpoints}
+Let $T=1+\log M$, $C>K$ an integer, and put
+\[
+ B=Km\left(2(K-1)+\binom{K-1}2\right),\qquad
+ G=F(bM)-F(b)+K/M .
+\]
+\begin{lemma}\label{transfer}
+Given a known prefix $v$ with $s\le M$ letters and counts $c_a\ge C$,
+there is an exact continuation policy through $M$ whose excess after
+$v$ on every suffix is at most
+\begin{equation}\label{known}
+             G+B+K^2(2K+1)T/C .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take an optimizer for $b(M+1)$. Choose a deterministic initial word
+$u$ of length $b$ on which the excess through $b$ is at least $F(b)$.
+This prefix exists by the definition of $F$. The excess on every
+continuation fitting the horizon is at most $G$, since a reservoir
+extension from $bM$ costs at most $K/M$ over the next $b$ positions.
+The state on $u$ can be generated internally.
+
+Simulate the optimizer on $u$, then $b$ copies of each letter of $v$
+and the subsequent input. A real letter is read only if a simulated
+copy is requested. The first request needs no prior knowledge of that
+letter. Any further requests in the block use the same value.
+Use block endpoints as hypothetical stops. At suffix length $\ell$
+put $j=s+\ell$, write $d_a$ for the counts of $u$ and $x_a$ for
+the unknown suffix counts. The simulated and desired laws are
+\[
+ W(g)=\frac{\prod_a\binom{bc_a+d_a+bx_a}{g_a}}{\binom{b(j+1)}K},
+ \qquad
+ P(g)=\frac{\prod_a\binom{c_a+x_a}{g_a}}{\binom jK}.
+\]
+
+Fix $\ell$ and both denominators. Expand the numerators as polynomials
+in free variables $x_a$, using the basis $\prod_a\binom{x_a}{r_a}$.
+For a single letter, the inflated coefficient counts selections hitting
+each of $r$ specified suffix blocks and no other suffix blocks.
+Distinguishing one selected position per such block bounds it by
+\[
+  b^r\binom{bc_a+d_a+br}{g_a-r}
+  \le b^{g_a}\frac{(c_a+1+K)^{g_a-r}}{(g_a-r)!}.
+\]
+The target coefficient is $\binom{c_a}{g_a-r}\ge
+(c_a-K)^{g_a-r}/(g_a-r)!$ for $0\le r\le g_a$.
+Since $\binom{b(j+1)}K\ge b^K\binom jK$, every coefficient of
+$P-\theta W$ is nonnegative for
+\begin{equation}\label{theta}
+ \theta=\left(\frac{C-K}{C+1+K}\right)^K,\qquad
+            1-\theta\le K(2K+1)/C.
+\end{equation}
+
+Choose the simulated branch once, independently, before processing
+the suffix, with probability $\theta$.
+On the remaining branch maintain a uniform sample of
+$k=\min(\ell,K)$ suffix positions, with histogram $H$.
+In the expansion of $(P-\theta W)/(1-\theta)$ replace each
+basis product of total degree $R=\sum_a r_a$ by
+\begin{equation}\label{basis}
+ \begin{cases}
+  \displaystyle\frac{\binom\ell R}{\binom kR}
+        \prod_a\binom{H_a}{r_a} & R\le k,\\[4pt]
+  0 & R>k.
+ \end{cases}
+\end{equation}
+The substitution is unbiased by the inclusion probability of an
+$R$-subset. It yields a probability vector for \emph{every} $H$.
+Indeed, summing the original expansions over $g$ gives polynomials
+in $\sum x_a$ alone, by Vandermonde's identity. Their coefficients
+in the product basis therefore depend only on $R$, since
+$\binom{\sum x_a}R=\sum_{|r|=R}\prod_a\binom{x_a}{r_a}$.
+After substitution the degree-$R$ basis sum is $\binom\ell R$,
+also for $R>k$ since $R\le K$. This evaluates the total polynomial
+at $\sum x_a=\ell$, where the normalized residual sums to one.
+The argument includes $\ell=0$.
+
+Finally consider a suffix letter at real position $j>s$, with
+$N=j-1$ old real positions. A background sample for a simulated
+copy hits $u$ or earlier copies of the current letter with probability
+at most $2(K-1)/N$. Conditional on avoiding these positions, two
+samples of old copies share an old block with probability
+$(b-1)/(bN-1)\le1/N$ for any specified pair. Without either event
+the sampled old blocks are uniform and distinct. The total simulated
+admission weights within the block are at most $K/j$.
+Using the variation estimate from Lemma~\ref{thin}, the sum of
+simulated prices exceeds the real price by at most $B/[j(j-1)]$.
+The probability of a real read is at most the sum of the simulated
+probabilities. Dropping nonnegative excess on the known blocks and
+summing gives at most $G+B$ excess on this branch.
+The residual branch costs at most $KT$ reads, weighted by
+$1-\theta$. This proves \eqref{known}.
+\end{proof}
+
+\subsection{Obtaining a known prefix}
+For $M\ge2$ take
+\begin{align*}
+ n&=\min\{a\in\mathbb N:\ 2^{a^4-1}\ge M\},
+ &c_0&=K+1+\lceil\log_2(2m)\rceil,\\
+ C&=c_0 n,\qquad h=8c_0 n^2,
+ &L&=n^3,\qquad \delta=1/n .
+\end{align*}
+Then $T\le n^4$, $h\delta=8C$ and $C\ge\log(2m)$.
+Define
+\begin{align}
+ \varepsilon&=e^{-2C/3}T/L+m e^{-C/4},\notag\\
+ E(M)&=K/M+B+K^2(2K+1)T/C+2hT/L+2KA/\sqrt h\notag\\
+     &\hspace{9mm}{}+K(1+\log h)+K(K-1)\delta T+2KL+2KT\varepsilon .
+ \label{error}
+\end{align}
+
+\begin{proposition}\label{lower}
+For $b\ge1$ and $M\ge2$,
+\[
+          F(bM)\ge F(b)+F(M)-E(M).
+\]
+\end{proposition}
+\begin{proof}
+We construct a policy for $M$. Independently schedule tests at
+indices $h\le i<M$ with probabilities $1/(Li)$.
+For every scheduled $i$ preselect two independent samples.
+The pilot consists of $h$ uniform indices from $[i]$ with replacement.
+The working stream includes each position of the entire input
+independently with probability $q=h/i$. Use independent randomness
+across tests and for the original reservoir. As positions arrive
+read all pilot requests and all working requests through their
+respective test indices. The expected cost of these additional
+reads is at most $2hT/L$. Future positions of a working stream
+after its test need only be read if its policy requests them.
+
+Run \alg{} on the original word through the first scheduled index
+whose pilot contains every letter at least $4C$ times. If there is
+no such test, continue with the original reservoir.
+After selection, use only the chosen working stream with the
+following rules.
+\begin{enumerate}
+\item If its known prefix contains each letter at least $C$ times,
+use Lemma~\ref{transfer} on the working stream.
+\item Otherwise initialize \alg{} on a fresh uniform sample of the
+known working prefix. If its prefix has fewer
+than $K$ marks, keep the original reservoir as well until the working
+stream has accumulated $K$ marks.
+\end{enumerate}
+
+At any fixed stop after selection, use the working answer when there
+are at least $K$ marks, and the original answer otherwise.
+For a fixed word the selected index is determined solely by the
+schedule and pilots. Conditional on it, the chosen thinning remains
+independent of the original reservoir and has its original Bernoulli
+law. Conditional on this index and all marked positions through the stop,
+the fresh private coins of either working policy give the required
+law on the marked subsequence. Averaging
+over locations given only the number of marks proves exactness.
+This includes stops before the next mark. Discarding a working stream
+permanently because it was short at selection would invalidate the
+argument.
+
+\smallskip
+\noindent\textit{Waiting for the switch.}
+Write $f_a$ for the frequency of $a$ in the first $i$ positions.
+If $\min_a f_a\ge\delta$, call $i$ balanced. At a balanced scheduled
+test the chance of success is at least
+$1-me^{-h\delta/8}\ge1/2$ by the binomial lower tail~\cite{Chernoff}.
+The expected harmonic weight $\sum 1/(i+1)$ of balanced indices
+$i\ge h$ while still waiting is at most $2L$. Write $I$ for the
+first selected index, or infinity if none is selected. On a fixed word
+the schedule and pilot at $i$ are independent of $\{I\ge i\}$.
+Thus at each balanced $h\le i<M$ we have
+$\Pr(I=i\mid I\ge i)\ge1/(2Li)$.
+Multiplying by the probability of reaching that test without selection
+and summing bounds the weight by $2L$ times the probability of ever
+selecting a test.
+
+At an unbalanced index $i\ge h$, the difference $p_{i+1}-r_{i+1}$
+is at most $K(K-1)\delta/(i+1)$. A common histogram must contain
+a least frequent letter, which, for a different current letter,
+must occur in the background. Use the union bound on its $K-1$
+draws. The original process through $h$ costs at most $K(1+\log h)$.
+These estimates give the three waiting terms in \eqref{error}.
+
+\smallskip
+\noindent\textit{After selection.}
+When $h\min f_a<2C$, the probability of pilot success given a test
+is at most $e^{-2C/3}$ by comparison with a binomial of mean $2C$
+and its upper tail~\cite{Chernoff}. Otherwise each working count
+has mean at least $2C$, so its failure probability is at most
+$e^{-C/4}$. Summing the first bound over scheduled tests and the
+second over letters gives probability at most $\varepsilon$ of
+selecting a failed working prefix. In that case the two reservoir
+processes cost at most $2KT$ in conditional expectation, as their
+admission coins are independent of selection and of the marks.
+
+On success charge the excess in \eqref{known}. Charge the working
+benchmarks on \emph{all} outcomes given selection at $i$, also on
+failures, using nonnegativity. Their expectation exceeds the original
+benchmarks after $i$ by at most $2KA/\sqrt h$ by Lemma~\ref{thin}.
+This use of the unconditional working law is essential.
+The constructed policy costs at most $F(bM)-F(b)+E(M)$ in excess.
+It is valid even for $h>M$, when there are no tests.
+\end{proof}
+
+\section{Computing the coefficient}\label{conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{coefficient}]
+Iterate Propositions~\ref{upper} and~\ref{lower} at powers of a fixed
+$M\ge2$. Monotonicity sandwiches any intermediate horizon between
+two consecutive powers. Hence
+\[
+ \frac{F(M)-E(M)}{\log M}
+ \le\liminf_D\frac{F(D)}{\log D}
+ \le\limsup_D\frac{F(D)}{\log D}
+ \le\frac{F(M)+U}{\log M}.
+\]
+Since $n=\Theta(T^{1/4})$, the explicit error
+$E(M)=O_{m,K}(T^{3/4})$. The two endpoints coalesce as $M$ grows.
+This proves \eqref{variational}. Taking $M=D$ in the bounds gives
+$-U\le F(D)-\lambda_{m,K}\log D\le E(D)$ for $D\ge2$.
+
+For a prescribed positive rational tolerance, consider $M=2^k$
+in increasing order. The parameters $n,c_0$ are found by integer
+comparisons. Evaluate the width $(E(M)+U)/\log M$ by outward
+rational bounds on elementary functions until a strict margin below
+the requested tolerance is certified. To avoid a possible equality
+test, dovetail the evaluations or use upper bounds of precision $1/k$.
+At a successful horizon solve the finite rational program, then
+enclose the two endpoints with the remaining precision budget.
+This terminates and encloses the same real from above and below.
+\end{proof}
+
+\subsection*{An integer precision rule}
+For an explicit, conservative horizon choose $n\ge2$ and
+$M=2^{n^4-1}$. These give exactly the parameter $n$ in
+Section~\ref{reverse}. Define
+\begin{align*}
+ Q={}&K+B+K^2(2K+1)/c_0+16c_0+2KA+8Kc_0\\
+     &{}+K(K-1)+2K+2K\left(4m/c_0+9/(2c_0^2)\right).
+\end{align*}
+Then $E(M)\le Qn^3$. Indeed $T\le n^4$, $1+\log h\le h$ and
+$\varepsilon\le (4m/c_0+9/(2c_0^2))/n$ by
+$e^x\ge x$ and $e^x\ge x^2/2$ for $x>0$. Also
+$\log M\ge n^4/2$. The width in \eqref{variational} is therefore
+at most $2(Q+U)/n$. Choosing $n>4(Q+U)/\epsilon$ leaves at least
+half of any rational tolerance $\epsilon>0$ for outward rounding.
+
+\subsection*{A direct bound on the diagonal}
+For $m=K$ the reservoir has zero excess through step $K$.
+For $i>K$ the old counts sum to $i-1$. Their product divided by their
+maximum is at most $((i-1)/K)^{K-1}$ by the arithmetic and geometric
+mean inequality on the other $K-1$ counts. The excess of \alg{} is
+this product quotient divided by $\binom iK$. The resulting upper
+bound is $K!/(K^{K-1} i)+O_K(i^{-2})$. Summing gives
+\[
+  0<\lambda_{K,K}\le K!/K^{K-1}.
+\]
+Positivity follows from Theorem~\ref{th:main}. For example the
+upper bound is $1$ at $K=2$ and $24/125$ at $K=5$.
+
+For a binary pair a direct study of the inputs gives much
+narrower bounds than the general precision rule.
+
+\section{Binary pairs and a lower bound from overlapping windows}\label{sec:windows}
+
+In Sections~\ref{sec:windows} and~\ref{sec:cycles} take $m=K=2$. We drop the policy and
+prefix arguments in $q_i,r_i,\delta_i$. The symbols $F,T,U$ will
+denote local objects in these sections. We use $\Delta_{2,2}$
+for the excess value. Paths to files in these two sections are
+relative to the \textit{binary} directory of the supplement.
+
+\begin{theorem}\label{main}
+For unrestricted memory,
+\[
+ 0.1607242531844289 < \lambda_{2,2}
+ \le \frac{158894172350394223}{320389241208631920}
+ <0.495942 .
+\]
+\end{theorem}
+Neither endpoint is claimed optimal. Both arguments have a finite
+calculation and a uniform bound for arbitrarily long words.
+The computer checks concern only the finite calculations.
+
+In fact the two inequalities apply to the lower and upper limits
+separately, independently of Theorem~\ref{coefficient}.
+
+An adversary will compare two experiments on a segment of the input.
+It first prices observable events under each distribution. A likelihood
+ratio transfers the resulting rewards to the fair experiment, where
+one finite potential controls all the proposed switches at once.
+
+\subsection{Two hypothetical answers}
+With old counts $a,b$ of $A,B$, put $C_i=\binom i2$ for $i\ge3$.
+Direct calculation gives $r_i=\max(a,b)/C_i$. On one tape let $X_c$
+indicate that the algorithm reads and would answer $AB$ on an
+immediate stop with incoming letter $c$. Fix the private tape, including
+the randomness for the two possible immediate responses. Both indicators
+are defined before the next random input letter is drawn. They are zero
+on a skip. For each fixed true prefix, averaging over the tape gives
+\[
+ \E(X_B-X_A)=(a-b)/C_i,\qquad
+ \E(X_A+X_B)\le |a-b|/C_i+2\delta_i.
+\]
+Indeed the skipped mass cancels in the difference. The smaller of the
+two mixed read masses is at most the total shortfall in skipped mass.
+
+Start at a fixed balanced prefix of even length $n$. Take a fixed grid
+$1=s_0<s_1<\cdots<s_M$, with cell $t$ consisting of integer positions
+in $(ns_t,ns_{t+1}]$. Define $h_t=\log(s_{t+1}/s_t)$ and
+$z_{jt}=s_j/s_t-s_j/s_{t+1}$. On $F$ use fresh fair letters. On
+$H_j$ use fair letters through $\lfloor ns_j\rfloor$, then repeat an
+independent fair letter $U$ up to the end of cell $d_j-1$, where
+$d_j=\min(j+L,M)$. Switches $j$ belong to a finite set $J$.
+
+On a fair read mark $e=X_{\bar R}$ for the preceding observed letter
+$R$ of this segment, with $e=0$ on its first read. On a switched read
+use $Y=X_{\bar U}-X_U$. Denote expected cell excesses by
+$\delta_F(t),\delta_j(t)$ and cell read counts by $\R$. Up to uniform
+additive errors $O(n^{-1/2})$, for $j\le t<d_j$ on switched branches,
+\begin{align*}
+ \E_F\R&=h_t+\delta_F(t),&
+ \E_F\sum e&\le 2\delta_F(t),\\
+ \E_j\R&=2h_t-z_{jt}+\delta_j(t),&
+ \E_j\sum Y&=2h_t-2z_{jt}.
+\end{align*}
+The fair estimate uses $e\le X_A+X_B$ pointwise, even when $R$
+depends on the tape. The fair imbalance and the error in replacing the switched
+minority count opposite $U$ by $ns_j/2$ have mean absolute size
+$O(\sqrt n)$ by the second moment. Substitution and summation give
+these four estimates.
+
+For $j\le u\le v<d_j$ the probability of at least one read in
+cells $[u,v]$ is bounded below, to the same accuracy, by
+\[
+ B_{juv}=(1-s_u/s_{v+1})(1+s_u/s_{v+1}-s_j/s_{v+1}).
+\]
+To see this, condition on the true word through $p=\lfloor ns_u\rfloor$
+and on $U$. Replace the next $q-p$ letters through
+$q=\lfloor ns_{v+1}\rfloor$ by all $U$ or all $\bar U$. Coupled tapes
+agree until a read. If $a'$ is the old count of $U$, the difference in
+probabilities of $UU$ is $(q-p)(2a'+q-p-1)/(q(q-1))$.
+Average with $a'=p-ns_j/2+O_{L^1}(\sqrt n)$.
+
+\subsection{Prices and scores}
+Let $a_v,b_{jv}$ weight the ends of the fair and switched experiments
+respectively, with $j\le v<d_j$ for the latter. Use weights
+$\beta_t,\gamma_{jt}$ for the marks and $w_{juv}$ for the intervals.
+All weights are nonnegative. Put
+\begin{align*}
+ f_t&=\sum_{v\ge t}a_v+\sum_{j>t}\sum_{v=j}^{d_j-1}b_{jv},&
+ c_{jt}&=\sum_{v=t}^{d_j-1}b_{jv},\\
+ C^j_{pt}&=\sum_{\substack{j\le u\le t\le v<d_j\\p<u}} w_{juv}-c_{jt}.
+\end{align*}
+Here $p$ is the cell of the most recent read since the switch, or
+$j-1$ if none. The interval weight is collected exactly at its first
+read. Score a fair read by $-f_t+\beta_t(1-e/2)$ and a switched read
+after its switch by $C^j_{pt}+\gamma_{jt}Y$. By the estimates above
+the sum of expected scores is at least $G_0-Z-O(n^{-1/2})$, where
+\begin{align*}
+ Z&=\sum_t f_t\delta_F(t)+\sum_{j,t}c_{jt}\delta_j(t),\\
+ G_0&=\sum_t(\beta_t-f_t)h_t+\sum_{j,u,v}w_{juv}B_{juv}\\
+ &\quad+\sum_{j,t}\big[\gamma_{jt}(2h_t-2z_{jt})-c_{jt}(2h_t-z_{jt})\big].
+\end{align*}
+The fair prefixes of the switched experiments are included in $Z$.
+
+\subsection{Likelihood transfer and finite potential}
+For a rank cutoff $r\ge2$ choose $\theta_{jp}\ge0$ such that
+\[
+ C^j_{pt}+\gamma_{jt}+\theta_{jt}\le\theta_{jp}
+ \qquad(j\le p\le t<d_j).
+\]
+Since $Y\le1$, telescoping bounds all score strictly after the $r$th
+post-switch read by $\theta_{jt}$ at that read in cell $t$. Include
+$t=p$ to cover repeated reads within one cell.
+
+At a prospective fair read in $t$, each active switch keeps a counter
+$k_j$ of earlier reads since $j$, saturated at $r$ if the letters have
+ever differed or if at least $r$ have been seen. The cell of the
+last read is $p$, with $p=-1$ initially. Add to the fair score
+\[
+ D_j=\begin{cases}
+ C^j_{j-1,t}, & k_j=0,\\
+ 2^{k_j-1}(C^j_{pt}+\gamma_{jt}e+
+       \HH_{\{k_j=r-1\}}\theta_{jt}), & 0<k_j<r,\\
+ 0, & k_j=r.
+ \end{cases}
+\]
+These probabilities concern histories leading to a prospective read.
+We do not condition on the number of earlier reads.
+Indeed, conditional on the tape and pre-switch history, a compatible
+string of $k$ earlier observations has fair probability $2^{-k}$.
+The switched probability for $k>0$ is $1/2$ for a constant string and
+zero otherwise. The observed letters determine subsequent read
+positions, and skipped letters integrate out. This likelihood ratio
+also multiplies negative prices. At $k=0$ the two orientations cancel
+the signed test. At $0<k<r$ the constant letter equals $R$, so $Y\le e$.
+Thus the total expected score is bounded above by the expectation on
+$F$ of the sum of
+$R_t=-f_t+\beta_t(1-e/2)+\sum_{j\le t<d_j}D_j$ at reads.
+
+A state $s$ consists of $p$ and its active counters. Before the next
+read drop expired entries and initialize new ones to zero. A match
+of the previous letter updates $k$ to $\min(k+1,r)$, a change updates
+zero to one and every positive value to $r$. The active switches are
+ordered by increasing start cell. Just after a read their counters
+are weakly decreasing, since a longer window contains every observation
+in a shorter one. The two successor states
+$s^=,s^\ne$ are equiprobable and coincide at the first read.
+For a nonnegative potential require
+\[
+ 2V(s)\ge 2R_t+V(s^=)+V(s^\ne)
+\]
+for both marks $e$ and every possible next cell, including the same
+cell. The mark is chosen before observing the fair letter. Conditional
+expectation and telescoping therefore give
+$Z\ge G_0-V(-1,())-O(n^{-1/2})$. The initial value is a debit on
+\emph{each} segment.
+
+\subsection{Concatenation}
+At a selected end append copies of the minority letter to rebalance
+and write $n'$ for the new length. The expected log growth at fair
+and switched ends is respectively $\log s_{v+1}$ and
+$\log(2s_{v+1}-s_j)$ up to $O(n^{-1/2})$, by the same imbalance
+estimate and $n'\ge n$. Define
+\[
+ G=G_0-V(-1,()),\quad
+ T=\sum_v a_v\log s_{v+1}+\sum_{j,v}b_{jv}\log(2s_{v+1}-s_j).
+\]
+For $G,T>0$, normalize the end weights by their sum. Average excess
+minus $(G/T)\log(n'/n)$ is at least $-O(n^{-1/2})$. The balancing
+letters have nonnegative excess. Some deterministic continuation
+therefore attains the inequality after averaging over the private
+tape. Its choice may depend on the policy and the fixed word so far.
+It has no access to the realized tape.
+
+Start sufficiently far along a balanced word and repeat while
+$2ns_M\le D$. Length grows at least geometrically with ratio
+$(1+s_1)/2>1$ for large $n$. The errors sum to $O(1)$ and the last
+balanced length exceeds $D/(2s_M)$. Extend arbitrarily and telescope
+to get $\Delta_{2,2}(D)\ge(G/T)\log D-O(1)$ uniformly in the policy.
+
+\subsection{A finite witness}
+In \textit{lower/a1.json}, take $M=92$, $J=\{0,2,\ldots,90\}$,
+$L=16$ and $r=5$ (field $K$). Up to eight switches are active at once.
+The field \textit{inverse\_ratios} gives $10^8s_t/s_{t+1}$ in order.
+The $1\,954$ positive integer weights have tags
+\textit{cost}, \textit{costH}, \textit{evt}, \textit{evtH} and
+\textit{occ} for $a,b,\beta,\gamma,w$, respectively. Each record
+contains its tag, the subscripts in formula order and the weight.
+All omitted weights are zero.
+
+Compute $\theta$ backwards in $p$, taking the maximum of zero and
+the required rightward continuations, then check the same-cell
+inequality. For $V$ work backwards in the last cell and in
+decreasing lexicographic order of counter vectors within each cell. A read
+without advancing the cell either increases this vector or is a
+self-loop. Move any loop terms to the left before taking the least
+nonnegative integer allowed by all the inequalities. If both moves
+are loops, check $R_t\le0$ directly. The resulting calculation covers
+$40\,193$ states, $3\,309\,248$ marked moves and $5\,612$ tail
+inequalities. The initial debit is $431\,529$.
+
+For clarity, the following are sufficient numerical checks.
+Write $B_0=10^{35}$. To enclose $\log x$ on $[1,2]$, set $z=1-1/x$.
+Starting with $v_0=B_0$, take $v_i=\lfloor z v_{i-1}\rfloor$.
+A lower bound for $B_0\log x$ is
+$\sum_{i=1}^{128}\lfloor v_i/i\rfloor$. Adding $385$ gives an upper
+bound. Indeed $z\le1/2$ bounds each scaled power error by two.
+Each summand loses less than three, and the scaled series tail is below one.
+For larger arguments take out powers of two. Since
+$68\,602\,530<s_M<68\,602\,531$, each logarithm uses at most
+$28$ such pieces.
+
+To evaluate $G_0$, assign a switched end $(j,v)$ its complete
+contribution from $f,c$, namely its weight times
+\[
+ 1-s_j/s_{v+1}-\log s_j-2\log(s_{v+1}/s_j).
+\]
+This follows by telescoping the $z_{jt}$. A fair end contributes
+$-a_v\log s_{v+1}$. Evaluate the remaining terms as displayed.
+With directed bounds, subtracting $V(-1,())$ and pricing the duration
+from above gives
+\[
+  G-0.1607242531844289\,T > 0.00239345,\qquad T>0 .
+\]
+The ratio of this particular witness is strictly below
+$0.1607242531844290$. Indeed if $W=521\,427\,668\,777\,245$
+is the sum of all the weights, the widths of the enclosures for $T$
+and $G$ are at most $28\cdot385 W/B_0$ and three times this quantity.
+Using the opposite endpoints gives a negative margin below $-0.00720$.
+This last test only concerns the witness. The large grid scale also
+precludes reading the asymptotic lower bound as a small-horizon guarantee.
+
+
+\section{An upper bound from cycles of eight marks}\label{sec:cycles}
+
+We first construct a sampler whose cost can be compared to an ordinary
+pair reservoir. We then charge an entire cycle of savings at its last
+mark. Under a suitable initial distribution a reset has an exact
+order statistic law. This gives bounds for arbitrary fixed inputs.
+
+\subsection{The baseline and the virtual policies}
+Read the first two letters and use the exact answer if stopped earlier.
+At position $N+1$ an ordinary reservoir replaces one uniformly chosen
+slot with probability $2/(N+1)$~\cite{Vitter}. When the old pair is
+mixed, the histogram changes only half the time on a replacement,
+whatever the new letter. Thus for an equal pair read with probability
+$2/(N+1)$ and replace a uniform slot. For a mixed pair read with
+probability $1/(N+1)$ and duplicate the new letter. Keep the pair on
+a skip. This implements the same histogram transition.
+
+Write $\sigma_i=1$ for $A$ and $-1$ for $B$, $B_N=\sum_{i\le N}\sigma_i$,
+$b_N=|B_N|/N$ and
+\[
+ X=\sum_{N=2}^{D-1}\frac{b_N}{N+1}.
+\]
+The mixed probability is $2ab/[N(N-1)]\ge(1-b_N^2)/2$, where $a,b$
+are the old counts. The baseline read probability is two minus this
+probability, divided by $N+1$. Subtract the benchmark
+$(1+b_N)/(N+1)$ and use $b_N-b_N^2/2\ge b_N/2$.
+The total baseline excess is at most
+\begin{equation}\label{base}
+ \tfrac12\log D-\tfrac12 X+O(1).
+\end{equation}
+
+Our finite policies start with $AA$ or $AB$ and process up to eight
+further letters. For $BB$ exchange the letters of the $AA$ policy.
+For $AB$ randomize equally between the two orientations of its table.
+The files \textit{upper/opt-20.json} and \textit{upper/opt-11.json}
+give $3\,668$ and $3\,132$ positive entries, respectively.
+Each entry $(h,g,v)$ specifies the mass $v$ of transcript $h$ and
+answer $g$ on a stop there, for any word agreeing with the observed
+letters. A star in $h$ means a skip. For each nonempty word $w$,
+subtract the stored answer vectors for all matching starred transcripts
+from the desired law on the starting pair followed by $w$. Assign the
+remaining vector to the fully observed transcript $w$.
+
+The verifiers check that all entries are nonnegative. For transcript
+mass $m_h$ summed over answers, with $m_\varnothing=1$, they check
+\[
+   m_h=m_{h*}+m_{hA}=m_{h*}+m_{hB}\quad (|h|<8).
+\]
+Thus a reached transcript permits a skip with probability
+$m_{h*}/m_h$. On each branch append the observed letter or the star.
+A stopped answer can be drawn by normalizing the resulting vector.
+Zero mass transcripts are never reached. Induction gives the stated
+masses, hence the exact pair law on every virtual prefix.
+
+\subsection{A stationary marking schedule}
+Let $H=\sum_{j=0}^7 (j+3)^{-1}=3601/2520$.
+After position ten draw a stage $j\in\{0,\ldots,7\}$ with probabilities
+$\alpha_j=1/[H(j+3)]$. At position $N+1$ mark with probability
+$(j+3)/(N+1)$, independently of all sampling tapes. A mark advances
+$j$ cyclically by one. A transition from seven to zero is a reset.
+Use the physical baseline through the first reset, inclusive.
+From any reset onward start a fresh virtual policy with the current
+pair, feeding it marked letters until the next reset. An unmarked
+position is skipped. At a mark read only if requested by the virtual
+policy. Both decisions precede the stop signal.
+
+At the start of each virtual cycle the candidate answer is its initial
+pair. At each subsequent mark in that cycle draw a new candidate
+conditionally on the transcript as above, even if the stream continues.
+This is the answer until the next mark. It has no influence on the
+remaining decisions of the cycle. At its eighth mark make the candidate the
+initial pair of the next cycle. This accounts also for stops after
+unmarked letters.
+
+For a fixed schedule, each complete or truncated cycle has the same
+endpoint kernel, conditional on its initial pair, as ordinary virtual
+reservoir replacement. One may therefore substitute those kernels
+successively for purposes of the answer law. Averaging the substitute
+process over the next mark gives physical replacement probability
+\[
+  \frac{j+3}{N+1}\cdot\frac{2}{j+3}=\frac2{N+1}.
+\]
+Before the first reset the baseline already has this law.
+This proves exactness at every fixed stop. The same calculation with
+the virtual baseline read probability, which is
+$(2-\Pr(\text{mixed virtual pair}))/(j+3)$, shows that its expected
+cost after multiplication by the mark probability equals the physical
+baseline cost on averaging. No uniformity conditional on a reset is
+needed.
+
+The stage distribution remains $\alpha$ since all eight flows between
+stages at time $n$ are $1/(Hn)$. The reset probability is therefore
+$\rho_n=1/(Hn)$ for $n\ge11$. Given a reset at $m$, all schedules with
+exactly seven marks from $m+1$ to $N$ have equal probability. In the
+product of probabilities the marked numerators start at three and
+increase by one at each mark. The unmarked numerators start at $m-2$
+and increase by one at each unmarked step. Multiplication and the
+last mark at $n=N+1$ give
+\begin{equation}\label{order}
+ \Pr(m,n\text{ consecutive resets})
+  =\rho_n\,p_N(m),\qquad
+ p_N(m)=\frac{\binom{m-1}{2}\binom{N-m}{7}}{\binom N{10}},
+ \quad m\ge11.
+\end{equation}
+Thus the conditional previous reset is distributed as the third
+smallest element of a uniform ten-subset of $\{1,\ldots,N\}$ on
+$m\ge11$. The remaining mass is the event that $n$ is the first reset.
+Given consecutive resets at $m$ and $n$, the seven interior marks
+are a uniform ordered subset of $(m,N]$.
+
+\subsection{Savings charged on completion}
+For a fixed starting pair and a fixed prefix of $j$ marked letters,
+average the next read decision over the virtual tape. The policy
+sees only its transcript. For a seven-letter word $w$, let $x(w)$ sum
+the eight differences between the conditional virtual baseline and
+policy read probabilities for start $AA$, using the prefix of length
+$j$ at stage $j$. For $BB$ take $y(w)=x(\bar w)$ where the bar on a
+word interchanges letters. For $AB$ use the orientation average $z(w)$.
+Put
+\[
+ F=(x+y+2z)/4,\qquad T=(x-y)/2,\qquad U=(x+y-2z)/4 .
+\]
+Let $t_m,s_m$ denote the expected average sign and expected product
+of the pair conditional only on a reset at $m$. Its law is independent
+of future schedules given this event. Therefore the expected sum of
+savings, for these interior letters, is $F(w)+t_m T(w)+s_m U(w)$.
+The final decision precedes the eighth letter.
+The saving need not be positive on each input. For example, from $AA$
+we have $x(ABAAABB)=-89050477/3949418088$.
+
+Write $\E_{mn}$ for averaging over the ordered interior marks.
+Summing savings over completed cycles gives total expected savings
+through $D$ up to $O(1)$ as
+\begin{equation}\label{gain}
+  \sum_{11\le m<n\le D}\rho_n p_{n-1}(m)
+        \E_{mn}[F+t_mT+s_m U] .
+\end{equation}
+Only feasible pairs enter the sum. There is at most one unfinished
+cycle, with absolute saving bounded by eight. The total weight in
+\eqref{gain} is $(\log D)/H+O(1)$, since the first reset is omitted
+once. Charging the full sum avoids assuming the original stage
+distribution after conditioning on completion.
+
+\subsection{A rank identity}
+Let $q_{r,N}(i)$ be the probability that the $r$th smallest element
+of a uniform nine-subset of $\{1,\ldots,N\}$ is $i$. For $i\ge r$,
+\begin{equation}\label{rank9}
+  \sum_{N\ge9}\frac{10\,q_{r,N}(i)}{(N+1)(N+2)}
+       =\frac{r}{i(i+1)}.
+\end{equation}
+For $i<r$ the left side vanishes. To verify the identity substitute
+$q_{r,N}(i)=\binom{i-1}{r-1}\binom{N-i}{9-r}/\binom N9$, taking
+it to be zero for $N<i$. Use
+\[
+ \frac{10}{(N+1)(N+2)\binom N9}
+     =\int_0^1 u^{10}(1-u)^{N-9}\,du.
+\]
+Summing the nonnegative series inside the integral leaves
+$\binom{i-1}{r-1}\int_0^1 u^r(1-u)^{i-r}\,du$ by the negative
+binomial series. Evaluation gives \eqref{rank9}.
+
+\subsection{The reset pair}
+Define $Kf(n)=\sum_{m\ge11}p_{n-1}(m)f(m)$, allowing $f$ also to
+depend on $n$. Use the norm $\|f\|=\sum_{11\le n\le D}|f(n)|/n$.
+Equation~\eqref{order} gives $\|Kf\|\le\|f\|$ for one-index functions,
+since each reset has at most one successor. A bounded contribution
+on first resets has norm $O(1)$ after conditional expectation.
+
+Set $N=n-1$ and $a_{mn}=(B_N-B_m)/(N-m)$. We claim
+\begin{equation}\label{mom}
+ \|K|a|\|\le\tfrac{13}7X+O(1),\qquad
+ \|K\sigma\|\le5X+O(1).
+\end{equation}
+For $N-m\ge7$ we have
+$p_N(m)/(N-m)=10q_{3,N-1}(m)/(7N)$.
+Apply the triangle inequality to $B_N-B_m$. Summing the $B_N$
+term gives at most $10X/7$. For $B_m$, equation~\eqref{rank9}
+gives at most $3X/7$. For the second estimate, include also $m<11$
+at bounded cost, since that is precisely the missing first-reset mass.
+Summation by parts uses $\sigma_m=B_m-B_{m-1}$ and
+\[
+ |p_N(m+1)-p_N(m)|\le \frac{10}N
+     (q_{2,N-1}(m)+q_{3,N-1}(m)).
+\]
+This follows by Pascal's identity, extending the probabilities by zero.
+Now \eqref{rank9} gives $5X+O(1)$.
+
+Write $t'_n=t_n-\sigma_n/10$. Sampling a pair from the two old
+letters, seven interior letters and $\sigma_n$ gives
+\begin{align*}
+ 10t_n &= \sigma_n+K(2t_m+7a_{mn})+e_n,\\
+ 90s_n &= K\bigl(2s_m+4t_m(\sigma_n+7a_{mn})
+              +14\sigma_n a_{mn}+42a_{mn}^2\bigr)+e'_n .
+\end{align*}
+The errors have bounded norm. They include first resets and replacing
+the mean product of two distinct interior draws by $a_{mn}^2$.
+The latter costs at most $1/(N-m-1)$ per pair, which is summable
+under the weights by the formula for $p_N(m)/(N-m)$.
+Subtract $\sigma_n$ in the first equation. Use \eqref{mom} and
+$\|Kt\|\le\|t'\|+\|K\sigma\|/10$ in both equations, retaining
+cancellation in $\sigma_n Kt$. Since $|t_m|\le1$ and $a^2\le |a|$,
+\begin{align*}
+ 8\|t'\|&\le 2\|K\sigma\|/10+7\|K|a|\|+O(1)\le14X+O(1),\\
+ 88\|s\|&\le4(\|t'\|+\|K\sigma\|/10)+84\|K|a|\|+O(1)
+      \le165X+O(1).
+\end{align*}
+Thus the respective norm bounds are $7X/4+O(1)$ and $15X/8+O(1)$.
+
+\subsection{Ordered letters between resets}
+Let $\bar f$ be the fair mean of a function on seven letters.
+For $1\le k\le7$ let $d_k(f)$ be the maximal difference in absolute
+value between its conditional fair means for letter $k$ equal to $A$
+or $B$, holding the first $k-1$ letters fixed. Write
+$L(f)=\sum_k(k+5/2)d_k(f)$. Then
+\begin{equation}\label{suf}
+ \sum_{11\le m<n\le D}\frac{p_{n-1}(m)}{n}
+       |\E_{mn}f-\bar f|\le L(f)X+O(1).
+\end{equation}
+Replace the seven letters by independent fair ones from right to left.
+At replacement $k$ all later letters have already been averaged out.
+Fix the other six positions. Summing over the allowed $k$th positions
+between neighbors $i<j$ gives a difference bounded by
+$d_k(f)|B_{j-1}-B_i|/2$. Here the left endpoint can be $m$ and the
+right endpoint can be $N+1$.
+
+After taking absolute values, drop the restriction $m\ge11$.
+Indeed in \eqref{order} the two positions below $m$ and the seven
+above it form, with $m$, a uniform ten-subset. Removing the varying
+position leaves a nine-subset. Its left neighbor has rank $k+2$ and
+its right neighbor has rank $k+3$, with fixed rank ten at $N+1$ if
+$k=7$. The change of normalization contributes
+$\binom N9/\binom N{10}=10/(N-9)$. After including the weight
+$1/(N+1)$, replacing $10/(N-9)$ by $10/(N+2)$ costs $O(1)$ in
+total, since $|B_i|\le N$ and the resulting error is $O(N^{-2})$.
+Replacing $|B_{j-1}|$ by $|B_j|$ for a random endpoint also costs
+$O(1)$ by $|\sigma_j|=1$.
+By \eqref{rank9}, the left and right terms contribute at most
+$(k+2)X$ and $(k+3)X$ up to bounded errors before multiplication by
+$d_k(f)/2$. For the fixed endpoint the second term follows directly
+from $10|B_N|/((N+1)(N+2))$. This proves \eqref{suf}.
+
+\subsection{Combining the estimates}
+Use \eqref{suf} on $F$ and $T$ in \eqref{gain}. The fair mean of $T$
+is zero by symmetry, so its contribution with coefficient $\sigma_m/10$
+is controlled by $L(T)/10$. Charge the remaining $t'_m$ and $s_m$
+terms to their norm bounds using the fact that each reset has at most
+one successor. Total savings are at least
+$(G_*\log D-C_* X)/H-O(1)$, where
+\[
+ G_*=\bar F,\qquad
+ C_*=L(F)+L(T)/10+\tfrac74\|T\|_\infty+\tfrac{15}8\|U\|_\infty .
+\]
+The finite calculation on all $128$ seven-letter words gives
+\[
+ G_*=\frac{1300448253921737}{224210188238198400},
+ \qquad C_*<0.593<H/2.
+\]
+Subtract the savings from \eqref{base}. The coefficient of $X$ is
+nonpositive. Thus the logarithmic coefficient is bounded above by
+$1/2-G_*/H$ as stated in Theorem~\ref{main}.
+
+\section{What remains open}
+
+Even for two letters we lack an exact evaluation of $\lambda_{2,2}$
+in elementary terms. A sharper lower bound would have to extract more
+cost than the present potential certifies. For an upper bound it would
+be useful to compare finite policies by their behavior on biased as
+well as fair words. The interaction of overlaps in the lower bound
+and the choice of cycle length in the upper bound remain unresolved.
+
+On the diagonal, how does the first positive horizon grow with $K$?
+The large-$K$ construction leaves room even in its leading constant.
+The finite program is exponential and gives no small-state guarantee.
+The separate question of memory already arises at $K+3$~\cite{width}.
+
+This model charges only symbol inspections. A runtime monitor might
+also pay for publishing a sample, advancing a clock or changing the
+owner of a measurement. The theorems do not quantify execution time,
+cache effects or disturbance to the observed program. They also require
+the histogram law for every fixed stop. A stopping rule that observes
+private sampling decisions would require a separate analysis.
+
+\subsection*{Reproducibility}
+The supplement contains one verifier for both papers and independent
+entry points for its components. The directory \textit{part1} includes
+the policy of Table~\ref{tab:policy}, a check of the two-step formula
+and 547 primal--dual pairs for 66 triples $(m,K,D)$. A second replay
+reconstructs the output masses and enumerates samples of positions.
+The directory \textit{part2} contains two verifiers for the finite
+counterexample, rational checks for Section~\ref{large} and finite
+tests of the thinning and block identities. The directory
+\textit{binary} supplies the potential, virtual policies and exact
+checks for Sections~\ref{sec:windows} and~\ref{sec:cycles}.
+No numerical solver is required. The binary checks include the strict
+rounding bound for the lower witness and tests of altered policies.
+
+\noindent\textit{Why the table need not be unique.}
+In the virtual policy \textit{upper/opt-11.json} of
+Section~\ref{sec:cycles} starting from $AB$, consider these three suffix transcripts
+$AA{*}B{*}$, $AAAB{*}$ and $AABB{*}$. In the first move mass
+$399639593/1092393767640$ from answer $AB$ to $AA$.
+In each of the other two move the same amount in reverse.
+The total mass at every transcript is unchanged. The words compatible
+with the first transcript are the disjoint union of those compatible
+with the second and third, so the changes cancel on every word.
+The script \textit{binary/checks/equivalent.py} verifies nonnegativity and
+recomputes the answer laws and costs.
+
+\medskip
+\noindent\textit{Development note.} AI assistance was used in proof
+development, verification code and manuscript preparation. The
+unbounded statements rely on mathematical arguments. The finite
+calculations do not formalize these proofs in Lean.
+
+\begin{thebibliography}{99}
+\bibitem{AS} O. Angel and Y. Spinka,
+\href{https://arxiv.org/abs/1903.00632}{Pairwise optimal coupling of multiple random variables},
+arXiv:1903.00632, 2019, revised 2021.
+
+\bibitem{BD} S. Ben Daniel,
+\href{https://arxiv.org/abs/2612.12703}{Causal distance: comparing randomized computations that must be matched in time},
+arXiv:2612.12703, 2026.
+
+\bibitem{BBGM} S. Ben-David, E. Blais, M. G\"o\"os and G. Maystre,
+\href{https://doi.org/10.1109/FOCS54457.2022.00065}{Randomised composition and small-bias minimax},
+Proc. 63rd IEEE Symposium on Foundations of Computer Science, 2022.
+\href{https://arxiv.org/abs/2208.12896}{Full version}.
+
+\bibitem{DHY} B. Dai, X. Hu and K. Yi,
+\href{https://doi.org/10.1145/3787855}{Reservoir sampling over joins},
+ACM Trans. Database Syst. \textbf{51} (2026), no.~2, article 9.
+\href{https://cs.uwaterloo.ca/~xiaohu/papers/tods-reservoir.pdf}{Journal version, Theorem 3.3}.
+
+\bibitem{GM} P. B. Gibbons and Y. Matias,
+\href{https://doi.org/10.1145/276305.276334}{New sampling-based summary statistics for improving approximate query answers},
+Proc. ACM SIGMOD, 1998, 331--342.
+
+\bibitem{LWX} A. Liu, Y.-X. Wang and L. Xia,
+\href{https://openreview.net/pdf?id=CviCLt44Em}{Smoothed differential privacy},
+Trans. Mach. Learn. Res., December 2023.
+\href{https://arxiv.org/abs/2107.01559}{Preprint, Algorithm 2}.
+
+\bibitem{Chernoff} M. Goemans,
+\href{https://math.mit.edu/~goemans/18310S15/chernoff-notes.pdf}{Chernoff bounds, and some applications},
+MIT 18.310 lecture notes, 2015, Theorem 4.
+
+\bibitem{MS} A. Makur and J. Singh,
+\href{https://doi.org/10.1109/TIT.2024.3367856}{Doeblin coefficients and related measures},
+IEEE Trans. Inform. Theory \textbf{70} (2024), no.~7.
+\href{https://arxiv.org/abs/2309.08475}{Full version}.
+
+\bibitem{PW} Y. Polyanskiy and Y. Wu,
+\href{https://arxiv.org/abs/1508.06025v4}{Strong data-processing inequalities for channels and Bayesian networks},
+arXiv:1508.06025v4, 2016.
+
+\bibitem{Vitter} J. S. Vitter,
+\href{https://ittc.ku.edu/~jsv/Papers/Vit85.Reservoir.pdf}{Random sampling with a reservoir},
+ACM Trans. Math. Software \textbf{11} (1985), no.~1, 37--57.
+
+\bibitem{VS} B. von Stengel,
+\href{https://www.cis.upenn.edu/~mkearns/teaching/cgt/stengel.pdf}{Computing equilibria for two-person games},
+Handbook of Game Theory, vol.~3, draft of May 20, 1999.
+
+\bibitem{h14}
+\href{https://github.com/r314tive/exact-online-histograms}{Exact online histograms with no excess reads through position fourteen},
+research note and Lean 4 proof, 28 December 2026.
+See \textit{proofs/Through14.lean}, theorem \textit{delta14}.
+
+\bibitem{width} I. Yunusov,
+\emph{The state cost of optimal reads in online histogram sampling},
+companion preprint, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1174 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{navy}{HTML}{143B58}
+\definecolor{sea}{HTML}{04645D}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=sea,urlcolor=sea,
+ pdfauthor={Ilmar Yunusov},
+ pdftitle={The state cost of optimal reads in online histogram sampling},
+ pdfsubject={State complexity of exact sampling with a public clock},
+ pdfkeywords={streaming algorithms, sampling, probabilistic automata, partial observation}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\HH}{\boldsymbol{1}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\skipmass}{\mathcal S}
+\newcommand{\readmass}{\mathcal R}
+\newcommand{\tg}[1]{\mathrm{#1}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.2em}
+\addtolength{\textwidth}{2em}
+\addtolength{\oddsidemargin}{-1em}
+\addtolength{\evensidemargin}{-1em}
+\addtolength{\textheight}{30pt}
+\addtolength{\topmargin}{-15pt}
+\raggedbottom
+\begin{document}
+\title[The state cost of optimal reads]{The state cost of optimal reads\\in online histogram sampling}
+\author{Ilmar Yunusov}
+\date{29 December 2026}
+\keywords{Streaming algorithms, sampling without replacement, probabilistic automata, state complexity}
+\thanks{\copyright\ 2026 Ilmar Yunusov. Text and data under CC BY 4.0. Code under MIT}
+\begin{abstract}
+A one-pass sampler must reproduce the histogram of a uniform sample
+without replacement at every fixed stop. It decides whether to inspect
+each new letter before learning whether the stream stops there.
+Take $K$ letters and $K$ sample positions, with the position index
+available for free. Let $N$ be the number of possible size-$K$
+histograms. Exact answers alone need $N$ states once the horizon exceeds $K$. Through position
+$K+2$ these states also suffice to minimize the read probability at
+every past. At $K+3$ this costs $\Theta(K^2)$ additional states, while
+a signed linear representation of the joint laws needs only $K$
+additional coordinates for $K\ge3$. Two consecutive skips force the
+lower bound. We also ask how often the old part of a read can be
+fixed before seeing the new letter. Even with unlimited memory the
+two pointwise optima are simultaneously attainable through $K+3$
+exactly when $K\ge6$. We compute the exact shortfall below that
+threshold and construct finite machines attaining it.
+\end{abstract}
+\maketitle
+\markboth{Ilmar Yunusov}{THE STATE COST OF OPTIMAL READS}
+
+\section{A state count for a short stream}
+
+What must a sampler remember in order to avoid unnecessary reads?
+A uniform sample of positions in a stream gives a histogram of the
+letters they carry. If only the histogram is requested, distinct
+samples may give the same answer. This allows some admissions to be
+decided without learning the new letter. For example, after seeing five distinct letters, a sixth letter
+duplicates one of them. Two of the six possible omissions leave the
+same all-distinct histogram. One can skip with probability $1/3$
+and give this answer. On a read, remove a uniformly chosen different
+letter and add the incoming one. The usual admission probability is
+$5/6$, whereas this policy reads with probability $2/3$. How many
+states are needed to sustain such savings on later steps?
+
+Let $\A$ be an alphabet of size $K\ge2$ and let $D$ be a horizon.
+At each position $n\le D$ a machine, given $n$ and a private state,
+decides whether to read the incoming letter. It learns a letter only
+on reading it. The stop signal is then revealed. On a stop it samples
+an answer. On continuation it samples a next state. Either distribution
+may depend on the decision and, on a read, the letter. Neither skip
+distribution may depend on the letter. The decision probabilities
+are the same in both experiments. All persistent randomness is part
+of the state. The word and stopping position are fixed independently
+of the machine's private randomness.
+
+The \emph{width} is the largest number of private states at any one
+time, including the initial time. The position is free. We count
+neither the descriptions of the distributions nor fresh random bits.
+Write $|z|=\sum_i z_i$ and $\binom zy=\prod_i\binom{z_i}{y_i}$ for
+nonnegative integer count vectors. On every word with counts $z$ at
+the stop the required answer law is
+\[
+ P_z(y)=\binom zy\Big/\binom{|z|}{k},\qquad
+   |y|=k=\min(K,|z|).
+\]
+It is zero on other answers. This is the law of a uniform sample of
+positions, with different occurrences of the same letter counted
+separately. We prescribe one marginal at each stop.
+
+For a fixed past with counts $z$ put $C_z(y)=\min_i P_{z+e_i}(y)$,
+where $e_i$ denotes the $i$th unit vector. The joint probability
+of skipping and answering $y$ is independent of the incoming letter,
+so it is at most $C_z(y)$. Thus the read probability is at least
+$1-\sum_y C_z(y)$. Knowing the past, one can attain this probability
+in one step by normalizing the joint masses on each branch.
+\begin{equation}\label{joint}
+ \skipmass_z(y)=C_z(y),\qquad
+ \readmass_{z,i}(y)=P_{z+e_i}(y)-C_z(y).
+\end{equation}
+Equality forces these very masses by coordinatewise domination.
+An exact policy has \emph{zero excess} if equality holds at every
+past of length less than $D$. This is equivalent to zero worst
+cumulative excess over words of length $D$ by nonnegativity.
+
+Let $s_K(D)$ and $w_K(D)$ denote minimum widths for exact answers
+alone and with zero excess, respectively. Set a minimum to infinity
+if no policy exists. Write $N=N_K=\binom{2K-1}K$.
+\begin{theorem}\label{main}
+For $D\ge K+1$ we have $s_K(D)=N$. Also
+$w_K(K+1)=w_K(K+2)=N$. For every $K\ge3$,
+\[
+ N+\binom K2\ \le\ w_K(K+3)\ \le\ N+
+ \begin{cases}
+  27&K=3,\\
+  76&K=4,\\
+  155&K=5,\\
+  2K^2+K&K\ge6 .
+ \end{cases}
+\]
+
+The lower bounds allow arbitrary real probabilities. The constructions
+use rational ones.
+\end{theorem}
+
+For example, with $K=5$ the ordinary width is $126$ and the new
+requirement first increases it at position eight. At least $136$
+states are necessary and $281$ suffice. The signed model
+for the same joint laws uses $131$ coordinates
+(Theorem~\ref{signed}). The result concerns
+the additive cost in states. Since $N\sim 4^K/(2\sqrt{\pi K})$,
+the difference of the two base-two logarithms at $K+3$ is
+$\Theta(K^{5/2}/4^K)$. Rounding to whole bits can hide this difference.
+
+There is a second constraint on the time at which information is
+needed. On a read, can the old part of the histogram be selected
+before seeing the new letter? Section~\ref{prep} gives an exact
+answer under the minimum-read constraint. The machines in
+Section~\ref{construct} realize both the width bounds above and
+the optimal worst deficit in advance preparation. The lower bound
+on width in Section~\ref{lower} allows unrestricted preparation.
+
+\subsection{Relation to other questions}
+The reservoir update~\cite{vitter} supplies the ordinary policy.
+Space bounds for samples from a sliding window~\cite{boz} concern
+expiring items. Here the prefix grows, the requested output forgets
+positions, and the decision to read precedes the stop signal.
+The read objective and finite horizons without a state limit are
+studied in~\cite{partone}. The common mass used here is the
+Doeblin coefficient~\cite[Theorem 2]{MS}. Applying it twice at one
+fixed past gives the two local optima of Section~\ref{prep}. The
+further question is whether a single machine with incomplete
+observations can realize these optima across all pasts. Charging for the clock would change the
+width question. Here the transition and output rules may differ
+between successive positions.
+
+The prefix--suffix factorization used below is standard for weighted
+automata~\cite{cp,ayache}. The difference between static and shared
+probabilistic realizations has also been studied for partial trace
+data with common letter transitions~\cite{zhao}. Our transitions may
+change with time. The additional constraint is local to each state
+and time. Its skip contribution to the transition must be shared by
+all incoming letters. The discrepancy between signed dimension and
+stochastic width below occurs for a prescribed sampling law.
+
+\section{Ordinary and signed width}
+
+At a fixed time $t<D$, index rows by all pasts of length $t$.
+A test appends a word $v$ of length $1\le |v|\le D-t$, stops at its
+end and specifies an answer. In the joint version also specify the
+\emph{last} decision, averaging over all previous ones. Use $P$ for
+the ordinary matrix entries and \eqref{joint} for the joint entries.
+Each matrix factors through the reached state distributions, by
+multiplication by the test probabilities from each state.
+
+A signed representation propagates a row vector by one matrix per
+time and letter. On the final letter it uses a column per time, letter
+and outcome. Entries may have either sign and no read protocol is
+imposed. Its width is the largest vector dimension.
+For either specification the minimum signed width equals the largest
+layer rank. Indeed, the same factorization gives necessity. For
+sufficiency choose a basis of past rows at each time. Use the
+one-letter entries directly as output columns. For longer tests,
+express each one-letter extension of a basis word in the next basis
+and use these coefficients as the corresponding transition row.
+Induction on test length gives all entries from each basis word.
+The empty past supplies the initial coordinate.
+
+\begin{lemma}\label{ordinary}
+The ordinary width in Theorem~\ref{main} is $N$, and the same width
+attains zero excess through $K+2$.
+\end{lemma}
+\begin{proof}
+At every $t\ge K$ with $t<D$, ordinary columns are polynomials of
+degree at most $K$ in $K-1$ free counts. Their span has dimension
+at most $N$. Fix one letter and append it. Index pasts and answers
+by $(t-|u|,u)$ and $(K-|v|,v)$ respectively, with the distinguished
+letter first and $|u|,|v|\le K$. A nonzero entry requires $v\le u$
+and all diagonal entries are positive. Thus the rank is $N$ and the
+columns span the whole polynomial space. This proves the lower bound.
+
+Read the first $K$ positions. Before the reservoir is full, pad the
+observed histogram with a fixed letter. The clock tells how many
+copies to remove. At $n>K$ skip with probability $(n-K)/n$ and
+otherwise replace a uniformly chosen occurrence by the incoming
+letter. Each old $K$-subset survives with probability $(n-K)/n$.
+Each subset containing the new position comes from $n-K$ old
+subsets by replacements of probability $1/n$ apiece. Induction
+therefore gives uniform subsets. It suffices to keep the reservoir
+histogram and return the updated histogram on stopping.
+
+Now modify this rule at the all-ones reservoir $\HH$. Increase
+the skip probability by $1/n$. On a read remove a uniform occurrence
+among the letters different from the new one. Exactly one of the
+original replacements would have changed nothing for any incoming
+letter. The law of the updated histogram is therefore unchanged.
+
+At a past $z$ of size $n-1\ge K$ put
+$P(z)=\prod_i z_i$ and $F(z)=\min_i\prod_{j\ne i}z_j$. The desired
+skip mass at $\HH$ is
+\begin{equation}\label{extra}
+         C_z(\HH)=\bigl(P(z)+F(z)\bigr)/\binom nK .
+\end{equation}
+For $y\ne\HH$ an incoming letter absent from $y$ attains the minimum.
+The required mass $\binom zy/\binom nK$ is supplied by the
+ordinary skip. The extra mass the modification supplies at $\HH$ is
+\[
+  \frac{P(z)}{n\binom{n-1}K}
+       =\frac{P(z)}{(n-K)\binom nK}.
+\]
+It equals $F(z)/\binom nK$ at $n=K+1,K+2$. Both are zero when a
+letter is missing. Otherwise $\max_i z_i=n-K$ at these two steps.
+Before and at $K$ all reads are forced by the distinct point masses
+for different incoming letters. This proves the assertion.
+\end{proof}
+
+\begin{theorem}\label{signed}
+At $D=K+3$ the minimum signed width for the joint masses is $N+K$
+for $K\ge3$ and $N+1$ for $K=2$.
+\end{theorem}
+\begin{proof}
+The joint matrix contains the ordinary columns in its span by summing
+the two decisions. A skip column for any answer other than $\HH$ is
+an ordinary column obtained by changing the last letter to one absent
+from the answer, or it is zero for a short answer. The remaining
+columns depend on the histogram $p$ of the appended letters
+before the last one. At fixed $t\ge K$ discard the polynomial term
+$P(z+p)$ and the nonzero scalar denominator in \eqref{extra}.
+At $t=K+1$, $F(z)=P(z)/2$ on the whole layer. The only possible
+increments come from $F(z+e_i)$ for the $K$ choices of $i$.
+
+Suppose $K\ge3$. For each $i$ fix different letters $a,b$ outside
+$\{i\}$. Make $z_a$ the dependent count. Starting with all free
+counts zero, take a forward difference of order four in $z_b$, order
+zero in $z_i$, and order one in every other free count. Its total order
+is $K+1$ and its stencil fits the layer. It annihilates the ordinary
+columns. On the face $z_i=0$ it also annihilates every $F(z+e_j)$
+with $j\ne i$, which vanishes there. For $F(z+e_i)$ all free
+counts besides $z_b,z_i$ must be one to contribute. With
+$(z_a,z_b)=(4-r,r)$ the values are
+\[
+                    0,\quad 1,\quad 2,\quad 1,\quad 0 .
+\]
+Their fourth difference is $4$. This separates each of the $K$ columns
+from all the others modulo the ordinary column space. For $K=2$ the
+layer has only four distinct rows. A third difference on $0,1,2,1$ is $-2$,
+giving the one possible increment.
+
+All layers $t\le K$ have at most $N$ distinct histogram rows. The last
+layer $t=K+2$ has only one additional column. This proves the result.
+\end{proof}
+
+For $K=2$ the first positive worst excess is $1/15$ at $D=5$
+\cite{partone}, so the prescribed joint masses there have no exact
+stochastic realization under the read protocol. For every $K\ge3$ we
+next bound the finite cost of implementing them.
+
+\section{Two skips force extra states}\label{lower}
+
+At a fixed true past the last decision and answer have the joint
+law \eqref{joint}, averaged over the private states.
+This determines which states can be shared by different histories.
+The next argument uses the same skip decision on stopping and
+continuing. It never requires the answer on a stop to be a function
+of the state that would have been retained.
+
+\begin{theorem}\label{thm:clock-half}
+Let $K\ge3$. A stochastic policy with a public position, exact and
+with zero excess through $K+3$, has widths $N_K+f_1,N_K+f_2$ after
+$K+1,K+2$ letters with
+\[
+ f_1+f_2\ \ge\ K(K-1).
+\]
+In particular its maximum width is at least $N_K+\binom K2$.
+\end{theorem}
+\begin{proof}
+Write $u=\HH$ for the all-ones histogram, $h_{ij}=u-e_i+e_j$ for $i\ne j$,
+$\mathcal H=\{h_{ij}:i\ne j\}$, and $\mathcal B$ for the size-$K$
+histograms missing at least two letters. Put $D_t=\binom{K+t}K$.
+At position $K+t$ with past counts $z$, a skip answer $y$ has positive
+mass exactly when $y\le z$. For $y\ne u$ this mass is
+$\binom zy/D_t$, where $\binom zy=\prod_d\binom{z_d}{y_d}$.
+On reading $i$, any answer $y$ with $y_i=0$ has zero mass,
+since adding $i$ already realizes the minimum for that answer.
+
+\smallskip
+\noindent\textit{Counting states.}
+Consider either layer $K+s$, $s=1,2$. A state's skip support is the set
+of answers of positive joint mass with a skip at a stop.
+At least $|\mathcal B|$ states have nonempty skip support contained
+in $\mathcal B$. Indeed, take the past $y+s e_d$ for each
+$y\in\mathcal B$, with $d$ the least letter in its support. These rows
+on skip columns $\mathcal B$ factor through such states. Their matrix is
+triangular with positive diagonal when ordered by support size,
+then support set, then total count off $d$. Within one support set
+a possible different answer has strictly smaller count off $d$.
+
+For each $h=h_{ij}$ the past $h+s e_j$ requires a state whose skip
+support intersects $\mathcal H\cup\{u\}$ in $\{h\}$ alone. One further
+state is needed for $u$. This accounts for $N_K$ states in the layer.
+For each extra state of the singleton type just described, put two
+marks on its $h$. For each state whose skip support meets
+$\mathcal H\cup\{u\}$ in exactly two members of $\mathcal H$,
+put one mark on each.
+
+\smallskip
+\noindent\textit{States shared across pasts.}
+Call a state available for $h$ if for each $v$ of size $s$ it is reached
+with positive probability on some past of histogram $h+v$.
+Intersecting the allowed skip supports over these pasts leaves only $h$.
+For incoming $i$, every possible read answer other than $u$ must be
+\[
+ y_g=h-e_g+e_i,\qquad g\notin\{i,j\}.
+\]
+Indeed the answer is at most $h+e_i$ and contains $i$. For a state
+with zero skip probability, mark the $h$ for which it is available
+and admits such a read answer. There are at most two. Once $y_g$ is
+possible, every other such $h'$ must contain $y_g-e_i=h-e_g$.
+The only choices are $h$ and $h_{gj}$. In the two-member case only
+that one $g$ can occur for $h$. Put one mark on each if there are two,
+and two marks on the sole member if there is just one.
+
+\smallskip
+\noindent\textit{One histogram with at most one mark.}
+At most $2f_s$ marks have been used in layer $K+s$. If the stated
+bound fails, some $h=h_{ij}$ receives at most one mark across both
+layers. Let $p,q$ be its unique singleton states in the first and
+second layers respectively. At any past $h+s e_g$, $g\notin\{i,j\}$,
+only $h,h_{ig}$ among $\mathcal H\cup\{u\}$ can be skip answers.
+Thus the singleton state supplies the entire skip mass at $h$ unless
+this pair was marked in that layer.
+
+Start with histogram $h$ after $K$ letters and denote the next letters
+by $a,b,c$. The first skip has probability $1/(K+1)$.
+Every state then reached is available for $h$. If all have zero skip
+probability, their answers on $b=i$ are confined to $u$ and at most
+one $y_g$. At $a=b=i$ the prescribed read masses there are
+$(4-3)/D_2$ and $(2-1)/D_2$, respectively. Their sum is less than
+$1/(K+1)$. Thus some state reached with positive probability on the first
+skip has a nonempty skip support. Availability forces its support
+to be exactly $\{h\}$. This state is $p$.
+
+\smallskip
+\noindent\textit{Incompatible probabilities.}
+Let $Q$ be the distribution of states after $p$ skips $b$ and
+continues. It is common to all $a,b$, so each state in its support
+is available for $h$. Let $r$ be the final skip probability from $Q$.
+Only $q$ can contribute to it, and its skip answer on this branch
+is $h$. At the past $h+e_j$ the entire skip $h$ mass $3/D_2$
+comes from $p$. Indeed no other member of $\mathcal H$ and no $u$
+is possible there, and $p$ skips only to answer $h$.
+On continuation this mass goes to $Q$. For $b=i$, the prescribed
+skip mass at $h$ on the next step is $3/D_3$, so
+\[
+ r\le D_2/D_3=3/(K+3).
+\]
+On $c=i$, the read answer $u$ is impossible from $Q$, since at
+$a=b=i$ appending $i$ minimizes the probability of $u$.
+
+Write $R_g$ for the joint mass from $Q$ of reading $i$ and answering
+$y_g$. A single mark in the second layer can single out just one $g$.
+For a state with two relevant skip answers the pair is
+$h,h_{ig}$. For a state that always reads and is available for two
+histograms with nontrivial answers the pair is $h,h_{gj}$. For
+every other $g$ only $q$ can contribute to $R_g$, and $q$ supplies
+the entire skip mass at $h$ on the past $h+2e_g$. There the skip mass at $h$ and read mass at $y_g$
+are $3/D_3$ and $1/D_3$, respectively. Thus the ratio in $q$ is
+at most $1/3$ for read $y_g$ versus skip $h$, whence $R_g\le r/3$.
+This also holds when $r=0$, since then $Q$ gives $q$ zero weight.
+If there is an exceptional $g$, the first layer has no mark at $h$.
+At the past $h+e_g$ the entire skip mass at $h$, namely $2/D_2$, then enters $Q$.
+Taking $b=g$ gives $R_g\le D_2/(2D_3)=3/(2(K+3))$.
+Even allowing this larger bound once gives
+\[
+ 1=r+\sum_gR_g
+ \le \frac{3+(K-3)+3/2}{K+3}<1.
+\]
+This contradiction proves the assertion.
+\end{proof}
+
+\section{How much do fewer states cost?}\label{positive}
+
+For an exact policy write $\epsilon$ for the largest sum over a word
+of length $K+3$ of the read probabilities minus their one-step lower
+bounds. A compactness argument would give a positive minimum at any
+fixed smaller width. We can bound it explicitly.
+
+\begin{theorem}\label{positivegap}
+For $K\ge3$, if $f_1+f_2<K(K-1)$ in the notation of
+Theorem~\ref{thm:clock-half}, every exact policy satisfies
+\[
+             \epsilon>\frac{1}{4(K+3)\binom{K+3}K}.
+\]
+\end{theorem}
+\begin{proof}
+Suppose $\eta=\epsilon D_3\le1/[4(K+3)]\le1/24$.
+At each fixed past the actual skip vector is the optimal vector
+in \eqref{joint} minus a nonnegative vector of mass at most
+$\epsilon$. The read vector for every incoming letter is the optimal
+one plus that same vector. Indeed each local excess is nonnegative
+and the past can be extended to full length. A whole set of answer
+coordinates therefore costs at most one $\epsilon$ in these bounds.
+
+At the two layers used in Theorem~\ref{thm:clock-half}, every positive
+optimal skip entry is at least $1/D_3$. Thus the aggregate skip supports,
+the triangular matrix argument and the counting of skip states persist.
+A state available for $h$ can now also return $h$ on reading $i$.
+For a state with zero skip probability make marks only if some $y_g$
+is possible on the corresponding missing letter. The same two-member
+bound holds. Thus we still find $h,p,q$ with at most one mark at $h$.
+
+At least $1/(K+1)-\epsilon$ enters available states after the
+first skip. Those forced to read can then return only $u,h$ and at
+most one $y_g$ on $b=i$. At $a=b=i$ the combined read probability
+of those answers is at most $2/D_2+\epsilon$. Hence at least
+\[
+      L=1/(K+1)-2/D_2-2\epsilon
+\]
+enters $p$ on the first skip, independently of $a$. Its probability
+of skipping is at least $s=3/D_2-\epsilon$, since it supplies all skip
+mass at $h$ on the past $h+e_j$. Both $L$ and $s$ are positive.
+Use the same conditional distribution $Q$ after $p$ skips.
+When $a=b=c=i$, at least $Ls$ enters $Q$, and the two answers $u,h$
+together have optimal read mass zero. Their combined read mass inside
+$Q$ is at most $\epsilon/(Ls)$.
+
+For the other answers the three comparisons at the end of the
+preceding proof give
+\begin{align*}
+ r&\le (3/D_3)/(3/D_2-\epsilon),\\
+ R_g&\le r(1/D_3+\epsilon)/(3/D_3-\epsilon)
+                     &&\text{for each regular }g,\\
+ R_g&\le (1/D_3+\epsilon)/(2/D_2-\epsilon)
+                     &&\text{for at most one exceptional }g.
+\end{align*}
+The upper bounds are at most $1+2\eta$ times the previous bounds
+$3/(K+3),1/(K+3),3/[2(K+3)]$, respectively. Indeed the largest
+multiplier is bounded by
+\[
+ \frac{1+\eta}{(1-\eta/3)(1-\eta/(K+3))}
+     \le\frac{1+\eta}{1-\eta/2}\le1+2\eta.
+\]
+Also
+\begin{align*}
+ D_3 Ls&=
+ \frac{(K-2)(K+3)}{(K+1)(K+2)}
+ \left(1-\frac{12\eta}{(K-2)(K+3)}\right)
+ \left(1-\frac{\eta}{K+3}\right)
+ \\
+ &\ge \frac3{10}\cdot\frac{11}{12}\cdot\frac{143}{144}>\frac14.
+\end{align*}
+Adding all probabilities in $Q$ gives
+\[
+ 1\le(1+2\eta)\left(1-\frac{3}{2(K+3)}\right)+4\eta<1 .
+\]
+The rightmost inequality follows by evaluating the increasing affine
+bound at $\eta=1/[4(K+3)]$. This contradiction proves the claim.
+\end{proof}
+
+For $K=5$ a sampler of width at most $135$ must therefore incur
+worst excess greater than $1/1\,792$ through the eighth position.
+The result holds for the infimum as well. Pad to the same finite
+state set at each layer and allow real transition probabilities.
+The stochastic parameters form a compact space, exactness is closed
+and the objective is continuous. The set is nonempty at width $135$
+by the ordinary reservoir.
+
+\section{How much of a read can be prepared in advance?}\label{prep}
+
+There is a second way to measure what a sampler must postpone.
+On every optimal read of a letter $c$ the answer contains $c$.
+Suppose the sampler can select all the other occurrences before
+inspecting $c$. It can then finish by incrementing one count. How often
+can it do this while still reading as seldom as possible?
+
+\subsection{The commitment and its price}
+We allow unlimited memory in this section. Require exact answers and
+zero read excess at all steps. Before accessing the letter, choose one
+of three modes. A skip ignores the letter. A \emph{prepared read}
+fixes a histogram $w$ of size $\min(n,K)-1$ and reads $c$. If stopped,
+it must return $w+e_c$, for every possible $c$. A \emph{flexible read}
+may choose the old part after inspection. The choice of mode, including
+$w$ on the prepared branch, precedes the stop signal. The transition on
+continuation may use the observations as usual.
+
+For given past counts $z$ with $|z|=K+t-1$ and $t\ge1$ put
+$u=\HH$, $U_i=u-e_i$, and $D_t=\binom{K+t}K$.
+We measure mass in units of $1/D_t$. The forced skip and read rows,
+the latter indexed by the \emph{old part} $w$, are
+\begin{align}
+ S_z(y)&=\binom zy+F(z)\mathbf 1_{\{y=u\}},\notag\\
+ R_{z,c}(w)&=\binom zw-F(z)\mathbf 1_{\{w=U_c\}} .\label{pr:law}
+\end{align}
+Here $F(z)=\min_i\binom z{U_i}$. These identities follow from
+\eqref{joint} by separating the incoming occurrence. With the true
+past given, the largest unconditional probability of a prepared read is
+\[
+ b_n(z)=\frac{1}{D_t}\sum_w\min_c R_{z,c}(w).
+\]
+Indeed each prepared mass must fit under every read row. Choose their
+common part first, then use a flexible read for the remainder. For
+$n\le K$ every letter is read and the earlier counts are known, so set
+$b_n=1$. At each fixed past the \emph{deficit} is $b_n$ minus the
+actual probability of a prepared read, averaged over the machine's
+randomness. Counting guesses that happen to match the answer would
+give a different problem.
+
+\begin{theorem}\label{pr:theorem}
+For $K\ge3$, among exact policies with zero read excess through
+$K+3$, the least worst deficit at the last decision is
+\begin{equation}\label{pr:value}
+ \frac{(K-1)^2(6-K)_+}{3(K-2)\binom{K+3}K},
+ \qquad x_+=\max(x,0).
+\end{equation}
+The same value holds for the least worst sum of deficits over the
+whole word. It is $1/5$, $3/35$ and $2/63$ at $K=3,4,5$ and zero
+thereafter.
+\end{theorem}
+
+At $K=2$ even zero read excess is impossible at this horizon.
+The threshold in Theorem~\ref{pr:theorem} concerns preparation. It
+does not impose a new lower bound on ordinary reads or on width.
+
+Here is the obstruction in small numbers. Take $K=3$ and the past
+$ABCAA$. In twentieths the optimal read mass at position six is
+nine. The ten pairs of old positions give multiplicities $3,3,3,1$
+at $AA,AB,AC,BC$, respectively. To prepare before seeing the sixth
+letter, subtract one from each mixed pair by \eqref{pr:law}.
+Thus a sampler given the whole past could prepare seven twentieths.
+The lower bound below leaves an online sampler at most three,
+even with unlimited memory. The missing four twentieths are
+the deficit $1/5$. Both samplers still read with probability $9/20$.
+
+\subsection{What two skips leave unknown}
+Write $h$ for the histogram of the first $K$ letters and $a,b,c$
+for the remaining letters. A star records a skip. For fixed $h$
+use the same ordered initial word and the same random tape across
+inputs. The event of seeing any specified masked history, and its
+subsequent behavior on the last letter, are identical on every input
+consistent with that history. This holds regardless of how much
+private information is retained.
+
+\begin{proof}[Lower bound in Theorem~\ref{pr:theorem}]
+Take $h=u$. In units of $1/D_2$, a skip of $a$ has mass $K+2$.
+On a skip of both $a,b$ only $u$ can be returned at $b$, with
+mass at most three. On reading $b$ after a skip only old parts $U_i$
+are possible, with masses at most $1-\mathbf 1_{\{i=b\}}$ by setting
+$a=i$ in \eqref{pr:law}. The upper bounds sum to $K+2$, forcing
+equality. The total skip mass at $b$ is $K+2$ for every $a$.
+
+Henceforth use units of $1/D_3$. The masses of $\star\star$ and of each
+singly observed history $v\star$ or $\star v$ are, respectively,
+\[
+ K+3,\qquad M=\frac{(K-1)(K+3)}3 .
+\]
+On $\star\star$ the only possible skip answer is $u$, of mass at most four.
+A read can use only $U_i$ and its mass there is at most
+$1-\mathbf 1_{\{i=c\}}$ by setting $a=b=i$. Again there is equality
+throughout. No read on this history can be prepared.
+
+On a single observation $v$ all skip answers and old parts are bounded
+coordinatewise by $u+e_v$. The skip at $u$ and the read at $U_v$
+are exhausted by $\star\star$ when the hidden letter is $v$. The read at
+$U_c$ is impossible when the hidden letter is $c$. The other choices
+apart from the $U_i$ are
+\begin{equation}\label{pr:list}
+ \begin{array}{ll}
+ \text{skip}&u+e_v-e_i,\quad i\ne v,\\
+ \text{read}&u+e_v-e_i-e_j,\quad i<j,\quad i,j\ne v .
+ \end{array}
+\end{equation}
+Each has capacity at most one by taking the hidden letter to be $i$.
+The list has $C=K(K-1)/2$ entries. Each single observation must
+therefore spend at least
+\[
+ d=(M-C)_+=\frac{(K-1)(6-K)_+}{6}
+\]
+on old parts $U_i$ with $i\notin\{v,c\}$, on every input $c$.
+
+Now take $a=b=v$. Denote the combined read mass of $v\star$ and
+$\star v$ at $U_i$ by $f_i(c)$. It cannot be prepared since $f_i(i)=0$.
+On each of the $K-1$ inputs $c\ne v$ the sum over $i$ is at least
+$2d$. For each $i\ne v$ at most $K-2$ such inputs can contribute.
+Hence
+\[
+ (K-2)\sum_{i\ne v}\max_c f_i(c)\ \ge\ 2d(K-1).
+\]
+After $\star\star$, precisely two units at each $U_i$, $i\ne v$, remain on
+every $c$, by \eqref{pr:law}. Only the fully observed history can
+prepare any of these units, at most $2-\max_c f_i(c)$ for each $i$.
+The one-step optimum prepares both units. This proves the claimed
+lower bound on every past starting with one of each letter and ending
+in two copies of the same letter.
+\end{proof}
+
+\subsection{A rule for completing the last decision}\label{pr:complete}
+We specify rows on the three histories $\star\star,a\star,\star b$.
+On the fully observed history $ab$ subtract them from \eqref{pr:law}.
+Provided the remaining entries are nonnegative, the residual has the
+correct total mass for each $c$ and its skip part is independent of
+$c$. Take the coordinatewise minimum of the remaining read rows for
+prepared reads. On any branch divide all masses by the branch mass
+to obtain probabilities. Thus the flexible mode is selected with a
+probability independent of $c$, even when its answer depends on $c$.
+
+For a short calculation of the deficit, let all contributions of the
+three partial histories be fixed skips, prepared reads and flexible
+reads at $U_g$ only. Write $V_g(c)$ for their combined flexible mass
+at $U_g$, with $V_g(g)=0$. If $P_g$ units there have already been
+prepared, the residual permits
+\[
+ \binom z{U_g}-P_g-\max\{F(z),\max_c V_g(c)\}
+\]
+prepared units. All other coordinates can be fully prepared. Thus the
+deficit in the current units is
+\begin{equation}\label{pr:loss}
+            \sum_g \bigl(\max_c V_g(c)-F(z)\bigr)_+ .
+\end{equation}
+
+Use the modified reservoir of Lemma~\ref{ordinary} through $K+2$.
+At a reservoir different from $u$ choose the occurrence to remove
+before inspecting the new letter. At $u$ the read is flexible.
+Its mass in units of $1/D_t$ is $(K-1)F(z)$ for $t=1,2$ by
+\eqref{extra} and the equality in that lemma. This is precisely the
+flexible mass left by the one-step optimum in \eqref{pr:law}.
+Keep the initial counts and the masked history as well. After $b$,
+forget the reservoir and apply the following rows.
+
+\subsection{All letters initially present}
+On $\star\star$ use the forced row from the lower bound. On a single
+observation $v$ assign $(M-d)/C$ units to every entry of
+\eqref{pr:list}, preparing the reads. Assign $d$ flexible read units
+uniformly among $U_g$ with $g\notin\{v,c\}$. This last rule has mass
+at most one per allowed coordinate since $d\le K-2$.
+
+For equal observations $v,v$ each listed coordinate has capacity three,
+enough for both copies of the list. At each $U_i$, $i\ne v$, there
+are two units left after $\star\star$. The single observations take at most
+$2d/(K-2)$ there. Formula~\eqref{pr:loss} gives the lower bound with
+equality. For distinct $a,b$ the lists are disjoint, with capacity at
+least one per entry. After $\star\star$ the capacity at $U_i$ for
+$i\in\{a,b\}$ is one if $c\ne i$ and zero otherwise. Only the
+observation different from $i$ can use it. For $i$ outside this pair
+the remaining capacities are three when $c\ne i$ and two when $c=i$.
+Now $F(z)=2$, giving a deficit at most
+$(K-2)(2d/(K-2)-1)_+$, within the claimed bound.
+
+\subsection{One or more missing letters}\label{pr:missing}
+Let $h\ne u$. Write $h_{ij}=u-e_i+e_j$ for $i\ne j$.
+In units of $1/D_3$ the modified reservoir gives
+the partial histories the following masses.
+\[
+\begin{array}{c|l}
+ \star\star & p=(K+3)/3\\
+ \star b & X=K(K+3)/6\\
+ a\star & W=(K+1)(K+3)/3\text{ if }h=h_{ij},\ a=i,\\
+ & 2X\text{ otherwise}.
+\end{array}
+\]
+Indeed the first skip has probability $1/(K+1)$ and the skip after
+it has probability $2/(K+2)$. The total skip at $b$ has mass
+$K+1+F(h+e_a)$ in units of $1/D_2$. The extra term is one exactly
+in the exceptional case.
+
+To allocate these masses, partition the ordinary subset counts
+$\binom zy$ and $\binom zw$ in \eqref{pr:law} by use of the positions
+$a,b$. A size-$K$ subset supplies a skip and a size-$(K-1)$ subset
+supplies a prepared read. Let $G_0$ contain selections using neither
+position, and $G_v$ selections using just the indicated position with
+value $v$. Even equal letters give separate copies of the latter
+collection. Set aside every prepared coordinate $U_g$ from these
+collections for now. Before setting any aside, the masses are $K+1$
+and $H=K(K+1)/2$, respectively. Taking a specified amount from a
+collection means scaling all entries by the same fraction.
+
+Use $p$ from $G_0$ on $\star\star$ and $X$ from $G_b$ on $\star b$
+throughout. We check the capacities together with the choices for
+$a\star$.
+
+\smallskip
+\noindent\textit{At least two missing letters.}
+Here $|G_0|=K+1$. A removed $U_g$ in $G_v$ requires exactly two
+missing letters, of which $v$ fills one and $g$ is the other.
+Choosing one of each old type gives three or four possibilities
+according as there was a triple or two doubles. At $K=3$ there
+can be only a triple. Thus $|G_b|\ge X$ for all $K\ge3$.
+For $G_a$ put back at most two of the removed units. They fit even
+if $b=g$, since the available prepared mass then equals $3-1$ or
+$4-2$. Otherwise $F(z)=0$. Use $2X$ from this enlarged collection
+together with the unused part of $G_0$. The spare capacity is at least
+\[
+ H-2+2K/3-2X=(K-3)(K+4)/6.
+\]
+There are no flexible contributions on partial histories.
+
+\smallskip
+\noindent\textit{One missing letter.}
+Write $h=h_{ij}$. Then $|G_0|=K-1\ge p$. For $v\ne i$ the set-aside
+part of $G_v$ consists only of $U_i$, with multiplicity one for $v=j$
+and two otherwise. In $G_i$ it consists of one $U_j$ and two copies
+of every $U_g$ with $g\notin\{i,j\}$. Both $G_b$ bounds suffice since
+\[
+ H-2-X=(K^2-6)/3,\qquad H-2K+3-X=(K-3)^2/3 .
+\]
+If $a\ne i$, restore all the set-aside units in $G_a$ and take $2X$
+there. Indeed $H-2X=K(K-3)/6$. If $b=i$, the available prepared
+mass at $U_i$ is two. Otherwise $F(z)=0$. No other partial history
+uses that coordinate.
+
+If $a=i$, form one collection from $G_i$, the unused part of $G_0$,
+two extra skips at $u$, and $K-1$ flexible reads giving one unit at
+each $U_g$ with $g\ne c$. Its total $T=H+3-p$ satisfies
+\[
+              T-(W-d)=(K-1)(K-6)_+/6 .
+\]
+Take $W-d$ proportionally from it. Assign the remaining $d$ to a
+flexible read uniform on $U_g$ with $g\notin\{j,c\}$.
+All these choices are independent of $b$.
+
+To check the two extra skips, $G_i$ has two skips at $u$. If $b=i$
+the two collections together can use four, with total capacity six.
+For $b=j$ they can use two with capacity four. For other $b$ they
+can use two with capacity six. For flexible reads, $V_g(g)=0$,
+$V_j(c)\le1$ and $V_g(c)\le1+d/(K-2)\le2$ for $g\ne j$.
+These fit since $z=u+e_j+e_b$ contains at least two copies of $j$,
+and no prepared $U_g$ was used on a partial history. If $b\ne j$
+then $F(z)=2$ and the deficit vanishes. Otherwise
+\eqref{pr:loss} bounds it by $(K-1)d/(K-2)$.
+
+All choices on the partial histories use only the displayed
+observations. The known residual completes the construction.
+Only the final decision can incur a deficit. Dividing by $D_3$
+therefore proves both assertions of Theorem~\ref{pr:theorem}.
+\hfill$\square$
+
+
+\section{Storing the decisions}\label{construct}
+
+The preceding proof keeps the initial counts and both masked letters.
+We now implement the same optimum in a narrower machine.
+The maximum is taken over layers. For each of the constructions below
+the first $K$ steps need only the ordinary $N$ states.
+
+\begin{theorem}\label{upper}
+For every $K\ge3$ a rational machine through $K+3$ attains both zero
+read excess and the preparation bound \eqref{pr:value}. Its widths at
+the two layers after filling the reservoir are bounded as follows.
+\begin{center}
+\begin{tabular}{@{}rcc@{}}
+\toprule
+$K$ & After $K+1$ & After $K+2$\\
+\midrule
+3 & 37 & 28\\
+4 & 111 & 67\\
+5 & 281 & 206\\
+$\ge6$ & $N+2K^2+K$ & $N+2K^2-K+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\subsection{Units and terminal rows}
+Use the modified reservoir through the first two extra steps as a
+reference. Call it the baseline. At step $K+t$ with reservoir $q$
+the weights for skipping and reading are $t+\mathbf 1_{\{q=u\}}$
+and $K-\mathbf 1_{\{q=u\}}$, with total $K+t$. On a skip keep $q$.
+On a read remove $d$ with weight $q_d$, except that at $q=u$ the
+removal of the incoming letter is omitted. We count paths with these
+weights. A unit at step $t$ represents probability $1/L_t$, where
+$L_t=t!D_t=(K+1)\cdots(K+t)$.
+
+A terminal row prescribes the last decision and answer. Write $S_y$
+for a skip answering $y$, $P_w$ for a prepared read with old part $w$,
+$S=S_u$ and $P_i=P_{U_i}$ for a single index $i$. Use $B$ for
+the flexible row returning $U_i+e_c$ once for each $i\ne c$ on input
+$c$. Its mass is $K-1$. Thus a last reservoir has row of mass $K+3$
+given by
+\[
+ O(u)=4S+B,\qquad
+ O(q)=3S_q+\sum_{d:q_d>0}q_d P_{q-e_d}\quad(q\ne u).
+\]
+Put $Q=S+B-\sum_i P_i$, a signed row of mass zero. For true counts
+$z=h+e_a+e_b$, in the present $L_3$ units the required change to the
+baseline at the final stop is
+\begin{equation}\label{row:change}
+       (6F(z)-2P(z))Q=
+       \begin{cases}
+       4Q,& z=u+e_j+e_s,\quad j\ne s,\\
+       0,&\text{otherwise}.
+       \end{cases}
+\end{equation}
+Indeed, reverting the last update at $u$ to the ordinary reservoir
+would replace $O(u)$ by $3S+\sum_iP_i$. The baseline therefore
+adds $Q$ on each of the $2P(z)$ copies of $u$. By \eqref{pr:law}
+the desired increment over the ordinary law is $6F(z)Q$.
+Equation~\eqref{row:change} is an identity of decision and answer
+rows. In the case $K\ge6$ it also gives the desired prepared mass.
+
+Mixtures below are always chosen before seeing the next letter.
+To implement a combination $\sum_t a_t T_t$ of nonnegative rows of
+masses $m_t$, choose the label $t$ with probability proportional to
+$a_t m_t$ and use its row divided by $m_t$. For the decision at $b$,
+we give one stop protocol and separate mixtures of terminal states on
+the skip and read branches. Each continuation has mass $K+3$ times
+the corresponding branch weight at $b$. On continuation only the
+branch and the observations are needed. The choice of the old part for
+a hypothetical stop at $b$ can be discarded. This convention requires
+no uncounted stored random choices.
+
+\subsection{Terminal rows for six or more letters}\label{terminal}
+At the last decision retain $O(q)$ for $q$ missing at least two
+letters, and retain the pure skips $S$ and $S_{h_{ij}}$. These give
+$N$ labels. Also retain $B$, all $P_i$ and for each $i\ne j$ the two
+rows
+\begin{align*}
+ A_{ij}&=\sum_{d\notin\{i,j\}} P_{u+e_j-e_i-e_d},\\
+ C_{ij}&=\sum_{\substack{d<e\\d,e\notin\{i,j\}}}
+              P_{u+e_j-e_d-e_e}.
+\end{align*}
+In particular $O(h_{ij})=3S_{h_{ij}}+2P_i+A_{ij}$.
+The count is $N+1+K+2K(K-1)$.
+
+We verify that this list handles the start $h=u$ from
+Section~\ref{prep}. For this paragraph only, use units of $1/D_3$.
+Put $\theta=2(K+3)/(3K)\le1$. The row on $\star\star$ is $O(u)$.
+A single observation $v$ uses
+$\theta\sum_{d\ne v}(S_{h_{dv}}+A_{dv}/2)$, precisely
+\eqref{pr:list} with weight $\theta$. On the fully observed history
+first assign $\binom zy O(y)/3$ for all $y$ missing at least two
+letters. The remaining pure skips at $h_{dv}$ have weights
+$\binom z{h_{dv}}-\theta(\mathbf 1_{\{a=v\}}+\mathbf 1_{\{b=v\}})$.
+Give two units to $P_i$ for each $i$ outside $\{a,b\}$, and $2S+B$
+if $a\ne b$. To finish, for each distinct observed $v$ add
+\[
+ \begin{cases}
+ (1-\theta)\sum_{d\ne v} A_{dv},& a=b=v,\\
+ (1-\theta)A_{wv}+(4/3-\theta)C_{wv},&
+                  \{a,b\}=\{v,w\},\quad v\ne w .
+ \end{cases}
+\]
+To see this, express the ordinary subset counts as a sum of ordinary
+rows with weights $\binom zy/3$. Every old subset of size $K-1$
+has three extensions. After paying all rows with two or more missing
+letters, a prepared old part $u+e_v-e_d-e_e$ still has contributions
+from $h_{dv}$ and $h_{ev}$. Their sum is two for equal observations,
+and one or $4/3$ for distinct observations according as $w$ is among
+the two omitted letters or not. Subtract the single-observation
+contributions. For the other old parts \eqref{pr:law} gives exactly
+the stated $P_i$ and flexible rows. All weights are nonnegative.
+
+\subsection{A canceling pair}\label{pairrows}
+Return to units of $1/L_t$. We first specify two ways to store
+$h_{ig}$ at the first layer, where $i\ne g$. Write $Z(i,g)$ and
+$J(i,g)$ for them. Both have the ordinary stop protocol at $b$.
+Relative to the baseline on the final decision, after adding the
+skip and read branches at $b$, their changes are zero unless $b=i$.
+For $b=i$ they are $E_{ig}$ and $-E_{ig}$ respectively, where
+\begin{equation}\label{row:E}
+ E_{ig}=2S+2B-4P_i-2\sum_{d\notin\{i,g\}}P_d.
+\end{equation}
+Thus an ordinary copy of $h_{ig}$ at the first layer can be replaced
+by equal probabilities of $Z$ and $J$. This equality is for the
+required stop laws. It uses no equality conditional on a past decision
+at $b$. Notice that $E_{ig}+E_{gi}=4Q$.
+
+Here are the rows establishing the assertion. Set
+$\alpha=4/(K-2)$ and $W_{ig}=\alpha A_{ig}$. At $Z$ on skipping
+$b$ change $2O(h_{ig})$ by $-4P_i+W_{ig}$. On reading $b\ne i$
+reverse this change. A copy of $h_{ig}$ is available by removing $b$
+itself, and $\alpha\le1$. On reading $b=i$, the baseline gives
+\[
+   2O(u)+\sum_{d\notin\{i,g\}} O(h_{dg}).
+\]
+Add $2S+2B-W_{ig}-2\sum_{d\notin\{i,g\}}P_d$. This is feasible since
+\begin{equation}\label{row:centre}
+ \sum_{d\notin\{i,g\}}\bigl(O(h_{dg})-2P_d\bigr)-W_{ig}
+ =3\sum_{d\notin\{i,g\}} S_{h_{dg}}+(1-\alpha)A_{ig}+2C_{ig}.
+\end{equation}
+At $J$ make just one change. On reading $b=i$ subtract $E_{ig}$,
+using $2O(u)$ to cover $2S+2B$. This verifies both signs.
+
+For a pair of reservoirs $u$ define a label $R(j)$ using the ordinary
+stop protocol at $b$. Only on reading $b\ne j$ add $E_{jb}$ at the
+final stop. Indeed the read branch gives two copies of $h_{db}$ for
+each $d\ne b$. They provide four units of $P_d$, enough for all
+subtractions in \eqref{row:E}.
+
+\subsection{Sharing decisions before the second new letter arrives}\label{reserve}
+The label $Z$ is a convenient description of a mixture. We use its
+two components separately. Put
+\[
+      r=\frac{4K}{3(K+3)},\qquad M=\tfrac43(S+B).
+\]
+In each $Z(i,g)$ reserve $r$ of the two read weights at $b$ that
+delete $g$. Their old part is $U_i$, independent of $g$. The
+remaining label $X(i,g)$ has total $K+2-r$. It skips with weight two,
+reads with $U_i$ with weight $2-r$, and reads with each other old part
+from the baseline with its original weight. The reserved label $Y(i)$
+of weight $r$ always reads, using $U_i$.
+On a continuation after reading $b$, give $Y(i)$ the terminal mixture
+$rO(h_{ib})$ for $b\ne i$ and $M$ for $b=i$.
+Each has mass $r(K+3)$.
+
+Give $X(i,g)$ the skip continuation of $Z$ and the read continuation
+of $Z$ less the assigned mixture of $Y$. At $b=i$ this leaves
+\eqref{row:centre} plus $2O(u)+\frac23(S+B)$. At $b\ne i,g$ the
+removed occurrences are distinct from the self-replacement of $b$.
+At $b=g$ only $2-r$ copies of $h_{ig}$ remain for the subtraction
+of $W_{ig}$. This is sufficient since
+\[
+ 2-r-\alpha=\frac{2(K^2+K-36)}{3(K+3)(K-2)}>0\qquad(K\ge6).
+\]
+In particular $x O(h_{ig})-W_{ig}$ uses the nonnegative coefficients
+$3x,2x,x-\alpha$ at $S_{h_{ig}},P_i,A_{ig}$ whenever $x\ge\alpha$.
+Choose $X,Y$ on the continuation after $a$ with probabilities
+$(K+2-r)/(K+2)$ and $r/(K+2)$ to realize $Z$.
+
+There is one more option when the continuation after reading $a$
+sets aside three copies of the form
+\[
+              h_{ij},\quad h_{is},\quad h_{is}
+              \qquad(i,j,s\text{ distinct}).
+\]
+Use their three $X$ components. Split the reserved $3r$ uniformly
+among the $K-3$ labels $I(i,t)$ for $t\notin\{i,j,s\}$. As with $Y$,
+these weights are divided by $K+2$ to obtain first-layer weights.
+The new label always reads $b$ with old part $U_i$. It continues as
+$O(h_{ib})$ if $b\ne i$. If $b=i$ it continues with the normalized
+terminal row
+\[
+                   \frac{3P_i+(K-3)P_t}{K}.
+\]
+Thus the indicators on $b=i$ together supply
+$12P_i+4\sum_{t\notin\{i,j,s\}}P_t$ in $L_3$ units. Their mass is
+$3r(K+3)$. This allocation uses only the indices known on reading $a$.
+
+Suppose a fourth copy $h_{ij}$ is handled by $Z(i,j)$. It need not
+come from the same observation of $a$. Combining the four contributions
+at $b=i$ gives the change
+\begin{equation}\label{row:four}
+  2E_{ij}+2E_{is}-3M+12P_i+
+             4\sum_{t\notin\{i,j,s\}}P_t=4Q.
+\end{equation}
+At $b\ne i$ the aggregate law is unchanged. The indicator choice
+leaves all stop laws at $b$ unchanged.
+
+\subsection{Which paths to use}
+The following cases finish the construction for $K\ge6$.
+Each instruction uses only observations already made. Keep the
+baseline stop law at $a$ throughout. A copy refers to one first-step
+weight out of $K+1$. Unmarked copies continue as ordinary reservoirs,
+using the equal mixture of $Z,J$ for a one-hole reservoir.
+
+\begin{itemize}
+\item If $h=u$, keep the masked observation of $a$. At $b$ use the
+baseline conditioned on it, then use Section~\ref{terminal}. The
+conditional reservoir needed for the $b$ decision can be drawn afresh
+from the mask before $b$ arrives.
+\item Let $h=h_{ij}$. A skip of $a$ gives one $Z(i,j)$.
+If $a=j$ is read, send one copy of $h_{ij}$ to $J(i,j)$. It cancels
+the skip contribution. If $a=i$ is read, the two copies of $u$ use
+$R(j)$ and each $h_{dj}$ with $d\notin\{i,j\}$ uses $Z(d,j)$.
+Together with the skip there is now one $Z(d,j)$ for every $d\ne j$.
+At $b\ne j$ precisely $E_{bj}+E_{jb}=4Q$ is added. At $b=j$ there
+is no change. Finally, for an observed $a=s$ outside $\{i,j\}$,
+remove $s$ itself or one of the two copies of $j$ to obtain the
+three paths of Section~\ref{reserve}. The skip supplies their fourth
+copy. The change is $4Q$ exactly for $b=i$.
+\item If $h$ has two holes and two distinct doubles $j,s$, use the
+special rule only on reading $a$ filling a hole. With $i$ the
+remaining hole, removing either double gives two copies each of
+$h_{ij},h_{is}$. Apply \eqref{row:four}, here with the fourth
+copy also on the read branch. The change is again $4Q$ exactly
+for $b=i$.
+\item All remaining starts follow the baseline. In particular with
+two holes and one triple the exceptional counts in
+\eqref{row:change} cannot be reached.
+\end{itemize}
+
+These cases give exactly \eqref{row:change}. All adjustments preserve
+the mass on each branch. Every first-layer stop uses the same prepared
+and flexible parts as the corresponding baseline mixture. At the final
+stop the only flexible label is $B$ and its coefficient is $6F(z)$
+in $L_3$ units. Thus preparation is optimal throughout as well.
+
+At the first layer retain ordinary reservoirs outside $\mathcal H$
+and $u$, $K+1$ masks for $u$, $K$ labels each for $R,Y$, and three
+ordered-pair families $X,J,I$. The total is
+\[
+ N-1-K(K-1)+(K+1)+2K+3K(K-1)=N+2K^2+K .
+\]
+This and Section~\ref{terminal} prove the large-alphabet bound.
+
+\subsection{The three small alphabets}\label{small}
+Use Section~\ref{prep} directly for $h=u$ or $h\in\mathcal H$.
+After $a$ keep $h$ and the masked observation. As before the baseline
+reservoir at $b$ can be sampled from this information. For the other
+starts use ordinary reservoirs except for the following group,
+which needs no indicator. With two holes and two distinct doubles,
+when a read of $a$ fills a hole, keep the same four copies as above
+as a single group labeled $(i,\{j,s\})$. This case needs $K\ge4$.
+
+For each $g\in\{j,s\}$ fix $d_g$ outside $\{i,g\}$ and write
+$V_g=P_{h_{ig}-e_{d_g}}$. At a stop on $b$ use the baseline.
+For the group of four modify the terminal rows in $L_3$ units as
+follows.
+\begin{align*}
+ \text{Skip }b:\quad & -4P_i+2(V_j+V_s),\\
+ \text{Read }b\ne i:\quad & 4P_i-2(V_j+V_s),\\
+ \text{Read }b=i:\quad & 4S+4B-2(V_j+V_s)-4\sum_{d\ne i}P_d .
+\end{align*}
+On a skip, each $h_{ig}$ can supply two $P_i$. On a read of $b\ne i$
+each such copy can remove $b$ itself, then $d_g$. On a read of $i$,
+the two $h_{ig}$ copies give four $u$ and two $h_{dg}$ for every
+$d\notin\{i,g\}$. Removing $i$ in $h_{d_g g}$ supplies $V_g$.
+The two removals of $g$ in each $h_{dg}$ supply four $P_d$ across
+the two copies. For every $d\ne i$ at least one of $j,s$ differs
+from $d$. This proves nonnegativity. The changes sum to $4Q$ for
+$b=i$, zero otherwise, and use only prepared reads and $B$.
+For other starts with at least two holes the baseline already meets
+both optima.
+
+The first layer uses at most
+\[
+ N-1+(K+1)(1+K(K-1))+
+                 \mathbf 1_{\{K\ge4\}}K\binom{K-1}2
+\]
+states. No ordinary $u$ is needed here. At the second layer allow
+all $N$ pure skips and all $\binom{2K-2}{K-1}$ pure prepared reads.
+The rest are flexible reads. For these we can share a short list of
+response tables. Their $(g,c)$ entry specifies the weight of $U_g$
+on letter $c$. Thus $B_{gc}=\mathbf 1_{\{g\ne c\}}$. Write
+$\mathrm G_v$ for the probability table choosing $g$ uniformly
+outside $\{v,c\}$. Define two more probability tables
+\[
+ \mathrm H_v=B-(K-2)\mathrm G_v,\qquad
+ \mathrm L_v=(\mathbf 1_{\{g\ne v\}})_{gc}-(K-2)\mathrm G_v.
+\]
+At $c=v$ both are uniform outside $v$. Otherwise $\mathrm H_v$
+chooses $v$ and $\mathrm L_v$ chooses $c$. By symmetry
+$B=\frac{K-1}K\sum_v\mathrm G_v$. These tables cover all partial
+histories and the groups of four.
+
+For a fully observed history in Section~\ref{prep}, the flexible
+remainder after taking the common part is
+\[
+        \max\{F(z),\max_x V_g(x)\}
+             -F(z)\mathbf 1_{\{g=c\}}-V_g(c)
+\]
+in entry $(g,c)$, with the notation of \eqref{pr:loss}. If $V=0$
+this is $F(z)B$. Otherwise $V=B+d\sum_{v\in J}\mathrm G_v$,
+where $J$ is the multiset $[a,b]$ at $h=u$ or $[j]$ at
+$h=h_{ij},a=i$. Indeed $T=W-d$ for these sizes in
+Section~\ref{pr:missing}. For $F(z)=1$ all indices in $J$ coincide,
+say at $v$, and the remainder is $|J|d\mathrm L_v/(K-2)$.
+For $F(z)=2$ the indices are distinct. The remainder is
+\[
+                   B-d\sum_{v\in J}\mathrm G_v
+\]
+unless $K=3$ and $|J|=2$. At $K=5$ this is a nonnegative mixture
+of the $\mathrm G_v$, since $d=2/3<4/5$. At $K=3,4$ use
+$\mathrm H_v$ in the identity above, since $|J|d\le K-2$
+outside the exception.
+
+In the exception let $v$ be the index outside $J$. Then
+$\max_x V_v(x)=5/2$. Add $1/2$ to the entire row $v$ in the
+last display. This gives half the permutation matrix fixing $v$
+and exchanging the other two indices. Include these three
+permutations for $K=3$ only. The numbers of flexible labels are
+therefore at most $4K,3K,2K$ for $K=3,4,5$, respectively.
+Adding the pure labels gives $28,67,206$ and completes the proof
+of Theorem~\ref{upper}.\hfill$\square$
+
+\section{Reproduction and remaining questions}
+
+At horizon $K+3$ we obtain the following comparison. The signed
+column refers to the joint decision and answer law. The last two
+columns bound the minimum stochastic width for that law. The
+constructions also minimize the worst preparation deficit.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$K$ & Exact only & Signed & Lower bound & Upper bound\\
+\midrule
+3 & 10 & 13 & 13 & 37\\
+4 & 35 & 39 & 41 & 111\\
+5 & 126 & 131 & 136 & 281\\
+6 & 462 & 468 & 477 & 540\\
+7 & 1716 & 1723 & 1737 & 1821\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The directory \textit{clock} of the supplement contains a standard
+library verifier. The support and deficit checks exercise the two
+lower bounds on finite examples. The program \textit{prepare.py}
+checks the preparation construction at $K=3,\dots,8$ by enumerating
+omitted positions. The programs \textit{finite.py} and
+\textit{general.py} build the actual machines, compare the probabilities
+of stopping and continuing on each decision and check that skip rows
+do not depend on the incoming letter. They replay all labeled starts
+at $K=3,4,5,6$ and representatives up to permutation at larger test
+sizes. The separate verifier \textit{clock/challenge.py} accepts
+rational machines at $K=3,4,5$. It compares their stop laws against
+direct enumeration of position subsets, without importing the
+construction. These computations supplement the proofs.
+
+The format in \textit{clock/CHALLENGE.md} allows a direct test of a
+proposed improvement. For example, at $K=5$ the supplied policy
+has $126,281,206$ states on the three layers starting at time five.
+For each of the $126$ initial histograms the checker follows every
+three-letter continuation, testing all stops. It also recovers the
+maximum possible prepared mass from each state by subtracting
+the incoming letter and taking the common part. This can be done
+without changing the continuation law, which may ignore the
+prepared value.
+
+Even at $K=5$ the interval $136\le w_5(8)\le281$ is substantial.
+Does minimizing the worst preparation deficit require more memory
+than attaining zero excess alone? For large $K$, the leading constants
+in the lower and upper bounds on additional width differ by a factor
+of four. The proof uses two consecutive skips. What changes if more
+than three positions remain after the reservoir fills?
+
+\medskip
+\noindent\textit{Development note.} AI assistance was used in proof
+development, verification code and manuscript preparation. The proofs
+in this paper have not been formalized in Lean.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{ayache} S. Ayache, R. Eyraud and N. Goudian,
+\href{https://proceedings.mlr.press/v93/ayache19a.html}{Explaining black boxes on sequential data using weighted automata},
+PMLR \textbf{93} (2019), 81--103.
+\bibitem{boz} V. Braverman, R. Ostrovsky and C. Zaniolo,
+\href{https://arxiv.org/abs/cs/0702151v3}{Succinct sampling on streams},
+arXiv:cs/0702151v3 (2008).
+\bibitem{cp} J. W. Carlyle and A. Paz,
+\href{https://doi.org/10.1016/S0022-0000(71)80005-3}{Realizations by stochastic finite automata},
+J. Comput. System Sci. \textbf{5} (1971), 26--40.
+\bibitem{MS} A. Makur and J. Singh,
+\href{https://doi.org/10.1109/TIT.2024.3367856}{Doeblin coefficients and related measures},
+IEEE Trans. Inform. Theory \textbf{70} (2024), no.~7.
+\href{https://arxiv.org/abs/2309.08475}{Full version}.
+
+\bibitem{vitter} J. S. Vitter,
+\href{https://doi.org/10.1145/3147.3165}{Random sampling with a reservoir},
+ACM Trans. Math. Software \textbf{11} (1985), 37--57.
+\bibitem{partone} I. Yunusov,
+\emph{The read complexity of exact online sample histograms},
+companion preprint, 2026.
+\bibitem{zhao} Y. Zhao,
+\href{https://arxiv.org/abs/2609.19707v4}{Local optimality does not compose: Invariant simplices and the complexity of shared probabilistic automata},
+arXiv:2609.19707v4 (2026).
+\end{thebibliography}
+\end{document}
