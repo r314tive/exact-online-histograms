@@ -1,19 +1,21 @@
 # Exact online sample histograms under partial observation
 
-**Ilmar Yunusov · Two preprints · 29 December 2026**
+**[Ilmar Yunusov](https://orcid.org/0009-0007-7851-8036) · Two preprints · 29 December 2026**
 
 [Zenodo v1.0 · 10.5281/zenodo.25738437](https://doi.org/10.5281/zenodo.25738437) · [BibTeX](preprints/collection.bib) · [Open problem #1](https://github.com/r314tive/exact-online-histograms/issues/1)
 
-A stream starts with `AB`. You want the letter counts in a uniform sample of two positions. If the third letter is `x`, two of the three possible pairs have histogram `AB` and one has histogram `xx`. You can skip the letter with probability 2/3 and return `AB`. Otherwise read it and return `xx`. The catch is that you only learn whether the stream stops **after** you decide to read or skip. What happens if it continues?
+A stream over the two letters `A` and `B` starts with `AB`. You want the letter counts in a uniform sample of two distinct positions. If the third letter is `x`, two of the three possible pairs have histogram `AB` and one has histogram `xx`. You can skip the letter with probability 2/3 and return `AB`. Otherwise read it and return `xx`. The catch is that you only learn whether the stream stops **after** you decide to read or skip. What happens if it continues?
 
 [Try the five-position example in English or Russian](preprints/supplement/five-letters.html) by downloading the HTML file and opening it locally. It shows all 30 equally likely runs of one policy.
 
 ## The two preprints
 
+At each step, compare the sampler's probability of reading the next letter with the minimum it could achieve if it knew the entire past. The **cumulative excess** is the sum of these differences.
+
 | Paper | Main question |
 | --- | --- |
-| [A. The read complexity of exact online sample histograms](preprints/01-read-complexity.pdf) · [LaTeX](preprints/supplement/paper/01-read-complexity.tex) | How many extra reads does incomplete information force? For two letters and two draws, the first loss is 1/15 of an expected read at position five. For a fixed alphabet size $m$ and sample size $K$ with $2\le m\le K$ the minimax loss grows logarithmically. |
-| [B. The state cost of optimal reads in online histogram sampling](preprints/02-state-cost.pdf) · [LaTeX](preprints/supplement/paper/02-state-cost.tex) | What must a sampler remember to meet every one-step read minimum? With $K$ letters and $K$ draws, doing so through position $K+3$ costs $\Theta(K^2)$ states beyond the number of possible histograms. |
+| [A. The read complexity of exact online sample histograms](preprints/01-read-complexity.pdf) · [LaTeX](preprints/supplement/paper/01-read-complexity.tex) | How many extra reads does incomplete information force? For two letters and two draws, the smallest worst-case cumulative excess is zero through four positions and 1/15 of an expected read through five. For fixed alphabet size $m$ and sample size $K$ with $2\le m\le K$, it grows logarithmically with the horizon. |
+| [B. The state cost of optimal reads in online histogram sampling](preprints/02-state-cost.pdf) · [LaTeX](preprints/supplement/paper/02-state-cost.tex) | How many states does a sampler need to attain every read minimum? With $K$ letters, $K$ draws and the position known, one state per possible size-$K$ histogram suffices through position $K+2$. For $K\ge 3$, extending this guarantee through position $K+3$ requires $\Theta(K^2)$ additional states. |
 
 The word and stopping position are fixed independently of the sampler's private randomness. The costs count inspections and states. Both papers are preprints for independent review. AI tools assisted with proof development, code and writing.
 
