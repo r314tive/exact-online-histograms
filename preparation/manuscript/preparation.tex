@@ -1,0 +1,2274 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{navy}{HTML}{143B58}
+\definecolor{teal}{HTML}{05655F}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+ pdfauthor={},
+ pdftitle={Preparing a read in exact online sampling},
+ pdfsubject={Pointwise preparation, order and width},
+ pdfkeywords={online sampling, partial observation, finite machines, low rank approximation}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\hist}{\operatorname{hist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\pp}{\mathsf P}
+\newcommand{\ff}{\mathsf F}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.2em}
+\addtolength{\textwidth}{2em}
+\addtolength{\oddsidemargin}{-1em}
+\addtolength{\evensidemargin}{-1em}
+\addtolength{\textheight}{33pt}
+\addtolength{\topmargin}{-16.5pt}
+\raggedbottom
+\begin{document}
+\title[Preparing a read in exact online sampling]{Preparing a read in exact online sampling}
+\date{30 December 2026. Research draft}
+\keywords{Sampling without replacement, partial observation, stochastic automata, low-rank approximation}
+\thanks{Local draft for review. The cited Zenodo records contain the earlier papers only.}
+\begin{abstract}
+A read is prepared if the sampler fixes the old part of its answer
+before seeing the new letter. For $K\ge3$ letters and $K$ draws we
+maximize preparation at each past through step $K+3$, subject to
+exact sample histograms and minimum read probability on every input.
+One policy attains all pointwise optima exactly when $K\ge4$.
+For each ternary initial permutation the minimal profiles on six
+exceptional pairs form three triangles sharing an edge.
+For $K=4,5$ we derive the mean cost and equality cases for a rank
+constraint on sensitivity to order. All 142 uniform-optimal profiles
+across ranks at $K=5$ admit rational machines of width at most 186.
+Given the six-letter state laws of a published 179-state machine,
+the mean-optimal profiles form a product of two simplices. An affine
+construction uses 197 labels, all necessary to preserve its branch
+laws. We quantify the cost of sharing transitions. Lean 4 verifies
+ordinary rank 11 and nonnegative rank 12 for a residual matrix.
+\end{abstract}
+\maketitle
+\markboth{Preparing a read in exact online sampling}{Preparing a read in exact online sampling}
+
+\section{Three notions of optimality}
+
+After five draws from the alphabet $\{0,1,2,3,4\}$, consider the two
+eight-letter inputs
+\[
+             01234\,0\,0\,0 \qquad\text{and}\qquad 00234\,1\,0\,0.
+\]
+At the last decision the preceding letters have the same counts. Even
+the first six letters have the same counts. The two inputs give different minimum losses for a
+sampler that tries to prepare its answer before the last read. The best
+losses are $2/63$ and $1/63$. An optimal sampler can attain both, but it
+must retain some information about order in its private state.
+
+\subsection{Model}
+Let $K\ge3$, let $\A$ have $K$ symbols and sample $K$ positions.
+The horizon is $K+3$. A policy must satisfy the answer and read
+requirements at every stop $1\le n\le K+3$ on every input. We place
+no bound on private memory unless stated otherwise.
+At each step the sampler chooses whether to inspect the new symbol before
+knowing that symbol or the stop signal. It then learns the symbol only on
+a read. At a stop after $n$ symbols with histogram $z$ it must return the
+histogram of a uniformly random set of $\min(n,K)$ positions. Thus the
+probability of a possible answer $y$ is
+$\binom zy/\binom n{\min(n,K)}$, with $\binom zy=\prod_i\binom{z_i}{y_i}$.
+At a continuation it updates its private state instead. A word and a stop
+are fixed independently of its randomness. Time is free. The first $K$
+symbols must be read. All persistent randomness counts as state. On each complete state
+the probabilities of future events are common measurable functions
+for all pasts reaching it.
+
+We impose the read minimum on \emph{every} word, even if an input law
+later used to evaluate a mean assigns probability zero to that word.
+At a fixed past the skip measure is common to all incoming symbols.
+Its largest possible mass is the sum of the coordinatewise minima of
+their answer distributions. Equality forces the entire measure. Use
+$u=\one$, $U_i=u-e_i$, $D_t=\binom{K+t}K$ and $D=D_3$.
+For past counts $z$ of size $K+t-1$, measure mass in units of $1/D_t$.
+With $F(z)=\min_i\binom z{U_i}$ the forced measures take the form
+\begin{equation}\label{laws}
+ S_z(y)=\binom zy+F(z)\ind{y=u},\qquad
+ R_{z,c}(v)=\binom zv-F(z)\ind{v=U_c}.
+\end{equation}
+On a read of $c$ the answer is $v+e_c$. Indeed, among selections using the new
+position only $u$ can occur for every new symbol. This gives
+\eqref{laws} by separating the selections using that position.
+
+Before seeing either the incoming symbol or the stop signal, the
+sampler chooses a skip, a \emph{prepared} read, or a flexible read.
+On a prepared read it fixes a single histogram $v$ of size
+$\min(n,K)-1$. If stopped it must return $v+e_c$ for every possible $c$.
+Preparation is measured by its unconditional probability, including the
+chance of reaching the branch. Given the full past, its one-step optimum is
+\begin{equation}\label{oracle}
+ B_t(z)=D_t^{-1}\sum_v\min_c R_{z,c}(v)
+       =D_t^{-1}\left(\binom{|z|}{K-1}-K F(z)\right).
+\end{equation}
+The largest prepared mass at each coordinate is the common minimum.
+It is attained by taking the common part
+first and using the residual after inspection. Transitions on continuation
+can be sampled from the original read kernel on either kind of read.
+The \emph{deficit} is $B_t$ minus the actual probability of a prepared
+read, with reference value one through the first $K$ steps. It is
+nonnegative, coordinate by coordinate.
+
+\subsection{Results and context}
+Write the word as $xabc$, with $|x|=K$, $h=\hist(x)$ and $w=xa$.
+Write $\delta_n(v)$ for the deficit at step $n$ given the preceding
+word $v$. The cumulative deficit on $s=xabc$ is the unweighted sum
+$\sum_{n=1}^{K+3}\delta_n(s_{<n})$ over separate stopping tests,
+continuing all preceding steps in each test. A profile records final
+deficits unless otherwise specified.
+The final deficit $\delta(w,b)=\delta_{K+3}(wb)$ is independent of
+$c$. We distinguish
+the full-past optimum \eqref{oracle}, the best online value at one chosen
+word, and the best worst-case value over words.
+
+Paper B~\cite{B} gives the worst-case price and a policy attaining it.
+The worst-case price first vanishes at $K=6$. We find a different
+threshold, $K=4$, for simultaneously attaining the best \emph{online}
+value on every word. We also quantify the cost of making this value
+independent of some order information. Paper D~\cite{D} optimizes
+read excess under a state limit. The rank constraint in Section~\ref{order}
+below is imposed on probabilities.
+
+Reservoir updates date back to the sampling literature~\cite{Vitter}.
+The coordinatewise common part is the coupling quantity studied, for
+probability measures, by Makur and Singh~\cite{MS}. The linear dimension
+in Section~\ref{signed} uses the classical prefix--suffix factorization
+of weighted automata~\cite{CP}. The matrix bound in Section~\ref{order}
+concerns an asymmetric entrywise loss on diagonal targets. For related
+low-rank problems see~\cite{LR,Xu}. We give elementary arguments for the
+matrix bound and the six-coordinate geometry. Our starting results
+from B are explicitly identified below.
+
+
+\section{The pointwise envelope}\label{envelope}
+
+Put $C=K(K-1)/2$ and
+\[
+  d_0=\frac{(K-1)(6-K)_+}{6},\qquad
+  q=\frac{(K-1)d_0}{(K-2)D}.
+\]
+Define the function
+\[
+  L(h,a,b)=q\,\ind{h+e_a=u+e_b}(1+\ind{h=u}).
+\]
+Here $t_+=\max(t,0)$. For $K=3,4,5$ respectively, $q$ is
+$1/10$, $3/70$, $1/63$. For $K\ge6$ it vanishes.
+
+\begin{theorem}\label{th:point}
+On every individual word the least final deficit is $L(h,a,b)$.
+The same is true of the least sum over all steps. The envelope at every
+earlier stop is zero. There is one policy attaining the whole envelope
+if and only if $K\ge4$.
+\end{theorem}
+
+Only the last case $h=u$, $a\ne b$ for $K=3$ requires
+Section~\ref{three}. The policy chosen for a single word must still be
+correct and read-optimal at every stop on \emph{all} words.
+
+\subsection{A counting lemma with stability}
+
+\begin{lemma}\label{capacity}
+Let $f$ be an $n$ by $n$ real matrix, $n\ge2$, and $z$ a vector.
+Suppose
+\[
+ f_{ii}=0,\qquad \sum_g f_{ig}\ge(n-1)\beta+d,\qquad
+ f_{ig}\le\beta+z_g\quad(i\ne g).
+\]
+Write $t=d/(n-1)$ and $E=\sum_g z_g-nt$.
+Then $E\ge0$. Both $z_g-t$ and $f_{ig}-\beta-t$ for $i\ne g$
+belong to $[-(n-2)E,E]$.
+\end{lemma}
+\begin{proof}
+Set $s_i=\sum_g z_g-z_i-d$. Each $s_i$ is nonnegative, and
+$\sum_i s_i=(n-1)E$. Now $z_g-t=E-s_g$. For $i\ne g$ put
+$\rho_{ig}=\beta+z_g-f_{ig}$. These remainders are nonnegative
+and sum over $g\ne i$ to at most $s_i$. Thus
+$f_{ig}-\beta-t=E-s_g-\rho_{ig}$, which gives both bounds.
+\end{proof}
+
+We apply this lemma with $n=K-1$ and final masses in units of $1/D$.
+Fix the read and skip pattern, the ordered observations and the final
+input $c$. The joint mass of this history and any specified machine
+action is unchanged when skipped letters vary. One may take the same
+random tape across such inputs. This observation uses no bound on private memory. In particular
+a zero for a possible input rules out a prepared contribution on the
+entire shared history.
+
+\subsection{A skip of the penultimate symbol}
+
+Take any fixed $w$ with counts $u+e_j$. For the lower bound assume
+$K\le6$. Pool the paths that skip $b$, including both possibilities for
+whether $a$ was read. By \eqref{laws} their total mass in the final
+units is $(K+2)D/D_2=(K+2)(K+3)/3$. This pool cannot depend on $b$.
+
+Fix $c$. The skip answers and read old parts on the pool fit
+coordinatewise under $u+e_j$ by intersecting the possible pasts.
+The skip at $u$ has capacity four by $b=j$. The remaining possibilities
+outside the read coordinates $U_g$ are
+\begin{equation}\label{list}
+ \begin{array}{ll}
+ \text{skip}&u+e_j-e_i,\quad i\ne j,\\
+ \text{read}&u+e_j-e_i-e_\ell,\quad i<\ell,\quad i,\ell\ne j .
+ \end{array}
+\end{equation}
+Each has capacity one by $b=i$, and the list has $C$ entries.
+Let $f_{cg}$ be the mass on this pool at $U_g$. We have
+$f_{gg}=0$ by $b=g$ and $f_{cj}\le1$ by $b=j$.
+It follows for every $c\ne j$ that
+\[
+ \sum_{g\ne j} f_{cg}\ \ge\
+ \frac{(K+2)(K+3)}3-(4+C)-1=K-2+d_0 .
+\]
+No part of these $U_g$ reads is prepared on the pool, by the zero
+diagonal. Now set $b=j$. For $g\ne j$ the oracle prepares two units at
+$U_g$, and the read capacity for $c\ne g$ is three. If the sampler
+prepares $p_g$ units there on the complementary paths, put $z_g=2-p_g$.
+Then $f_{cg}\le 1+z_g$ for $c\ne g$. Lemma~\ref{capacity} on the indices
+other than $j$, with $\beta=1$ and $d=d_0$, gives
+$\sum_{g\ne j}z_g\ge Dq$. Losses elsewhere cannot cancel this bound.
+
+\subsection{Two equal observations following a permutation}
+
+For $h=u$ there is a stronger constraint. We recall the argument
+of~\cite[\S5]{B} to identify the equality case. Let $\star$ denote a
+skip. At the second decision after filling, in units of $1/D_2$, a skip
+of $a$ has mass $K+2$. A double skip permits only $u$ with capacity
+three. A read of $b$ after that first skip permits only $U_i$, with
+capacity $1-\ind{i=b}$, by taking $a=i$. The bounds add up to $K+2$.
+Since the total skip mass at $b$ is also $K+2$, in final units the
+histories $\star\star$, $a\star$, $\star b$ have respective masses
+$K+3,M,M$ where $M=(K-1)(K+3)/3$.
+
+On $\star\star$ the only possible skip is $u$, of capacity four.
+The read capacities $1-\ind{i=c}$ at $U_i$ follow by $a=b=i$.
+Again equality is forced. On a single observation $j$, the hidden
+letter $j$ leaves no further skip at $u$ or read at $U_j$. A hidden
+$c$ excludes $U_c$. The list \eqref{list} has total capacity $C$.
+Hence each such history needs at least $(M-C)_+=d_0$ read units at
+$U_g$, $g\notin\{j,c\}$.
+
+For $a=b=j$ let $f$ count the combined reads there from the two
+single observations. The zero diagonal rules out any preparation
+there on either one. After $\star\star$ there remain two units at
+each $U_g$, $g\ne j$, on every $c$. With $z_g$ again the difference
+between two and the prepared mass, apply Lemma~\ref{capacity} with
+$\beta=0$ and $d=2d_0$. This gives $\sum z_g\ge 2Dq$.
+
+The first argument applies for $3\le K\le6$, the second for
+$K\ge3$. Within these ranges equality forces the off-diagonal entries of the
+specified pool on the restricted indices to be constant. If the
+deficit exceeds the corresponding bound by $\eps$, one may use
+$E\le D\eps$ in Lemma~\ref{capacity}. This describes aggregated
+masses, without asserting uniqueness of the sampler.
+
+There is no unrestricted rigidity statement for the first pool
+when $K>6$. For example take $K=7$, $h=u-e_0+e_1$ and $a=0$.
+In the allocation below the two entries for $U_2,U_3$ at $c=0$
+on $a\star$ are both $80/83$. Change them to $79/83$ and $81/83$,
+respectively. Both remain below one. The diagonal is unchanged, and
+$F(h+e_a+e_b)\ge1$ for every $b$. Completion by \eqref{loss}
+still gives zero loss, though the two entries in the pool differ.
+
+\subsection{Completing the last read}\label{completion}
+
+For clarity we specify the parts of the construction of~\cite[\S\S2,5]{B}
+that we use. Its modified reservoir prepares whenever possible through
+$K+2$, with no deficit. It retains $h$ and the masked observations.
+On partial histories suppose that flexible reads occur only at $U_g$,
+with total contributions $V_g(c)$ satisfying $V_g(g)=0$.
+Subtract those histories, including their skips and prepared reads,
+from \eqref{laws}. On the fully observed history $ab$, use the common
+part of the remaining reads and then sample the remainder after
+inspection. The residual skip is independent of $c$ and the residual
+total is the mass of $ab$. Thus if the entries fit, this is a policy
+after normalizing on each positive-mass history. With $z=h+e_a+e_b$
+the loss is
+\begin{equation}\label{loss}
+        D\delta=\sum_g\left(\max_c V_g(c)-F(z)\right)_+ .
+\end{equation}
+Indeed, after subtracting prepared contributions the maximum deduction
+at $U_g$ is the larger of $F(z)$ on $c=g$ and $\max_c V_g(c)$
+elsewhere.
+
+For $h=u$ the single observation $j$ uses $(M-d_0)/C$ at each entry
+of \eqref{list}, preparing the reads, then splits $d_0$ uniformly over
+$g\notin\{j,c\}$. For equal observations the two lists fit at capacity
+three per entry. After the double skip, the singles use at most
+$2d_0/(K-2)\le2$ at each of the relevant $U_g$, reaching that upper
+estimate for some $c$ at each $g\ne j$. Thus the loss is $2q$.
+For distinct $a,b$ the lists are disjoint. The remaining capacities
+at $U_g$ for $c\ne g$ are one inside the pair and three outside.
+They suffice, and $F(z)=2$ gives
+\[
+               D\delta\le (K-2)\bigl(2d_0/(K-2)-1\bigr)_+.
+\]
+This vanishes for $K\ge4$.
+
+For $h\ne u$ we use the allocation for missing letters in
+\cite[\S5, \emph{One or more missing letters}]{B}, including its
+capacity verification. Unless $h=u-e_i+e_j$ and $a=i$ for $i\ne j$,
+it has no flexible read on a partial history. In that exceptional case
+none of the $U_g$ is prepared on a partial history. The flexible part
+is a fraction at most one of a unit at each $U_g$, $g\ne c$, plus
+$d_0$ split uniformly over $g\notin\{j,c\}$. In the notation of B this fraction is $(W-d_0)/T$, with
+$T-(W-d_0)=(K-1)(K-6)_+/6$. In particular it is one for $K\le6$. For $b\ne j$ this fits below $F(z)=2$. For $b=j$ we have
+$F(z)=1$ and obtain precisely $q$ from \eqref{loss}. This proves
+attainment outside the remaining ternary case.
+
+\section{The ternary exception}\label{three}
+
+Fix one ordered initial permutation $\pi$ of $\{0,1,2\}$.
+Consider the six ordered pairs $a\ne b$. A \emph{budget} $t_{ab}$
+is an upper bound on $20\delta(\pi a,b)$.
+If a bound also depends on $c$, take its minimum over $c$.
+
+\begin{theorem}\label{th:three}
+A nonnegative array of budgets is feasible exactly when
+\begin{equation}\label{budget}
+  \sum_{b\ne a}t_{ab}\ge1\quad\text{for all }a,\qquad
+  \sum_{a\ne b}t_{ab}\ge1\quad\text{for all }b .
+\end{equation}
+The six permutations may be treated independently. All other words
+can simultaneously attain $L$, and all earlier deficits can vanish.
+\end{theorem}
+
+\begin{proof}
+For $a\ne b$ let $g$ be the third symbol. In the units of
+Section~\ref{envelope}, write $r_{ab}$ for mass at $U_g$ on $a\star$
+when $c=a$. Write $s_{ab}$ for mass there on $\star b$ when $c=b$.
+Here $d_0=1$, so each row sum of $r$ and each column sum of $s$ is at
+least one. At $c=a$, the double skip contributes one at $U_g$ and
+$\star b$ contributes at least one, in addition to $r_{ab}$ from
+$a\star$. All three contributions vanish at $c=g$, so none can be
+prepared. The total capacity at $c=a$ is four and the oracle prepares
+two. This forces $t_{ab}\ge r_{ab}$. Using $c=b$ in the same argument
+gives $t_{ab}\ge s_{ab}$, proving necessity.
+
+Conversely, divide each entry of $t$ by its row sum to make $r$ and
+by its column sum to make $s$. Both arrays are bounded by $t$. In
+the construction of Section~\ref{completion} change only the flexible
+unit on a single observation $v$ when $c=v$. Split it using row $v$ of
+$r$ on $v\star$ and column $v$ of $s$ on $\star v$. The other index
+specifies the old part via the third symbol. This is a fixed table
+available without seeing the hidden letter.
+
+For $a\ne b$ we have $V_g(a)=2+r_{ab}$, $V_g(b)=2+s_{ab}$ and
+$V_g(g)=0$. The other two coordinates contribute at most two each
+and vanish on their respective diagonals. These amounts fit and
+\eqref{loss} gives exactly $\max(r_{ab},s_{ab})$. When $a=b=v$,
+the maximum at each $U_g$ with $g\ne v$ is still three, attained
+when $c$ is the third symbol. At $U_v$ the maximum is one. Thus the
+deficit remains $4/20$. The sampler knows $\pi$ and can choose
+independent tables for each $\pi$.
+\end{proof}
+
+Each individual off-diagonal entry can vanish by setting all five
+others to one. They cannot vanish together. This finishes the proof
+of Theorem~\ref{th:point}, including the cumulative version by
+nonnegativity of earlier losses.
+
+\subsection{The entire minimal boundary}
+
+Use indices modulo three. Write $x_i=t_{i+1,i+2}$ and
+$y_i=t_{i+2,i+1}$. These are opposite orientations of the pair
+omitting $i$. Conditions \eqref{budget} become
+$x_i+y_j\ge1$ for $i\ne j$. By a minimal point we mean one that
+cannot be decreased in any coordinate without increasing another.
+
+\begin{proposition}\label{front}
+In the six coordinates of each initial permutation the minimal actual
+profiles, scaled by 20, form three closed triangles parameterized by
+$A,B\ge0$, $A+B\le1$, with entries
+\begin{equation}\label{triangles}
+ T_i(A,B)\colon\quad
+ x_i=A,\quad y_i=B,\quad x_j=1-B,\quad y_j=1-A\quad (j\ne i).
+\end{equation}
+Their common edge is $A+B=1$. The minimum sum of unscaled losses on
+a block is $3/20$, and the minimum of the maximum is $1/40$.
+\end{proposition}
+
+\begin{proof}
+Every point in \eqref{triangles} is feasible as a budget and each
+coordinate occurs in a tight constraint. Thus it is minimal, and the
+profile realizing the budget must be that very point. Conversely take
+$i$ minimizing $x_i$ and put $A=\min(1,x_i)$, $B=\min(1-A,y_i)$.
+For $j\ne i$, $x_j\ge\max(A,1-y_i)=1-B$ and $y_j\ge1-A$.
+This gives a point of the indicated triangle below any feasible array.
+When $A+B<1$ the minimum in each triple has a unique index.
+Finally the six entries sum to $4-A-B$, and setting every entry to
+$1/2$ attains the best possible maximum.
+\end{proof}
+
+Minimality is essential. Take
+$r_{ab}=\ind{b=a+1}$ and $s_{ab}=\ind{b=a-1}$ modulo three.
+The construction only needs the row sums of $r$ and the column
+sums of $s$ to equal one. This produces six ones in the scaled
+profile, whose sum exceeds four. For the entire word space the
+minimal boundary is the Cartesian product over the six permutations,
+with all other entries at $L$.
+
+The vertices are $P=(\one,0)$, $Q=(0,\one)$ and
+$R_i=(\one-e_i,\one-e_i)$. Thus for \emph{arbitrary} nonnegative
+input weights, aggregate each weight over $c$ and write $u_i,v_i$ for
+the resulting weights on $x_i,y_i$ within a block. For
+$U=\sum u_i$, $V=\sum v_i$ the optimum is the weighted sum of $L$
+plus the following term for each permutation, without renormalizing,
+\begin{equation}\label{linear}
+       \frac1{20}\min\bigl\{U,V,U+V-\max_i(u_i+v_i)\bigr\}.
+\end{equation}
+This follows by minimizing a linear function on each triangle.
+It applies also to cumulative deficits. With arbitrary real transition
+probabilities all triangle points are available. Rational parameters
+suffice for all vertices and all rational points.
+
+\section{Input laws}
+
+For independent identically distributed (iid) letters of law $p$, put
+\[
+  H=K!\prod_i p_i,\qquad S=\sum_i p_i^2,\qquad
+  \alpha=(K-1)/2.
+\]
+Partition the words $w=xa$ with histogram $u+e_j$ into two classes
+\[
+ A_j\colon h=u,\ a=j,\qquad
+ B_j\colon h=u-e_i+e_j,\ a=i,\quad i\ne j .
+\]
+They have $K!$ and $\alpha K!$ ordered words, hence probabilities
+$Hp_j$ and $\alpha Hp_j$. The lower profiles over $b$ are $2q e_j$
+and $q e_j$. It follows that
+\begin{equation}\label{base}
+                \EE L=H q(2+\alpha)S .
+\end{equation}
+This is the optimum for all $K\ge4$. For $K=3$ write
+$T=\sum_{i<j}p_ip_j$ and $m=\max_{i<j}p_i p_j$. Each permutation
+has probability $H/6$. On it, opposite orientations of a pair have
+equal weights. Thus \eqref{linear} gives
+\begin{equation}\label{ternarymean}
+        J_*(p)=\EE L+\frac H{20}\min\{T,2(T-m)\}.
+\end{equation}
+For $H>0$ the common edge is optimal when $2m<T$. When $2m>T$ the
+unique optimal vertex omits both orientations of the most probable
+pair. At equality the entire corresponding triangle is optimal.
+For example, the change occurs at $(2/5,2/5,1/5)$ along the line of
+two equal larger probabilities. Under uniform input the respective
+optima at $K=3,4,5$ are
+\[
+                  7/270,\qquad 9/2560,\qquad 32/65625.
+\]
+If $H=0$, a policy attaining zero mean exists in every case.
+
+\subsection{Choosing a ternary rule before knowing the law}
+
+\begin{proposition}\label{robust}
+At $K=3$ the least worst expected deficit over iid laws is $7/270$.
+The least worst regret relative to \eqref{ternarymean} is
+\[
+ \frac{3}{160}z(1-z)^3(1-5z),
+ \qquad z=\frac{7-2\sqrt6}{25}.
+\]
+Both problems have exactly the same optimal final profiles. They
+attain $L$ off the six blocks and choose any common-edge point in
+each block. For the cumulative criterion all earlier deficits
+must vanish as well.
+\end{proposition}
+
+\begin{proof}
+Every such profile has expected loss
+$C(p)=3(\prod_i p_i)(1+11S)/20$. With one probability $v$ fixed,
+let the others have sum $s$ and product $t$. The derivative of $C$
+with respect to $t$ is $3v(1+11(s^2+v^2)-44t)/20$, positive in the
+interior since $4t\le s^2$. Pairwise averaging therefore increases
+$C$ strictly for unequal positive entries. On the boundary $C=0$.
+Its maximum is the uniform optimum, which forces the common-edge
+condition by Proposition~\ref{front} and strict positivity.
+
+The regret of this profile is $H(2m-T)_+/20$. For any rule average
+its risk over all permutations of the same $p$. Each ordered pair
+in every block now has the same averaged weight. The sum bound in
+Proposition~\ref{front} gives averaged risk at least $C(p)$, and
+$J_*(p)$ is permutation invariant. This proves a matching lower bound
+on worst regret, without assuming a symmetric rule.
+
+To maximize the regret take $v$ to be the smallest probability. Then
+$m=t$ and maximizing $t(t-v(1-v))_+$ gives the other two probabilities
+equal to $(1-v)/2$ on the positive part. The regret there is
+$3v(1-v)^3(1-5v)/160$ for $0<v<1/5$. Its derivative has the sign of
+$1-14v+25v^2$, giving $z$. All probabilities there are positive.
+Equality in the permutation average again forces $L$ outside the
+blocks and sum three in each scaled block.
+\end{proof}
+
+\section{The cost of restricting order information}\label{order}
+
+In this section $K\in\{4,5\}$. Define the following rank for the
+\emph{final} preparation profile of a policy by
+\begin{equation}\label{rankdef}
+ r=\dim\operatorname{span}_{\RR}
+ \{\delta(w,\cdot)-\delta(w',\cdot)\mid
+ |w|=|w'|=K+1,\ \hist(w)=\hist(w')\}.
+\end{equation}
+The vectors have one entry per possible $b$. The oracle cancels on
+subtraction, so one obtains the same dimension from actual preparation
+probabilities. Thus $r=0$ means that reordering $w$ leaves the
+probability unchanged for each \emph{fixed} $b$. It places no direct
+bound on how many states the sampler may store.
+
+\begin{theorem}\label{price}
+For an integer $0\le R\le K$ put $s=K-R$. Let $\sigma_s$ denote the
+sum of the $s$ smallest squared probabilities $p_i^2$, with $\sigma_0=0$.
+Under iid input the minimum mean final deficit with $r\le R$ is
+\begin{equation}\label{cost}
+                 J_R=Hq\left((2+\alpha)S+\alpha\sigma_s\right).
+\end{equation}
+The same value holds for the mean sum of deficits with the restriction
+still imposed on the final profile. For every $p,R$ some attaining
+policy also has the smallest possible worst deficit $2q$.
+\end{theorem}
+
+\subsection{The lower bound as an identity}
+
+Fix any policy with $r\le R$. Let $X_{jb},Y_{jb}$ be averages of the excess $\delta-L$ over the
+ordered words in $A_j,B_j$, respectively, at fixed $b$. Both matrices
+are entrywise nonnegative. The averages are combinatorial, including
+when the class has zero probability. The matrix of differences of
+mean rows is
+\[
+                       M=qI+X-Y .
+\]
+Each row is an average of differences from \eqref{rankdef}. Hence
+$\rank M\le r$. Let $W=\diag(p)$ and choose an orthogonal projector
+$\Pi$ onto any $s$-dimensional subspace of the right kernel of $WMW$.
+This is possible also for singular $W$. We have
+\[
+ q\sum_i p_i^2\Pi_{ii}
+   =\tr\bigl(W(Y-X)W\Pi\bigr), \qquad
+ 0\le\Pi_{ii}\le1,\quad |\Pi_{ij}|\le\tfrac12\quad(i\ne j).
+\]
+The trace uses $WMW\Pi=0$. The off-diagonal bound follows from the
+orthogonality of $2\Pi-I$.
+
+For either objective $J$, let $J_{\rm rest}$ be the contribution
+outside the classes and, for the cumulative criterion, all earlier
+deficits. By \eqref{base} and symmetry of $\Pi$,
+\begin{align}
+ J-J_R
+ &=J_{\rm rest}+H\alpha q\left(\sum_i p_i^2\Pi_{ii}-\sigma_s\right)
+   \notag\\
+ &\quad +H\sum_{i,j}p_i p_j
+ \bigl((1+\alpha\Pi_{ij})X_{ij}
+           +\alpha(1-\Pi_{ij})Y_{ij}\bigr).
+ \label{gap}
+\end{align}
+The diagonal weights sum to $s$ and are at most one, so sorting makes
+the bracket on the first line nonnegative. The second line is
+nonnegative because $\alpha\le2$. This proves the lower bound.
+It also records how far any policy is from equality.
+
+\subsection{An exchange on a fully observed history}\label{exchange}
+
+We need a way to increase a deficit by a prescribed amount without
+changing the joint decision and answer law, even if each retained state
+prepares its whole common part. On a fully observed history of mass
+$m>0$ in units of $1/D$, suppose the residual prepares at least
+$\eta>0$ units each at two
+different old parts $v_1,v_2$. At continuation after $b$ move mass
+$\eta$ into each of two new states, reducing the corresponding read
+coordinates by $\eta$ for every $c$. The residual is normalized by
+$m-2\eta$ if positive. State one always reads and outputs old part
+$v_1$ on a fixed nonempty proper subset of the alphabet and $v_2$
+on its complement. State two reverses the choices. Each new state
+has zero common part. Together they restore the removed mass on every
+$c$, with a loss of precisely $2\eta/D$ in preparation. This split
+uses probabilities $\eta/m,\eta/m,1-2\eta/m$ before seeing $c$ and
+leaves stopping at $b$ untouched.
+
+Choose any $s$ cheapest symbols by $p_j^2$. For each chosen $j$ and
+each $w\in B_j$, at $b=j$ increase the loss from $q$ to $2q$.
+By Section~\ref{completion} the fully observed history has
+$2-d_0/(K-2)$ prepared units at each $U_g$, $g\ne j$. These amounts
+are $3/2$ and $16/9$ at $K=4,5$, respectively, enough for the
+exchange with $\eta=Dq/2$ equal to $3/4$ and $4/9$. No other history
+changes. The differences in \eqref{rankdef} now span exactly the
+$R$ unchosen coordinate directions. This proves attainment in
+Theorem~\ref{price}.
+
+\subsection{Which profiles attain the price?}
+
+\begin{theorem}\label{equality}
+Let all $p_i>0$. Every optimal final profile in Theorem~\ref{price}
+has $r=R$ and is zero outside the classes $A_j,B_j$. Choose $s$
+disjoint blocks, each a singleton or, only for $K=5$, a pair.
+For $0<s<K$ write $\tau$ for the $s$th smallest $p_i$. Each symbol
+below $\tau$ must be a singleton, each above it is unused, and a
+pair must consist of two symbols at $\tau$. The endpoints $s=0,K$
+mean no blocks and all singletons, respectively. All possibilities
+are given by
+\begin{equation}\label{class}
+\begin{array}{lll}
+ \toprule
+ \text{status of }j & \delta(A_j,\cdot)/q & \delta(B_j,\cdot)/q\\
+ \midrule
+ \text{singleton} & 2e_j & 2e_j\\
+ \text{paired with }i & 2e_j+e_i & e_j\\
+ \text{unused} & 2e_j & e_j\\
+ \bottomrule
+\end{array}
+\end{equation}
+Every entry applies to every word in the class. For the cumulative
+criterion all earlier deficits also vanish.
+\end{theorem}
+
+\begin{proof}
+Equality in \eqref{gap} forces every summand to vanish. Positive
+$Y_{ij}$ requires $\Pi_{ij}=1$, giving a singleton diagonal entry
+whose row and column vanish elsewhere. Positive $X_{ij}$ requires
+$\Pi_{ij}=-1/\alpha$. This is possible only for $K=5$, $i\ne j$,
+$\Pi_{ij}=-1/2$. In $2\Pi-I$ this entry and its transpose have
+absolute value one. Their rows and columns therefore give an
+isolated block of $\Pi$ equal to
+$\tfrac12\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$.
+Every other row with zero $X,Y$ outside these blocks must vanish in
+$\Pi$ by $WMW\Pi=0$ and $q p_i^2>0$. Each block has rank one, so
+there are $s$ of them.
+
+At $s=0,K$ the projector is respectively zero or the identity.
+For $0<s<K$, subtracting $\tau^2$ from each sorted cost at fixed total diagonal
+weight shows that a fractional diagonal can occur only at the cutoff.
+Thus the two probabilities on a pair coincide. The kernel equation
+on a singleton gives $Y_{ii}=q$. On a pair, applying $WMW$ to
+$e_i-e_j$ gives $X_{ij}=X_{ji}=q$. This yields \eqref{class}
+for the averages and the stated cutoff rules.
+
+There is no hidden variation within a class. Indeed $M/q$ has zero
+singleton blocks, all-ones blocks on pairs and identity elsewhere.
+Its rank is $R$, so its row space is the entire span in
+\eqref{rankdef}. By nonnegativity each individual excess has support
+contained in the support of its class average. Any within-class
+variation would therefore put a nonzero multiple of a single
+coordinate vector on a singleton or pair into that row space. Neither
+is possible.
+
+To attain the paired rows modify both $h=u,(a,b)=(i,j)$ and the
+reverse order. For $g$ outside the pair the multiplicity at $U_g$ is
+four, $F=2$, and the flexible contribution is at most
+$1+2d_0/(K-2)\le2$. Two prepared units remain on the fully known
+history. Use the exchange of Section~\ref{exchange} at two such
+coordinates with $\eta=Dq/2$. The histories are disjoint across all
+changes. The price and the worst deficit follow from the table.
+\end{proof}
+
+If $m$ symbols are tied at the cutoff and $b$ further blocks must
+be chosen there, the number of tables is
+\[
+ \sum_{t=0}^{\min(b,m-b)}
+     \frac{m!}{(b-t)!(m-b-t)!\,2^t t!},
+\]
+with only $t=0$ allowed for $K=4$. Here $t$ counts unordered pairs.
+The classification concerns profiles. Distinct stochastic realizations
+may have the same profile. When some $p_i=0$, a rank-zero policy is
+mean-optimal for every $R$, so saturation of the rank need not hold.
+
+\subsection{Two distinctions about order}
+
+Requiring the deficit to depend only on $z=\hist(w)+e_b$ is stronger
+than requiring $r=0$. Under this full invariance the optimal mean is
+\begin{equation}\label{full}
+                     Hq\,(K+1)(K+2)S/3 .
+\end{equation}
+Indeed, every past with $z=u+2e_j$ must pay at least $2q$ because
+one ordering starts with a permutation followed by $j,j$. The
+probability of that $z$ is $H(K+1)(K+2)p_j^2/6$. To achieve the bound
+start from the all-singleton table. It remains to increase the loss
+for $z=u+2e_j$ with $b\ne j$. Either $a=j$ and $h=u-e_b+e_j$,
+or $a\notin\{j,b\}$ and $h=u-e_a-e_b+2e_j$. In the allocation
+of~\cite[\S5]{B} the only possible prepared $U$ on partial histories
+in these cases is $U_b$. In the first case only the $U_g$ missing $b$ can occur there,
+since the observation $a=j$ still leaves type $b$ absent and the
+other partial histories set aside every $U_g$. In the second, the allocation
+sets aside all such coordinates on $\star b$ and restores at most
+$U_b$ on $a\star$. There are no flexible reads there. Thus for
+each $g\notin\{j,b\}$ the fully observed history prepares two
+units at $U_g$. There are at least two such $g$. Apply the exchange
+with $\eta=Dq\le2$. This gives exactly $2q$ on the whole indicated
+histogram and zero elsewhere. For positive $p$ the ratio of
+\eqref{full} to $J_0$ is $(K+2)/3$.
+
+Independence is also material. If $b$ independently has another law
+$p'$, replace $p_i^2$ by $p_i p'_i$ in both sums in \eqref{cost}.
+Use $\diag(p)M\diag(p')$ in the proof. Sort the products $p_i p'_i$ afresh for the singleton construction.
+This asserts the optimal value and existence only. The law of $c$ is
+immaterial.
+By contrast, choose a uniform random dominant symbol and use iid
+probabilities $3/(K+2)$ for that symbol and $1/(K+2)$ for the others.
+This mixture is exchangeable and $H$ is constant over its components.
+For $R=K-1$ a pair costs $2Hq\,\EE[p_i p_j]$ beyond the baseline
+for $i\ne j$, less than the singleton cost
+$\alpha Hq\,\EE[p_i^2]$. In fact the two cross and diagonal moments
+are $(K+4)/(K(K+2)^2)$ and $(K+8)/(K(K+2)^2)$, respectively.
+The exchange on a pair works also for $K=4$ since the flexible
+bound is then exactly two. This example rules out extending the
+singleton rule by simply averaging diagonal costs.
+
+In fact for this mixture the exact additional price is
+$2sHq\,\EE[p_i p_j]$, $i\ne j$, whenever $2s\le K$.
+Put $C_{ij}=\EE[p_i p_j]$ and let $\lambda=2C_{ij}$ for $i\ne j$.
+Take a rank $s$ orthogonal projector $\Pi$ in the right kernel of $M$.
+Subtracting the proposed increment from the excess over the mean
+of $L$ gives
+\[
+ J_{\rm rest}+H\sum_{i,j}
+ \bigl((C_{ij}+\lambda\Pi_{ij})X_{ij}
+           +(\alpha C_{ij}-\lambda\Pi_{ij})Y_{ij}\bigr)\ge0 .
+\]
+This follows from the same trace identity with $W=I$ and
+$\lambda<\alpha C_{ii}$. Disjoint pairs attain it. Here
+$J_{\rm rest}$ is averaged over the mixture as well.
+
+\section{Linear dimension and stochastic width}\label{signed}
+
+We return to $K\ge3$, using \eqref{rankdef} for all these $K$.
+Set $N=\binom{2K-1}K$. For a stochastic machine, width is the
+maximum number of private states in any one layer. At time $t$ take past words as rows. Each
+column appends a nonempty suffix through at most position $K+3$,
+stops there, and specifies the last read or skip decision and the
+answer. Earlier decisions are averaged out. Augment these joint tests
+only by the probability of a prepared read at the final position,
+one test for each suffix ending there. We do not request the chosen
+old part in this extra test.
+
+Each matrix factors through the vector of reached state probabilities.
+Its rank lower bounds stochastic width at that layer. A signed representation propagates a real row vector by a matrix
+depending on time and letter. Its one-step tests are output columns.
+There are no positivity or read-protocol restrictions on these matrices.
+The maximum vector dimension is its width. The maximum rank is the
+minimum signed width by the row-basis
+construction of~\cite[\S2]{B}. That construction also works for the
+new tests, since shortening a suffix by its initial letter passes a
+longer test to a test at the next layer.
+
+\begin{theorem}\label{signedthm}
+The augmented rank after $K+1$ letters is at least $N+K+r$.
+For $K=4,5$ and the positive-law mean optimizers of Theorem~\ref{equality} the exact
+signed width is
+\[
+            \begin{cases}
+              N+2K-1 & R=0,\\
+              N+2K   & R>0 .
+            \end{cases}
+\]
+For $K=3$ every globally minimal profile in the coordinatewise
+order of Proposition~\ref{front}, with $L$ off the blocks, has
+signed width $16$. For $K\ge6$ the zero-deficit profile has signed
+width $N+K$.
+\end{theorem}
+
+\begin{proof}
+At the $K+1$ layer the old joint columns span the degree at most $K$
+polynomials in $K-1$ free counts $z$ and the $K$ extra functions
+$F(z+e_i)$, a space of dimension $N+K$ by~\cite[\S2]{B}.
+The oracle belongs to the old span by \eqref{oracle}, so the new
+columns can be replaced by deficits. Old columns have equal values on
+equal counts. Row differences therefore give at least $r$ additional
+dimensions, by projecting the augmented row space to its old coordinates.
+
+To compute the precise intersection, suppose an old column combination
+vanishes on all pasts with a missing letter. On each face $z_i=0$
+the difference argument of~\cite[\S2]{B} isolates the coefficient
+of $F(z+e_i)$. Explicitly, make one other count dependent and take a
+fourth forward difference in a third count and first differences
+in all remaining free counts except $z_i$, starting at zero. This
+order $K+1$ operator kills the polynomial part. The other $F$ terms
+vanish on the face. The five remaining values for the fourth difference
+are $0,1,2,1,0$, giving four. Hence all $F$ coefficients vanish.
+
+The polynomial left over vanishes identically on each face. In
+$K-2$ free coordinates the face contains the integer simplex of
+order $K$, which determines any polynomial of degree at most $K$ by
+the triangular binomial basis. In the polynomial ring on the layer,
+the $K$ distinct face equations are pairwise coprime. Their product
+$\Phi(z)=\prod_i z_i$ divides the polynomial and already has degree
+$K$. Thus the old space supported on the full-support rows is spanned
+by $\Phi$, equal to two on every $u+e_j$.
+
+In \eqref{class} the $B_j$ rows show that the deficit columns have
+rank $K$. For their combination, normalized after division by $q$ to
+equal one on full support, the $B_j$ rows force coefficients $1/2$
+on singletons and one elsewhere. An $A_j$ row outside a singleton
+then gives two or three. Hence precisely when $R=0$ the intersection
+has dimension one. In the ternary case fix one permutation. Differences
+between its $A_j$ rows and corresponding $B_j$ rows in twentieths have
+diagonal two and off-diagonal entries in $[0,1]$. The determinant
+is at least $8-3\cdot2=2$ by expansion. Hence $r=3$ and the rank
+is $N+6=16$.
+
+At time $K+2$ the old rank is at most $N+1$. The $K$ new columns
+are identical because preparation precedes $c$.
+At times $t\le K$ the augmented rows depend only on prefix counts for
+\eqref{class} and for the zero profile. For a minimal ternary profile,
+even at $t=K$ the only additional distinction possible is between
+the six orders of $u$, at most $N+5$ rows. At shorter ternary
+prefixes there are at most nine rows. Thus the $K+1$ layer supplies
+the stated widths. With zero deficit the oracle adds nothing.
+\end{proof}
+
+The general stochastic lower bounds in~\cite{D} at $K=3,4,5$ are
+$19,53,162$. They already exceed the signed dimensions here. A rank
+of preparation probabilities and the number of states needed to
+implement a stochastic transition answer different questions.
+
+\section{Five symbols and five draws}\label{witness}
+
+\subsection{Finite witnesses for all equality cases}
+
+For uniform input all symbols tie. A singleton uses one symbol, a pair
+uses two, and each counts once against $s=5-R$. The enumerator by $s$ is
+\[
+  (1+x)^5+10x(1+x)^3+15x^2(1+x)
+     =1+15x+55x^2+55x^3+15x^4+x^5 .
+\]
+Thus there are 142 optimal profiles across the six rank limits, including
+32 with no pairs. Every positive nonuniform law selects a subset of
+these profiles. The following finite existence claim uses computation.
+
+\begin{proposition}\label{finite}
+If a table in \eqref{class} has $k$ symbols outside the singleton
+blocks and $t$ pairs, it is realized by a rational machine of layer
+sizes
+\[
+        126,\qquad 181+k,\qquad 171+2t.
+\]
+It has $r=k-t$, uniform mean $(240-16r)/328125$, worst deficit $2/63$,
+and zero earlier deficits.
+\end{proposition}
+
+\begin{proof}[Finite verification]
+The deterministic generator \textit{exact/all\_five.py} takes the set
+of $k$ symbols as a bit mask, and the disjoint pairs as a matching on
+that set. At the middle layer a separate label for each selected
+symbol retains a distinction that can otherwise be shared. At the
+last layer each pair adds two flexible states as in
+Section~\ref{exchange}, reused for both orders of the pair. For the
+observed branch at that pair the code uses six times the previous
+mass units. Two old parts outside the pair each have 12 prepared
+units. The code moves $8/3$ units from each, since $6Dq/2=8/3$.
+The common skip part is checked again after the change.
+
+The complete check is \textit{exact/all\_profiles.py}. It enumerates
+all masks and all matchings on the selected symbols. For each machine
+it verifies a common skip measure on continuation, the same skip
+probability on stopping and continuation, normalization and
+nonnegativity. The stopping law is checked forwards by enumeration
+of position subsets and backwards by binomial products. A third
+calculation propagates exact state probabilities and takes minima of
+the read rows at each state to obtain actual prepared masses.
+The JSON specifies stopping and continuation laws. In each retained
+state we choose the largest common old-part submeasure across all
+letters for preparation. The continuation kernel given a read is
+used for both modes. The third calculation compares the resulting
+deficits entry by entry with \eqref{class}. The separate program
+\textit{exact/integer.py} verifies the entire preparation table again
+by propagating integer suffix vectors in reverse and independently
+enumerating matchings. The full span in \eqref{rankdef} is computed by
+integer elimination.
+
+Each machine reads its first five symbols and keeps their histogram.
+Consequently the $126\cdot(5+25+125)=19\,530$ stopping cases per
+machine suffice for the last three decisions. Multinomial weights
+restore all $5^8=390\,625$ terminal inputs. As a check the counts at
+losses $0,1/63,2/63$ are
+\[
+               381625-1200t,\quad 1200(k+t),\quad 9000-1200k .
+\]
+These counts also follow by counting the two classes with the five
+possible last symbols. They give the claimed mean. Every listed
+state is reached. The finite check proves existence for these parameters.
+Completeness of the list of profiles follows from
+Theorem~\ref{equality}.
+\end{proof}
+
+\subsection{Two endpoint tables and one new label per pair}
+
+The following reduction explains the finite computation. In the generator
+the labels $A(i,j),V(i,j),C(j,g)$ depend only on bit $j$ and $F_j$
+occurs only when that bit is set. The other rows are common to both
+endpoint masks. For a six-letter past missing a symbol the middle
+mixture is independent of the mask. In sixths, the coefficients of
+$A(i,j)$ and $V(i,j)$ for a given multiplicity $n$ are $n/2$ and
+$41n/112$. Their stopping laws are fixed. In the next transition the
+unnormalized $A$ row occurs with coefficients
+$(n/2)/56$ and $-(41n/112)/41$, which cancel. The bundling of skips
+with prepared reads is linear on these rows. For a full past with
+repetition $j$ only bit $j$ is used. Thus the two endpoint masks
+determine all unpaired cases, including preparation.
+
+One can also replace $171+2t$ by $171+t$ in
+Proposition~\ref{finite}. For a matched pair $E=\{j,b\}$ put
+$T=\A\setminus E$. Let $P_g$ always prepare $U_g$, and let $G_g$ use
+$U_d$ with $d$ uniform outside $\{g,c\}$. A single new row $Z_E$ uses
+$U_c$ on $c\in T$ and draws $U_d$ uniformly with $d\ne c$ on $c\in E$.
+It prepares nothing. For every $c$, equality of the old-part laws gives
+\[
+  \sum_{g\in T}P_g+\frac45\sum_{g\in T}G_g
+   = Z_E+\frac{11}5\sum_{g\in E} G_g .
+\]
+In the normalized $F_j$ row on observing $b$ replace $1/126$ of
+the left side by the right side, and use the same label in the
+opposite order. Before this substitution each subtracted $P_g$ and
+$G_g$ has coefficient $12/224$ and $(24/5)/224$, respectively.
+Their common masses over $b$ are zero, as witnessed by $b'=g$ and
+$b'=j$, respectively. Both subtractions are therefore available on
+the read branch. The preparation loss increases by
+$(2/3)(3/126)=1/63$ on exactly the intended class.
+The verification in \textit{exact/compact.py} checks all 110 choices
+involving a pair. This reduction leaves the maximum width unchanged.
+
+\subsection{What the narrower machines achieve}
+
+The following are exact values for the indicated tables. The last
+column counts terminal words above $L$. The two 181-state machines
+from D and the rank-zero example with mask zero all have the same three
+layer sizes. The notation $r$ refers to \eqref{rankdef}.
+\[
+\begin{array}{lrrrr}
+ \toprule
+ \text{table} & r & \max\delta & \EE_{\rm unif}\delta & \#(\delta>L)\\
+ \midrule
+ \text{D, machine179}  &0&17/252&54/15625&82\,200\\
+ \text{D, single181}   &5&2/63&12/21875&1\,500\\
+ \text{D, weighted181} &5&2/63&236/459375&1\,500\\
+ \text{mask 0, width 181}&0&2/63&16/21875&6\,000\\
+ \text{mask 31, no pairs, width 186}&5&2/63&32/65625&0\\
+ \text{B, width 281}&5&2/63&32/65625&0\\
+ \bottomrule
+\end{array}
+\]
+On exactly the same 1,500 words the two named 181-state machines of
+\cite{D} give $2/63$ and $10/441$ in place of $1/63$. In the notation
+of that paper the middle distribution from one exceptional $B_j$
+word type is the distribution from $A_j$ in the first machine, and
+a mixture with weight $3/7$ on it in the second. Since preparation
+probabilities are linear in the reached distribution at a common
+past histogram, the second value is
+$(3/7)(2/63)+(4/7)(1/63)$. The use of a mixture explains the
+remaining loss $1/147$ on those words.
+
+\begin{proposition}\label{fixed}
+Hold fixed the distributions of the entire private state after six
+letters, for every ordered past. For each of \emph{single181} and
+\emph{weighted181}, no admissible change in the continuation can
+improve preparation on any individual word, even if the last layer
+can be enlarged arbitrarily. For \emph{machine179} at least 2,400
+words must still exceed $L$ under the same restriction.
+\end{proposition}
+\begin{proof}
+Fix $j$ and consider the distributions $\mu_w$ for $w$ in $A_j$ or
+$B_j$. For any fixed continuation and $b$, the final deficit is
+affine in $\mu_w$, since the oracle is the same and each private
+state contributes a fixed preparation probability. Thus all convex
+identities among these distributions hold for their deficits.
+
+Write $B_{ij}$ for the $B_j$ words missing $i$ before $a$ and put
+$i_0=j+1$ modulo five. For the two 181-state machines the common
+distribution on $B_{i_0 j}$ is
+$\lambda\mu_A+(1-\lambda)\mu_B$, where $\mu_A$ is the distribution
+on $A_j$ and $\mu_B$ the common one on the remaining $B_{ij}$.
+Here $\lambda=1$ and $3/7$, respectively, by the first transition
+of~\cite[\S8]{D}. At $b=j$, Theorem~\ref{th:point} forces at least
+$\lambda(2q)+(1-\lambda)q$. Each machine attains this bound on all
+$5\cdot(5!/2)\cdot5=1500$ such words and $L$ on the rest.
+
+For \emph{machine179} the distributions on $A_j$ and $B_{ij}$
+agree if $j=0$ or $i=0$. Hence $2q$ is forced for $b=j$ on
+$8\cdot(5!/2)\cdot5=2400$ words whose envelope is $q$. The
+corresponding uniform mean lower bound is $64/109375$. This does
+not explain all 82,200 excesses. The file \textit{exact/fixed.py}
+checks the distribution identities directly on the published data.
+\end{proof}
+
+The published 179-state machine answers the size question in
+\cite{B} by improving 281 while retaining exactness and every read
+minimum. Combining \cite{D} with the witnesses gives the following
+intervals for minimum stochastic width, with a free clock,
+\[
+ \begin{array}{lr}
+ \text{minimum reads at every stop} & [162,179]\\
+ \text{also require optimal worst deficit} & [162,181]\\
+ \text{require the final envelope, allow earlier losses} & [162,181]\\
+ \text{require all pointwise optima at once} & [162,186].
+ \end{array}
+\]
+The interval for the optimal worst deficit applies separately to
+the final and cumulative objectives. The final envelope requires
+$\delta=L$ only at the last
+decision, along with optimal reads throughout. The local table
+\emph{candidate181} from the construction work for D has this property.
+Its uniform mean losses on the three decisions are $0,44/4375$ and
+$32/65625$. Its worst cumulative loss is $2/63$.
+The script \textit{paper-review/candidate\_check.py} verifies these
+claims on the whole input space. The table is separate from the
+published witnesses. None of the endpoints on the right is asserted
+minimal.
+
+\section{How much state mass can be shared?}\label{packets}
+
+Continue with $K=5$. In this section one unit is $1/336$.
+Fix a repeated symbol $j$ and let $J=\A\setminus\{j\}$. For
+$i,d\in J$, $i\ne d$, put
+\[
+ h_i=u+e_j-e_i,\qquad E_{id}=u+e_j-e_i-e_d=E_{di}.
+\]
+Start from a fixed order of the five symbols with counts $h_i$.
+The unconditioned part of the state law on skipping the next symbol
+is a measure $\pi_i$ of mass 56, independent of that symbol.
+Call this measure a \emph{packet}. We study a fixed past $w$ with
+counts $u+e_j$ and full private state law $\mu$ after six letters.
+Scale $\mu$ to mass 336 as well. If $\mu\ge\sum_i\pi_i$ then
+we can mark parts of $\mu$ totalling 224, one for each
+packet. More generally mark any submeasures $\mu_i$ with
+$\sum_i\mu_i\le\mu$ and $\mu_i\ll\pi_i$. Write $m=\sum_i\|\mu_i\|$.
+For finite machines the largest possible $m$ is the mass of the
+union of the supports. States on intersections may be assigned
+arbitrarily to one eligible part. In a split, weight the future
+kernel at each state by $d\mu_i/d\mu$. The sum of these weights is at
+most one almost everywhere. For general state laws use positive
+densities relative to $\mu+\sum_i\pi_i$ instead of point supports.
+The marks do not alter any transition. A future event impossible on
+the packet has zero conditional probability $\pi_i$-almost everywhere,
+hence also $\mu_i$-almost everywhere. Only finitely many future input
+tests are involved.
+
+Let $d_7$ and $d_{8,b}$ be the preparation deficits at the next
+two positions in these units. The final input $c$ is immaterial.
+All endpoint claims below allow free memory.
+
+\begin{theorem}\label{packet}
+For the marked part let $S$ be its total mass skipping $b$. With
+$[t]_+=\max(0,t)$,
+\begin{equation}\label{splitpacket}
+ d_7\ge[m-160-S]_+,\qquad
+ d_{8,b}\ge336L+[S-60]_+ .
+\end{equation}
+If $w\in A_j$, the marked parts lie on the branch that read $a$.
+Let $e_s,e_r$ be the unmarked masses of that branch which next
+skip and read $b$, respectively. Then $e_s+e_r=224-m$, $S=64-e_s$
+and
+\begin{equation}\label{extramarked}
+ d_{8,b}\ge336L+[4-e_s]_++\ind{b=j}[8-3e_r]_+ .
+\end{equation}
+In particular the simultaneous pointwise optima require $m\le220$
+on $B_{ij}$ and $m\le652/3$ on $A_j$. Both upper limits are sharp,
+including simultaneous attainment at all full pasts.
+\end{theorem}
+
+\begin{proof}
+A marked state of type $i$ is usable after every hidden $a$ from
+$h_i$. Intersecting the supports in \eqref{laws}, its only possible
+skip answer at $b$ is $h_i$. Its old parts on reading $b$ can only
+be $U_i$ and $E_{id}$ for $d\in J\setminus\{i\}$. If it skips $b$,
+the same restrictions apply at $c$ by intersecting over both hidden
+symbols. Call this latter branch $Q_i$.
+
+At $b=i$ the read capacity for $U_i$ is 16. Thus summing over $i$,
+using its own input $b=i$ for each type, gives at least $m-S-4\cdot16$
+on the six unordered pairs $E_{id}$. For a single pair, the type
+$i$ contribution at $b=i$ plus the type $d$ contribution at $b=d$
+is at most 16 plus the preparation deficit at that coordinate.
+Indeed, at the same input the two contributions fit under 16,
+and moving just the second to another input can gain at most its
+unprepared part there. Total read capacity at $E_{id}$ is constant
+over inputs. Summing gives the first inequality in \eqref{splitpacket}.
+
+At the last decision $Q_i$ has at most six units of skip answer $h_i$
+and no read on $U_i$ at $c=i$, by using $b=i$. On a common input
+$c$, $Q_i,Q_d$ together have at most six at $E_{id}$, again by
+$b=i$. These branches are independent of $b$. For the actual $b$,
+repeat the previous comparison using rows $c=i,d$ and the constant
+read capacities over $c$ at $E_{id}$. This gives
+$S-4\cdot6\le6\cdot6+d_{8,b}(E)$, where the parenthesis restricts
+the deficit to the six pairs. The lower bound $336L$ uses only
+$U_g$, so the contributions add.
+
+On $A_j$ the first skip from $u$ gives a branch of mass 112 disjoint
+from the marked parts. On input $b=i$ it permits only skip answer
+$u$ and reads on $U_g$, $g\ne i$, which leaves no possibility in
+common with type $i$. The forced single-observation histories
+$V=a\star$ and $W=\star b$ each have mass 64, so the claimed identities
+for $e_s,e_r,S$ follow. Only $b=j$ remains. For every $c$ each of
+$V,W$ spends at least four on $U_i$, $i\in J$, by Section~\ref{envelope}.
+Call these totals $U_V(c)$ and $U_W(c)$. None is prepared there.
+
+Let $P_{id}$ denote the prepared mass at $E_{id}$ on \emph{all} of
+$V$, and $q_i(c)$ the contribution of $Q_i$ there. Then
+$q_i(i)+q_d(d)\le12-P_{id}$. From each capacity six subtract the
+opposite marked part's prepared mass and the unmarked prepared mass.
+The latter is subtracted twice, which is sufficient. Hence
+$S-24\le72-\sum P_{id}$. With $F_V(c)$ the unprepared mass of
+$V$ on the six pairs, for every $c$,
+\[
+             U_V(c)+F_V(c)\ge64-24-\sum P_{id}\ge8-e_s.
+\]
+At $b=j$, the type $i$ branch that read $b$ can contribute to
+$U_i$ only among the $U$ coordinates. Denote this contribution by
+$r_i(c)$, and that of the unmarked read branch of mass $e_r$ by
+$o_i(c)$. After the double skip, the remaining mass on each $U_i$
+is 12 regardless of $c$. The single observations contribute zero
+at $U_i$ on input $c=i$, hence
+\[
+ \sum_i(r_i(i)-r_i(c))=U_V(c)+U_W(c)+\sum_i o_i(c)-\sum_i o_i(i).
+\]
+Choose $c\in J$ for which $\sum_i o_i(c)\ge\sum_i o_i(i)/4$,
+possible by averaging. Since $\sum_i o_i(i)\le4e_r$, the marked
+read branches must move at least $U_V(c)+U_W(c)-3e_r$ units to
+old parts outside $U$ at this same $c$. Their total read mass is
+independent of $c$. More explicitly, on branch $i$ let $N_i(c)$
+be the unprepared read mass outside $U$. Then
+$r_i(i)-r_i(c)=N_i(c)-N_i(i)$, since the prepared mass outside
+$U$ is constant over $c$. Thus those units are unprepared.
+Adding $F_V(c)$ on the disjoint skip branch gives lower bounds
+$12-e_s-3e_r$ and $8-3e_r$ on the deficit outside $U$. Another
+bound is $4-e_s$ from \eqref{splitpacket}. Taking the maximum of
+these three numbers and zero gives exactly the sum of positive
+parts in \eqref{extramarked}. This use of one common $c$ avoids
+adding overlapping bounds. The stated limits on $m$ follow.
+
+Here and below the finite upper bounds in this section are
+constructive calculations in \textit{paper-review/packet.py}.
+For the support endpoints use distinct labels $Y_i$ and symmetric
+labels $Z_{id}=Z_{di}$, all indexed also by the fixed $j$.
+The first skip packet from $h_i$ is
+\[
+           54 Y_i+\frac23\sum_{d\in J\setminus\{i\}} Z_{id}.
+\]
+The 54 units of $Y_i$ skip with mass 15, using 16 at $U_i$ and
+$23/3$ at each $E_{id}$ on a read. The label $Z_{id}$ reads with
+old part $E_{id}$. On $B_{ij}$ take 54 of each $Y_i$, $2/3$ of
+each of the six $Z_{id}$ and 116 of a residual state. On $A_j$ take
+the same $Y_i$, $2/9$ of each $Z_{id}$, 112 for the first skip
+and $20/3$ for another state. Thus the support masses are 220
+and $652/3$. The procedure \emph{check\_support} constructs the
+remaining rows. It verifies all 25 full input cases of each kind
+and 400 partial cases, with every possible $c$, by comparing to
+position counts and taking common submeasures within states.
+The remaining initial histograms can use the separate construction
+of~\cite{B}. The initial order is immaterial to this witness.
+\end{proof}
+
+\begin{corollary}\label{four}
+Minimize over all admissible policies satisfying
+$\mu\ge\sum_i\pi_i$ at the chosen past, allowing the measures
+themselves to vary. For each $b$ the minimum sum of the last two
+deficits, in probabilities, is
+\[
+\begin{array}{lcc}
+ \toprule
+  & b\ne j & b=j\\
+ \midrule
+ B_{ij} & 1/84 & 1/36\\
+ A_j & 1/84 & 17/252\\
+ \bottomrule
+\end{array}
+\]
+For a given row the two entries are attainable simultaneously.
+On $B_{ij}$ the efficient allocations of this cost between steps
+are $\delta_7=t/84$, $\delta_8=L+(1-t)/84$, $0\le t\le1$.
+\end{corollary}
+\begin{proof}
+Mark four packets, so $m=224$. Apply Theorem~\ref{packet}.
+For the upper bounds put
+$\theta_{id}(c)=(\ind{c=i}-\ind{c=d})/3$ and set $\gamma_i(c)$
+to $0,1,4/3$ according as $c=i$, $c=j$ or neither.
+On $B_{ij}$ a packet of type $i$ uses the following rows.
+\[
+\begin{array}{lccc}
+ \toprule
+   & \text{skip at } h_i & U_i & E_{id}\text{ for each }d\\
+ \midrule
+ \text{stop at step 7} & 16-t & 16+t\gamma_i(b)& 8+t\theta_{id}(b)\\
+ \text{step 8 after skipping }b & 6 &(1-t)\gamma_i(c)&3+(1-t)\theta_{id}(c)\\
+ \bottomrule
+\end{array}
+\]
+The measures have masses 56 and $16-t$, respectively. Combine the
+four packets with a residual of 112. Use the same two rows with
+$t=0$ on $A_j$ and let the first skip supply the other 112 units.
+There the packet continuation on reading $b=j$ uses
+$12-2\gamma_i(c)$ on $U_i$ and $3-2\theta_{id}(c)$ on each $E_{id}$.
+The procedure \emph{check} supplies the remaining transitions and
+verifies the laws, reach probabilities and losses at both endpoints
+for $B_{ij}$ and at $t=0$ for $A_j$. To interpolate, select an endpoint
+before any input and retain its index. The packet inequality is preserved
+because both sides are scaled by the same weight within each index.
+The optional \emph{corner} check covers the four choices
+$(e_s,e_r)\in\{0,4\}\times\{0,8/3\}$ in \eqref{extramarked}.
+\end{proof}
+
+\subsection{Fixing the law can change the price}
+At a past of type $B_{ij}$ fix the full state law on five distinct
+atoms, with $\xi\in[0,1]$,
+\[
+ \mu=(56+\xi)\sum_{k\in J}Y_k+(112-4\xi)C_* .
+\]
+Here each atom denotes its unit point mass. Require domination of
+the four packets as in Corollary~\ref{four}, still allowing their
+choice. Then
+\begin{equation}\label{atomic}
+             \min(d_7+d_{8,b})=336L+4+4\xi .
+\end{equation}
+Indeed, the union of the packet supports has mass at least 224.
+For $\xi>0$ the atom $C_*$ and two others have mass $224-2\xi$,
+whereas $C_*$ and three others exceed $224+4\xi$. Thus the union
+has mass at least $224+4\xi$, also true at zero. Mark the whole
+union in \eqref{splitpacket} to get the lower bound. At $\xi=1$
+this gives probabilities $1/42$ and $5/126$ instead of the two
+entries in the first row of the corollary.
+
+Here is an attainment check. Choose $\pi_k=56Y_k$ and, after
+reading the missing symbol, send the remaining 280 units according
+to $\mu-56Y_k$. At $\xi=0$ use the $t=0$ witness on $B$ above.
+At $\xi=1$ use the $t=1$ middle row at $Y_k$ with one extra unit
+skipping at $h_k$, then the $t=0$ row after a skip. After a read
+use the $t=0$ continuation on $B$ with one extra unit. For $b\ne k$
+this unit skips at $u-e_k+e_b$. For $b=k$ allocate it to $U_d$,
+$d\ne b$, with weights $\gamma_d(c)/4$ using $b$ as the distinguished
+symbol in $\gamma$. The atom $C_*$ supplies the residual at the
+middle decision. After skipping $b$ it has skip mass 24 at $u$ and
+six at each $U_d$ with $d\ne c$ on a read of $c$. After reading $b$
+take the residual. On other first reads use a separate state for the
+280 units. For that state's skip of $b$ take a common submeasure
+of the terminal residuals over $b,c$ of mass $96-16\cdot56/57$.
+The file \textit{paper-review/blind-packet.py} checks nonnegativity,
+conservation and both laws also on all 80 affected partial triples.
+At the indicated full past $d_7=d_{8,b}-336L=4$.
+
+For intermediate values choose the continuation of the second endpoint
+\emph{after} the cut, with probabilities
+$57\xi/(56+\xi)$ at $Y_k$ and $108\xi/(112-4\xi)$ at $C_*$.
+Retain that choice thereafter. On the other first reads use the
+same mixing probability as at $Y_k$. The full past thus sees a
+mixture with weight $\xi$, and every partial past sees a common
+mixing weight on its two branches. This proves \eqref{atomic} without
+an extra hidden state at the cut.
+
+\subsection{An incidence bound for general alphabets}
+The two incidence counts extend to general $K$. With masses again in
+ordinary probabilities and $C=K(K-1)/2$, they give
+\[
+ \delta_{K+2}(E)\ge[m-C/D_2-S]_+,\qquad
+ \delta_{K+3,b}(E)\ge[S-C/D_3]_+ .
+\]
+Indeed there are $K-1$ individual coordinates and
+$\binom{K-1}2$ pairs at each count, with capacities $1/D_2$ and
+$1/D_3$, respectively. When $m\ge(K-1)/(K+1)$ the sum of the last
+two losses is at least $L+d_0/D_3$. Equality is possible at $K=6$
+with both losses zero. The finite example at the threshold is in
+\textit{paper-review/law-audit.py}. This is a restriction on
+reached probability mass. It does not by itself count labels.
+
+\section{Continuing the 179-state machine}\label{extension}
+
+Fix for every ordered past $w$ of length six the probability
+distribution $\mu_w$ of the \emph{entire} retained state of
+\emph{machine179} in~\cite{D}. Conditional on the retained state, the mechanism for all later
+decisions depends on the past only through that state. All retained
+randomness is included, even a seed whose marginal distribution is
+independent of the past. Subsequent memory is free
+unless a restriction on the terminal rows is specified. We compare
+the worst final deficit and the uniform mean over all $5^8$ words.
+
+\begin{theorem}\label{price179}
+Under this restriction the minimum worst deficit is $17/252$ and
+the minimum mean is $48/15625$. A single table with layers
+$126,179,197$ attains both. If in addition the middle stopping
+laws are fixed and the complete final state must be one of the
+176 labels with its response law from D, the
+minimum mean is $358/109375$ with the same minimum worst deficit.
+In either case the witnesses have zero earlier deficits, so the
+same minima apply to cumulative loss.
+\end{theorem}
+
+\subsection{The peak from five pasts}
+
+After $012340$ the following pairs of states have respective probabilities
+$41/336$ and $15/336$ within each pair. The last column gives
+a past reaching both states and omitting $i$. Indices start at zero.
+\[
+\begin{array}{c rr c}
+\toprule
+i&\multicolumn{2}{c}{\text{state indices}}&\text{other past}\\
+\midrule
+1&44&46&000234\\
+2&33&35&000134\\
+3&26&28&000124\\
+4&20&22&000123\\
+\bottomrule
+\end{array}
+\]
+Only these five six-letter state laws are needed for the peak lower
+bound. Admissibility is still required on every input. At $j=0$ mark the four pairs. They need not be the original
+packets in a different implementation of the six-letter distribution.
+The last column precludes $i$ on a skip or in a read old part
+at $b$. Intersecting with the possibilities under $u+e_0$
+gives precisely the restrictions in the proof of
+Theorem~\ref{packet}. On skipping $b$, intersection over every
+$b$ gives the same restrictions before $c$. On reading $b=0$ the
+only possible $U$ coordinate for the pair indexed by $i$ is $U_i$.
+In particular the first skip from $u$ cannot be in pair $i$,
+by the disjoint possibilities at $b=i$ in the proof above.
+The pairs have combined mass $224/336$, exhausting the branch
+that read $a$. No stronger property of the marked measure is needed in the proof
+of \eqref{extramarked}. Here $e_s=e_r=0$. Thus the final deficit at
+$b=0$ is at least $(32/3+4+8)/336=17/252$.
+
+\subsection{The cost of holding the response rows fixed}
+
+Index the middle state by $i$ and use a branch label $a'$ that is
+$\star$ if $b$ was skipped and $b$ if it was read. For this section
+write $k_i$ for 56 times the probability of skipping $b$ in state
+$i$. The outgoing branch masses at $i$ are $k_i$ on $\star$ and
+$56-k_i$ on each observed letter. For the restricted problem,
+let $x_{ia't}$ be the nonnegative mass sent to a fixed terminal
+row $t$ on that branch. Write $R_t$ for its complete response
+table, with common skip entries and one read vector per $c$, and
+$P_t$ for its maximum prepared mass. With $z=\hist(w)+e_b$, let
+$D_z$ be the unnormalized joint table in \eqref{laws} and put
+$B_z=\binom74-5F(z)$. The constraints and the best possible loss
+for given transitions are
+\begin{align}
+ 6\sum_{i,t}\mu_w(i)(x_{i\star t}+x_{ibt})R_t&=6D_z,
+       \label{feas179}\\
+ 336\delta(w,b)&=6B_z-6\sum_{i,t}\mu_w(i)(x_{i\star t}+x_{ibt})P_t.
+       \label{fee179}
+\end{align}
+All branch masses must match their prescribed totals. Entries
+impossible for any past using a branch are deleted by nonnegativity.
+Identical triples $(b,z,\mu_w)$ give 1,070 groups with multiplicities
+$n_g$ summing to $5^7$. Let $P_g$ denote the entire last sum in
+\eqref{fee179}, including the factor six. We minimize
+$-\sum_g n_g P_g$, so the mean equals the objective plus
+$15\,524\,250=\sum_g6n_gB_{z_g}$, divided by $336\cdot5^7$.
+We include the redundant inequalities $P_g\le6B_{z_g}$ and
+$T\ge6B_{z_g}-P_g$, $T\ge0$. They express the oracle upper bound
+on preparation and an upper bound on the scaled peak.
+
+Here is the certificate convention used throughout. For a cost
+vector $c'$ and rows $\ell_i\le A_i x\le u_i$ on $x\ge0$, take
+signed multipliers $\lambda_i$. If $c'-\sum_i\lambda_i A_i$
+is nonnegative in every coordinate, a lower bound is
+\begin{equation}\label{certificate}
+ \sum_{\lambda_i>0}\lambda_i\ell_i+\sum_{\lambda_i<0}\lambda_i u_i.
+\end{equation}
+This follows by multiplication and summation. The exact calculation in
+\textit{paper-review/dual.py} uses 7,945 transition variables and a
+peak bound variable. It checks 21,522 rows and the 3,653 nonzero
+multipliers in \emph{claim-free.json}. The bound is $-15\,438\,330$,
+without an upper limit on the peak. The resulting minimum mean is
+$358/109375$ by the construction below.
+
+For attainment change just four read transitions. The entries in each
+row of the following table are changes in multiples of $1/252$ of
+the middle state's probability, including the read decision.
+\[
+\begin{array}{c|rrrrr}
+\toprule
+ (i,b)&+3&+3&+4&-6&-4\\
+\midrule
+ (119,1),(129,2) &31&33&173&77&174\\
+ (132,3),(141,4) &37&48&173&82&175\\
+\bottomrule
+\end{array}
+\]
+Each entry names the row $t$ receiving the change at the head of
+its column. The five changes sum to zero. Their weighted sum of
+$R_t$ is zero for every $c$, and their weighted sum of $P_t$ in
+these units is ten. The file \textit{constrained/improve.py}
+checks these identities and nonnegativity. Each changed transition
+is used with state probability $1/2$ on the three types $B_{ij}$
+with $j=b$, $i\notin\{0,j\}$, and nowhere else. The deficit falls
+from $5/126$ to $5/252$ on $4\cdot3\cdot60\cdot5=3600$ words.
+
+\subsection{Allowing any continuation}
+
+We retain $\mu_w$ only. For each $(i,a')$ introduce masses for
+a skip and each possible answer, a prepared read and each old
+part, and a remaining read with each answer separately on each $c$.
+All are nonnegative. At any $c$ their sum is the branch mass
+$k_i$ or $56-k_i$, with $k_i$ now variable. Add a prepared mass
+at $v$ to answer $v+e_c$ on every $c$. Impose \eqref{feas179}
+on the resulting response tables, replacing the sums over $t$
+by these branch tables. In \eqref{fee179} likewise use the
+prepared branch masses. Retain the necessary seventh-step condition
+\[
+       6\sum_i\mu_w(i)k_i=16(6+F(\hist(w))).
+\]
+Dropping the other seventh-step conditions gives a relaxation.
+It contains every admissible continuation, even with arbitrary
+last memory. Conditional on $i$ and the branch one can integrate
+the future actions, including the \emph{actual} prepared masses.
+No maximum of a common part needs to commute with this integration.
+
+Eliminate structural zeros as before and add $0\le P_g\le6B_{z_g}$
+and $T\ge6B_{z_g}-P_g$ for a peak variable $T$. The system has
+39,177 variables and 59,939 rows. Permute the four nonzero symbols.
+Each permutation induces a unique permutation of the 179 states
+by matching the distinct columns of $(\mu_w(i))$. The code verifies
+closure of the full row system and invariance of the objective on
+the three adjacent transpositions. Averaging over the group preserves
+feasibility and the mean, so for the bound substitution of a common
+variable per orbit suffices. There are 2,506 variables and 3,508
+distinct rows after substitution. The calculation
+\textit{constrained/wide.py} applies \eqref{certificate}. For the
+peak it gives $68/3$ with 24 nonzero multipliers. With 505 for
+the mean it gives $-15\,443\,610$, with no cap on $T$. In particular
+\[
+           \frac{15\,524\,250-15\,443\,610}{336\cdot 5^7}
+            =\frac{48}{15625}.
+\]
+An independent check in \textit{paper-review/independent\_wide.py}
+expands these multipliers over all 24 permutations and verifies
+the inequalities in the original coordinates.
+
+For attainment the supplied \emph{wide-primal.json} uses the
+original middle stopping rules. Normalize the resulting response
+of each positive branch and identify identical rows. This produces
+\emph{horizon.json} with 1,037 last states. The next table gives
+exactly checked alternatives. In every case the first transitions
+and middle stopping laws are those of D, all earlier losses are zero,
+the peak is $17/252$ and no final deficit increases relative to D.
+The last column counts strictly improved words out of 390,625.
+\[
+\begin{array}{lrrr}
+\toprule
+ \text{table}&\text{last states}&\text{uniform mean}&\#\text{ improved}\\
+\midrule
+ \text{D, machine179}&176&54/15625&0\\
+ \text{better179}&176&358/109375&3\,600\\
+ \text{swap179}&179&554/171875&5\,400\\
+ \text{affine197 (center)}&197&48/15625&33\,600\\
+ \text{mean209}&209&48/15625&33\,600\\
+ \text{horizon}&1\,037&48/15625&33\,600\\
+\bottomrule
+\end{array}
+\]
+In the 209-state example, 27 rows always skip, 99 mix a
+skip with prepared reads, 39 always prepare and 44 have neither
+a skip nor any preparable mass.
+It agrees with the larger example on the entire deficit profile.
+The program \textit{constrained/tables.py} checks the first three and last two tables by the
+joint laws at every stop, a separate integer calculation of the
+prepared masses and, for the last two tables, the explicit values
+in Theorem~\ref{product}. The additional center is verified in
+Theorem~\ref{affine} and Corollary~\ref{dominance} below. Their
+construction uses the terminal laws and direct finite tests, independently
+of this width bound.
+
+For this fixed six-letter distribution and a maximum width of 179
+we have therefore bounded the optimal mean as
+\[
+             \frac{48}{15625}\ \le\ \inf\EE_{\rm unif}\delta\
+                          \le\ \frac{554}{171875}.
+\]
+The lower endpoint is attained at width 197. Whether 179 suffices
+for this endpoint remains open here.
+
+\section{All optimal continuations in deficit coordinates}\label{simplex}
+
+The minimum in Theorem~\ref{price179} has a six-dimensional set of
+profiles. We describe its entire boundary. Let $I=\{1,2,3,4\}$ and
+$\Delta_3=\{p\in\RR^I:p_i\ge0,\ \sum_i p_i=1\}$. Here
+$\Delta_3$ denotes a probability simplex. Use the same fixed
+six-letter laws $\mu_w$ as in Section~\ref{extension}.
+
+\begin{theorem}\label{product}
+The final deficit profiles with minimum uniform mean are affinely
+equivalent to $\Delta_3\times\Delta_3$. For $p,q'\in\Delta_3$ they
+are exactly the following, in units $d(w,b)=336\delta(w,b)$.
+\begin{enumerate}
+\item On a full past with double zero the cost is $68/3$ for $b=0$
+and four otherwise.
+\item On a full past with double $j\ne0$ it is zero unless $b=j$.
+Then it is $32/3$ on $A_j$ and $B_{0j}$, and $16/3$ on the remaining
+$B_{ij}$.
+\item If $w$ contains exactly four symbols, misses $i\in I$, and
+has $m=2$ or 3 copies of zero, then
+\begin{equation}\label{coords}
+ d(w,b)=\frac{m}{3}
+ \begin{cases}
+     8+4p_i+q'_i,&b=0,\\
+     7/2+4p_i,&b=i,\\
+     4+4p_i,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+\item The cost is zero elsewhere.
+\end{enumerate}
+Every profile has peak $17/252$ in probabilities and admits a
+realization with zero earlier loss. In particular the same set
+describes the profiles minimizing cumulative mean.
+\end{theorem}
+
+\begin{proof}[Proof with rational certificates]
+The center $p_i=q'_i=1/4$ is the profile of \emph{horizon}.
+As an arithmetic check, enumerating the pasts with multiplicities
+gives the sum over $5^7$ histories
+\[
+ 360\cdot116/3+4\cdot180\cdot(32+16)/3+
+ 480\,(4\cdot47/2+20+1)=80\,640 .
+\]
+For a necessary condition use a second choice of multipliers for
+the mean in \eqref{certificate}. The 1,360 nonzero entries of
+\emph{mean-face.json} give exactly $-15\,443\,610$ with strictly
+positive reduced costs on 1,688 of the 2,506 variable orbits.
+Equality forces the corresponding orbit averages to vanish. Since
+the original variables are nonnegative, every variable in such an
+orbit vanishes separately. This eliminates 28,318 of the 39,177
+original variables for \emph{every} optimizer, without requiring the
+optimizer to be symmetric.
+
+On the remaining 10,859 variables let $A$ be the 57,799 original
+equality rows. A change from the center belongs to $\ker A$.
+For any row vector $r$, vanishing on this kernel is tested by
+reducing $r$ against an integer echelon basis of the rows of $A$.
+All the following numerical identities are checked with this
+procedure in \textit{constrained/face\_check.py} and
+\textit{constrained/product.py}.
+
+The rank is 9,024 before adjoining the deficit rows and 9,030
+afterwards. Of the 1,070 groups, only the 80 in \eqref{coords}
+can vary. For each of these groups multiply the change in $d$
+by $3/m$. The rows for a common missing letter $i$ and $b=0$
+then all agree modulo the row space, giving a functional $x_i$.
+The rows for this $i$ and any $b\ne0$ give a functional $y_i$.
+Both sums $\sum_i x_i,\sum_i y_i$ reduce to zero. These are all
+the linear restrictions, as the constructions below also show.
+
+To obtain the inequalities, let $r(s,b,c,t)$ be the remaining
+unprepared mass in state $s$ on the branch that reads $b$, at
+input $c$ with answer indexed by $t$. Use the branch units of
+Section~\ref{extension}. Answers are ordered lexicographically
+as nondecreasing five-letter words starting at index zero.
+Reduction of just two more rows, with constants checked at the
+center, gives
+\[
+\begin{aligned}
+ y_1+1&=\tfrac{123}{112}\bigl(r(20,0,2,26)+r(26,0,2,27)\bigr),\\
+ x_1-y_1+\tfrac14&=\tfrac{69}{56}r(45,0,2,9).
+\end{aligned}
+\]
+Relabeling gives $y_i+1\ge0$ and $x_i-y_i+1/4\ge0$ for every $i$.
+Thus $p_i=(y_i+1)/4$ and $q'_i=x_i-y_i+1/4$ belong to probability
+vectors. This is precisely \eqref{coords}.
+
+Conversely, the two sparse changes in \emph{vsol1-same.json} and
+\emph{vsol1-different.json} applied to the center give
+$(p,q')=(e_1,e_1)$ and $(e_1,e_2)$. They leave the probabilities
+of skipping $b$ unchanged. Relabeling gives all 16 vertices.
+The program verifies all full constraints and recovers the actual
+terminal rows, checking maximal preparation from their common parts.
+
+A separate verification in \textit{paper-review/face\_verify.py}
+checks the 16 tables using an unchanged transition scheme from
+\emph{horizon}. Only 32 terminal rows need ever change. Give vertex
+$(e_i,e_j)$ weight $p_i q'_j$ and mix the corresponding responses
+within each of these rows, including their preparation decisions.
+No index need be kept. The losses mix linearly and remain optimal.
+Any further increase by choosing a larger common part would improve
+the already minimal mean on a positive-probability input, which is
+impossible. The two probability vectors are recovered uniquely
+from \eqref{coords}. The extreme values there are smaller than
+$68/3$, so the peak cannot change. Nonnegativity of the earlier
+deficits proves the last assertion.
+\end{proof}
+
+\subsection{An affine realization of the product}
+
+One way to implement a point of the product would use terms $p_i q'_j$.
+Even this multiplication can be avoided in the table entries.
+
+\begin{theorem}\label{affine}
+For the fixed six-letter distributions of Theorem~\ref{price179} there
+is a choice of machine realizing every profile in Theorem~\ref{product}
+whose transition and answer probabilities are jointly affine in
+$(p,q')$. The first two stopping tables and all transitions through
+the sixth letter are those of D. The following two choices have
+zero earlier losses.
+\begin{enumerate}
+\item With 197 terminal labels only four middle skip transitions
+and 20 terminal response rows can vary.
+\item With 201 terminal labels every transition is fixed and only
+24 terminal response rows can vary.
+\end{enumerate}
+These are sufficient widths for the profiles. Section~\ref{labels}
+studies the stronger problem of preserving the individual branch
+laws. The stated transitions are conditional
+on the current state and observed input, with branch mass included.
+\end{theorem}
+
+\begin{proof}
+A certificate consists of a table at $p_i=q'_i=1/4$ and a sparse list
+of entries. For each listed entry $x$ use the formula
+\[
+             x=x_0+\sum_{i=1}^4 u_i p_i+\sum_{i=1}^4 v_i q'_i .
+\]
+Each of the two coefficient vectors sums to zero.
+The files \emph{affine197} and \emph{affine201} give the respective
+centers. Their companion files with suffix \emph{-axes} give 396
+and 444 entries. In the first certificate the variable transitions
+are skips from states $21,27,34,45$. Their only variable destinations
+are among terminal labels $126,\ldots,131$, all of which have fixed
+responses. Variable responses occur only on labels $177,\ldots,196$.
+The second certificate has variable responses only on labels
+$177,\ldots,200$. Labels are numbered from zero.
+
+Consequently every path probability is affine, since there is at most
+one variable factor per path. The file \textit{constrained/section.py}
+reconstructs the tables and checks nonnegativity, normalization,
+the joint laws at every stop and the claimed profile at the 16
+vertices. To see why these tests suffice also for maximal preparation,
+fix a terminal label and an old part. The verifier intersects the sets
+of minimizing incoming symbols over the 16 vertices. Each intersection
+is nonempty, including all $20\cdot70$ and $24\cdot70$ tests on the
+variable labels. A common minimizer remains a minimizer on the entire
+product. Thus the prepared mass is affine too, even after weighting by
+the probability of reaching the label. The vertex identities extend by
+affinity. Equivalently, one can implement the prepared branch directly
+by subtracting these common parts from the read measures.
+\end{proof}
+
+Here is how the affine dependence was found. For each of the 16
+profiles with $p=e_i,q'=e_j$, average all relabelings of the applicable
+representative in the earlier construction. Write the resulting row
+arrays as $S_{ij}$ and their grand mean as $C$. Keep the additive part
+\[
+           W_{ij}=\tfrac14\sum_b S_{ib}+\tfrac14\sum_a S_{aj}-C .
+\]
+This preserves any linear test whose values were additive in $i,j$.
+It need not preserve nonnegativity. The latter was checked separately.
+For the 32 individual branches the operation and an intermediate
+factorization are reproduced in \textit{paper-review/mix-audit.py}.
+The final certificates use a different collection of shared responses.
+Their validation does not require the discovery procedure or a claim
+that this projection works for other inputs.
+
+\begin{corollary}\label{dominance}
+Among the profiles in Theorem~\ref{product}, those no worse than
+D on \emph{every} word form precisely
+$\{(1/4,1/4,1/4,1/4)\}\times\Delta_3$.
+They strictly improve 33,600 words, except at the four vertices
+of this smaller simplex where the number is 30,300.
+Over the entire product the largest increase on one word is
+\[
+           \max_{w,b} (\delta_\theta(w,b)-\delta_D(w,b))
+                        =(4\max_i p_i-1)/336 .
+\]
+\end{corollary}
+
+\begin{proof}
+On the support of \eqref{coords}, direct evaluation of D gives
+$336\delta=(m/3)\cdot10$ for $b=0$ and $(m/3)\cdot5$ otherwise.
+For each missing $i$, comparison at $b\notin\{0,i\}$ forces
+$p_i\le1/4$. Since the sum is one this fixes $p$. At $b=i$ the new
+coefficient is then $9/2$ on each such class, and at zero it is $9+q'_i\le10$.
+Each $(i,b)$ accounts for 3,300 words. Outside this support there
+are 7,200 strict improvements and no increases for every choice of
+parameters. These counts and the initial comparison with D are
+checked by \textit{constrained/dominance.py}.
+For the maximum increase, the three coefficient changes are
+$4p_i+q'_i-2$, $4p_i-3/2$ and $4p_i-1$. The last is largest,
+and its maximum over $i$ is nonnegative. It is attained at $m=3$
+and $b\notin\{0,i\}$. For example, at $p=e_1$ the input
+$00023420$ goes from $5/336$ to $8/336$ for every $q'$.
+\end{proof}
+In particular the 16 vertices of the full product have a different
+tradeoff. Each improves 56,700 words and worsens 16,500, although
+all have the optimal uniform mean.
+
+\begin{corollary}\label{secondlaw}
+Among the uniform-mean minimizers a second input law can always
+be optimized by one of the 16 vertices. For each $i$ let $a_i$
+be its total weight on the inputs in \eqref{coords} missing $i$,
+multiplying each input weight by $m/3$. Let $b_i$ be the same sum
+restricted to $b=0$. Choose $p$ supported on the minimizers of
+$a_i$ and $q'$ on those of $b_i$.
+\end{corollary}
+\begin{proof}
+The variable part of the second expected cost in the units of
+\eqref{coords} is $4\sum_i a_i p_i+\sum_i b_i q'_i$.
+The two probability vectors can be chosen independently.
+\end{proof}
+This is a secondary optimization at fixed uniform optimum. It does
+not assert the same rule for an unconstrained change of input law.
+
+\section{How many labels preserve the individual branch laws?}\label{labels}
+
+Fix the six-letter state laws of Theorem~\ref{price179}. There is a
+stronger requirement one can impose on a change of implementation.
+For every seventh-step branch $(s,a')$, keep the joint law of the
+last decision (skip or read) and its answer for every eighth letter
+$c$, \emph{including the probability of taking the branch}.
+Prescribe these rows to be those of Theorem~\ref{affine} at
+$\theta=(p,q')$. The two constructions there have identical rows.
+Require also the optimal uniform final mean $48/15625$. The terminal
+state is the complete private information at the boundary between
+steps seven and eight. The parameter is a design input, known to
+the machine. In this section we use probabilities, without the
+scaling by 56 used in Section~\ref{extension}.
+
+Write $I=\{1,2,3,4\}$ and $(k_1,k_2,k_3,k_4)=(45,34,27,21)$.
+Call a transition row the vector of weights sent to terminal labels
+by one branch $(s,a')$. A row is common if this vector is identical
+at every parameter under consideration. For a nonempty parameter
+set $\Theta$ let $d$ count the indices $i\in I$ for which the
+prescribed response of $(k_i,\star)$ is nonconstant on $\Theta$.
+
+\begin{theorem}\label{routing}
+Under these requirements, if at most $r$ transition rows may vary,
+the minimum number of terminal labels for $\Theta$ is
+\begin{equation}\label{price-of-routing}
+                    197+\max(0,d-r).
+\end{equation}
+The allowed response of a terminal label can depend arbitrarily
+on the parameter. For the upper bound affine dependence suffices.
+\end{theorem}
+
+At one point the minimum is 197. A common transition table for the
+whole product requires 201. For the entire set in
+Corollary~\ref{dominance} one common table of width 197 suffices.
+All three statements refer to the prescribed individual responses.
+The minimum at fixed $\mu_w$ with only the \emph{aggregate} answers
+and mean prescribed is a different question.
+
+\subsection{Coordinates and a rank comparison}
+Suppress the branch index. Let $S_y$ be the skip measure and
+$R_c(v)$ the read measure with old part $v$. Define
+\[
+ P_v=\min_c R_c(v),\qquad F_c(v)=R_c(v)-P_v.
+\]
+Every implementation has prepared mass at most $P_v$ for each $v$.
+Both certificates attain every such bound separately on every
+branch. This follows by checking equality at the 16 vertices with
+a common minimizing letter for each branch and old part. The
+verification in \emph{rank-strata.py} uses affine forms directly.
+Every middle state occurs with positive probability, and every
+value of $b$ has positive probability under the uniform law. Hence
+a strict loss on even one positive branch at one $v$ would strictly
+increase the mean. The prepared masses are forced.
+
+Consequently the matrix $B$ of rows $(S_y,P_v,F_c(v))$ factors as
+$T L$ with nonnegative factors. Here $T$ holds the transition rows
+and $L$ the response of each complete terminal state, using its
+\emph{actual} preparation in place of the minimum. The sum of the
+residual entries for each fixed $c$ is independent of $c$ in a
+label, since its skip, prepared and residual probabilities sum to
+one. In particular a label with positive residual must have some
+positive residual at every $c$. Zero coordinates of a branch force
+zeros in all labels used by that branch.
+
+\begin{proposition}\label{signedbranch}
+At any one point of the product the ordinary rank of $B$ is
+\[
+ 191-\ind{p\text{ is a vertex}}-\ind{q'\text{ is a vertex}} .
+\]
+\end{proposition}
+\begin{proof}[Proof with rational data]
+Use $(S,R,P)$, an invertible linear change of coordinates.
+The constant rows have rank 176. Eliminate their pivots from
+the 32 remaining rows. For $c=1,2,3$ use the three read coordinates
+$R_c(1234)$, then $P_{1234}$, then the three functionals
+$\sum_{1\le i<j\le4} R_c(00ij)$ for $c=1,2,3$.
+Successive elimination gives seven nonzero constant pivots on
+\[
+ (20,\star), (33,\star), (26,\star), (20,0), (21,0), (33,0), (26,0).
+\]
+The remaining nonzero columns can only be
+\[
+       (1-q'_i) D_i^*\quad(000i),\qquad
+       (1-p_i-p_j) E_{ij}^*\quad(00ij)
+\]
+in the preparation coordinates. The ten constant vectors have rank
+eight. The two independent relations are the equalities between the
+three sums of $E^*$ over perfect matchings on four points.
+These identities are checked coefficient by coefficient in
+\emph{rank-strata.py}, with an alternative elimination in
+\emph{branch\_rank.py}. Thus the two groups are independent, with
+the second having the same dependencies as the six vectors
+$e_i+e_j$. It loses no rank when at most one edge disappears.
+At a vertex of $p$ only a triangle remains, of rank three.
+The first group loses one dimension precisely at a vertex of $q'$.
+\end{proof}
+
+\subsection{Separation by nonnegativity}
+There are 1,049 positive branches among $179\cdot6$.
+Set aside 28 of them. For each $i\in I$, with $k=k_i$, these are
+\[
+\begin{array}{c|ccccc}
+ &M_i&N_i&P_i^*&Q_i&R_{i,\ell}\\\hline
+ (s,a')&(k-1,\star)&(k-1,0)&(k,0)&(k,i)&(k,\ell)
+\end{array}
+\]
+where $\ell\in I\setminus\{i\}$. Call the other 1,021 positive
+branches ordinary. On these, residuals are supported on the
+$U_j$ only. Put $G_{cj}=F_c(U_j)$ and $S=S_{01234}$, a single
+skip coordinate. Call a branch or label pure here if $S=0$ and
+$F=0$. Other skip coordinates may be positive.
+
+\begin{lemma}\label{outside}
+At each parameter, in addition to the labels used on the 926 pure
+ordinary branches at least 37 other labels are necessary.
+\end{lemma}
+\begin{proof}
+The following finite data are verified from the two input tables
+(center and coefficients) by \emph{label-audit.py}. Of the ordinary
+branches, 1,017 are constant. They split into 922 pure rows of
+rank 160, eight rows with $S=0$ and nonzero diagonal of $G$,
+25 rows with $S=0$ and nonzero $G$ of zero diagonal, and 62 rows
+with $S>0$. The other four ordinary branches are $(k_i,\star)$,
+all pure. The eight diagonal projections have rank four, requiring
+four labels with $S=0$ and a positive diagonal entry. At least one
+further label has $S>0$.
+
+At least twelve more labels have $S=0$, nonzero $G$ and zero
+diagonal. To see the extra unit beyond ordinary rank, take the
+projections $G$ from the following twelve of the 25 rows.
+\[
+ H=(75,0),\quad E_i=(75,i),\quad D_i=(132+2i,\star),\quad
+ (119,2),\ (129,1),\ (132,1).
+\]
+Here each name denotes the projected row at the indicated branch.
+These projections have rank 11 and satisfy
+\[
+ 40H+4\sum_i E_i=21\sum_i D_i.
+\]
+If eleven generators suffice they are independent, so this relation
+holds on their coefficients as well. Each lies in the same span.
+For $j=2,3,4$ and $t=\min(I\setminus\{1,j\})$ every matrix in the
+span satisfies
+\[
+  G_{10}-G_{j0}=3(G_{j1}-G_{1j})-2(G_{t1}-G_{tj}).
+\]
+The three identities can be checked on the twelve displayed rows.
+Select a generator contributing to $(E_1)_{10}>0$. By the
+coefficient relation it contributes to some $D_j$. Since
+$(D_j)_{j0}=0$, necessarily $j\ne1$. Column 1 vanishes on $E_1$,
+and column $j$ vanishes on $D_j$. Both vanish on the chosen
+generator, contradicting $G_{10}>0=G_{j0}$. This proves the claim
+even for generators over the reals.
+
+It remains to separate twenty labels that cannot participate in
+any ordinary branch. Use one $R_{i,\ell}$ for each $i$ and call it
+$R_i$. Let $\mathcal E$ consist of words $00ab$ with $1\le a<b\le4$,
+and $\mathcal T$ of words $000j$ with $j\in I$. Write $F_0(\mathcal T)$
+for the sum on that set. For each of the following five branches
+choose one label contributing to the indicated positive coordinate
+or sum. The entries in the second column are branch masses on the
+given coordinates, before selecting a label.
+\[
+\begin{array}{c|c|c|c}
+  &\text{positive entry}&\text{allowed at }c=i
+                       &\{j:G_{jj}>0\}\\\hline
+ M_i & F_0(U_i)=1/41 &\mathcal E &\varnothing\\
+ P_i^* & F_0(U_i)=1/46 &\mathcal T &\varnothing\\
+ R_i & F_0(U_i)=1/138 &\{U_i\}&\{i\}\\
+ N_i & F_0(\mathcal T)=1/41 &\{U_i\}&\{i\}\\
+ Q_i & F_i(U_i)=1/46 &\text{unrestricted here}&\{i\}
+\end{array}
+\]
+The following zeros are also used. At $c=0$ all five branches
+exclude $U_0$. The first three allow only $U_i$ among the $U_j$.
+Both $R_i$ and $Q_i$ exclude $\mathcal T$ there, and $Q_i$
+also excludes $U_i$. These tests hold on all 16 vertices and
+extend by affinity.
+
+Every chosen label must have positive residual at $c=i$.
+Thus the first two have zero diagonal and use disjoint sets at
+$i$. Distinct indices are separated by their required $U_i$ at
+zero. Each of the last three has a positive diagonal entry at $i$
+and nowhere else. For fixed $i$ the three choices are distinct
+by the tests at zero. Finally the first two require residual
+outside the $U_j$, while any ordinary branch with a positive
+diagonal entry permits only $U_0$ at zero. This last assertion is
+another support test on the 1,017 constant rows. Thus none of
+the twenty labels can occur on ordinary branches. The total
+outside the pure rows is at least $4+1+12+20=37$.
+\end{proof}
+
+\subsection{The four skip rows}
+For $i\ne j$ in $I$, let $V_{ij}$ be the word $00ab$ where
+$\{a,b\}=I\setminus\{i,j\}$ and $a<b$. Write $s_i$ for the
+coordinate $S_{U_i+e_0}$. In the 197-label construction the pure
+branch $B_i=(k_i,\star)$ has support
+\[
+  \mathcal H_i=\{s_i,P_{U_i}\}\cup\{P_{V_{ij}}: j\ne i\}.
+\]
+The two first masses are $3/23$ and $1/23$. On changing parameters
+by $x=\Delta p$ the change at $P_{V_{ij}}$ is
+\begin{equation}\label{edges}
+                    -(x_i+3x_j)/138 .
+\end{equation}
+At the center each such mass is $4/69$. They vary only with $p$.
+The transition weights themselves have exactly these changes at
+the three labels returning the respective prepared words.
+In particular $d=0$ if $p$ is constant. Otherwise $d=3$ if
+$p$ varies only on a line parallel to $e_i-\one/4$ for some $i$,
+and $d=4$ in all other cases. Indeed row $i$ is constant just
+when every difference has $x_j=-x_i/3$ for all $j\ne i$.
+
+\begin{proof}[Proof of Theorem~\ref{routing}]
+First suppose all transition rows are common. Among the 922 constant
+pure rows select those whose support meets each $\mathcal H_i$ in at
+most one coordinate. The selected 830 rows have rank 156, and
+none uses any of the $s_i$. There is also, for each $i$, a constant
+row $A_i$ supported exactly on $\{s_i,P_{U_i}\}$. These are
+$(153,0),(113,0),(110,0),(108,0)$ in order. The support and rank
+tests and \eqref{edges} are reproduced by \emph{family-price.py}.
+
+Consider the labels used on $A_i$ or $B_i$. Any label shared with
+the 830 rows or with another such pair has support contained in a
+single coordinate, since distinct $\mathcal H_i$ meet in a singleton.
+It is constant by normalization. Every pair needs a private label
+to supply $s_i$ in $A_i$. If this is its only private label, the
+equation for $A_i$ forces that label to be constant as well, since
+its positive weight and every other term are constant. Then $B_i$
+cannot vary. Consequently the 926 rows need at least $156+4+d$
+labels. Lemma~\ref{outside} gives $197+d$ in total.
+
+Any varying transition row can be made common by adding one
+label. Route its constant positive branch mass entirely to that
+label and give it the normalized branch response, including the
+prepared part. This is a valid response by convexity. A zero
+branch requires no change. Thus $r$ varying rows can save at most
+$r$ labels. The one-point bound of 197 always remains in force.
+Conversely apply the same operation to any $\max(0,d-r)$ of the
+varying skip rows in the 197-label construction. By \eqref{edges}
+the resulting labels have affine responses. The file
+\emph{routing.py} implements all 16 choices of rows, including the
+intermediate widths 198, 199 and 200.
+\end{proof}
+
+\begin{corollary}\label{route-rank}
+Take $p^+=(1/2,1/2,0,0)$ and $p^-=(0,0,1/2,1/2)$ with any
+common $q'$. For realizations on $m$ labels write $T^\pm_0$
+for the two transition matrices restricted to the 926 pure
+ordinary branches, under any identification of the labels. Then
+\[
+             m+\rank(T^-_0-T^+_0)\ \ge\ 201 .
+\]
+Each of the five tradeoffs with $197\le m\le201$ is attained.
+\end{corollary}
+\begin{proof}
+The four differences \eqref{edges} are independent. In a dependence
+the edges within the two halves force opposite coefficients in
+each half. The crossing edges force equality across the halves.
+Thus the horizontal concatenation of the two pure response matrices
+has rank 164, since its 922 repeated rows have rank 160. It equals
+\[
+      T^+_0[L^+,L^-]+(T^-_0-T^+_0)[0,L^-].
+\]
+The rank of $T^+_0$ is at most $m-37$ by Lemma~\ref{outside}.
+This proves the inequality, also checked on the input tables by
+\emph{route-audit.py}. The upper bound follows from the construction
+of Theorem~\ref{routing}, as rank cannot exceed the number of
+changed rows.
+\end{proof}
+
+\begin{corollary}\label{wherechange}
+For the same two parameter values let $h$ count changed transition
+rows among the four $B_i$ and $n$ among the 922 constant pure rows.
+Then
+\[
+                        m+h+\lfloor n/5\rfloor\ge201 .
+\]
+In particular at width $201-r$, $0\le r\le4$, a scheme changing
+at most $r$ rows must change exactly $r$ of the four distinguished
+skip rows. At width 197 all four are forced under this budget.
+\end{corollary}
+\begin{proof}
+The 922 rows admit a partition into five sets of sizes
+183, 181, 183, 188, 187, each of rank 160. The certificate
+\emph{route-audit.py} gives the partition in the function
+\emph{partition5} and checks each rank. In one set at most
+$\lfloor n/5\rfloor$ rows change their transitions. Keep the
+others and adjoin the $4-h$ distinguished rows with unchanged
+transitions. In the horizontal concatenation their differences
+are independent by Corollary~\ref{route-rank}. The combined
+rank is at least $160-\lfloor n/5\rfloor+4-h$, yet the
+factorization of this submatrix uses only the common part of
+$T_0^+$ on these rows, of rank at most $m-37$. The last assertion
+follows from $h+n\le r$.
+\end{proof}
+
+\subsection{How far support counts go}\label{fourprices}
+The small obstruction in Lemma~\ref{outside} illustrates precisely
+which information was useful. For a nonnegative matrix $A$, its
+nonnegative rank is the minimum inner dimension of a nonnegative
+factorization \cite{CR}. The row span constraint at ordinary rank
+is related to restricted nonnegative factorizations \cite{GG}.
+For clarity here is the general test used above.
+
+\begin{proposition}\label{separating}
+Let $w^\top A=0$, $w_e>0$ and $A_{ea}>0$. For every $d$ with
+$w_d<0$ and $A_{da}>0$, suppose there exists a vector $f_d$ in
+the right kernel of $A$ with $(f_d)_a>0$, nonnegative on the
+intersection of the supports of rows $d$ and $e$. Then the
+nonnegative rank of $A$ exceeds its ordinary rank.
+\end{proposition}
+\begin{proof}
+In a factorization $A=TL$ at ordinary rank the rows of $L$ are
+independent and span the row space of $A$. Thus $w^\top T=0$.
+Take a row of $L$ contributing to $(e,a)$. It must also contribute
+to some row $d$ with negative coefficient in $w$. Its support is
+contained in the intersection in the hypothesis, so its inner
+product with $f_d$ is positive, a contradiction.
+\end{proof}
+The ordered-field proof \emph{factorGap} in \emph{Separation.lean}
+uses only a specified independent family of rows. In the example
+$e=E_1$, $a=(1,0)$ and the right relations are the three identities
+in the proof of Lemma~\ref{outside}. This argument goes beyond
+counting possible supports. We make the comparison explicit.
+
+A rectangle is a set of rows times a set of columns, contained in the
+positive entries. A cover is an indexed family of rectangles whose union
+contains every positive entry. Repetitions are allowed. It is
+\emph{refined} if for every pair $(i,j),(k,l)$ with
+$A_{ij} A_{kl}>A_{il} A_{kj}$ at least two indices meet the pair
+\cite{OVW,EKS}. A decomposition into nonnegative rank-one summands
+supplies a refined cover by their supports. Indeed, if only one
+summand meets the pair it supplies both entries in full, contradicting
+the strict inequality by its vanishing minor.
+
+\begin{proposition}\label{fourBounds}
+For the $12$ by $25$ matrix in Lemma~\ref{outside}, the minimum
+cover size, minimum refined cover size, ordinary rank and
+nonnegative rank are respectively
+\[
+                        6,\qquad 7,\qquad 11,\qquad 12.
+\]
+\end{proposition}
+\begin{proof}
+Multiply $H,E_i$ by 336, $D_i$ by 504 and the other three rows by
+6,048. Row scaling by positive constants preserves all four
+quantities. The last two were proved above and are also proved in
+Lean for the resulting integer matrix. One certificate for
+independence discards $H$ and multiplies the remaining matrix on
+the right by an integer matrix to give $60 I_{11}$.
+
+Ignore the zero diagonal columns. Write $a_{cj}$ for column $(c,j)$
+with $j\in I$, $c\ne j$, and $b_i$ for $(i,0)$. For rectangles all
+$a_{cj}$ at a given $j$ have the same support. Write $a_j$ for this
+group. In a rectangle of type $(L,R)$ use column groups $a_j$ for
+$j\in L$ and $b_j$ for $j\in R$, with $L,R\subseteq I$. Take
+every allowable row. These are the last three rows, $H$ if
+$R=\varnothing$, $E_i$ for $i\notin L$ and $D_i$ for
+$i\notin L\cup R$. Every rectangle extends to one of these.
+
+Six rectangles suffice. Use $(I,\varnothing)$, $(\varnothing,I)$
+and $(I\setminus\{i\},I\setminus\{i\})$ for each $i$.
+For the converse apply the set-pair argument of Bollob\'as
+\cite{Bol}. On at most three indices one cannot have four
+pairs $(X_i,Y_i)$ of disjoint sets with $X_i\cap Y_j$ nonempty
+for $i\ne j$. More generally this is impossible if
+$|X_i|+|Y_i|\le3$ for each $i$. In a uniform ordering of all
+indices the event that $X_i$ precedes $Y_i$ has probability
+at least $1/3$, and these events are pairwise disjoint by the
+cross intersections.
+
+Suppose five rectangles suffice. At least four must avoid $H$.
+Indeed, the rectangles avoiding $H$ cover all the positive
+$(D_i,b_j)$ since $H$ excludes all $b$ columns. On their index
+set take the pairs given by row $D_i$ and column $b_i$ and apply
+the preceding argument. Thus only one rectangle can contain $H$.
+It contains all $a$ columns, excluding all $D_i,E_i$. Among the
+four others now let $X_i$ index rectangles containing row $D_i$
+and $Y_i$ those containing column $a_{0i}$. Again the two sets are
+disjoint and cross-intersect. The entry $(E_i,b_i)$ requires a
+rectangle in neither set, so $|X_i|+|Y_i|\le3$, a contradiction.
+
+For a refined cover split $I$ into $\{1,2\}$ and $\{3,4\}$.
+Take $(L,\varnothing)$ for each half, $(\varnothing,I)$, and
+$(L,L)$ for the four pairs $L$ crossing the split. Only pairs of
+entries each covered solely by the same rectangle need checking.
+In a half rectangle these entries all belong to $H$. In the
+all-$b$ rectangle they are the four $(E_i,b_i)$, with values
+3 against cross entries 6. In a crossing rectangle there are
+just two such entries, both in the $D$ rows and $b$ columns.
+Their two values and both cross entries are all 2.
+
+For the lower bound place weights on the following requirements.
+In every line with $i,j$ take all ordered distinct $i,j\in I$
+and choose $t=\min(I\setminus\{i,j\})$. A single entry needs one
+rectangle, and each listed pair needs two by the strict inequality.
+\[
+\begin{array}{c|l|c}
+\text{weight}&\text{entries}&\text{number}\\\hline
+6 &(E_i,a_{ij}),\ (D_i,a_{tj})&12\\
+5 &(E_i,b_i)&4\\
+1 &(D_i,b_j)&12\\
+2 &(H,a_{ij}),\ (D_i,a_{0j})&12
+\end{array}
+\]
+The two strict comparisons in the scaled matrix are
+$3\cdot5>3\cdot4$ and $4\cdot4>3\cdot4$.
+Total weighted demand is 224. A rectangle meeting a pair counts
+once toward it, even when it contains both entries.
+Put $u=|L|$, $v=|R|$, $z=|L\cup R|$. By the support list above
+the contribution of a rectangle of type $(L,R)$ is
+\[
+ 6u(4-u)+5(z-u)+(4-z)v+
+   2u\begin{cases}3&v=0,\\4-z&v>0.\end{cases}
+\]
+It is at most 36. For $v=0$ this is $6u(5-u)$.
+Otherwise replace $v$ by $z$ for an upper bound and maximize
+over $0\le u\le z\le4$ with $z>0$. The four maxima for
+$z=1,2,3,4$ are $27,36,36,34$. Hence at least $\lceil224/36\rceil=7$
+rectangles are needed. The script \emph{covers.py} verifies the
+certificates, including all 10,204 strict pairs.
+\end{proof}
+
+\begin{remark}
+An independent enumeration in \emph{rank-certificate.py} finds
+95 maximal rectangles by intersecting the column supports of all
+nonempty row subsets and keeping the closed pairs. Branch on a
+still uncovered cell, trying each containing rectangle in turn and
+excluding earlier choices in subsequent branches. Stop at coverage
+or size seven. This visits every inclusion-minimal cover up to that
+size. Among maximal rectangles there are 1,596 ordinary six-covers.
+No such cover becomes refined by adding a single rectangle, even
+allowing repetitions. Hence any refined seven-cover in this list
+must be inclusion-minimal as an ordinary cover. Exactly three work,
+one for each split into two halves. The count is for maximal
+rectangles only. The same program independently recovers the 300
+matrix entries and the separating forms.
+\end{remark}
+
+\section{Scope and reproducibility}
+
+The horizon is fixed. Several stochastic width intervals remain
+open. Neither rank nor state count measures execution time.
+
+The six Lean files verify
+the projected counting and stability inequalities, the algebraic
+budget and triangle arguments, and the weighted inequality for given
+orthonormal vectors in a kernel. They also verify finite weak duality,
+forced zeros at equality, affine extension under stated hypotheses
+and scalar steps in the later bounds. Across the six files 79
+named results have axiom reports. In particular
+\emph{Separation.lean} proves Proposition~\ref{separating} and both
+ranks in Proposition~\ref{fourBounds} for the integer matrix printed in
+the file, over any linearly ordered field. The independent generation
+of the matrix from the sampling tables is checked by Python in
+\emph{separation.py}. The support counts and the identification
+of these rows in the sampling construction remain external.
+The reduction from randomized policies,
+the existence of the required kernel basis from the rank bound,
+the equality classification in Section~\ref{order}, the dimension
+argument and the correspondence with the finite tables are not one
+end-to-end Lean theorem. The 142-machine calculation uses exact
+arithmetic in Python. No optimization solver is needed for replay.
+
+This review draft was developed with AI assistance for mathematical
+arguments, code, tests and counterexample searches. The comparisons
+with earlier work identify the specific results used. They do not
+establish priority over all prior literature.
+
+\subsection{Reproducing the finite comparisons}
+The accompanying directory is self-contained for numerical checks
+using the Python standard library. Run \emph{run.py} without
+arguments for the full check. With the optional argument
+\emph{-{}-quick} it samples the large families and omits the final
+audit pass. The program checks the file inventory before and after
+a run. The separate script \emph{lean/verify.sh} needs Lean 4.19.0
+and Mathlib at the matching release. The files \emph{README.md},
+\emph{REVIEW.md} and \emph{SOURCES.md} specify the inputs,
+regeneration commands and scope of the checks.
+
+Three distinctions matter in interpreting a replay. First, the
+5-symbol equality profiles are tested on 15,750 terminal inputs
+after identifying permutations of the first five letters. The
+calculation of a uniform mean uses the multiplicities of all
+$5^8=390\,625$ words. Second, enumerating 142 attained profiles
+is a sufficiency check. Exhaustion of the equality cases comes
+from the rank argument. Third, nonnegative rank constrains any
+implementation preserving a specified matrix. Optimizing over
+matrices that have the same externally visible answers can give
+a smaller width. In particular Theorem~\ref{routing} leaves open
+whether the optimum of Theorem~\ref{price179} can be attained
+at width 179.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{B}
+\emph{The state cost of optimal reads in online histogram
+sampling}, preprint B, version 1.0, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25738437}{doi:10.5281/zenodo.25738437}.
+
+\bibitem{D}
+\emph{The price of a state limit in exact online sampling},
+preprint D, version 1.0, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25758249}{doi:10.5281/zenodo.25758249}.
+
+\bibitem{Vitter}
+J. S. Vitter, \emph{Random sampling with a reservoir},
+ACM Trans. Math. Software \textbf{11} (1985), 37--57.
+\href{https://doi.org/10.1145/3147.3165}{doi:10.1145/3147.3165}.
+
+\bibitem{MS}
+A. Makur and J. Singh, \emph{Doeblin coefficients and related measures},
+\href{https://arxiv.org/abs/2309.08475}{arXiv:2309.08475}, version 2 (2024).
+
+\bibitem{CP}
+J. W. Carlyle and A. Paz, \emph{Realizations by stochastic finite
+automata}, J. Comput. System Sci. \textbf{5} (1971), 26--40.
+\href{https://doi.org/10.1016/S0022-0000(71)80005-3}{doi:10.1016/S0022-0000(71)80005-3}.
+
+\bibitem{LR}
+F. Chierichetti, S. Gollapudi, R. Kumar, S. Lattanzi, R. Panigrahy
+and D. P. Woodruff, \emph{Algorithms for {\normalsize$\ell_p$} low rank approximation},
+\href{https://arxiv.org/abs/1705.06730}{arXiv:1705.06730} (2017).
+
+\bibitem{Xu}
+S. Xu, C.-X. Zhang and J. Zhang, \emph{Adaptive quantile low-rank
+matrix factorization},
+\href{https://arxiv.org/abs/1901.00140}{arXiv:1901.00140} (2019).
+
+\bibitem{CR}
+J. E. Cohen and U. G. Rothblum,
+\emph{Nonnegative ranks, decompositions, and factorizations of
+nonnegative matrices}, Linear Algebra Appl. \textbf{190} (1993),
+149--168.
+\href{https://doi.org/10.1016/0024-3795(93)90224-C}{doi:10.1016/0024-3795(93)90224-C}.
+
+\bibitem{GG}
+N. Gillis and F. Glineur, \emph{On the geometric interpretation
+of the nonnegative rank},
+\href{https://arxiv.org/abs/1009.0880}{arXiv:1009.0880} (2010).
+
+\bibitem{OVW}
+M. Oelze, A. Vandaele and S. Weltge, \emph{Computing the extension
+complexities of all 4-dimensional 0/1-polytopes},
+\href{https://arxiv.org/abs/1406.4895}{arXiv:1406.4895} (2014).
+
+\bibitem{EKS}
+T. Engel, T. Kalinowski and M. Schymura,
+\emph{Computing lower bounds on the non-negative rank via SAT solvers},
+\href{https://arxiv.org/abs/2610.11950}{arXiv:2610.11950} (2026).
+
+\bibitem{Bol}
+B. Bollob\'as, \emph{On generalized graphs},
+Acta Math. Acad. Sci. Hungar. \textbf{16} (1965), 447--452.
+\href{https://doi.org/10.1007/BF01904851}{doi:10.1007/BF01904851}.
+
+\end{thebibliography}
+\end{document}

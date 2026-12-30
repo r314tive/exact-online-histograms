@@ -1,0 +1,38 @@
+R4 50000 {"forced":171,"initial":71,"prior":2065,"read":1417,"skip":406}
+B5 50000 {"forced":171,"initial":71,"old":2065,"read":1417,"skip":406}
+LIMIT 50000 {"interior":2065,"low":877108,"pairs":24638,"prior":2065,"variable":24638}
+C6 50000 {"forced":171,"initial":71,"old":2065,"read":1417,"skip":406,"suffix":0}
+MATCH 50000 266097 266097 1ed903894e03f0674531acfaa66812113db61fd331f956d25ecf5881b2bd6a49 e12e15da9679f053f068e165b3dd3e04a9b186e6b1a1cac5367be84883c295d4
+R4 11111 {"forced":298,"initial":45,"prior":5001,"read":3612,"skip":1046}
+B5 11111 {"forced":298,"initial":45,"old":5001,"read":3612,"skip":1046}
+LIMIT 11111 {"interior":5001,"low":5600001,"pairs":157567,"prior":5001,"variable":157567}
+C6 11111 {"forced":298,"initial":45,"old":5001,"read":3612,"skip":1046,"suffix":0}
+MATCH 11111 1562007 1562007 59d11ea61540c9cd4a0fa8c2ffdfe1c996478d18dfad25f2d2a9290d6c343581 b4e8bd8c4b802b41d5f189b8e881f0fe76b464305261918b38ad946dc469b673
+R4 41000 {"bits":503641,"forced":1438,"initial":91,"new":12605,"prior":6863,"read":14532,"skip":3407}
+B5 41000 {"bits":504233,"double":75,"forced":1438,"groups":12605,"initial":91,"old":6863,"read":14532,"rows":12605,"skip":3407,"whole":503641}
+LIMIT 41000 {"bits":504233,"double":75,"example":1,"extra0":8494,"extra1":3975,"extra2":135,"extra3":1,"free0":1102,"free1":3229,"free2":5214,"free3":2676,"free4":366,"free5":17,"free6":1,"groups":50,"improved":3831,"individual":487483,"interior":19468,"low":16071792,"offered":11961980,"ones_only":10607,"ordinal":483405,"pairs":5727391,"powers_only":12375,"prior":6863,"raw":997503,"rows":12605,"single":504158,"span":527473,"suffix":60447,"two":23,"var":508481,"variable":445589,"whole":503641}
+C6 41000 {"blocks":50,"fixed":504233,"forced":1438,"improved":3831,"individual":487483,"initial":91,"old":6863,"raw":997503,"read":14532,"rows":12605,"skip":3407,"suffix":60447,"uniform":504233}
+MATCH 41000 3898338 3834097 e25258ab6433ddcedb203395944bbf8c6381053e817e4ed57366af39c60a8984 6041a9f14beeba5a831d488786eebd9048b19ecae7653ab6ca9703933ed1019a
+R4 32000 {"bits":2621268,"forced":4001,"initial":50,"new":61488,"read":46800,"skip":10637}
+B5 32000 {"bits":2623739,"double":381,"forced":4001,"groups":61488,"initial":50,"read":46800,"rows":61488,"skip":10637,"whole":2621268}
+LIMIT 32000 {"bits":2623739,"double":381,"dummy":5,"extra0":47623,"extra1":13651,"extra2":214,"free0":6937,"free1":22754,"free2":21864,"free3":8959,"free4":958,"free5":16,"groups":241,"improved":16971,"individual":2544567,"interior":61488,"low":64920163,"offered":64920163,"ones_only":54877,"ordinal":2525466,"pairs":33505051,"powers_only":60855,"raw":5193327,"rows":61488,"single":2623358,"span":2721010,"suffix":315786,"two":30,"var":2637818,"variable":1781476,"whole":2621268}
+C6 32000 {"blocks":241,"fixed":2623739,"forced":4001,"improved":16971,"individual":2544567,"initial":50,"raw":5193327,"read":46800,"rows":61488,"single":5,"skip":10637,"suffix":315786,"uniform":2623739}
+MATCH 32000 11632632 11299251 9181dd729daff4c859f2c9a7ad96903999dfc3c4bfc07556385fb5e5b196ca7c 82b034b38e53eaded5e689819594d7dc6628c4a987ed543bcb8f30122bbb0406
+R4 21110 {"bits":2619487,"forced":3960,"initial":277,"new":61438,"read":46614,"skip":10587}
+B5 21110 {"bits":2624343,"double":875,"forced":3960,"groups":61438,"initial":277,"read":46614,"rows":61438,"skip":10587,"whole":2619487}
+LIMIT 21110 {"bits":2624343,"double":875,"dummy":4,"extra0":49791,"extra1":11252,"extra2":395,"free0":7889,"free1":22729,"free2":20813,"free3":8491,"free4":1445,"free5":71,"groups":240,"improved":14280,"individual":2525511,"interior":61438,"low":89250481,"offered":89250481,"ones_only":38322,"ordinal":2508450,"pairs":56271004,"powers_only":58472,"raw":5170712,"rows":61438,"single":2623468,"span":2720306,"suffix":313663,"two":14,"var":2636385,"variable":2429723,"whole":2619487}
+C6 21110 {"blocks":240,"fixed":2624343,"forced":3960,"improved":14280,"individual":2525511,"initial":277,"raw":5170712,"read":46614,"rows":61438,"single":4,"skip":10587,"suffix":313663,"uniform":2624343}
+MATCH 21110 16793082 16460407 01ff48a936d81ade54ba02633ae5638170f4b841275c3961eb5ab2a415fbf2da 9d56bd864163e67096ecda53fdcbb9d9bc133af12be6e94e5a33a1815eda9bb4
+R4 31100 {"bits":3628795,"forced":5600,"initial":58,"new":85094,"read":65244,"skip":14192}
+B5 31100 {"bits":3633076,"double":0,"forced":5600,"groups":85094,"initial":58,"read":65244,"rows":85094,"skip":14192,"whole":3628795}
+LIMIT 31100 {"bits":3633076,"double":0,"dummy":5,"extra0":64795,"extra1":19938,"extra2":361,"free0":8155,"free1":29622,"free2":30634,"free3":15045,"free4":1602,"free5":36,"groups":333,"improved":23744,"individual":3520435,"interior":85094,"low":107338451,"offered":107338451,"ones_only":70032,"ordinal":3494145,"pairs":60476805,"powers_only":85094,"raw":7188426,"rows":85094,"single":3633076,"span":3775689,"suffix":436909,"two":15,"var":3653736,"variable":2914301,"whole":3628795}
+C6 31100 {"blocks":333,"fixed":3633076,"forced":5600,"improved":23744,"individual":3520435,"initial":58,"raw":7188426,"read":65244,"rows":85094,"single":5,"skip":14192,"suffix":436909,"uniform":3633076}
+MATCH 31100 19231011 18769367 55ba6e5d3511b7845f8972306de555b5e49627e77ec1cafcba12a2a9081bd741 d0b53879881d5b7e3bba5efe4e4126cf41ff18c7889797036bf262da25994db5
+R4 22100 {"bits":3631282,"forced":5550,"initial":338,"new":85036,"read":65014,"skip":14134}
+B5 22100 {"bits":3636155,"double":0,"forced":5550,"groups":85036,"initial":338,"read":65014,"rows":85036,"skip":14134,"whole":3631282}
+LIMIT 22100 {"bits":3636155,"double":0,"dummy":4,"extra0":67661,"extra1":16805,"extra2":570,"free0":11977,"free1":30280,"free2":27575,"free3":12958,"free4":2147,"free5":99,"groups":333,"improved":20652,"individual":3505594,"interior":85036,"low":115196614,"offered":115196614,"ones_only":70006,"ordinal":3482122,"pairs":68812801,"powers_only":85036,"raw":7172214,"rows":85036,"single":3636155,"span":3769542,"suffix":435412,"two":14,"var":3654100,"variable":3137046,"whole":3631282}
+C6 22100 {"blocks":333,"fixed":3636155,"forced":5550,"improved":20652,"individual":3505594,"initial":338,"raw":7172214,"read":65014,"rows":85036,"single":4,"skip":14134,"suffix":435412,"uniform":3636155}
+MATCH 22100 21241477 20780363 8b2d2addbb2091aa18d41b918a36a0e3d96a6f7323879f91c78e8cf4ab9e8790 990f467856466ad811185789ff5ac501b621ffb84a8ee0c5d8b778b63de8d70d
+LIMIT TOTAL {"bits":13021546,"double":1331,"dummy":18,"example":1,"extra0":238364,"extra1":65621,"extra2":1675,"extra3":1,"free0":36060,"free1":108614,"free2":106100,"free3":48129,"free4":6518,"free5":239,"free6":1,"groups":1197,"improved":79478,"individual":12583590,"interior":319590,"low":399254610,"offered":388667689,"ones_only":243844,"ordinal":12493588,"pairs":224975257,"powers_only":301832,"prior":13929,"raw":25722182,"rows":305661,"single":13020215,"span":13514020,"suffix":1562217,"two":96,"var":13090520,"variable":10890340,"whole":13004473}
+PASS 7 V3 / C6 witnesses 74624644 72971589 bytes saved 1653055
+PASS R4 72999086 B5 72996953 bytes and 319590 interior rows

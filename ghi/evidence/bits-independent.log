@@ -1,0 +1,6 @@
+50000 prior 2065 inputBits 877108 separateBits 876713 jointBits 876512 bytes 266023
+SHA256 V3 e12e15da9679f053f068e165b3dd3e04a9b186e6b1a1cac5367be84883c295d4
+SHA256 product e3ce6f63dbbefb9f5a879c67806142eab48a5eb2a75df9ecb76a42bdebc3d6d8
+SHA256 J9 fead9ebdfe95bffe2fc965106613857d02bb6b54654bdd0d028fc41b1859f319
+IDENTICAL 50000.d15j9
+PASS 50000 independent Python reconstruction

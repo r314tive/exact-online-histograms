@@ -1,0 +1,2 @@
+PASS two valid assignments with the same address, only one chooses it on recompression
+REJECT incompatible local and global read totals on two individually valid frames

@@ -1,0 +1,18 @@
+PASS joint trial4 {'cases': 1, 'certificate_modules': 165, 'checked': 167, 'batches': 17, 'registered_reports': 2, 'base_imports': 2246, 'concrete_counts_checked': True} 84
+REJECT trial4 duplicate
+REJECT trial4 missing
+REJECT trial4 source
+REJECT trial4 label
+REJECT trial4 early
+REJECT trial4 omitted quote
+REJECT trial4 kernel
+REJECT trial4 negative-control
+REJECT trial4 weakened
+REJECT trial4 late error
+REJECT trial4 missing original certificate
+REJECT trial4 reloaded result
+REJECT trial4 one digit in the witness source
+REJECT trial4 relative path
+REJECT trial4 launcher
+REJECT trial4 wrong library closure
+PASS trial4 16 mutations

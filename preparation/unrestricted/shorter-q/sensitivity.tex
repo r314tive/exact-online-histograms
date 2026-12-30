@@ -1,0 +1,1629 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{navy}{HTML}{143B58}
+\definecolor{teal}{HTML}{05655F}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+ pdfauthor={},
+ pdftitle={Sharp sensitivity bounds for exact online sampling},
+ pdfsubject={Two parameters, one transition table and exact total variation bounds},
+ pdfkeywords={Exact sampling, total variation, sensitivity, finite memory}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ssu}{\mathrm s}
+\newcommand{\ph}{\varphi}
+\newcommand{\Dt}{\mathcal D}
+\newcommand{\mt}[1]{\mathrm{#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\prf}{\textup{[P]}}
+\setlength{\emergencystretch}{1.2em}
+\addtolength{\textwidth}{2em}
+\addtolength{\oddsidemargin}{-1em}
+\addtolength{\evensidemargin}{-1em}
+\addtolength{\textheight}{33pt}
+\addtolength{\topmargin}{-16.5pt}
+\raggedbottom
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Cen}{\mathcal C}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\eij}[2]{[#1#2]}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ax}{\operatorname{ax}}
+\newcommand{\ol}{\overline}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\del}{\mathop{\rm d}\nolimits}
+\newcommand{\price}{\mathsf P}
+\newcommand{\code}[1]{\textit{#1}}
+\newcommand{\sm}{\smallskip\noindent}
+\newcommand{\row}[1]{\boldsymbol{#1}}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+
+\newcommand{\Js}{\mathcal J}
+\newcommand{\Bcap}{B}
+\newcommand{\PL}{P_{\times}}
+\title[Sharp sensitivity bounds]{Sharp sensitivity bounds for exact online sampling}
+\date{30 December 2026. Research draft}
+\keywords{Uniform sampling, total variation, Lipschitz bounds, finite memory}
+\thanks{Local supplement to the two Zenodo records listed below.
+The model fixes the law of memory after each ordered six-letter
+history. No assertion about an arbitrary choice of this law is intended.}
+\begin{abstract}
+A finite sampler must realize a prescribed family of optimal
+laws indexed by two probability vectors. Its transition table
+is common to the family. We require that only fourteen terminal
+states change their observable answers on one full slice.
+We bound sensitivity to the second vector and minimize
+sensitivity to the first, using total variation for both.
+At width 187 the minimum has four pieces. At width 189
+it has three. In particular the least possible sensitivities
+to the first vector are $2/9$ and $1/7$. We give intermediate
+results at width 188 and a separate solution at width 187
+when at most twenty-one states can change on the product.
+The lower bounds allow arbitrary answer functions. The upper
+bounds use interpolation, rational endpoint tables and one
+endpoint over a quadratic field. Two coordinated columns
+require a further finite test.
+We also give solutions for prescribed sensitivity to the
+second vector, including values above a constant part of
+the optimum.
+\end{abstract}
+\maketitle
+
+\section{The optimization problem}\label{intro}
+When one parameter of a sampling rule changes, the cost of
+updating an answer table can be measured by the number of
+rows that change or by the magnitude of the change in each
+row. Minimizing the first quantity leaves a family of choices
+for the second. Changing a parameter that was kept fixed
+during the update may then force a large response. This
+paper calculates the resulting tradeoff in a finite example.
+
+\subsection{Data and conventions}
+An input word over $\{0,1,2,3,4\}$ and its stopping time
+are fixed independently of the sampler's private randomness.
+The clock is free. Before each letter the sampler decides
+whether to read it, without seeing the stop signal. A skipped
+letter is never inspected. At every stop $n\le8$ and on
+every word, the output has the histogram law of a uniform
+sample of $\min(n,5)$ positions without replacement. We
+require the minimum read probability at each prefix~\cite{B}.
+Memory includes all information retained for future use.
+For every ordered six-letter history $w$ we prescribe the
+memory distribution $\mu_w$ of \emph{machine179} in~\cite{D}.
+
+Write the last two letters as $b,c$. On a final read the
+sampler returns a four-letter old part with $c$ added.
+It can prepare the old part before seeing $c$. The deficit
+at $wb$ is the greatest preparation probability with the
+entire history available minus the actual probability.
+Both include the probability of reading. We require minimum
+mean deficit $48/15625$ over uniform seven-letter histories,
+as in~\cite{P}. Put $I=\{1,2,3,4\}$, and write $\Delta$
+for its probability simplex. The minimizing deficit profiles
+are indexed by $(p,q)\in\Delta^2$. For histories $w$ with exactly
+$t\in\{2,3\}$ zeros and nonzero support $I\setminus\{i\}$, the
+deficit times 336 is
+\[
+  \frac{t}{3}
+  \begin{cases}
+  8+4p_i+q_i & b=0,\\
+  7/2+4p_i & b=i,\\
+  4+4p_i & b\in I\setminus\{i\}.
+  \end{cases}
+\]
+The remaining entries, which can depend on order, are fixed
+as in~\cite[Section 1]{W}. All entries are required, including
+those off the displayed set.
+
+At six-letter state $s$, the joint probability of using
+branch $a$ and reaching seven-letter state $l$ is
+$T_{s,a,l}/56$. The branch is either a skip $a=\star$ or
+a read $a=b$. We use one nonnegative table $T$ for the
+whole product of profiles, with at most $N$ reachable
+terminal labels $l$. The table may be chosen anew for
+each optimization problem. The decoder at stop seven can
+depend on the profile. We impose no individual branch
+law beyond the sampling and preparation requirements.
+See~\cite{T,S,F,W} for the effects of other restrictions.
+
+Write $O_{lc}(p,q)$ for the distribution of the observed
+histogram at label $l$ on last input $c$. The \emph{price}
+on a set of profiles counts the labels for which at least
+one of the five functions $O_{lc}$ is nonconstant there.
+Let $\PL$ be the price on the full product. We require
+price fourteen on at least one full slice
+$\Delta\times\{q_0\}$. This is the least possible slice
+price for $187\le N\le189$. The least product price at
+these widths is twenty-one~\cite{C}. We also treat that
+extra constraint for $N=187$.
+
+For probability laws $x,y$ put
+$\TV(x,y)=\frac12\sum_j|x_j-y_j|$. Define
+\begin{align*}
+ L_p&=\sup_{l,c,q,\,p\ne p'}
+  \frac{\TV(O_{lc}(p,q),O_{lc}(p',q))}{\TV(p,p')},\\
+ L_q&=\sup_{l,c,p,\,q\ne q'}
+  \frac{\TV(O_{lc}(p,q),O_{lc}(p,q'))}{\TV(q,q')},\\
+ L&=\sup_{l,c,\,(p,q)\ne(p',q')}
+  \frac{\TV(O_{lc}(p,q),O_{lc}(p',q'))}
+       {\max\{\TV(p,p'),\TV(q,q')\}}.
+\end{align*}
+These quantities can be infinite. In general
+$\max(L_p,L_q)\le L\le L_p+L_q$. The lower inequality
+can be strict at a label that responds to both vectors.
+We optimize the worst change in an observable distribution.
+In particular a change of skip probability can be cancelled
+by a change on the read branch. We add the two measures
+before taking distances.
+
+\subsection{Results}
+Fix a finite $B>0$. We first impose $L_q\le B$.
+It is convenient to use the increasing parameter
+\begin{equation}\label{dcap}
+ d=\frac{75}{2}-\frac{3}{4B},\qquad B=\frac{3}{150-4d}.
+\end{equation}
+The number $d$ will bound the weight of a state in a
+normalized branch. It always stays below $75/2$.
+Write $f_N(d)$ for the infimum of $L_p$ under this cap
+and $g(d)$ for the same infimum at $N=187$ with $\PL\le21$.
+
+\begin{theorem}\label{result}
+The least feasible $d$ is 5 at width 187, $9/2$ at 188
+and 4 at 189. At width 187 with $\PL\le21$ it is 7.
+Throughout their feasible domains,
+\begin{align}
+ g(d)&=\max\Bigl\{\frac{11}{6(d-4)},\frac{23}{6d},\frac29\Bigr\},
+   \label{gf}\\
+ f_{187}(d)&=
+  \begin{cases}
+     4/d&5\le d\le96/13,\\
+     g(d)&96/13\le d<75/2,
+  \end{cases}\label{f7}\\
+ f_{189}(d)&=\max\Bigl\{\frac9d-\frac32,\frac{5}{3d},\frac17\Bigr\}.
+   \label{f9}
+\end{align}
+The two terms in \eqref{f7} agree at their common endpoint.
+The changes in \eqref{gf} occur at $23/3$ and $69/4$.
+Those in \eqref{f9} occur at $44/9$ and $35/3$.
+
+At width 188 put $H=(161+\sqrt{65521})/44$.
+The following values are exact.
+\begin{equation}\label{f8}
+ f_{188}(d)=\begin{cases}
+  15/(2d)-1 & 9/2\le d\le19/4,\\
+  17/d-3 & 19/4\le d\le5,\\
+  2/d & 5\le d\le H.
+ \end{cases}
+\end{equation}
+For $d>H$ we have
+\begin{equation}\label{outer}
+ \max\Bigl\{\frac2d,\frac17,
+       \min\Bigl(\frac{9}{4d},\frac4{d+12}\Bigr)\Bigr\}
+          \ \le f_{188}(d)\le\frac2H.
+\end{equation}
+In particular equality with $2/d$ cannot continue past 12.
+
+On every interval of exact values above the infimum is a
+minimum. The minimum of $L$ is the same. With the constraint
+$L_q=B$ instead, the minimum of $L_p$ is unchanged and that
+of $L$ is the larger of this value and $B$. Each of these
+pairs of minima is attained simultaneously, with slice
+price fourteen at every $q$.
+\end{theorem}
+
+For example, at $B=3/130$ we have $d=5$. The three
+minima of $L_p$ in order of increasing width are $4/5$,
+$2/5$ and $1/3$. The least feasible cap at each width
+and the answer there are
+\[
+\begin{array}{lccc}
+ \toprule
+       &187&188&189\\
+ \midrule
+ B_{\min} &3/130&1/44&3/134\\
+ \min L_p\text{ at } B_{\min} &4/5&2/3&3/4\\
+ \bottomrule
+\end{array}
+\]
+The caps in this comparison decrease, so the last row need
+not be monotone. For each fixed cap, the feasible sets are
+nested as the allowed width increases. At width 187 the
+added price constraint starts at $B=3/122$, with $g(7)=11/18$.
+Its cost disappears at $B=13/522$.
+
+We prove the lower bounds first, using four vertices of the
+specified slice and a separate four-point test in $q$.
+We use rank results from~\cite{C,R}. The proofs by finite
+tables are kept separate from these rank arguments. Only the
+upper bounds assume a particular dependence on the profile.
+The last section distinguishes mathematical deductions,
+exact finite checks and the scope of the accompanying
+formal proofs.
+
+\section{Structure on a slice}\label{structure}
+For clarity we record the structural inputs to our proof
+with their normalizations. They are proved in~\cite{C,E,R}.
+Except where specified, all comparisons in this and the
+next sections use $p=e_i$ for $i\in I$ at $q=q_0$.
+The terms \emph{fixed} and \emph{moving} refer to these
+four points. The average of their decoders at fixed $T$
+achieves the optimum. This average need not be the decoder
+given at the barycentre.
+
+\subsection{Observable laws}
+Represent a multiset by a sorted word. At a terminal label let
+$S_y$ be the mass of skipping with output $y$, $P_v$ the mass
+of preparing old part $v$ for a read, and $F_c(v)$ the
+remaining read mass on $v$ for input $c$. The residual mass
+$\sum_v F_c(v)$ is independent of $c$. Then
+\begin{equation}\label{obsv}
+ O_c(y)=S_y+\ind{c\in y}(P_{y-c}+F_c(y-c)).
+\end{equation}
+At each reachable label the first term is the minimum over
+$c$ of the left side. Otherwise one could increase skipping.
+After it is removed, the minimum read mass over $c$ for each
+$v$ equals $P_v$, by optimality of the mean. Thus all three
+components are determined. The same holds for any finite
+mixture at fixed $T$. In particular nonnegative zeros in
+such a mixture are shared by all positive-weight summands.
+When estimating a distance we will always specify an event
+of \eqref{obsv}. Recovery alone would not give a Lipschitz
+constant of one for $F_c(v)$.
+
+Let $U_i=01234-i$, $W_i=0U_i$, $T_j=000j$ and
+$V_{ij}=00xy$ for $\{i,j,x,y\}=I$. Put $K=(44,33,26,20)$,
+using zero-based state numbers. We use the branches
+\[
+\begin{array}{lll}
+ M_i=(K_i,\star),&N_i=(K_i,0),&B_i=(K_i,i),\\
+ h_i=(K_i+1,\star),&P_i^*=(K_i+1,0),&Q_i=(K_i+1,i),\\
+ R_{ij}=(K_i+1,j) \quad(i\ne j),&
+ C_i=(K_i+2,0).
+\end{array}
+\]
+On these branches multiply $T$ by
+$\alpha=123/112$ at $K_i$, $\beta=69/56$ at $K_i+1$.
+At $C_i$ we will specify the multiplier separately.
+Use $S,P,F$ also for the resulting weighted sums of
+label quantities on a branch. Thus, for example,
+$P_v(R_{ij})=\beta\sum_l T_{K_i+1,j,l}P_v(l)$.
+Define
+\begin{align*}
+ H_{ij}&=P_{V_{ij}}(h_i),&
+ u_{ij}&=P_{V_{ij}}(Q_i)=P_{V_{ij}}(R_{ij}),\\
+ T_i'&=P_{U_i}(Q_i),&
+ A_i&=T_i'+S_{W_i}(Q_i),\qquad G_{ij}=H_{ij}+u_{ij}.
+\end{align*}
+For $j,t\ne i$ set $x_{ij}=p_i+p_j$ at the four points.
+By~\cite[Section 2]{R},
+\begin{align}
+ F_j(R_{it},V_{ij})&=F_j(N_i,V_{ij})=2x_{ij},
+     & F_i(R_{it},U_i)&=2,\label{dir}\\
+ G_{ij}+G_{ji}&=9-2x_{ij},
+     & A_i+\sum_{j\ne i}u_{ij}&=3,\label{row}\\
+ \sum_{j\ne i}G_{ij}&=|h_i|-12,
+     & \sum_{i\ne j}G_{ij}&=9+4(1-p_j).\label{fixed}
+\end{align}
+Here $|h_i|$ is the fixed scaled branch mass.
+The row sums of $G$ are constant and their sum is 48.
+We use the last two equations at general points only with
+the profile-dependent edge variables of~\cite{C}. We make
+no assumption that the interior values of these variables
+are $p_i+p_j$.
+
+\subsection{Centres and the fourteen labels}
+Use the multiplier $\gamma=45/112$ on $C_i$. Two facts
+about this branch will be useful. First, the finite
+skip identity is
+\begin{equation}\label{skip}
+       S_{W_i}(N_i)+S_{W_i}(C_i)=9 .
+\end{equation}
+Second, for $a\ne i$ let $Y_{ia}$ be the total preparation of
+$0aax$, $x\notin\{0,i,a\}$, on $(K_i+2,a)$, evaluated at
+the average. Call $i$ a \emph{centre for block $a$} if
+$Y_{ia}=0$. By~\cite[Proposition 5.7]{C} there is at least
+one such pair if $N\le189$. The slack identity of
+\cite[Section 2]{R} and nonnegativity give at each vertex
+\begin{equation}\label{center}
+  A_i\ge T_i'\ge2+P_{U_i}(R_{ia})\quad
+      \text{whenever $i$ is a centre for block $a$}.
+\end{equation}
+If necessary one can choose a zero common to \emph{all}
+profiles. Otherwise for each pair choose a point at which
+its entry is positive and mix these twelve points with
+the four vertices. The same strict positivity obstruction
+applies to the mixture. The profile of the mixture is
+interior in $p$, and the table is unchanged.
+
+By~\cite[Section 2]{R}, at these vertices twelve labels
+change as suppliers of residual $V$ parts on $M,Q,R$.
+On each $R_{it}$ the only supplier of a positive residual
+at any of these points is $D_i$. Of the twelve only $D_i$
+can occur on $N_i$. It has the same scaled weight $d_i>0$
+on all four branches, with weighted residual mass two. The two remaining movers, denoted by $\lambda,\rho$,
+have proportional increments with opposite signs in the
+observations and in their $V$ preparations. They supply
+no residual $V$ parts. One row $H_{r\cdot}$ has at least
+two moving positions. The other three rows are fixed.
+The two additional labels change on all moving $V_{rj}$
+positions, and $\lambda$ is used on $h_r$.
+
+We distinguish two cases. They can overlap.
+\begin{enumerate}
+\item In the \emph{confined case}, $\rho$ is used only
+on $P_r^*$. This case necessarily applies if $\PL\le21$
+or if $\rho$ has any residual on the four points. In
+scaled weights, $\lambda$ has mass $h>0$ on $h_r$, $n$
+on $N_r$ and $n-h$ on each $R_{rj}$ by the transfer
+identity of~\cite[Section 3]{R}.
+\item In the \emph{pure case}, both additional movers
+have zero residual mass and zero skip mass on $01234$
+at the four points.
+\end{enumerate}
+The first case uses the location of $\rho$ and does not
+require strictly positive residual mass. In particular
+there is no gap between the cases at a zero of that mass.
+Under the first description $d_r+n\le d$. In both cases
+\begin{equation}\label{mass}
+             d_i\le d\qquad(i\in I).
+\end{equation}
+Indeed, keep any one $p$ fixed and take the four $q$ vertices.
+The mass $m_i$ on $N_i$ with moving residual $T_j$ parts
+satisfies $3\le4m_i L_q$ by~\cite[Theorem 8.1]{C}.
+The branch has scaled mass $75/2$, and $D_i$ is excluded
+from $m_i$ by its use on $R_{it}$. In the confined case
+$\lambda$ is excluded from $m_r$ as well by its use on
+$h_r$. The argument uses the full product even if $q_0$
+is never a vertex.
+
+\subsection{The triangle outside the moving row}
+Let $J=I\setminus\{r\}$, $m_{ij}=\min_s u_{ij}(e_s)$,
+$M_i^0=\sum_{j\ne i}m_{ij}$. For $i\in J$ write
+$v_{ij}=u_{ij}-m_{ij}$ and $c_i=\sum_{j\ne i}v_{ij}$.
+Since $H_{i\cdot}$ is fixed, $A_i,c_i$ are constant.
+Only $D_i$ can change $u_{ij}$ through $R_{ij}$. The
+current $V_{ij}$ preparation on it, weighted by $d_i$,
+is at least $v_{ij}$, and it has two units of residual
+mass. Thus
+\begin{equation}\label{ci}
+         c_i=3-A_i-M_i^0\le \min(3-A_i,d_i-2).
+\end{equation}
+Equation~\eqref{row} on an edge inside $J$ gives
+\[
+        v_{ij}+v_{ji}=2(1-x_{ij})+b_{ij}
+\]
+with a constant $b_{ij}=b_{ji}\ge0$, by evaluation at $e_i$.
+Let $b_\circ$ be the sum over the three unordered edges.
+At $e_r$ we have
+\begin{equation}\label{six}
+ \sum_{i\in J}c_i=6+b_\circ+\sum_{i\in J}v_{ir}(e_r),
+ \quad 0\le b_\circ\le\min(3,3d-12),\quad c_i\ge b_\circ .
+\end{equation}
+Here the other two row sums are at most three each.
+At $e_i$ the two coordinates on triangle edges out of
+$i$ sum to at most $b_\circ$. Subtracting $v_{ir}(e_r)$
+gives
+\begin{equation}\label{fixededge}
+ v_{ir}(e_i)-v_{ir}(e_r)\ge6-c_j-c_k,\qquad
+                   \{i,j,k\}=J .
+\end{equation}
+
+\begin{lemma}\label{falls}
+For distinct $i,j\in J$ define
+\[
+ E_{ij}=2+v_{ir}(e_i)-v_{ir}(e_j),\qquad
+ Q=\sum_{\substack{i,j\in J\\i\ne j}} v_{ij}(e_j).
+\]
+Then
+\begin{equation}\label{twofall}
+ E_{ij}\le d_i L_p,\qquad
+ E_{ij}+E_{kj}=6-b_\circ+Q\quad(\{i,j,k\}=J).
+\end{equation}
+If $H_{rt}$ is fixed, then $E_{tj}=u_{rt}(e_j)-u_{rt}(e_t)$
+for $j\in J\setminus\{t\}$.
+\end{lemma}
+
+\begin{proof}
+For $i\in J$ the residual-free branch $C_i$ uses no mover.
+Indeed the twelve residual suppliers are excluded. Both
+other movers vary on two or more $V_{rj}$ parts. At least
+one of those parts contains $i$, forbidden here. Thus
+\eqref{skip} makes the skip of $W_i$ on $N_i$ constant.
+Only $D_i$ can change there, so its own skip is constant.
+Observe $W_i$ at last input $r$ on $D_i$. Its scaled drop
+from $e_i$ to $e_j$ equals $E_{ij}$, since the read uses
+$V_{ir}$, with residual $2x_{ir}$ and a preparation whose
+changes agree with those of $u_{ir}$. This proves the
+inequality, allowing even a negative drop.
+
+In $E_{ij}+E_{kj}$ eliminate $v_{ir},v_{kr}$ using the
+constant row sums. On own vertices replace every
+$v_{it}(e_i)$ by $b_{it}-v_{ti}(e_i)$, and likewise at $k$.
+The remaining pair $v_{ik}(e_j)+v_{ki}(e_j)$ is $2+b_{ik}$.
+This gives the identity. The last assertion follows by
+subtracting \eqref{row} on $rt$ at $e_t,e_j$.
+\end{proof}
+In particular
+\begin{equation}\label{pairbound}
+                 2dL_p\ge6-b_\circ+Q\ge18-3d .
+\end{equation}
+
+\section{Two tests at one state}\label{w9}
+These tests apply at all three widths and give the remaining
+lower bounds at 189. They also show that a state can have
+prescribed answers even when the rest of the table has
+considerable freedom.
+
+\begin{lemma}\label{dual}
+Take any centre $i$ and put $w=d_i$, $\ell=wL_p$. Then
+\begin{equation}\label{ell}
+   3\ell\ge5,\qquad 4\ell\ge w-5.
+\end{equation}
+In particular $L_p\ge\max\{5/(3d),1/7\}$. Equality with
+$1/7$ requires $w=35/3$ and $\ell=5/3$.
+\end{lemma}
+
+\begin{proof}
+Put $J_i=I\setminus\{i\}$. Scale the law of $D_i$ by $w$.
+The common support on $N_i$ and the three $R_{it}$ allows
+only the skip $W_i$, with mass $s$, and preparations
+$U_i,V_{ij}$ with masses $u,z_j$ for $j\in J_i$. Write
+$Z=\sum_j z_j$. Then
+\begin{equation}\label{room}
+ z_j\le u_{ij},\quad u+2\le T_i',\quad Z+u\le1,\quad
+ w-3\le s=w-2-Z-u\le9 .
+\end{equation}
+Use $R_{ij}$ for the first bound, the marked $R_{ia}$
+in~\eqref{center} for the second, and \eqref{row} and
+\eqref{skip} for the remaining bounds.
+
+For different $j,k\in J_i$ compare $e_i$ with $e_j$ at
+last input $k$. The entire weighted residual goes to $V_{ik}$
+at the first vertex and to $V_{ij}$ at the second. This
+uses the directed equations of~\cite[Section 7]{C}, also
+recorded in the accompanying finite check. The output
+$V_{ij}+k$ with a repeated $k$ cannot arise from the skip.
+Its increase and the decrease of $W_i$ respectively give
+\begin{align}
+ 2+z_j(e_j)-z_j(e_i)&\le\ell,\label{repeated}\\
+ 2+s(e_i)+z_k(e_i)-s(e_j)-z_k(e_j)&\le\ell.\label{jointskip}
+\end{align}
+Sum the first inequality over $j$, using any eligible $k$
+for each. This gives $3\ell\ge6-Z(e_i)\ge5$.
+For fixed $j$ sum the second over the two available
+values of $k$. At $e_i$ each $z_k$ is at least $2-\ell$
+by~\eqref{repeated}. At $e_j$, $2s+\sum_{k\ne i,j}z_k
+\le s+w-2\le w+7$. Hence
+\[
+ 2\ell\ge4+2(w-3)+2(2-\ell)-(w+7)=w-5-2\ell.
+\]
+Adding the two bounds in \eqref{ell} gives $7\ell\ge w$.
+At equality both bounds must be tight.
+\end{proof}
+
+Together with \eqref{pairbound}, this proves the lower
+half of \eqref{f9}. The first change of formula is at
+$9-3d/2=5/3$, the second at $5/(3d)=1/7$.
+
+\subsection{An equality case on the full slice}
+The equality argument below uses the price on the full
+slice. For \eqref{ell} the price restriction at the four
+vertices suffices.
+
+\begin{proposition}\label{rigid}
+If $\ell=5/3$ at a centre $i$, then $i=r$. On the specified
+slice, at last input $k\ne i$ in $I$, the only possible
+outputs on $D_i$ have the following masses scaled by $w$:
+\begin{align}
+  w O_{D_i k}(W_i)&=w-7/3+5(p_i+p_k)/3,\label{rw}\\
+  w O_{D_i k}(V_{ij}+k)&=1/3+5p_j/3
+           \qquad(j\in I\setminus\{i,k\}).\label{rj}
+\end{align}
+The scaled skip is $s=w-(8+p_i)/3$.
+\end{proposition}
+
+\begin{proof}
+Equality after summing \eqref{repeated}, together with
+\eqref{room}, forces $z_j(e_i)=1/3$,
+$z_j(e_j)=0$ for every $j$ and $u(e_i)=0$.
+Let $J_i=\{j,k,l\}$. The observed increase at input $k$
+already exhausts the positive part of the change in
+total variation. Thus $u(e_j)=0$ and $z_l(e_j)\le1/3$.
+Comparing $e_j$ to $e_l$ on output $V_{il}+k$ gives
+$2-z_l(e_j)\le5/3$. Hence $z_l(e_j)=1/3$.
+In particular $s(e_i)=w-3$ and $s(e_j)=w-8/3$.
+By the constant skip outside $r$ in Lemma~\ref{falls},
+$i=r$.
+
+For an arbitrary point of the slice, $D_i$ is still
+the sole residual supplier on $R_{it}$. Indeed all
+fourteen movers have been counted at the vertices.
+Fixed labels keep their components by \eqref{obsv}.
+The other eleven residual suppliers are excluded by
+the supports of the branches on which they occur.
+The two additional movers are excluded from residual
+$V$ throughout by their positive coefficients in the
+signed sum of six histories~\cite[Section 2]{R}.
+At any input $k\in J_i$ a positive residual on $R_{it}$
+requires a $V$ part. Thus the directed equations apply
+to the same $D_i$ throughout. In the notation of
+\cite[Section 7]{C}, the nonnegative $x_{ab}$ have
+degrees $1+2p_a$, satisfy $x_{ab}\le1$, and the
+residual mass on $V_{ik}$ at input $k$ is $2x_{ik}$.
+
+Comparing with $e_j$ and $e_l$ gives the right sides
+of \eqref{rj} as lower bounds, since $\TV(p,e_j)=1-p_j$.
+Comparing with $e_i,e_k$ gives the right side of
+\eqref{rw} with $p_i+p_k$ replaced by $\max(p_i,p_k)$
+as a lower bound. If $p_i p_k=0$, these bounds sum to
+$w$, so they are exact. In particular $u=0$ there.
+
+On the segment from $e_i$ to $e_k$, use this last result
+at inputs $j,l$. It gives $u=0$ and $z_j,z_l\le1/3$.
+The degree equations give $x_{ik}-x_{jl}=1$, so $x_{ik}=1$.
+At input $k$ all the residual therefore goes to $W_i$.
+The two other masses are bounded below by $1/3$ and
+above by $1/3$. Thus the mass on $W_i$ is $w-2/3$
+along the segment. Since the distance from $p$ to
+the segment is $1-p_i-p_k$, this improves the earlier
+bound to \eqref{rw}. The three bounds now sum to $w$
+everywhere. Finally sum \eqref{rw} over $k$, using
+$s+z_k+2x_{ik}$ for its left side, $\sum_k x_{ik}=1+2p_i$
+and $s+Z=w-2$.
+\end{proof}
+
+\begin{corollary}\label{physical}
+At equality in either $dL_p=5/3$ or $L_p=1/7$ the
+centre and the physical label in Proposition~\ref{rigid}
+are common to every full slice of price fourteen.
+\end{corollary}
+\begin{proof}
+Choose the common zero from Section~\ref{structure}.
+The conclusions apply to this same index on every
+specified slice. If $dL_p=5/3$, then $w=d$ and the
+bound on $m_i$ is tight. Every other label on $N_i$
+must supply a moving $T$ residual and is excluded from
+$R_{it}$. If $L_p=1/7$, any alternative supplier would
+have weight $35/3$ on $N_i$ and all $R_{it}$. At $e_i$
+on the first slice it has no residual. The three
+$z_j(e_i)=1/3$ exhaust all $u_{ij}$ by \eqref{room}.
+Also $T_i'=2$ and the marked $R_{ia}$ permits no
+$U_i$ preparation by \eqref{center}. Only the skip
+$W_i$ remains for that other supplier, contradicting
+$35/3>9$ in \eqref{skip}.
+\end{proof}
+
+\section{One free additional state}\label{confined}
+Now suppose $\rho$ is confined to $P_r^*$. We first
+obtain inequalities that work at all three widths. We
+then use extra rank information available at width 187.
+Let
+\[
+ \begin{aligned}
+   w&=d_r,& R&=n+\sum_{i\in I}d_i,&
+   A&=\sum_{i\in J}A_i,\\
+   v_j&=wP_{V_{rj}}(D_r),&g_j&=nP_{V_{rj}}(\lambda),&
+            B_j^*&=v_j+g_j,\\
+   t&=\sum_{j\in J}v_j,& V&=\sum_{j\in J}v_j(e_j),&
+     D&=\sum_{i\in J}\sum_{j\ne i}u_{ij}(e_j).
+ \end{aligned}
+\]
+Put $\epsilon=1-t(e_r)$, $\bar t=\sum_{k\in J}t(e_k)/3$
+and $K_0=3+A+D$. Here $v_j$ is a weighted preparation
+on $D_r$, distinct from the centred variable $v_{ij}$
+outside row $r$. On every vertex $v_j\le u_{rj}$ by
+$R_{rj}$ and $t\le\min(3-A_r,w-2)$. In particular
+$\epsilon\ge0$ whenever $r$ is a centre.
+
+By transfer, increments of $B_j^*$ are exactly those of
+$G_{rj}$. At any of the four vertices $p$,
+\begin{equation}\label{col}
+  \sum_{j\in J}\bigl(B_j^*(p)-B_j^*(e_j)\bigr)=K_0.
+\end{equation}
+Indeed, summing $G_{ij}(p)-G_{ij}(e_j)$ over all
+ordered pairs gives $48-4\cdot9=12$ by~\eqref{fixed}.
+The other three rows contribute $9-A-D$.
+Consequently
+\begin{equation}\label{weight}
+      K_0\le t+n,\qquad K_0+2\le w+n\le d .
+\end{equation}
+In particular $d\ge5$ in this case.
+
+\begin{lemma}\label{tests}
+We have the following three inequalities in the confined case:
+\begin{align}
+  6wL_p&\ge12-4t(e_r)+3\bar t+V,\label{three1}\\
+  6nL_p&\ge3K_0-3\bar t+3V,\label{three2}\\
+  2L_p\sum_{j\in J}d_j&\ge3K_0.\label{three3}
+\end{align}
+In particular
+\begin{align}
+  6(w+n)L_p&\ge8+3K_0+4\epsilon+4V,\label{combined}\\
+  6RL_p&\ge8+12K_0+4\epsilon+4V.\label{all3}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For each of the six ordered pairs $j,k\in J$ with $j\ne k$,
+use the following events.
+
+At $D_r$ and input $j$, take the two outputs $V_{ri}+j$
+with $i\in J\setminus\{j\}$. Both have a repeated $j$,
+so there is no skip $W_r$ among them. The residual mass
+on this set is $2-2x_{rj}$. From $e_r$ to $e_k$ the
+scaled increase is
+\[
+  2+t(e_k)-v_j(e_k)-t(e_r)+v_j(e_r).
+\]
+Its sum gives the first line.
+
+At $\lambda$ and input $r$ the event $V_{rj}+r$
+has scaled mass $g_j$. Indeed, $\lambda$ is pure
+on $h_r$, whose only possible skip is $W_r$.
+The increase from $e_j$ to $e_k$ is
+$g_j(e_k)-g_j(e_j)$. Use \eqref{col} at $e_k$ and
+subtract the differences of $v_j$ to obtain the second
+line after summation.
+
+Finally, at $D_j$ and input $r$ compare $W_j$ from
+$e_j$ to $e_k$. By Lemma~\ref{falls} and \eqref{row},
+the decrease is
+\[
+ E_{jk}=G_{rj}(e_k)-G_{rj}(e_j)=B_j^*(e_k)-B_j^*(e_j).
+\]
+For each $k$ the sum over $j\ne k$ is $K_0$, and each
+$d_j$ occurs twice. Add the first two bounds, and then
+add three times the third bound.
+\end{proof}
+
+Since $t(e_r)\le3$, if $A\ge2$ then $dL_p\ge5/2$
+by~\eqref{combined}. If $A<2$, the common zero must be
+at $r$ by~\eqref{center}. Then $\epsilon\ge0$ and
+$dL_p\ge17/6$. Thus in either case
+\begin{equation}\label{oneweak}
+                           dL_p\ge5/2 .
+\end{equation}
+
+\begin{corollary}\label{p22}
+At width 189, if $3/134\le B<9/212$ then minimizing
+$L_p$ under $L_q\le B$ requires product price at least 22.
+The bound is attained.
+\end{corollary}
+\begin{proof}
+Suppose $\PL\le21$. Then we are in the confined case.
+The first piece in~\eqref{f9} needs $d<5$, impossible
+by~\eqref{weight}. On the second piece $dL_p=5/3$
+contradicts~\eqref{oneweak}. On the last piece
+$L_p=1/7$. By Lemma~\ref{dual} and
+Proposition~\ref{rigid}, $w=35/3$ and $\bar t=2/3$.
+Then $6n/7\ge9-2$ by \eqref{three2}, so
+$d\ge w+n\ge119/6$ and $B\ge9/212$.
+The constructions below have price 22.
+\end{proof}
+
+\subsection{The initial two bounds at width 187}
+At this width every block has a centre and exactly two
+indices are centres~\cite[Section 4]{R}. They are $r$
+and some $b\in J$. In particular $b$ is a centre for
+block $r$ and $r$ for block $b$. Thus $A\ge2$,
+$t\le1$, $\epsilon\ge0$. Put $E=A-2$. We have
+$K_0=5+E+D$. By \eqref{weight} and \eqref{combined},
+\[
+  n\ge4,\qquad d\ge w+n\ge7,\qquad
+                   6dL_p\ge23 .
+\]
+When $d\le23/3$, put $a=11/[6(d-4)]\ge1/2$.
+Since $\bar t\ge5-n$,
+\[
+ wL_p\ge\frac43+\frac12\bar t
+ \ge\frac{11}6-\frac{n-4}2
+ \ge a(d-n)\ge aw.
+\]
+We have proved the first two lower bounds of~\eqref{gf}.
+The third will require controlling the simultaneous use
+of all four $N_i$.
+
+\section{The mass left in fixed states}\label{plateau}
+Throughout this section $N=187$. The following finite
+identities will be used twice. Let $t_i^0$ denote the
+$i$th member of $(153,113,110,108)$, and use the multiplier
+$\omega=15/112$ on branches of $t_i^0$. At each vertex,
+\begin{align}
+ \sum_i\left(S_{W_i}(N_i)+P_{U_i}(N_i)
+           +\sum_{j\ne i}P_{V_{ij}}(N_i)\right)&=50,\label{fifty}\\
+ P_{U_i}(N_i)&=8+P_{U_i}(h_i)+P_{U_i}(P_i^*)-
+                   P_{U_i}(t_i^0,0),\label{uN}\\
+ P_{U_i}(h_i)&=6-T_i'.\label{uh}
+\end{align}
+See the exact checks in \code{rank187/lp.py} and
+\code{read-one/floor.py}, lines 65--119, for the linear
+identities on the optimal face. In particular
+\begin{equation}\label{loweru}
+ P_{U_i}(N_i)\ge\tfrac12+P_{U_i}(h_i)=13/2-T_i',
+\end{equation}
+since the total mass on $(t_i^0,0)$ is $15/2$.
+
+\begin{lemma}\label{station}
+In the confined case, $R\le51+2E+\epsilon$.
+\end{lemma}
+\begin{proof}
+Use $p=e_r$. Write $C_i'$ for the mass in $P_{U_i}(N_i)$
+provided by labels fixed on the four vertices. All of
+the mass on $N_i$ from changing labels is counted in
+\eqref{fifty}, except two units for the residual of each
+$D_i$. Hence
+\begin{equation}\label{stationary}
+                 R+\sum_i C_i'\le58.
+\end{equation}
+Write $I=\{r,b,c,e\}$ with centres $b,r$ as before.
+At $r$, transfer bounds the moving contribution to the
+$U_r$ preparation by $P_{U_r}(h_r)+P_{U_r}(R_{rb})$.
+At $b$ the moving contribution is at most $P_{U_b}(R_{br})$.
+By \eqref{center}, \eqref{loweru} and
+$T_r'\le A_r\le3-t(e_r)=2+\epsilon$,
+\begin{equation}\label{rb}
+ C_r'\ge\tfrac12-\epsilon,\qquad
+ C_b'\ge9/2-2(T_b'-2).
+\end{equation}
+
+We give details for $i=c,e$, where a zero at $Y_{ir}$
+is not available. Write $l$ for the other member of
+$\{c,e\}$ and put
+\[
+  Z_i=(K_i+2,r),\qquad X_i=(t_i^0,r),\qquad
+  s_i=S_{rU_i}(R_{ir}).
+\]
+Use the respective multipliers $\gamma,\omega$ on $Z_i,X_i$.
+On both branches
+\begin{equation}\label{starline}
+                  3P_{0rrl}=S_{rU_i}.
+\end{equation}
+As in the proof of~\cite[Lemma 4.1]{R}, remove $\lambda$
+in the dimension count. The other mover $\rho$ is confined
+to $P_r^*$ by hypothesis, so this step needs no bound on
+the full price. At width 187 all local blocks then have
+rank type $\mt r$ as in~\cite[Sections 4 and 8]{C}. In block $r$ the local projection on
+the star at $b$ is a line. On the central row $(K_b+2,r)$
+both $Y$ preparations vanish, and the skip has positive
+mass, at least $45/2-18$ in the scaled units. The line
+is generated by $(1,1,1)$, by the definition of the
+three local forms in~\cite[Section 3]{C}. On the two
+rows in question one coordinate $n_b$ vanishes and
+another equals $3P_{0rrl}-S_{rU_i}$ up to sign. This
+holds for $X_i$. Indeed for either unscaled coordinate
+$f=S_{rU_i},P_{0rrl}$ the local identities give
+\[
+ f(X_i)=4f(K_i+2,r)-\sum_{u=3}^5 f(K_i+u,r).
+\]
+This is a projected identity. The branches just used
+belong to states outside the eight exceptional states,
+so the twelve residual suppliers are absent. The
+confinement assumption excludes $\rho$, and the 561
+histories in~\cite[Section 3]{R} exclude $\lambda$.
+These rows are therefore fixed over the four vertices.
+The line at the mixture gives \eqref{starline} at $e_r$.
+
+Use now the slack identity of~\cite[Section 2]{R},
+with $S_{rU_i}(Z_i)-S_{rU_i}(X_i)=9-s_i$.
+The two preparations in the slack term have indices
+$0rrb,0rrl$. Eliminating the latter via \eqref{starline}
+gives
+\[
+ P_{U_i}(R_{ir})=T_i'+1+P_{0rrb}(Z_i)
+                  -P_{0rrb}(X_i)-4s_i/3.
+\]
+By the finite row sum
+\[
+ \sum_{i\in\{c,e\}}\bigl(P_{0rrb}(Z_i)+P_{0rrb}(K_i,r)\bigr)=9
+\]
+where the second term uses $\alpha$, the two moving
+contributions on $N_c,N_e$ total at most $11+T_c'+T_e'$.
+It follows from \eqref{loweru} that $C_c'+C_e'\ge
+2-2(T_c'+T_e')$. Now \eqref{rb} and
+$\sum_{i\in J}T_i'\le2+E$ give
+\[
+             \sum_i C_i'\ge7-2E-\epsilon.
+\]
+Substitute in \eqref{stationary}.
+\end{proof}
+
+Since $K_0=5+E+D$, \eqref{all3} and Lemma~\ref{station}
+give a useful inequality with explicit slack:
+\begin{equation}\label{floor}
+ 18R(L_p-2/9)\ \ge\ 28E+36D+8\epsilon+12V
+          +4(51+2E+\epsilon-R)\ \ge\ 0.
+\end{equation}
+This completes the proof of the lower bound in \eqref{gf}.
+There was no need for a cap on $L_q$ in \eqref{floor}.
+
+\subsection{How much can the skip change at equality?}
+A constant skip on $D_r$ will suffice for the upper
+bound. It is instructive that some optimal tables have
+a varying skip instead.
+
+\begin{proposition}\label{movement}
+Assume the confined case and $L_p=g(d)$ as in \eqref{gf}.
+For $7\le d<23/3$ optimality requires the
+skip on $D_r$ to be constant on the four vertices.
+For $23/3\le d\le69/4$ at equality its mass, scaled
+by $w$, increases by the same $\delta$ from $e_r$
+to each $e_k$, $k\in J$. The attainable values of
+$\delta$ form exactly $[0,1/3]$.
+\end{proposition}
+\begin{proof}[Proof of necessity]
+For $7\le d<23/3$ the coefficient $a>1/2$
+in Section~\ref{confined} forces $n=4$. Then $t=1$
+at all vertices by \eqref{weight}. This forces $T_r'=2$,
+so there is no $U_r$ preparation on $D_r$ by the marked
+$R_{rb}$, and the scaled skip is $w-3$.
+
+On the second piece equality in \eqref{combined} requires
+$w+n=d$, $E=D=V=\epsilon=0$ and equality in every one of
+the comparisons in \eqref{three1} and~\eqref{three2}.
+For fixed $k\in J$ sum the latter comparisons over the two
+$j\ne k$ in $J$. Then $2nL_p=5-t(e_k)$, so write
+$t(e_k)=1-\delta$, with the same $\delta\ge0$ for all $k$.
+Each of the former comparisons is now
+\[
+  wL_p=1+t(e_k)-v_j(e_k)+v_j(e_r).
+\]
+Summing over the same two $j$, using $v_k(e_k)=0$ and
+$t(e_r)=1$, shows that $v_k(e_r)$ is independent of $k$.
+It follows that
+\begin{align*}
+ v_j(e_r)&=1/3,&v_j(e_k)&=(1-\delta)/2\quad(j\ne k),\\
+ wL_p&=11/6-\delta/2,& nL_p&=2+\delta/2.
+\end{align*}
+There is no $U_r$ preparation at $e_r$. Any such mass
+at $e_k$ would increase $U_r+j$ outside the event in
+\eqref{three1} which already exhausts the positive change.
+Consequently $\delta$ is indeed the skip increase.
+For $J=\{j,k,l\}$ compare $e_k,e_l$ on output
+$V_{rk}+j$ at input $j$. At the first vertex the
+residual has two units on this part, at the second it
+has none. This gives
+\[
+         11/6-\delta/2\ \ge\ 2-(1-\delta)/2,
+\]
+hence $\delta\le1/3$. The construction appears below.
+\end{proof}
+
+If $L_p=2/9$, equality throughout \eqref{floor} gives
+$R=51$, and
+all eighteen comparisons in Lemma~\ref{tests} are tight.
+The last six give $(d_j+d_k)L_p=5$ for every pair
+of distinct $j,k\in J$. Consequently each $d_j=45/4$,
+$w+n=69/4$ and $L_q\ge1/27$. These equalities force the
+same equations for $\delta$ even if the given cap is
+larger, with $9\le n\le39/4$.
+
+\section{Two pure states at width 187}\label{w7}
+Here the lower bound changes shape. We use the saturation
+theorem of~\cite[Section 8]{R}. For a suitable naming
+$J=\{t,j,k\}$ the position $rt$ of $H$ is fixed, the
+other two in row $r$ vary, and
+\begin{equation}\label{saturate}
+ c_t=1,\quad c_j=c_k=3,\qquad
+       u_{rt}=u_{tr}=1-p_r-p_t .
+\end{equation}
+The centres are $r,t$, each a centre for the other's
+block. In particular $d\ge5$.
+
+\begin{proposition}\label{pure}
+In the pure case at width 187,
+\[
+                 L_p\ge\max\{4/d,25/98\}.
+\]
+\end{proposition}
+\begin{proof}
+All the minima $m_{ia}$ for $i\in J$ vanish by
+\eqref{center}, \eqref{ci} and \eqref{saturate}.
+Thus on $D_i$ the
+scaled preparations of $V_{ia}$ equal the full
+$u_{ia}$, because the contribution on $R_{ia}$
+from all other labels is fixed and nonnegative.
+At $e_t$ we have $v_{tj}+v_{tk}=1$. Thus
+$b_{tj}+b_{tk}\ge1$, whereas \eqref{six} gives
+$b_\circ\le1$. In particular $b_{jk}=0$.
+At both $e_j,e_k$ all of row $t$ is spent on $tr$,
+so $v_{jt}$ is $b_{jt}$ at $e_j$ and $2+b_{jt}$ at
+$e_k$, while $v_{jk}=0$ at both. Hence
+$v_{jr}(e_j)-v_{jr}(e_k)=2$. Lemma~\ref{falls}
+gives $d_j L_p\ge4$, and similarly $d_k L_p\ge4$.
+
+On $D_t$, take $W_t$ at input $j$ and compare $e_t,e_k$.
+The skip is constant by Lemma~\ref{falls}. The scaled
+drop is $2+v_{tj}(e_t)$. Interchanging $j,k$ and
+averaging gives $d_t L_p\ge5/2$. On $D_r$ the
+preparations on $V_{rj},V_{rk}$ both vanish at
+$e_j,e_k$ by \eqref{saturate} and $A_r\ge2$.
+Observe $W_r$ on these vertices at inputs $j,k$.
+The two signed differences are $\Delta s+2,\Delta s-2$
+in scaled units, with the same unknown skip difference.
+Thus $d_r L_p\ge2$.
+
+Now at $e_j$ both $T_r'$ and $T_t'$ equal two, by the
+centres and the unit preparations on $rt,tr$. Equation
+\eqref{center} leaves zero $U_r,U_t$ preparation on
+$R_{rt},R_{tr}$ respectively. Therefore neither of the
+two corresponding preparations on $N_r,N_t$ can be
+supplied by its $D$ label. By \eqref{loweru} they
+each weigh at least $9/2$. Removing these masses from
+\eqref{fifty} gives $\sum_i d_i\le50+8-9=49$.
+It follows that
+\[
+           49L_p\ge4+4+5/2+2=25/2 .
+\]
+This proves the claim without any restriction on the
+skip difference at $D_r$.
+\end{proof}
+
+Combining the two cases gives the lower bound in
+\eqref{f7}. The confined case is impossible below seven.
+On $7\le d\le96/13$ the inequality $4/d\le11/[6(d-4)]$
+holds. After this crossover the pure lower bound dominates
+every term of $g(d)$, since $4>23/6$ and $25/98>2/9$.
+This comparison also shows why the bound $4/d$ cannot be
+extrapolated indiscriminately. At $d=15/2$ the confined
+case achieves $11/21<8/15$.
+
+\section{Width 188}\label{w8}
+Here we use the following two consequences of
+\cite[Sections 5--7]{R}. Suppose the two additional labels
+are pure and $A_i<2$ for all $i\in J$. Then $r$ must
+be a centre, by \eqref{center}. If all three positions
+of $H_{r\cdot}$ change, the remaining rank budget is
+at most six after the local improvement in
+\cite[Section 5]{R}. In this situation each of the
+following conditions rules out three changing positions:
+\begin{align}
+ 3m_{ij}+d_i-c_i&<11\quad(i\in J,\ j\ne i),\label{small}\\
+ M_r^0&\le1,\qquad \sum_{i\in J}M_i^0<3/2.\label{spread}
+\end{align}
+The first uses an incidence test on the enlarged list of
+pure labels. The second uses paired branch equations and
+does not require a bound on $d_i$.
+
+\subsection{Two alternatives up to five}
+For $d\le5$ we need only the pure case. The confined case
+requires $d\ge5$, and at equality \eqref{oneweak} gives
+$L_p\ge1/2$. Suppose first that some $c_t\le1$ in $J$.
+Then $b_\circ\le1+2(d-2)-6=2d-9$ and
+\[
+            2dL_p\ge15-2d.
+\]
+Otherwise every $c_i>1$ and $A_i<2$ for $i\in J$.
+Since $m_{ij}\le3-c_i<2$ and $d_i\le5$, \eqref{small}
+applies. Thus some $H_{rt}$ is fixed. Let $J=\{t,j,k\}$.
+By Lemma~\ref{falls} and $A_r\ge2$,
+\begin{align}
+       E_{tj}&=u_{rt}(e_j)-u_{rt}(e_t)\le1,\label{edge1}\\
+       d L_p&\ge E_{kj}\ge5-b_\circ+Q\ge17-3d.\label{edge2}
+\end{align}
+Also $1\ge u_{rt}(e_r)-u_{rt}(e_t)\ge6-c_j-c_k
+\ge10-2d$ by \eqref{fixededge}. Both alternatives
+require $d\ge9/2$. Taking the lesser of the two lower
+bounds gives the first two pieces in~\eqref{f8}. They
+agree at $d=19/4$ with value $11/19$.
+
+\subsection{A lower bound and its limitations}
+Let $z=dL_p$ and suppose $z<9/4$. By \eqref{oneweak}
+both additional labels are pure. Equations~\eqref{six}
+and~\eqref{pairbound} imply
+\[
+  3\ge b_\circ\ge6-2z,\qquad
+  c_i\ge b_\circ>1,\qquad
+  \sum_{i\in J}M_i^0\le 3-b_\circ\le2z-3<3/2 .
+\]
+Thus $A_i<2$ outside $r$, while $r$ is a centre and
+$M_r^0\le1$. This time \eqref{spread} excludes three
+changes. With $H_{rt}$ fixed as before, \eqref{edge1}
+gives
+\[
+            z\ge E_{kj}\ge5-b_\circ+Q\ge2 .
+\]
+If $z\ge9/4$ the conclusion $z\ge2$ already holds.
+
+There is a second bound. For $z<9/4$ we have
+$E_{tj},E_{tk}\ge3-z$. In particular $u_{rt}(e_j)$
+and $u_{rt}(e_k)$ are at least $3-z$, leaving at most
+$z-2$ at either vertex for the other positions out
+of $r$. On $D_r$ observe $W_r$ at inputs $j,k$ from
+$e_j$ to $e_k$ and in the reverse direction, respectively.
+The skip differences cancel. Writing the two preparation
+terms with negative signs as lower bounds using
+$R_{rj},R_{rk}$, and dropping the other two, gives
+\[
+    2d_rL_p\ge4-u_{rj}(e_k)-u_{rk}(e_j)\ge8-2z .
+\]
+By \eqref{room}, $d_r\le12$. This proves
+\begin{equation}\label{end8}
+ L_p\ge\max\Bigl\{\frac2d,\frac17,
+       \min\Bigl(\frac{9}{4d},\frac4{d+12}\Bigr)\Bigr\}.
+\end{equation}
+
+Equality with $2/d$ forces $b_\circ=3$, $Q=0$,
+$c_i=3$ and $A_i=M_i^0=0$ on $J$. Then
+$E_{tj}=E_{tk}=1$ and
+\[
+ u_{rt}(e_t)=0,\qquad
+ u_{rt}(e_j)=u_{rt}(e_k)=1,\qquad
+                  d_r=d_j=d_k=d.
+\]
+This rigid configuration is the starting point for a
+further study of the right endpoint of this part of the curve.
+
+\section{Certifying a continuum of machines}\label{certificate}
+We now turn to constructions. The independent lower bounds
+allow us to use any convenient family with the right costs.
+For each fixed $d$ most of the constructions use affine
+responses in $(p,q)$, with constant transitions. No one
+table is required to work for all $d$.
+
+\subsection{Data and finite checks}
+An endpoint consists of a machine at the two barycentres
+and a sparse correction to its separate skip and read
+probabilities. Each correction is an eight-entry vector,
+whose dot product with $(p,q)$ is added to the indicated
+entry. These data include the complete transition
+probabilities and the decoder for stopping at seven.
+They use zero-based states, unlike the nonzero input
+symbols which run from 1 to 4. All stated finite checks
+use exact arithmetic. Recomputing large endpoint tables
+by optimization is unnecessary.
+
+For a fixed endpoint there are sixteen corner decoders.
+The checks reconstruct each one. The 126 five-letter
+histograms with each sixth input give 630 memory laws.
+With the five seventh inputs this gives 3150 prefix
+representatives. The order of the first five letters
+does not affect the data, and the representatives have
+their multinomial multiplicities. Keeping the sixth
+letter is essential. The checks test mass, reachability,
+the prescribed initial memory laws, stopping distributions,
+minimum reads and the actual preparation profile, using
+the minimum over final inputs for each old part. They
+include the uniform mean $48/15625$ and peak $17/252$.
+
+For every label and old part a common minimizing input over
+all corners is checked. As a result preparation is affine
+in the parameters throughout the product. Linear identities
+extend by writing any point as a convex combination of
+corners. This also proves nonnegativity and all stopping
+requirements. Adding the affine skips and reads before
+taking differences gives the observable slopes. For an
+affine map on a simplex the largest distance between
+two image vertices is the exact TV Lipschitz constant.
+Indeed every zero-sum difference can be written as a
+nonnegative combination of vertex differences with total
+weight its TV norm, by moving the excess to the deficits.
+For the product, the sum of the two separate bounds
+at each label suffices. In the affine families of Sections
+8 and 9 with product price 22, the fourteen labels varying
+with $p$ and the eight varying with $q$ are disjoint.
+With price 21 there is one shared label, for which we
+check the sum separately.
+
+\subsection{Interpolation with proportional incoming masses}
+Let $a,b\ge0$, $a+b=1$ be interpolation weights on a
+pair of endpoints indexed by $0,1$. Use $aT^0+bT^1$
+for the transition table. At a given label let $R^j$
+denote the raw response vector, with skip and read kept
+separate. If both endpoints have the same $R$, keep it.
+If the two incoming columns are proportional with
+$T^1_l=\tau_l T^0_l$, $\tau_l>0$, set
+\begin{equation}\label{weighted}
+ R_l=\frac{a R_l^0+b\tau_l R_l^1}{a+b\tau_l}.
+\end{equation}
+This applies to the whole function of $p,q$. Each
+transition weight times its answer now interpolates
+linearly. All the old-part tests on interpolated pairs
+use a common minimizing input over 32 corners, so this
+argument applies to actual preparation as well. The
+first layer and the decoder at seven agree on the
+two ends, and reachability persists on the open segment.
+
+For a fixed label let the endpoint TV bounds for one
+parameter be $s_0,s_1$. To compare the interpolated bound
+to $(aN_0+bN_1)/(aD_0+bD_1)$, with positive $D_i$,
+it suffices that the following three numbers be nonnegative:
+\begin{equation}\label{triple}
+ N_0-D_0s_0,\quad
+ \tau_l(N_0-D_0s_1)+N_1-D_1s_0,\quad
+ \tau_l(N_1-D_1s_1).
+\end{equation}
+These are the coefficients of $a^2,ab,b^2$ after
+clearing denominators. For identical answers use
+$\tau_l=1$. If all the slopes of the raw response
+at the second end, multiplied by $\tau_l$, equal the
+first, and $s_0$ is the exact constant at the first
+endpoint, the TV constant is exactly $s_0/(a+b\tau_l)$.
+Comparison with a constant divided by an affine
+denominator then needs only two endpoint checks.
+
+\subsection{A pair that cannot be tested one column at a time}
+The first arc of width 187 uses \code{joint187} at
+$d=5$ and \code{edge-15-2} at $d=15/2$. Apply
+\eqref{weighted} to sixteen proportional columns and
+to two more labels, 127 and 186, with $\tau=3/2$
+for this pair. Their incoming columns fail proportionality.
+For example at state 44 and seventh input zero the
+probabilities on this pair are $(19/984,11/984)$
+and $(15/328,0)$ respectively, after combining the two
+ways to reach a label.
+
+For each seven-letter history let $w_l^j$ be the
+probability of label $l$ after applying $\mu_w$ to
+the incoming column and adding the skip and read
+branches. For any column the difference between
+the product of the interpolants and the interpolant
+of the products is
+\begin{equation}\label{mixerror}
+  \frac{ab}{a+b\tau_l}
+       (\tau_l w_l^0-w_l^1)(R_l^1-R_l^0).
+\end{equation}
+On the two exceptional labels the barycentric answers
+are unchanged and their parameter increments are
+opposite, at each end. The computation in
+\code{shorter-q/arc.py} checks
+\[
+  w_{127}^1-w_{186}^1=\tfrac32(w_{127}^0-w_{186}^0)
+\]
+on all 3150 representatives. Thus the two errors
+in~\eqref{mixerror} cancel. This argument also holds for
+preparation, since both labels prepare the entire read.
+An independent coordinate check in \code{read-arc} finds
+219 representatives needing cancellation and 49 individual
+entries failing proportionality before applying $\mu_w$.
+Testing just the transition columns would discard the
+example.
+
+All raw slopes satisfy the endpoint scaling above, and
+all 13,090 common old-part minima hold. The largest
+sensitivities are $4/d$ and $3/(150-4d)$, attained
+on labels 127 and 177 respectively. This proves the
+upper bound on the first piece of \eqref{f7} and
+continues past the optimum to $15/2$.
+
+\subsection{Three more endpoint pairs}
+The following are literal inputs to \eqref{triple}. The
+third column counts proportional columns with distinct
+endpoint answers. The last column gives the two numerators
+for $p$ with denominators $d_0,d_1$. For $q$ take
+$N_0=N_1=3$ and $D_i=150-4d_i$ throughout.
+\[
+\begin{array}{lccc}
+ \toprule
+  \text{pair}&[d_0,d_1]&\#&(N_0,N_1)\\
+ \midrule
+  188,\ \text{triangle}&[9/2,5]&20&(3,5/2)\\
+  188,\ \text{four-cycle}&[19/4,5]&19&(11/4,2)\\
+  189,\ \text{pair}&[4,5]&21&(3,3/2)\\
+ \bottomrule
+\end{array}
+\]
+There is one exception in the last row. At label 170 take
+$N_0=N_1=5/3$. Thus the maximum of the two bounds there
+changes at $44/9$ without switching tables.
+The scripts \code{limit188/arc.py} and \code{limit189/arc.py}
+test all 66 coefficients for each pair and find a common
+strict signed difference at the endpoints for each of the
+22 moving labels. The common minima count per pair is
+$70N$. In particular no moving label can become constant
+between endpoints.
+
+For the matching lower observations, take $r=1$ and
+$D_i=170+5(i-1)$. At input 1 the $W_i$ drop between
+$e_i,e_j$ equals the tabulated fraction on $D_i$ for
+different $i,j$ in $\{2,3,4\}$ on the triangle and the
+last row, and in $\{3,4\}$ on the four-cycle.
+Indeed the column ratio is $d_1/d_0$ and the endpoint
+drops have the specified values. On label 170 at width
+189 the repeated-letter difference of \eqref{repeated}
+gives $5/(3d)$ by the same test. On labels 172,177,182
+the $q$ slopes scale with column ratio
+$(150-4d_1)/(150-4d_0)$ and give $3/(150-4d)$.
+All checks use the two distinct input alphabets for
+the last letter and for a vertex of the simplex.
+We use the better of the two width-188 pairs on the
+overlap. This proves \eqref{f8} up through $d=5$ and
+\eqref{f9} through $d=5$.
+
+\section{Extending a table by moving constant masses}\label{extension}
+The following operation is useful when the changes of the
+decoder have already been optimized in weighted units.
+Suppose label $l$ has scaled weight $m$ on each of
+several branches. Remove a constant scaled skip mass $s$
+and a constant scaled preparation $u$ from $mR_l$,
+and divide the remainder by $m-s-u>0$. Lower the weight
+of $l$ to this denominator on each of its branches.
+Return the same two masses to other labels there.
+A transfer of prepared mass adds or subtracts it on
+every last input with the same old part. It therefore
+changes the minimum read mass on that part by exactly
+the amount transferred. The skip moves as a separate
+component. In these applications the skip is $W_i$
+and misses $i$. Thus the full branch law and actual
+preparation are preserved, and all weighted slopes on
+$l$ are unchanged. The nonnegative source amounts and
+the existence of the receiving labels are checked directly.
+The new label weights can depend on $d$ but never on
+$(p,q)$.
+
+Use the numbering $D_i=170+5(i-1)$, with the four
+private labels $167,172,177,182$ on $N_i$. We give
+the transfers in scaled units. On $N_i$ the private
+label absorbs both masses and is renormalized with the
+increased weight. On $R_{ij}$ the two masses go to
+unit labels for $W_i$ and $U_i$, respectively. Their
+numbers, in order of $i$, are $29,23,21,20$ and
+$139,137,135,134$. These labels are already reachable.
+
+\subsection{The complete confined family at 187}
+Start with the table \emph{flat} in \code{plateau} at
+$d=69/4$. Here $r=1$, the other centre is 2,
+$\lambda=186$ and $\rho=168$. For $7\le d\le69/4$ put
+\[
+  f=\max\{1,3d/23\},\qquad w=d-4f,\qquad
+  n=4f,\qquad u=5f,\qquad \tau=4(f-1)/5 .
+\]
+The following are the new weights and the remaining
+scaled skip and $U_i$ preparation. Use $i=1$ on $\lambda$.
+\[
+ \begin{array}{lccc}
+ \toprule
+       l&\text{weight}&W_i&U_i\\
+ \midrule
+ 170 & w & w-3 &0\\
+ 175 & u & u-3 &0\\
+ 180 & u & 3\tau/8 &47\tau/8\\
+ 185 & u & 9\tau/8 &41\tau/8\\
+ 186 & n & \tau &4\tau\\
+ \bottomrule
+ \end{array}
+\]
+The first four labels occur only on their indicated
+$N_i,R_{ij}$ branches. Label 186 occurs on $N_1,h_1$.
+Use the same unit recipients on $h_1$ as on $R_{1j}$.
+The differences from the right endpoint are precisely
+the masses to remove. They are nonnegative, with
+$0\le\tau\le1$ and $w\ge3$.
+
+The weighted $p$ slopes in table order are $11/6,5/2,5/2,
+5/2,2$. Dividing by the new weights gives maximum
+\[
+  \max\{11/(6w),1/(2f)\}
+     =\max\{11/[6(d-4)],23/(6d)\}.
+\]
+The four private labels have weighted $q$ slope $3/4$.
+Their weights are $75/2-d$ for $i=1$ and $75/2-u$
+otherwise. Since $u\le d$, the maximum is $3/(150-4d)$.
+All remaining labels have sum of separate slopes less
+than $2/9$ and $q$ slope at most $1/60$. Thus $L=L_p$
+and $L_q=B$, with fourteen varying labels on every
+slice and twenty-one on the product. For larger caps
+keep the right endpoint. This proves \eqref{gf} and
+completes \eqref{f7} for the cap convention.
+
+\subsection{Realizing the full interval of skip increments}
+For the second piece let $0\le\delta\le1/3$. Interpolate
+\emph{flat} with the table \emph{skip} of \code{read-one},
+at the same right endpoint $69/4$ and with interpolation
+weight $3\delta$ on the latter. The ratios in
+\eqref{weighted} are $10/11$ for 170, $13/12$ for 186
+and one at all other distinct answers.
+The 13,090 common minima hold. For $23/3\le d\le69/4$
+use the same transfer procedure, with
+\[
+ w=(11-3\delta)d/23,\quad n=(12+3\delta)d/23,\quad
+ u=15d/23,\quad \tau=(12d-92)/115.
+\]
+At vertex $e_k$ the remaining amounts are now
+\[
+ \begin{array}{lcc}
+ \toprule
+       l&W_i&U_i\\
+ \midrule
+ 170 & w-3+\delta\ind{k\ne1}&0\\
+ 175 & u-3 &0\\
+ 180 & (3+18\delta)\tau/8 &(47-18\delta)\tau/8\\
+ 185 & (9-18\delta)\tau/8 &(41+18\delta)\tau/8\\
+ 186 & (1+5\delta/4)\tau+\delta\ind{k=1} &4\tau\\
+ \bottomrule
+ \end{array}
+\]
+For fixed $\delta$ all differences from the right
+endpoint are independent of $k$. They are nonnegative
+by the stated ranges, and their sums are the decreases
+in the corresponding weights. Convexity of TV bounds
+the weighted slopes by $11/6-\delta/2$, $5/2$ on the
+middle three, and $2+\delta/2$ on the last. Each
+normalized bound equals $23/(6d)$. Label 168 alone
+varies with both parameters. Its separate constants sum
+to $11/180$ and $7/108$ at the two ends of the skip
+interval. The same signed difference is strict at both
+endpoints for each varying label in each active parameter.
+Hence all these variations persist under interpolation.
+Weight transfers to the other four private labels leave
+their weighted differences unchanged. The other labels
+satisfy the previous inequalities. This finishes
+Proposition~\ref{movement}.
+
+\subsection{One table for the second arc at 189}
+Start with \emph{cap} in \code{read-limit89} at $35/3$.
+For $5\le d\le35/3$ remove $(35/3-d)/(35/3-5)$ times
+the following constant weighted masses:
+\[
+ \begin{array}{lccc}
+ \toprule
+       l&\text{initial weight}&W_i&U_i\\
+ \midrule
+ 170 &35/3&20/3&0\\
+ 175 &21/2&40/9&19/18\\
+ 180 &21/2&0&11/2\\
+ 185 &21/2&0&11/2\\
+ \bottomrule
+ \end{array}
+\]
+The resulting weights are $d$ and $5+33(d-5)/40$
+for the other three. All are in $[9d/10,d]$.
+The weighted $p$ slopes are $5/3$ on 170 and $3/2$
+on the other three, hence the maximum after division
+is $5/(3d)$. The weighted $q$ slope on each private
+recipient is $3/4$, giving $3/(150-4d)$ as before.
+The remaining $p$ and $q$ slopes are at most $1/7$
+and $3/130$ respectively, with disjoint varying sets.
+For $d>35/3$ keep the right endpoint. This proves
+\eqref{f9} for the cap convention.
+
+\subsection{An algebraic endpoint at width 188}
+In this subsection put
+\[
+  H=\frac{161+\sqrt{65521}}{44},\qquad 22H^2-161H-450=0 .
+\]
+An additional certificate extends \eqref{f8} to
+$5\le d\le H$. Its optimality throughout this interval
+uses only \eqref{end8}. Identifying the \emph{last}
+point of equality is a separate question.
+
+Start with \emph{cap} in \code{read-wide8}. All four
+$D_i$ have weight $H$ and weighted $p$ slope two.
+For $5\le d\le H$ put $u=H-d$. Remove $u$ from the
+constant skip on 170, available since $H-3\ge u$.
+On each of the other three remove a fraction $u/(H-5)$
+of a constant skip of mass $s_i$ and a constant
+$U_i$ preparation of mass $H-5-s_i$, where $s_i$
+is the original weighted skip. These amounts lie
+in the respective laws by direct endpoint checks.
+Use the same recipients as before.
+
+Label 186 requires an additional transfer. On $P_1^*$
+it has weight $H+15/2$. Remove $u$ units of skip $W_1$,
+available even at $d=5$, and pass them to private label
+168. On each other occurrence of 186, reduce its weight
+by the same fraction $u/(H+15/2)$ and pass the removed
+skip to unit label 29. This gives a consistent normalized
+response at every occurrence. Keep label 187 unchanged.
+
+The four $D_i$ now have slope $2/d$ in $p$. Label 186
+has slope $(2/H)(H+15/2)/(d+15/2)\le2/d$, label 187
+has $2/H$ and all other $p$ slopes are at most $1/12$.
+There are five private labels with $q$ slope $3/(150-4d)$.
+All remaining $q$ slopes are at most $3/130$. Again
+the two moving sets are disjoint. The program
+\code{read-wide8/family.py} verifies the endpoint over
+$\mathbb Q(\sqrt{65521})$, the mass inequalities, and
+six choices of $d$ including $5,H$. The transfer argument
+covers the full real interval. Format $a\sim b$ in these
+files denotes $a+b\sqrt{65521}$, with rational $a,b$.
+A separate rational family in \code{wide188} reaches
+$28/3$. It is convenient for users of the rational decoder.
+
+For $d>H$ we may keep this endpoint as a feasible table
+under the cap. This proves the upper bound in \eqref{outer}.
+This proof of Theorem~\ref{result} will not use any
+claim that the point $H$ is best possible as an endpoint,
+or that keeping this table is the best continuation.
+
+\section{Prescribing the second sensitivity}\label{exact}
+Up to each constant part, and throughout the stated exact
+range at width 188, all the constructions attain the given
+$B$. In particular the strictly decreasing pieces force
+$L_q=B$ at an optimum for $L_p$. The situation changes
+after the last breakpoint. The same transition table
+will now allow arbitrarily large finite $B$.
+
+At 187 take \emph{flat} with $d=69/4$ and $B\ge1/27$.
+At 189 take the endpoint of \code{read-limit89} with
+$d=35/3$ and $B\ge9/310$. Respectively choose
+\[
+  (b_0,\nu)=(1/35,7/12),\qquad (b_0,\nu)=(1/36,3/5).
+\]
+On labels $172,177,173,178$ take multipliers
+$z_l=1,-1,-\nu,\nu$ in that order. On every last
+input $c$ add $z_l h(q)$ to the read with old part
+$0001$ and subtract it from the read with old part
+$0004$, where
+\[
+                h(q)=\min\{1/100,(B-b_0)q_1\}.
+\]
+The lower bound on both original read masses divided
+by $|z_l|$ is at least $1/18$ by the endpoint tests.
+The correction is constant across inputs for each
+part, so the two changes in actual preparation cancel.
+Skips and transition weights are unchanged.
+
+All four labels are private to a seventh input of zero,
+on $N_2,N_3,P_2^*,P_3^*$ respectively. Cancellation of
+their contributions on every seven-letter history
+follows from
+\begin{equation}\label{history}
+ \frac{\mu_w(33)}{82}-\frac{\mu_w(34)}{92}
+   =\frac{\mu_w(26)}{82}-\frac{\mu_w(27)}{92}.
+\end{equation}
+Both sides vanish on 625 of the 630 representatives
+and equal $1/672$ on the other five. For width 187
+the two $N$ probabilities are $35/82$ and the other
+two $15/23$ before multiplying by $z_l$. At width 189
+they are $36/82$ and $15/23$. Thus the factors are
+exactly those in \eqref{history}.
+
+Before modification the four $q$ slopes are $|z_l|b_0$.
+Afterwards they are at most $|z_l|B$. At 172 on input
+2 the original difference from $e_4$ to $e_1$ is $b_0$
+on $00012$, $-b_0$ on $00024$, and zero elsewhere.
+The correction has the same signs on a sufficiently
+short initial interval of this segment. The ratio there
+is exactly $B$, including when the ratio over the entire
+edge is smaller. Each of the four labels still varies
+between $e_2,e_3$ and depends only on $q$.
+It follows that the prices are preserved and
+\[
+  L_p=2/9\text{ or }1/7,\qquad L_q=B,\qquad
+                    L=\max\{L_p,B\},
+\]
+respectively. This proves the remaining assertions of
+Theorem~\ref{result}.
+
+\subsection{Two distinctions at equality}
+At width 189 use the very same endpoint but replace
+the correction function by
+\[
+             h(p,q)=p_1(1-p_1)q_1(1-q_1)/1000.
+\]
+It is zero at all pairs of vertices. The mass argument
+is unchanged. Each partial Lipschitz constant of $h$
+is at most $1/4000$ for TV. Thus on these four labels
+the $q$ constant is at most $1/36+1/4000<9/310$,
+and the joint constant at most $1/36+1/2000<1/7$.
+Exact equality $L_p=L=1/7$, $L_q=9/310$ persists on
+the unchanged labels. For $q_1=0$ or 1 the slice price
+is fourteen. For $0<q_1<1$ each of the four modified
+labels has a new observable dependence on $p$, and
+the price is eighteen. The affine laws of
+Proposition~\ref{rigid} do not force the entire machine
+to be affine. Even checking all vertex pairs would
+miss the extra price on these interior slices.
+
+A different distinction concerns joint minimizers at
+prescribed $L_q$. For example set $B=1/5$ and start
+from the table of width 189 at $d_0=11$ before imposing
+the exact sensitivity. The private $N_2,N_3$ weights
+are $m=75/2-(5+33(d_0-5)/40)=551/20$. Use the same
+four labels and signs with
+\[
+ b_0=\frac{15}{551},\qquad \nu=\frac{551}{900},\qquad
+ h(q)=\min\{1/100,(1/5-b_0)q_1\}.
+\]
+The same cancellation and short-segment test hold.
+Before this correction the two affected read masses
+divided by $|z_l|$ are at least $45/551$ on the whole
+product. The result has $L=L_q=1/5$
+and $L_p=5/33>1/7$. Thus a joint minimizer need not
+minimize $L_p$ once the prescribed second sensitivity
+is the larger term.
+
+\section{Verification and scope}\label{scope}
+The supporting computations fall into three groups.
+
+\begin{itemize}
+\item The finite equalities in Sections~\ref{structure}--\ref{w7}
+use elimination on the same optimal face as~\cite{C,R}.
+The checks in \code{joint189}, \code{limit188},
+\code{read-limit89}, \code{flat189}, \code{plateau}
+and \code{rank187} test the observable events, local
+mass identities and support restrictions in the indicated
+units. The earlier rank and incidence arguments still
+supply structural inputs.
+\item The upper bounds use the endpoint data and the
+algebraic tests in Sections~\ref{certificate}--\ref{exact}.
+The independent scripts in \code{read-arc} check the
+cancellation in \eqref{mixerror} directly from the
+probability laws. The certificate checks are over rational
+numbers except for the explicit quadratic family. Checking
+a finite grid of interior values alone would not prove
+a statement about all real parameters.
+\item The Lean modules \emph{Event}, \emph{One}, \emph{Dual},
+\emph{Plateau} and \emph{Interpolate} in the local supplement
+formalize individual inequalities, cancellation identities,
+and implications from stated hypotheses. In particular
+the formal arithmetic in \emph{Dual} starts with the
+bounds on the two observable events. The derivation of
+those events from the machine and the full rank argument
+are mathematical proofs in the text. The supplementary
+README lists the hypotheses and negative controls.
+\end{itemize}
+
+The width, prices and sensitivities concern the terminal layer
+of the given online sampler, with its distribution of memory
+fixed at length six. These results leave open the effect of
+optimizing that earlier distribution. A companion paper,
+\emph{An algebraic threshold for exact online sampling},
+studies the continuation to the right of $H$ at width 188.
+At width 189 Corollary~\ref{p22} gives a necessary
+cap for a product price of 21 at the optimum. Sufficiency
+of that cap does not follow from the calculations above.
+The criteria here use observable probability laws. They
+give no timings or approximation guarantees for a physical
+implementation.
+
+\begin{thebibliography}{99}
+\bibitem{B}
+\emph{The state cost of optimal reads in online
+histogram sampling}, preprint B, version 1.0, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25738437}{doi:10.5281/zenodo.25738437}.
+\bibitem{D}
+\emph{The price of a state limit in exact online
+sampling}, preprint D, version 1.0, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25758249}{doi:10.5281/zenodo.25758249}.
+\bibitem{P}
+\emph{Preparing a read in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{0140b46265578f25}.
+\bibitem{T}
+\emph{Terminal memory for optimal preparation in
+exact online sampling}, earlier local draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{e4eb603ce3d60c50}.
+\bibitem{S}
+\emph{Switching costs in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{23781a8c7c76dab5}.
+\bibitem{V}
+\emph{How many output laws must change?
+Exact witnesses for an online sampler}, local research draft,
+30 December 2026. Bundled PDF, SHA-256 prefix
+\textit{ce47559a3bbce258}.
+\bibitem{W}
+\emph{Exact terminal memory for optimal preparation
+in online sampling}, local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{54214a6c45f097e5}.
+\bibitem{F}
+\emph{Changing the terminal law of an exact sampler},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{472a9523b68b68a3}.
+\bibitem{C}
+\emph{Common transitions in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{a6c6ff20c0255f08}.
+\bibitem{E}
+\emph{Editing a transition table for exact online
+sampling}, local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{8ceaa71ac21e9608}.
+\bibitem{R}
+\emph{Two moving states in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{e89cc1be37886987}.
+\end{thebibliography}
+\end{document}

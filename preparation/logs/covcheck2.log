@@ -1,0 +1,31 @@
+Python 3.14.4
+RUN constrained/separation.py
+8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d affine197.json
+3e1a6a01ab565181ec3e62119087446f629f63eeadf97ce7d764302da6e54dfe affine197-axes.json
+PASS 1021 branches use 177 fixed states. 1017 constant rows have rank 176.
+PASS 12 x 25 residuals, scaled rows and exact dual reproduced in Separation.lean
+RUN constrained/covers.py
+8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d affine197.json
+3e1a6a01ab565181ec3e62119087446f629f63eeadf97ce7d764302da6e54dfe affine197-axes.json
+PASS 1021 branches use 177 fixed states. 1017 constant rows have rank 176.
+PASS cover 6 cells 200 strict determinant pairs 10204 smallest number meeting a pair 1
+PASS cover 7 cells 200 strict determinant pairs 10204 smallest number meeting a pair 2
+PASS four set pairs, permutation test on 36 possible pairs
+PASS 40 weighted constraints, 256 type pairs, capacity 36, demand 224
+PASS rectangle number 6 and refined rectangle number 7
+Python 3.11.14
+RUN constrained/separation.py
+8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d affine197.json
+3e1a6a01ab565181ec3e62119087446f629f63eeadf97ce7d764302da6e54dfe affine197-axes.json
+PASS 1021 branches use 177 fixed states. 1017 constant rows have rank 176.
+PASS 12 x 25 residuals, scaled rows and exact dual reproduced in Separation.lean
+RUN constrained/covers.py
+8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d affine197.json
+3e1a6a01ab565181ec3e62119087446f629f63eeadf97ce7d764302da6e54dfe affine197-axes.json
+PASS 1021 branches use 177 fixed states. 1017 constant rows have rank 176.
+PASS cover 6 cells 200 strict determinant pairs 10204 smallest number meeting a pair 1
+PASS cover 7 cells 200 strict determinant pairs 10204 smallest number meeting a pair 2
+PASS four set pairs, permutation test on 36 possible pairs
+PASS 40 weighted constraints, 256 type pairs, capacity 36, demand 224
+PASS rectangle number 6 and refined rectangle number 7
+PASS bundle

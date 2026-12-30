@@ -1,0 +1,129 @@
+{
+  "Balance": {
+    "sha256": "344ffb7ace267e9e37ac257b0c55a9b7f1ace6f35fb2cf59bcbee4a8156a0303",
+    "theorems": [
+      "HistogramBalance.Schedule.forced",
+      "HistogramBalance.Schedule.rectangle",
+      "HistogramBalance.Schedule.criterion"
+    ]
+  },
+  "BitCapacity": {
+    "sha256": "e25b49e030d5ee907d239ba06cf4b86a825fcfde9e5f0662b066ba890f8edc00",
+    "theorems": [
+      "HistogramBits.exists_input",
+      "HistogramBits.low_gap",
+      "HistogramBits.high_gap",
+      "HistogramBits.safe_cons",
+      "HistogramBits.watch_clear",
+      "HistogramBits.step_bound",
+      "HistogramBits.upper",
+      "HistogramBits.step_choice",
+      "HistogramBits.realizes",
+      "HistogramBits.no_collision",
+      "HistogramBits.sharp",
+      "HistogramBits.Labels.downward",
+      "HistogramBits.Labels.normalize_part",
+      "HistogramBits.Labels.normalize_word",
+      "HistogramBits.Labels.singleton_choice",
+      "HistogramBits.Labels.lift_part",
+      "HistogramBits.Labels.lift_word",
+      "HistogramBits.Labels.thin_count",
+      "HistogramBits.Labels.represents",
+      "HistogramBits.Labels.encode",
+      "HistogramBits.Labels.lift_digit",
+      "HistogramBits.Labels.choices",
+      "HistogramBits.Labels.unique",
+      "HistogramBits.Labels.realizable",
+      "HistogramBits.Labels.no_duplicate",
+      "HistogramBits.Labels.read_part",
+      "HistogramBits.Labels.read_digit",
+      "HistogramBits.Labels.image",
+      "HistogramBits.Labels.injective",
+      "HistogramBits.Labels.criterion",
+      "HistogramBits.Labels.reduction",
+      "HistogramBits.Labels.optimum"
+    ]
+  },
+  "CompleteRows": {
+    "sha256": "39828ae2d01c39a6c6e13366804298d5f96d3fba92d2a235a24046ec002211ae",
+    "theorems": [
+      "HistogramRows.exchange",
+      "HistogramRows.margin",
+      "HistogramRows.pair_collision",
+      "HistogramRows.line",
+      "HistogramRows.criterion",
+      "HistogramRows.longest",
+      "HistogramRows.fixed"
+    ]
+  },
+  "Fibres": {
+    "sha256": "0a5998fc340d36a84f16453e801433287a281fdc8c38f860a97a5f909bee3bed",
+    "theorems": [
+      "HistogramFibres.criterion",
+      "HistogramFibres.enlarge",
+      "HistogramFibres.high_tag",
+      "HistogramFibres.window",
+      "HistogramFibres.many",
+      "HistogramFibres.exact_length",
+      "HistogramFibres.binary",
+      "HistogramFibres.as_sum",
+      "HistogramFibres.convolution",
+      "HistogramFibres.one_point",
+      "HistogramFibres.transfer"
+    ]
+  },
+  "Inspect": {
+    "sha256": "cda716da25f277b5361cc64b145034e5079615c5469ee2942ab23cc28cd5445d",
+    "theorems": []
+  },
+  "JointIndex": {
+    "sha256": "0a3a27500718b4e425f80cf59307912276d8cace70dd5860dfec9b1cf1fbf73b",
+    "theorems": [
+      "HistogramIndex.carry",
+      "HistogramIndex.size",
+      "HistogramIndex.prior_iff",
+      "HistogramIndex.slack",
+      "HistogramIndex.prior_unique",
+      "HistogramIndex.regroup",
+      "HistogramIndex.column_count",
+      "HistogramIndex.product_size",
+      "HistogramIndex.feasible",
+      "HistogramIndex.minimum",
+      "HistogramIndex.step",
+      "HistogramIndex.monotone",
+      "HistogramIndex.range",
+      "HistogramIndex.separated",
+      "HistogramIndex.cover",
+      "HistogramIndex.block",
+      "HistogramIndex.split"
+    ]
+  },
+  "Ordinal": {
+    "sha256": "8c5deabc85d8c53917852cb7b67fdb0bad81c9510c11e08c89f7bd67affc1bad",
+    "theorems": [
+      "HistogramOrdinal.Band.read_rank",
+      "HistogramOrdinal.Band.line",
+      "HistogramOrdinal.Band.exactly",
+      "HistogramOrdinal.Band.bounds",
+      "HistogramOrdinal.Band.recover",
+      "HistogramOrdinal.Band.reverse",
+      "HistogramOrdinal.Band.optimal",
+      "HistogramOrdinal.product_bound",
+      "HistogramOrdinal.append"
+    ]
+  },
+  "Spread": {
+    "sha256": "9cdfd566d9a69a72f363ee629c6307d7e6dd601195f994b1670340a3aa565692",
+    "theorems": [
+      "HistogramSpread.diameter",
+      "HistogramSpread.spread",
+      "HistogramSpread.envelope",
+      "HistogramSpread.code",
+      "HistogramSpread.cross",
+      "HistogramSpread.squares",
+      "HistogramSpread.arbitrary",
+      "HistogramSpread.fixed_bits",
+      "HistogramSpread.block"
+    ]
+  }
+}

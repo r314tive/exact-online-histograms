@@ -1,0 +1,30 @@
+PASS two synthetic collisions under a second whole-field erasure
+REJECT fractional quotient
+REJECT zero mass
+REJECT absent predecessor
+REJECT odd factor five
+REJECT erase leading bit
+REJECT negative residual
+REJECT two doubles
+REJECT missing ternary residue
+REJECT stray binary digit
+REJECT unused upper bit
+REJECT one source bit
+REJECT one bit after bypassing precheck
+REJECT wrong case
+REJECT truncated frame
+REJECT trailing byte
+REJECT incompatible sum
+REJECT empty box
+REJECT empty fibre
+REJECT large index
+REJECT out of range code
+REJECT zero cardinality
+REJECT short suffix
+REJECT wrong C6 case
+REJECT extra C6 byte
+REJECT C6 tail bit
+REJECT C6 tail bit after bypassing precheck
+REJECT changed C6 ordinal
+REJECT truncated C6 ordinal
+PASS 28 adverse checks

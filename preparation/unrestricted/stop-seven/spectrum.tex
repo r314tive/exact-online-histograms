@@ -1,0 +1,805 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{navy}{HTML}{143B58}
+\definecolor{teal}{HTML}{05655F}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+ pdfauthor={},
+ pdftitle={How many terminal laws depend on both parameters?},
+ pdfsubject={The exact joint-dependence spectrum at a sharp sensitivity point},
+ pdfkeywords={Online sampling, finite memory, total variation, sensitivity}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ssu}{\mathrm s}
+\newcommand{\ph}{\varphi}
+\newcommand{\Dt}{\mathcal D}
+\newcommand{\mt}[1]{\mathrm{#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\prf}{\textup{[P]}}
+\setlength{\emergencystretch}{1.2em}
+\addtolength{\textwidth}{2em}
+\addtolength{\oddsidemargin}{-1em}
+\addtolength{\evensidemargin}{-1em}
+\addtolength{\textheight}{33pt}
+\addtolength{\topmargin}{-16.5pt}
+\raggedbottom
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Cen}{\mathcal C}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\eij}[2]{[#1#2]}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ax}{\operatorname{ax}}
+\newcommand{\ol}{\overline}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\del}{\mathop{\rm d}\nolimits}
+\newcommand{\price}{\operatorname{pr}}
+\newcommand{\code}[1]{\textit{#1}}
+\newcommand{\sm}{\smallskip\noindent}
+\newcommand{\row}[1]{\boldsymbol{#1}}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+
+\newcommand{\Js}{\mathcal J}
+\newcommand{\Bcap}{B}
+\newcommand{\PL}{P_{\times}}
+\title[Terminal laws with two parameters]{How many terminal laws depend on both parameters?}
+\date{30 December 2026. Research draft}
+\keywords{Online sampling, finite memory, total variation, sensitivity}
+\thanks{All assertions concern the fixed memory distributions after six letters
+specified in Section 1. The clock is free.}
+\begin{abstract}
+For an exact online sampler, twenty-one terminal laws must
+change across a two-parameter family of optimal preparation
+profiles. On a slice, fourteen suffice. Which terminal laws
+can depend on both parameters? At a sharp point of the
+sensitivity curve the number can be one, or any integer
+from four to twenty-one. We give all forty-two triples
+of counts for the two parameters and their intersection.
+One transition table with 188 labels realizes them all.
+Keeping an earlier table excludes seven of the triples.
+One input history explains the obstruction.
+\end{abstract}
+\maketitle
+
+\section{Dependence at a fixed sensitivity point}\label{intro}
+Consider a sampler that can change its answer distributions
+while using the same state transitions. A count of the states
+that change under the first parameter at one reference value
+of the second can be much smaller than the count on the whole
+family. In particular a forced overlap between two lists of
+witnesses need not describe the full intersection. We
+determine both lists in cardinality and the size of their
+intersection at one point of the optimal curve of~\cite{O}.
+
+\subsection{Data and conventions}
+An input word over $\{0,1,2,3,4\}$ and its stopping time are
+fixed independently of the sampler's private randomness. The
+clock is free. Before each letter the sampler decides whether
+to read it, without seeing the stop signal. It never inspects a
+skipped letter. At each stop $n\le8$ and on each word, the law
+of its answer is that of the histogram of a uniform sample of
+$\min(n,5)$ positions without replacement. Require the minimum
+read probability at every prefix~\cite{B}. Memory includes
+all information retained for future use. For each of the
+$5^6$ ordered six-letter histories $w$ prescribe the memory
+distribution $\mu_w$ of \emph{machine179} in~\cite{D}.
+
+Write the last two letters as $b,c$. On a final read the
+sampler returns a four-letter old part with $c$ added.
+It can prepare this old part before seeing $c$. The deficit
+at $wb$ is the greatest preparation probability with the
+entire history available minus the actual probability.
+Both include the probability of reading. Require minimum
+mean deficit $48/15625$ over uniform seven-letter histories,
+as in~\cite{P}.
+Put $I=\{1,2,3,4\}$, and write $\Delta$
+for its probability simplex. The minimizing deficit profiles
+are indexed by $(p,q)\in\Delta^2$. For histories $w$ with exactly
+$t\in\{2,3\}$ zeros and nonzero support $I\setminus\{i\}$, the
+deficit times 336 is
+\[
+  \frac{t}{3}
+  \begin{cases}
+  8+4p_i+q_i & b=0,\\
+  7/2+4p_i & b=i,\\
+  4+4p_i & b\in I\setminus\{i\}.
+  \end{cases}
+\]
+The remaining entries, which can depend on order, are fixed
+as in~\cite[Section 1]{W}. All entries are required, including
+those off the displayed set.
+
+At six-letter state $s$, the joint probability of using
+branch $a$ and reaching seven-letter state $l$ is
+$T_{s,a,l}/56$. The branch is either a skip $a=\star$ or
+a read $a=b$. We use one nonnegative table $T$ for the
+whole product of profiles, with at most $N$ reachable
+terminal labels $l$. The table may be chosen anew for
+each optimization problem. The decoder at stop seven can
+depend on the profile. We impose no individual branch
+law beyond the sampling and preparation requirements.
+See~\cite{T,S,F,W} for the effects of other restrictions.
+
+Write $O_{lc}(p,q)$ for the distribution of the observed
+histogram at label $l$ on last input $c$. The \emph{price}
+on a set of profiles counts the labels for which at least
+one of the five functions $O_{lc}$ is nonconstant there.
+Let $\PL$ be the price on the full product. We impose
+\[
+  N\in\{188,189\},\qquad
+  \PL\le21,\qquad
+  \price(\Delta\times\{q_0\})=14\text{ for some }q_0\in\Delta.
+\]
+At both width caps these are the two minimum prices~\cite{C}.
+The smaller set can use any point $q_0$, including a vertex.
+
+For probability laws $x,y$ put
+$\TV(x,y)=\frac12\sum_j|x_j-y_j|$. Define
+\begin{align*}
+ L_p&=\sup_{l,c,q,\,p\ne p'}
+  \frac{\TV(O_{lc}(p,q),O_{lc}(p',q))}{\TV(p,p')},\\
+ L_q&=\sup_{l,c,p,\,q\ne q'}
+  \frac{\TV(O_{lc}(p,q),O_{lc}(p,q'))}{\TV(q,q')},\\
+ L&=\sup_{l,c,\,(p,q)\ne(p',q')}
+  \frac{\TV(O_{lc}(p,q),O_{lc}(p',q'))}
+       {\max\{\TV(p,p'),\TV(q,q')\}}.
+\end{align*}
+These quantities can be infinite. In general
+$\max(L_p,L_q)\le L\le L_p+L_q$. The lower inequality
+can be strict at a label that responds to both vectors.
+We optimize the worst change in an observable distribution.
+In particular a change of skip probability can be cancelled
+by a change on the read branch. We add the two measures
+before taking distances.
+
+\subsection{Which labels change?}
+Let $\mathcal P$ be the set of labels for which there
+exist $q,p,p'$ and an input $c$ with
+$O_{lc}(p,q)\ne O_{lc}(p',q)$. Define $\mathcal Q$ by
+interchanging $p,q$. Write
+\[
+  P_p=|\mathcal P|,\quad P_q=|\mathcal Q|,\quad
+  S=|\mathcal P\cap\mathcal Q| .
+\]
+The two changes witnessing membership in the intersection
+may be seen at different points. In particular $S$ does
+not count nonzero mixed derivatives. The product price
+is $|\mathcal P\cup\mathcal Q|=21$.
+
+Set $L_q\le B=9/386$. This gives
+$d=75/2-3/(4B)=16/3$. By~\cite[Theorem 1.1]{O}
+the least possible $L_p$ at either width cap is
+$11/20$. Take $L_p\le11/20$.
+\begin{theorem}\label{counts}
+The possible triples at either width cap are exactly
+\begin{equation}\label{triples}
+\begin{aligned}
+           (P_p,P_q,S)&=(14+b,7+a,a+b),\\
+            a&\in\{1,9,10,11,12,13,14\},\\
+            b&\in\{0,3,4,5,6,7\}.
+\end{aligned}
+\end{equation}
+One 188-label transition table realizes all 42 triples
+with $L_p=L=11/20$ and $L_q=9/386$. Thus the shared counts
+are 1 and every integer from 4 through 21.
+Requiring price fourteen on every slice restricts the
+list exactly to $b=0$, giving $S=1$ or $9\le S\le14$.
+\end{theorem}
+
+For instance the count $S=4$ is achieved with
+$P_p=17,P_q=8$. Even $S=21$, where all moving laws
+depend on both parameters, is compatible with a minimum
+slice. Section~\ref{old} proves that one particular
+earlier transition table realizes precisely the triples
+with $b\ne3$.
+
+\section{The labels forced at one slice}\label{geometry}
+We recall the structural facts needed from~\cite{C,E,L,R,O}.
+Use the four $p$ vertices on the given slice $q_0$.
+A zero in the average of their nonnegative branch laws
+is a zero at every vertex.
+
+\subsection{Observable laws}
+Represent a multiset by a sorted word. At a terminal label let
+$S_y$ be the mass of skipping with output $y$, $P_v$ the mass
+of preparing old part $v$ for a read, and $F_c(v)$ the
+remaining read mass on $v$ for input $c$. The residual mass
+$\sum_v F_c(v)$ is independent of $c$. Then
+\begin{equation}\label{obsv}
+ O_c(y)=S_y+\ind{c\in y}(P_{y-c}+F_c(y-c)).
+\end{equation}
+At each reachable label the first term is the minimum over
+$c$ of the left side. Otherwise one could increase skipping.
+After it is removed, the minimum read mass over $c$ for each
+$v$ equals $P_v$, by optimality of the mean. Thus all three
+components are determined. The same holds for any finite
+mixture at fixed $T$. In particular nonnegative zeros in
+such a mixture are shared by all positive-weight summands.
+When estimating a distance we will always specify an event
+of \eqref{obsv}. Recovery alone would not give a Lipschitz
+constant of one for $F_c(v)$.
+
+Let $U_i=01234-i$, $W_i=0U_i$, $T_j=000j$ and
+$V_{ij}=00xy$ for $\{i,j,x,y\}=I$. Put $(K_1,K_2,K_3,K_4)=(44,33,26,20)$,
+using zero-based state numbers. We use the branches
+\[
+\begin{array}{lll}
+ M_i=(K_i,\star),&N_i=(K_i,0),&B_i=(K_i,i),\\
+ h_i=(K_i+1,\star),&P_i^*=(K_i+1,0),&Q_i=(K_i+1,i),\\
+ R_{ij}=(K_i+1,j) \quad(i\ne j),& C_i=(K_i+2,0).
+\end{array}
+\]
+On these branches multiply $T$ by
+$\alpha=123/112$ at $K_i$, $\beta=69/56$ at $K_i+1$.
+We only need these two multipliers.
+Use $S,P,F$ also for the resulting weighted sums of
+label quantities on a branch. Thus, for example,
+$P_v(R_{ij})=\beta\sum_l T_{K_i+1,j,l}P_v(l)$.
+Define
+\begin{align*}
+ H_{ij}&=P_{V_{ij}}(h_i),&
+ u_{ij}&=P_{V_{ij}}(Q_i)=P_{V_{ij}}(R_{ij}),\\
+ T_i'&=P_{U_i}(Q_i),&
+ A_i&=T_i'+S_{W_i}(Q_i),\qquad G_{ij}=H_{ij}+u_{ij}.
+\end{align*}
+For $j,t\ne i$ set $x_{ij}=p_i+p_j$ at the four points.
+By~\cite[Section 2]{R},
+\begin{align}
+ F_j(R_{it},V_{ij})&=F_j(N_i,V_{ij})=2x_{ij},
+     & F_i(R_{it},U_i)&=2,\label{dir}\\
+ G_{ij}+G_{ji}&=9-2x_{ij},
+     & A_i+\sum_{j\ne i}u_{ij}&=3,\label{row}\\
+ \sum_{j\ne i}G_{ij}&=|h_i|-12,
+     & \sum_{i\ne j}G_{ij}&=9+4(1-p_j).\label{fixed}
+\end{align}
+Here $|h_i|$ is the fixed scaled branch mass.
+The row sums of $G$ are constant and their sum is 48.
+We use the last two equations at general points only with
+the profile-dependent edge variables of~\cite{C}. We make
+no assumption that the interior values of these variables
+are $p_i+p_j$.
+
+\subsection{The moving row}
+A centre for a block $a$ is an index $i\ne a$ for which
+the old parts $0aax$ with $x\notin\{0,i,a\}$ have zero
+preparation on $(K_i+2,a)$ at the average. At width
+at most 189 at least one such pair exists and
+\begin{equation}\label{cen}
+        A_i\ge T_i'\ge 2+P_{U_i}(R_{ia})
+\end{equation}
+by~\cite[Section 2]{O}. We can use the same pair on the
+full product by averaging over finite sets of profiles
+and intersecting the resulting nonempty finite sets of
+pairs, as in~\cite[Section 2]{L}.
+By~\cite[Section 2]{R}, at these vertices twelve labels
+change as suppliers of residual $V$ parts on $M,Q,R$.
+On each $R_{it}$ the only supplier of a positive residual
+at any of these points is $D_i$. Of the twelve only $D_i$
+can occur on $N_i$. It has the same scaled weight $d_i>0$
+on all four branches, with weighted residual mass two. The two remaining movers, denoted by $\lambda,\rho$,
+have proportional increments with opposite signs in the
+observations and in their $V$ preparations. They supply
+no residual $V$ parts. One row $H_{r\cdot}$ has at least
+two moving positions. The other three rows are fixed.
+The two additional labels change on all moving $V_{rj}$
+positions, and $\lambda$ is used on $h_r$.
+
+
+Set $J=I\setminus\{r\}$ and $w=d_r$. The scaled
+weights of $\lambda$ on $h_r,N_r,R_{rj}$ are respectively
+$h,n,n-h$ with $n\ge h>0$. Define
+\[
+ v_j=wP_{V_{rj}}(D_r),\quad
+ g_j=nP_{V_{rj}}(\lambda),\qquad
+ B_j^*=v_j+g_j,\qquad t=\sum_{j\in J}v_j .
+\]
+By the four-vertex bound on the $T$ residuals
+in~\cite[Theorem 8.1]{C}, $w+n\le d$ and $d_i\le d$.
+The two units of residual mass at $D_r$ are in the
+weight $w$. The label $\lambda$ is pure, with no residual
+mass. Its only possible parts are the skip $W_r$ and
+preparations $U_r,V_{rj}$, by its uses on $h_r,N_r$.
+
+\subsection{Which private labels can move?}
+Work first with an arbitrary common transition table. Use the
+four vertices at a slice $q_0$ of price fourteen. Denote the
+twelve moving residual suppliers by $X_i$ on $M_i$, $D_i$ on
+the three $R_{it}$, and $Y_i$ on $Q_i$.
+The other two movers are $\lambda,\rho$ as before.
+Besides $X_i,D_i,Y_i,\lambda$, eight private residual $T$
+suppliers must vary with $q$, one $E_i$ on each $N_i$ and one
+$Z_i$ on each $P_i^*$. Their relevant residuals $1-q_j$ change
+at any fixed $p$. In particular $Z_r=\rho$. These twenty-one
+labels exhaust the product price.
+
+Let $a$ count the $q$-dependent labels among the first
+fourteen, including $\rho$. Let $b$ count the $p$-dependent
+labels among the seven private labels other than $\rho$.
+Then $P_p=14+b$, $P_q=7+a$ and $S=a+b$.
+
+Here the inclusion $Z_r=\rho$ is the confinement
+argument of~\cite[Section 2]{R}. In particular the overlap
+of the fourteen slice movers with these eight private
+suppliers is exactly one.
+
+\subsection{Equality of the weights}\label{weights}
+A centre away from $r$ would give $d\ge7$
+by~\cite[Section 3]{O}. Hence our common centre is $r$.
+This also gives $t\le1$ at the four points.
+By the column estimate in~\cite[Section 2]{O}, $n+t\ge3$.
+Thus $n\ge2$ and the double-event estimate there gives
+\begin{align*}
+ 11=6(d-2)\cdot11/20&\ge6(d-2)L_p\\
+ &\ge6(d-n)L_p+3(n-2)\\
+ &\ge6wL_p+3(n-2)\ge11 .
+\end{align*}
+Here $L_p=11/20$ by the optimal curve, so $2L_p>1$.
+Equality forces $n=2$ and $w=10/3$. These weights are
+fixed on the full product, regardless of $a,b$.
+Since $w+n=d$, the $T$ test on $N_r$ is tight and
+$L_q=9/386$.
+
+\section{Excluding the gaps in the counts}\label{necessity}
+We prove the necessary part of Theorem~\ref{counts}.
+In this section and Section~\ref{old} we also use $\Delta$
+as a difference operator with a following law or subscript.
+Let
+$\mathcal M_i$ denote the increment of the entire scaled observed
+law on $M_i$. Use the letter of a label also for its observed law,
+keeping all five inputs. All the following coefficients are
+fixed transition weights. With $e_i',z_i>0$ the weights of
+$E_i,Z_i$, and $b_i,t_i,u_i'$ those of $Y_i,D_i,\lambda$ on
+$Q_i$, respectively, we have
+\begin{align}
+ \mathcal M_i+d_i\Delta D_i+\mathbf{1}_{i=r}n\Delta\lambda&=0,
+       \label{spectrumR}\\
+ \mathcal M_i+t_i\Delta D_i+b_i\Delta Y_i+
+       (u_i'+\mathbf{1}_{i=r}h)\Delta\lambda&=0,
+       \label{spectrumQ}\\
+ e_i'\Delta E_i+z_i\Delta Z_i+
+       \mathbf{1}_{i=r}(h+u')\Delta\lambda&=0,
+       \label{spectrumN}\\
+ \sum_i\mathcal M_i=0,\qquad \sum_i e_i'\Delta E_i&=0 .
+       \label{spectrumSum}
+\end{align}
+Here $b_i>0$, $0\le t_i\le3d_i/4$ and $u'$ allows for a
+contribution of $\lambda$ on $P_r^*$.
+
+Indeed the branch exclusions for the twelve suppliers at
+the vertices apply to these labels throughout the product because
+the transition table is fixed. On $Q_i$, a label $X_j$ would need
+all three residual parts on star $j$ at input $j$, and $D_j$
+for $j\ne i$ would need $U_j$ at input $j$. Neither is possible.
+The $Y_j$ are the four distinct extra witnesses of the equality
+case in~\cite[Lemma 2.1]{E}, each excluded from every other $Q$.
+The bound on $t_i$ compares the allowed $3/2$ units on $U_i$
+with the two on $R_{it}$. Only $X_i$ and possibly $\lambda$
+can move on $M_i$, the latter only if $i=r$, since at least
+two of its preparations on star $r$ occur.
+On $N_i$ the only possibilities are $E_i,D_i$ and at $i=r$
+also $\lambda$. The eight private labels cannot enter any other
+branch. Use~\cite[Sections 2--3]{R} for the other exclusions, including
+the absence of $\lambda$ and the twelve suppliers outside the eight
+special states and on the nonzero reads from $K_i$.
+
+On the corresponding word among $002344$, $001344$,
+$001244$, $001233$,
+the only special states are $K_i,K_i+1$ with weights $82,92$
+in units of $1/672$. A nonzero seventh letter different from $i$
+gives \eqref{spectrumR} and the letter $i$ gives
+\eqref{spectrumQ}. The letter zero, after subtracting
+\eqref{spectrumR}, gives \eqref{spectrumN}.
+On $012340$ the four $K_i$ have equal positive weight and the
+four $K_i+1$ have zero weight. Use first a nonzero seventh
+letter, then zero and \eqref{spectrumR}, to get \eqref{spectrumSum}.
+
+
+\subsection{A varying aggregate on a skip branch}
+Suppose some $\mathcal M_i$ is nonzero for a change of $q$ at
+fixed $p$. For this change at least three are nonzero by \eqref{spectrumSum} and the
+support test in \code{support\_proof.py}.
+Indeed two opposite increments would be supported, at each input
+$c$, on the single common output $V_{ij}+c$ of $M_i,M_j$,
+and each has mass zero. For $i\ne r$ a nonzero increment forces
+changes of $X_i,D_i,Y_i$. Only the last needs explanation.
+If $\Delta Y_i=0$, equations \eqref{spectrumR} and
+\eqref{spectrumQ} give
+$(d_i-t_i)\Delta D_i=u_i'\Delta\lambda$. At input $r$ the
+common support of $D_i$ and $\lambda$ consists of $W_i$ alone.
+Thus both increments there vanish if $u_i'>0$. At this input
+$\lambda$ is determined completely, since it is pure and its
+only possible skip lacks $r$. We get $\Delta D_i=0$, also
+immediate when $u_i'=0$. This is a contradiction.
+For $i=r$, at least two of $X_r,D_r,\lambda$ must change.
+With $\lambda$ fixed this follows directly. With $X_r,D_r$
+fixed the coefficient of $\Delta\lambda$ in \eqref{spectrumR}
+is at least $n>0$. Counting also $\rho$ gives
+\[
+                          a\ge 1+3+3+2=9.
+\]
+
+
+The count includes $\rho$ because it varies with $q$
+somewhere on the product. It need not change in this
+particular comparison. If none of the changing rows is
+$r$, the same argument gives at least ten.
+
+\subsection{No varying aggregate on those branches}
+Suppose instead that all $\mathcal M_i$ vanish on changes of
+$q$ at fixed $p$. We prove $a=1$. The argument uses no further
+restriction on $b$ since none of the seven extra labels occurs
+on $M_i,Q_i,R_{it},h_i$.
+On every slice the same label $\lambda$ on $h_r$ is
+the only possible source of movement in $H$. For clarity
+we detail why the equality case at the four reference
+vertices extends to all profiles.
+For any $p$, the column equation and the bound on $t$ give
+\[
+    3\le K=\sum_{j\in J}(B_j^*(p)-B_j^*(e_j))
+      \le t(p)+n\le3 .
+\]
+For the extension to general $p$, the row and column sums of
+$G$ hold as stated in~\cite[Section 2]{L}. The same $D_r$ supplies
+two weighted residual units by~\cite[Section 3]{L}, the other
+$p$ movers being excluded. The changes of $G_{rj}$ still come
+from $D_r,\lambda$ with weights $w,n$. On $R_{rt}$ the
+other eleven suppliers are excluded by their original uses,
+all private labels are excluded, $\lambda$ remains pure, and
+any other label is fixed on the product. Thus the extension
+to arbitrary $p$ in~\cite[Section 3]{L} works for arbitrary $q$
+as well. These facts give the
+column equation by the original summation.
+Indeed summing $G_{ij}(p)-G_{ij}(e_j)$ over all
+directed edges gives $48-4\cdot9=12$. The three rows
+outside $r$ contribute at most nine since each has fixed
+$H$ and a total $u$ mass at most three. In row $r$
+the sum is $K$. At $R_{ra}$ for the block $a$ of the common centre, inequality
+\eqref{cen} and the row equation give
+$t+wP_{U_r}(D_r)\le1$. These bounds prove the displayed
+chain, including its endpoint at general $p$.
+Hence $t=1$, $v_j(e_j)=0$, and $\lambda$ prepares only the
+three $V_{rj}$. On $D_r$ there is no $U_r$ preparation and
+the skip is $w-3$ in weighted units. By the double-event test
+of~\cite[Lemma 2.1]{O}, for $a\ne b$ in $J$,
+\[
+  wL_p\ge 2+t(e_a)-v_b(e_a)-t(e_r)+v_b(e_r).
+\]
+The six bounds are equalities in sum, hence individually.
+Thus
+$v_b(e_a)=v_b(e_r)+1/6$ for $a,b\in J$ distinct.
+Summing at each vertex gives $v_b(e_r)=1/3$ and
+$v_b(e_a)=1/2$.
+
+For $b\in J$ let
+\[
+ R_b(p)= w O_{D_r,b}(W_r)=(w-3)+v_b(p)+2x_{rb}(p).
+\]
+Its vertex values are independent of $q$. Put
+$f_b=R_b-\widehat R_b$, subtracting the affine interpolant
+of those values. The degree equation gives
+$\sum_b x_{rb}=1+2p_r$, hence $\sum_b f_b=0$.
+Under a transfer from $r$ to $a\in J\setminus\{b\}$ the
+interpolant decreases at rate $11/6=wL_p$, so $f_b$ is
+nondecreasing. Under a transfer from $r$ to $b$, the two
+other functions are nondecreasing, so $f_b$ is nonincreasing.
+It therefore vanishes on the edge from $e_r$ to $e_b$.
+Transfers to the other two coordinates from this edge show
+$f_b\ge0$ everywhere. The zero sum gives $f_b=0$ for all $b$.
+
+Now at fixed $p$, equation \eqref{spectrumR} gives
+$w\Delta D_r+n\Delta\lambda=0$ for changes of $q$.
+Testing $W_r$ at input $b$ fixes the preparation of $V_{rb}$
+on $\lambda$ by the proved formula for $R_b$. This fixes
+$\lambda$ entirely. The equations then fix all $D_i,Y_i,X_i$
+in $q$, giving $a=1$.
+
+\subsection{The second count}
+At $i\ne r$ the pair $E_i,Z_i$ varies with $p$ together by
+\eqref{spectrumN}. If any of the seven depends on $p$, at least
+two different $E_i$ do by \eqref{spectrumSum}. Hence $b=0$
+or $3\le b\le7$. With $b=0$ every slice has price fourteen by
+the lower bound on each slice. Conversely if all slices have
+price fourteen, each set of fourteen witnesses persists locally
+by continuity in $q$, so is constant by connectedness.
+Thus $b=0$ in this case.
+
+This proves necessity. The lower bound on $b$ does
+not require changes of all the extra private labels
+to occur at a single point.
+
+\section{All forty-two triples with one transition table}\label{construct}
+\begin{proof}[Proof of attainability in Theorem~\ref{counts}]
+We give a single finite certificate for all the pairs.
+In the file \code{spectrum188.json.gz} the first object
+is the machine at $(e_1,e_1)$, with labels numbered from
+zero. The second gives the six coefficients at each
+listed terminal entry, in order $p_2,p_3,p_4,q_2,q_3,q_4$.
+Use $u_l$ for the coordinate vector at $l$ and put
+$s=5(i-1)$. The following vectors refer to labels.
+\[
+\begin{aligned}
+ g_i&=-u_{166+s}/24+u_{169+s}/45+c_i u_{170+s},\\
+ h'_1&=-u_{166}/24-u_{168}/45+u_{186}/2,
+   &h'_i&=g_i\quad(i\ne1),\\
+ k_i&=d'_i u_{167+s}-u_{168+s}/45,\\
+ c_1&=3/10,\quad d'_1=6/193,
+   &c_i&=1/5,\quad d'_i=2/65\quad(i\ne1).
+\end{aligned}
+\]
+Here $P(v)$ adds a read with old part $v$ at all inputs,
+$F_c(v)$ at input $c$ only, and $S(y)$ adds a skip on $y$.
+The tensor product assigns these changes at the labels with
+the specified coefficients. For a directed cycle $\sigma$,
+including its closing edge, set
+\[
+ H(\sigma)=\sum_{ij\in\sigma}(h'_i-h'_j)\otimes P(V_{ij}),
+ \qquad
+ G_c(\sigma)=\sum_{ij\in\sigma}(g_i-g_j)\otimes F_c(V_{ij}).
+\]
+Add one row of each of the next two lists, multiplied by
+$(\min_i p_i)q_1/1000$. The left indices count shared labels,
+including $\rho$ in the first list only.
+\[
+\begin{array}{c|l}
+1&0\\
+9&H(123)\\
+10&G_2(134)\\
+11&H(123)+G_4(123)\\
+12&H(1234)\\
+13&G_2(134)+G_3(124)\\
+14&H(123)+G_2(134)
+\end{array}
+\qquad
+\begin{array}{c|l}
+0&0\\
+3& C'\\
+4& A_3'\\
+5& B_2'\\
+6& A_3'+A_4'\\
+7& B_2'+B_3'
+\end{array}
+\]
+Here
+\begin{align*}
+ C'&=(k_1-k_2)\otimes(F_0(T_3)-F_0(T_4)),\\
+ A_j'&=(k_2-k_j)\otimes(P(T_1)-P(T_{7-j})),\\
+ B_j'&=(k_4-k_1)\otimes S(00023)
+     +(k_j-k_4)\otimes P(T_1)+(k_1-k_j)\otimes P(T_4).
+\end{align*}
+For example the row $C'$ exchanges two old parts at input
+zero among labels $167,168,172,173$. Before the exchange, at input zero the private suppliers on $N_1,N_2$
+have weighted residuals
+$(1-q_t)/10$ and $9(1-q_t)/10$ at $T_t$, $t=3,4$,
+respectively. On the other two labels the fractions are reversed.
+This room for an exchange is the reason to use the new table.
+
+The exact checks in \code{pairs.py} for \code{spectrum.py}
+cover all four cells $p_i=\min p$, on which the arrays are
+separately affine. Check at the five $p$ points (vertices
+and barycentre) crossed with the four $q$ vertices. Common
+minimizing inputs allow interpolation of preparation.
+For the slope test extend each cell to its omitted vertex by
+four times the barycentre value less the other three values.
+Use all vertex differences for $p$ on each extended cell at
+each $q$ vertex, all $q$ vertex differences at all five $p$
+points, and sums of one of each at a fixed label and input.
+The maxima of half the absolute sums are bounded respectively
+by $11/20,9/386,11/20$. This suffices by the convex hull of
+elementary transfers and integration along segments. The
+first two bounds are attained on ordinary corners. At every
+fixed $q$ the original fourteen $p$ witnesses persist because
+their vertex differences do not depend on $q$. All other
+$p$ changes vanish at $q_1=0$. The added term makes each new $p$ dependence nonzero
+on every slice $q_1>0$, as seen at the barycentre against an
+ordinary vertex. The same finite comparisons
+give the stated counts.
+\end{proof}
+
+\begin{corollary}\label{preserve}
+In the attainment assertion all the slices $q_1\le c$
+can be simultaneously required to have price fourteen
+for any fixed $0\le c<1$.
+\end{corollary}
+\begin{proof}
+Replace $q_1$ in the multiplier by $(q_1-c)_+$.
+At each point with $q_1>0$ the new terminal entries are
+convex combinations of the unmodified and modified entries
+at the same profile. This preserves the equalities and
+common minimizers. In $q_1>c$ the $q$ derivative is the
+original modified derivative, and the $p$ derivative
+uses a smaller multiplier. For the joint bound also
+check the unmodified $p$ derivative with that same
+modified $q$ derivative. On each $p$ cell this is the
+limiting derivative at the face $q_1=0$ of the original
+modification, with the same $p$ and the other coordinates
+of $q$ arbitrary there, since the base has additive
+increments. The sum test with both derivatives is convex
+in the multiplier, so the bound follows throughout. In
+$q_1<c$ it is the base bound. Continuity and integration
+on segments cover the interface. Vertex comparisons
+preserve the old witnesses, and at $q_1=1$ all new
+increments on previously fixed labels remain nonzero.
+\end{proof}
+
+\section{A table on which seven triples are missing}\label{old}
+\begin{corollary}
+On the fixed transition table of \code{split-16-3.json.gz}
+the possible triples are exactly the list in~\eqref{triples} with $b=3$
+deleted. There are 35 such triples.
+\end{corollary}
+\begin{proof}
+Suppose $b=3$ on any common transition table satisfying the
+hypotheses of Theorem~\ref{counts}. The three extra $p$-dependent
+labels must be $E_r,E_j,Z_j$ for some $j\ne r$. Write
+$J=\{j,u,v\}$. For a change of $p$ at any fixed $q$ we have
+\[
+ e_r'\Delta E_r=-e_j'\Delta E_j=z_j\Delta Z_j
+              =-z_r\Delta Z_r-(h+u')\Delta\lambda
+\]
+by \eqref{spectrumN} and \eqref{spectrumSum}. The support of
+$h_r$ is contained in the allowed support of $P_r^*$. Hence
+the common value is supported on the intersection for
+$N_r,N_j,P_j^*,P_r^*$, whether or not $\lambda$ varies in $q$.
+At input $c$ the possible outputs are
+\[
+ 000uc,\qquad 000vc,\qquad 000uv,\qquad V_{rj}+c ,
+\]
+with coincidences allowed.
+
+Scale the law of $E_r$ by its weight $m'=193/6$ on $N_r$.
+Indeed $w+n=d$ on the price-fourteen slice by equality in the
+bound $6(d-2)L_p\ge11$, independently of $a$. The price bound
+$3\le4m'L_q$ and the remaining room on $N_r$ then force this
+weight. For $\{t,x,y\}=J$ put
+$W'_t=P_{T_t}(E_r)+S_{000xy}(E_r)$ in this scaling.
+At inputs $r,x,t$ the residuals of $E_r$ on $T_t$ are
+$0,1-q_t,1-q_t-q_r$ respectively. This follows from the
+corresponding identities on $N_r$ since $D_r,\lambda$ have
+no such residuals and no other label has positive weight there.
+
+Apply the three-line functional of~\cite[Theorem 8.1]{C} at fixed $p$
+to $q=z+\eta e_i$ for $i\in I$, with $z\ge0$ of mass $1-\eta$
+and $0\le\eta\le1$. The algebraic cancellation of skips and
+preparations is unchanged, and the residuals give $3\eta$.
+Since $m'L_q=3/4$, each signed event difference in the scaled units in every
+permutation attains $3\eta/4$. Writing $\Delta_{ik}$ for the
+value at $z+\eta e_i$ less that at $z+\eta e_k$, the first and
+third events yield
+\[
+ \Delta_{tx} W'_t=3\eta/4,\qquad
+ \Delta_{xr}(W'_t+1-q_t-q_r)=3\eta/4 .
+\]
+These identities hold for every transfer along the edges $tx,xr$
+with $x\in J\setminus\{t\}$. Since these edges connect $I$,
+$W'_t-3q_t/4-q_r/4$ is constant in $q$. At $q=q_0$ it is also
+constant in $p$, as $E_r$ is fixed on that slice.
+At input $r$ the common output support forbids $000rj$ and both
+skips containing $j$ among the $000xy$. Thus, in each $W'_t$ at
+least one summand has zero increment in $p$, and both do.
+
+At each nonzero input all the listed outputs except possibly
+$V_{rj}+c$ now have zero increment, so the entire increment
+vanishes by normalization. At input zero the two last listed
+outputs coincide. On $Z_j$ the mass at $000uv$ at this input
+is exactly $S_{000uv}+P_{V_{rj}}$, since $P_j^*$ forbids
+$F_0(V_{rj})$. At input $j$ these two terms are observed
+separately at $000uv$ and $V_{rj}+j$, respectively. Both
+increments therefore vanish. It follows that every change of
+$E_r$ at fixed $q$ is a multiple of the difference of the two
+reads $F_0(T_u)-F_0(T_v)$. Since $E_r$ depends on $p$, the
+exposed-face identity
+\[
+  \sum_{t\in J}F_0(N_r,T_t)=3 F_0((75,0),U_r)
+\]
+requires a positive right hand side somewhere. The left branch
+uses scaled units, the right uses units of $1/56$.
+
+On the specified table, only $h_1,N_1$ share any label among the
+four pairs $h_i,N_i$. Hence $r=1$. The only possible suppliers
+of $F_0((75,0),U_1)$ are labels $155,156,157$. Use the single
+history $0001234$. The masses of output $00234$ at the five
+last inputs, in units of $1/56$, are $(6,3,6,6,6)$. Minimum
+reads force the skip mass on that output to be three. Thus the
+complete read mass at input zero on $U_1$ is three. The weights
+of labels $139,153,155,156,157$ after this history are
+$(2,1,7/12,1/2,11/12)$ in the same units. At input zero the
+first two must read $U_1$ with probability one by intersection
+of their incoming branch supports. They exhaust all three units,
+so none of the last three labels can read $U_1$ at this input.
+This contradiction excludes $b=3$. The finite support tests
+and identity are in \code{one\_word.py}.
+
+For attainment use the same two lists of changes as in
+Section~\ref{construct}, omitting $C'$ and using the old affine decoder.
+The 35 pairs pass the same exact tests
+(\code{direct\_upper.py}). In particular the shared counts
+on this table are $1$ and all integers from $5$ to $21$.
+\end{proof}
+
+\section{Checks and limitations}
+The reader \code{ref-displaced/spectrum/pairs.py} verifies the
+alterations and the common minimizing inputs. A second reader
+\code{ref-four/direct\_upper.py} independently builds the
+alterations, computes reference laws by enumerating subsets,
+and tests the profiles at all 3,150 history classes, keeping
+their exact multiplicities. In particular it verifies both
+tables and all triples claimed for them.
+The file \code{ref-four/one\_word.py} checks the allowed
+supports and weights used in Section~\ref{old}, using the
+exact equations of the optimal face. The new table allows
+label 153 to read a different old part $U_2$ with probability
+$1/10$ on input zero. The saturation argument for the old
+table therefore no longer applies.
+
+The classification concerns the specified optimal point.
+It does not classify the triples at every other point of
+the curve. In particular, keeping a single history in the
+exclusion argument for the earlier table relies on its
+specific incoming supports.
+\begin{thebibliography}{99}
+\bibitem{B}
+\emph{The state cost of optimal reads in online
+histogram sampling}, preprint B, version 1.0, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25738437}{doi:10.5281/zenodo.25738437}.
+\bibitem{D}
+\emph{The price of a state limit in exact online
+sampling}, preprint D, version 1.0, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25758249}{doi:10.5281/zenodo.25758249}.
+\bibitem{P}
+\emph{Preparing a read in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{0140b46265578f25}.
+\bibitem{T}
+\emph{Terminal memory for optimal preparation in
+exact online sampling}, earlier local draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{e4eb603ce3d60c50}.
+\bibitem{S}
+\emph{Switching costs in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{23781a8c7c76dab5}.
+\bibitem{V}
+\emph{How many output laws must change?
+Exact witnesses for an online sampler}, local research draft,
+30 December 2026. Bundled PDF, SHA-256 prefix
+\textit{ce47559a3bbce258}.
+\bibitem{W}
+\emph{Exact terminal memory for optimal preparation
+in online sampling}, local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{54214a6c45f097e5}.
+\bibitem{F}
+\emph{Changing the terminal law of an exact sampler},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{472a9523b68b68a3}.
+\bibitem{C}
+\emph{Common transitions in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{a6c6ff20c0255f08}.
+\bibitem{E}
+\emph{Editing a transition table for exact online
+sampling}, local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{8ceaa71ac21e9608}.
+\bibitem{R}
+\emph{Two moving states in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{e89cc1be37886987}.
+\bibitem{L}
+\emph{Sharp sensitivity bounds for exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{52c733bec4a2e68a}.
+\bibitem{O}
+\emph{The value of one more state in exact
+online sampling}, local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{518de9f92f0094fe}.
+\end{thebibliography}
+\end{document}

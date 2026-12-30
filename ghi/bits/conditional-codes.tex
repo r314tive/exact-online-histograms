@@ -1,0 +1,954 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\ifdefined\XeTeXpdffile
+\newcommand{\vectorFig}[1]{\leavevmode\XeTeXpdffile "#1" width \linewidth\relax}
+\else
+\usepackage{graphicx}
+\newcommand{\vectorFig}[1]{\includegraphics[width=\linewidth]{#1}}
+\fi
+\definecolor{ink}{HTML}{143B58}
+\definecolor{water}{HTML}{04645D}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=water,urlcolor=water,
+ pdftitle={How many bits determine a balanced row?},
+ pdfsubject={Distinct subset sums, fixed binary tags and exact conditional ranks in sampling certificates},pdfkeywords={Enumerative coding, subset sums, side information, integer fibres, Lean 4},pdfauthor={}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sk}{\mathcal S}
+\newcommand{\rd}{\mathcal R}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\fl}[1]{\emph{#1}}
+\newcommand{\dd}[1]{\textcolor{water}{\textbf{#1}}}
+\addtolength{\textwidth}{2em}
+\addtolength{\oddsidemargin}{-1em}
+\addtolength{\evensidemargin}{-1em}
+\addtolength{\textheight}{47pt}
+\addtolength{\topmargin}{-15pt}
+\setlength{\emergencystretch}{1.2em}
+\setcounter{topnumber}{2}
+\renewcommand{\topfraction}{.86}
+\renewcommand{\bottomfraction}{.80}
+\renewcommand{\textfraction}{.12}
+\raggedbottom
+\begin{document}
+\title[How many bits determine a balanced row?]{How many bits determine a balanced row?\\Erasure masks and conditional ranks}
+\date{30 December 2026}
+\keywords{Enumerative coding, subset sums, side information, integer fibres, Lean 4}
+\thanks{Technical draft. No external peer review.}
+\thanks{\copyright\ 2026. Text and data under CC BY 4.0. Code under MIT}
+
+\begin{abstract}
+A decoder knows an exact integer sum of several labelled binary
+fields. How much of the row can we omit? If the odd parts of the
+coefficients are $1$ and $3$, we give an exact formula for the
+largest fixed set of bits that can be erased for all sums. For
+arbitrary fixed-length tags we separate high from low digits. A
+short window of high coefficients often proves the exact integer
+length without computing the full generating polynomial. This
+determines the minimum separate tag length of each of $305\,661$
+rows in a sampling certificate. Finally we count the assignments
+compatible with the actual balances of all $319\,590$ rows, including
+earlier omissions. A carry recurrence and a product of the resulting
+cardinalities determine the length of one conditional index.
+The seven files shrink from $74\,624\,644$ to $72\,928\,105$ bytes
+with unchanged compressed structural data. The optimality statements
+depend on exactly which side information is fixed.
+\end{abstract}
+\maketitle
+
+\section{Which information is free?}\label{sec:scope}
+
+Let $a_1,\ldots,a_r$ be positive integers. A field of width $d_i$
+has values $0,\ldots,2^{d_i}-1$, including a single value at width
+zero. Let
+\[
+ X=\prod_{i=1}^{r}\{0,\ldots,2^{d_i}-1\},\qquad
+ N=\sum_i d_i,\qquad S(x)=\sum_i a_i x_i .
+\]
+The coordinates are labelled. The decoder knows the shape
+$(a_i,d_i)_i$ and receives $S(x)$ as side information. Write
+$F_t=\{x\in X:S(x)=t\}$ and
+$\len M=\lceil\log_2 M\rceil$ for $M\ge1$. In particular $\len1=0$.
+There are three coding questions.
+\begin{enumerate}
+\item Which fixed set of bit positions can be deleted if the other
+positions are sent literally and the decoder must work on $X$?
+\item What is the smallest fixed number $b$ of binary digits in a
+function $g$ of the row for which $(S,g)$ is injective on $X$?
+\item With $t$ fixed, how long must a fixed-length index be to identify
+each element of $F_t$? What if one index serves several such rows?
+\end{enumerate}
+All three require a uniform decoder for the indicated domain. A
+checksum used to validate an experiment supplies no information to
+the decoder in these questions.
+
+\begin{figure}[t]
+\centering
+\vectorFig{scope-diagram.pdf}
+\caption{With $0\le x<16$ and $0\le y<8$ the ordinate is $y$. Only
+the three points on the green line have sum $x+3y=6$. Requiring
+recovery of just one distinguished point changes the problem again.}
+\label{fig:scope}
+\end{figure}
+
+\begin{example}\label{ex:scope}
+Take $S=x+3y$ as in Figure~\ref{fig:scope}. Keeping all three bits of
+$y$ works for every sum. It is optimal even among arbitrary tags since
+$F_{15}$ contains the six points with $0\le y\le5$. On $F_6$ the two
+low bits of $y$ suffice and two are necessary. If the task is merely
+to distinguish $(3,1)$ from the other two points of $F_6$, parity
+suffices. It cannot distinguish those other points from one another.
+\end{example}
+
+\subsection{Context and relation to earlier work}
+The motivating data are seven finite witnesses for exact online
+histogram sampling~\cite{series}. A machine decides whether to inspect
+each arriving letter before it knows the letter or whether the stream
+ends there. The distribution of its answer must agree, at every stop
+on every fixed input, with the histogram of a uniform sample of five
+positions without replacement, or all positions if fewer have arrived.
+For five letters and fifteen arrivals the witnesses attain all local
+lower bounds on read probabilities. Their policy proof is separate
+from the following problem of storing integer weights.
+
+The erasure problem asks for a subset with distinct subset sums.
+The ambient multiset here is prescribed. Classical extremal questions
+include the growth of the largest element when the size of the
+subset is prescribed~\cite{dfx}. Our variance bound is a discrete
+concentration inequality~\cite{bmm}. Ranking inside a finite set
+uses enumerative coding in the sense of Cover~\cite{cover}.
+We develop the two-weight formula, the short-window test and their
+application to these particular data. We make no priority claim for
+general concentration bounds, enumerative codes or digit counting.
+
+\section{A sharp fixed mask}\label{sec:mask}
+
+The bit at position $j$ of field $i$ has weight $a_i2^j$. A mask
+designates bits to be erased, without examining their values.
+\begin{lemma}\label{lem:subset}
+A mask works for all rows if and only if the multiset of erased
+weights has distinct subset sums, counting subsets of labelled bits.
+\end{lemma}
+\begin{proof}
+Subtract the visible contributions from the supplied sum. The
+remainder is the sum of those hidden weights whose bits are one.
+Conversely any collision can be used with the same visible bits on
+both sides because the domain is the full product $X$.
+\end{proof}
+In particular two copies of the same weight cannot both be erased.
+Suppose the odd parts are $1$ and $3$. Let $A$ consist of levels $k$
+offering $2^k$, and $B$ of those offering $3\cdot2^k$. Ignore
+multiplicity temporarily. Split $U=A\cup B$ into components by
+cutting between successive occupied levels at distance at least
+three. Thus two consecutive missing levels separate components.
+\begin{theorem}\label{thm:mask}
+The largest universally erasable number of bits is
+\begin{equation}\label{eq:mask}
+ k_* = |U|+
+ \#\{C:\ C\text{ is a component},\
+             C\cap A\ne\varnothing,\ \max(C\cap A)\in B\}.
+\end{equation}
+It is attained by choosing one copy from $A$ wherever possible,
+one from $B$ at the remaining occupied levels and one extra copy
+from $B$ at the indicated maxima.
+\end{theorem}
+
+\begin{proof}
+Read the selected levels in order of increasing significance,
+including gaps. In units of the present level, the available
+digits of the selected mask are one of
+$\{0\},\{0,1\},\{0,3\},\{0,1,3,4\}$. Call these choices
+$-,A,B,AB$, respectively. Say that a suffix is safe at radius $e$
+if any two of its digit strings whose numerical values differ by
+at most $e$ are identical. We start at radius zero. The table gives
+the required radius for the remaining suffix, with a cross denoting
+impossibility.
+\[
+\begin{array}{c|cccc}
+ e & - & A & B & AB\\ \hline
+ 0&0&0&0&2\\
+ 1&0&\times&2&\times\\
+ 2&1&\times&2&\times
+\end{array}
+\]
+Indeed, if the higher parts differ by $d\ge0$, two completed values
+are within $e$ exactly when some digits $u,v$ obey
+$|2d+u-v|\le e$. For $d=0$ any distinct pair at distance at most
+$e$ makes the choice impossible. Otherwise the positive $d$ admitted
+are exactly $1$ through the corresponding entry, by inspection of
+the four digit sets. The empty suffix is safe at every radius.
+
+Every double selection forces radius two. A further selection from
+$A$ then requires two consecutive blanks to have occurred. A $B$
+alone at a positive radius reinstates radius two. Thus between
+successive double selections in one component there must be a blank
+at an \emph{offered} level. The intervals between doubles are
+disjoint. If the last double is below the last offered $A$, either
+that $A$ is left blank, is used as $B$ alone, or is used as $A$.
+When the last offered $A$ lacks $B$, the middle possibility is
+excluded and the other two cost at least one further offered level.
+Consequently a net gain over one per level can be at most one,
+and requires the condition in~\eqref{eq:mask}. The proposed
+choice makes the double only at the last $A$. Higher occupied
+levels in that component offer only $B$, and the separating blanks
+reset any radius. This proves attainment. Reinstating labels, any
+one of the available copies of each chosen weight suffices.
+\end{proof}
+
+\subsection{Inverting the mask}
+Use the mask constructed in Theorem~\ref{thm:mask}. Another
+optimal mask need not have this form. For example, offerings
+$AB,B,-,AB$ admit the optimal selection $AB,-,-,AB$, whose two
+doubles lie in the same \emph{offered} component. In the following
+decoder the components are those of the selected levels.
+If $p$ is the largest level in one component, the contributions
+from all levels up to $p$ sum to at most
+$4(2^{p+1}-1)<2^{p+3}$. They can therefore be separated from the
+next component by taking the remainder modulo $2^{p+3}$. Within
+each component process single choices from the bottom. Parity
+determines each bit after subtracting known lower contributions
+and shifting to its level. At a double, the remaining shifted value
+has form $x+3Y$, with $x\in\{0,1\}$ and $Y$ the binary word of
+the selected $B$ positions starting there. Its residue modulo three
+gives $x$. Division then gives $Y$. This also explains why no
+zero-carry restriction should be imposed at the top.
+
+\section{An arbitrary fixed-length tag}\label{sec:tag}
+
+For unrestricted functions $g$ we have a simple answer in principle.
+\begin{lemma}\label{lem:card}
+The minimum tag length for all sums is
+\[
+ b_*=\len \max_t |F_t|.
+\]
+For separate tags on separate rows, with the length of each tag
+fixed by the shape of its row, these minima add.
+\end{lemma}
+\begin{proof}
+On a fixed fibre $g$ is injective, so $2^b$ must be at least its
+size. Conversely the encoder knows the sum and may transmit the
+zero-based rank within that fibre. Ranks can be reused across
+different sums. Independent tags must each handle their own largest
+fibre, and the separate constructions can be concatenated.
+\end{proof}
+For nine unit-weight bits only one bit can be erased by a mask.
+The largest fibre has size $\binom94=126$, so seven arbitrary tag
+bits suffice. Furthermore the separate-tag rule matters. In three
+independent rows of three unit bits, each largest fibre has size
+three. The separate tags cost six bits. A single tag needs only five
+bits because $3^3=27$.
+
+\subsection{An integer variance bound}
+The largest coefficient of
+\begin{equation}\label{eq:poly}
+ \prod_i \bigl(1+z^{a_i}+\cdots+z^{(2^{d_i}-1)a_i}\bigr)
+\end{equation}
+is the largest fibre size. Its degree can be prohibitively large.
+A useful preliminary bound costs only a sum of squares.
+
+\begin{proposition}\label{prop:variance}
+If a tag of $b\le N$ bits suffices and $s=N-b$, then
+\begin{equation}\label{eq:variance}
+ 4^s\le V=1+3\sum_j w_j^2
+       =1+\sum_i a_i^2(4^{d_i}-1),
+\end{equation}
+where $w_j$ ranges over all $N$ individual bit weights.
+\end{proposition}
+For a uniformly random binary word the variance of its sum is
+$\sum_j w_j^2/4$. The largest atom is at most $2^{-s}$. Hence
+\eqref{eq:variance} follows also from the lower bound in (1.4) of
+Bobkov, Marsiglietti and Melbourne~\cite{bmm}, which does not
+require log-concavity. We give the finite argument for clarity.
+
+\begin{proof}
+In one tag class of size $n$ the $n$ sums $t_i$ are distinct
+integers. For any common centre $c$,
+\[
+ 3\sum_{i=1}^{n}(2t_i-c)^2\ \ge\ n^3-n .
+\]
+This holds for $n=0,1$. For $n\ge2$ the extremes differ by at least
+$n-1$, so together their two squares before multiplication by three
+contribute at least $2(n-1)^2$. Apply induction to the remaining
+$n-2$ entries. Now take $c=\sum_jw_j$ and sum over all $2^b$ classes,
+allowing empty classes. Their mean size is $k=2^s$. The tangent
+bound $n^3\ge 3k^2n-2k^3$, with difference $(n-k)^2(n+2k)$, gives
+a lower bound $2^N(k^2-1)$ for the sum of the right-hand sides.
+Each $2t_i-c$ is a signed sum of the $w_j$. The cross terms cancel
+over the full cube, leaving $3\cdot2^N\sum_jw_j^2$ on the left.
+Grouping the geometric series by field proves the last equality.
+\end{proof}
+
+\subsection{A short window in the high digits}
+The next argument often decides the remaining bit even when the
+variance bound is inconclusive. We use $H(v)$ for the contribution
+of a tuple of high digits and $L(l)$ for that of the other low
+digits. Suppose that a bijective splitting of the box gives
+\begin{equation}\label{eq:split}
+ S=L(l)+u+QH(v),\qquad
+ (l,u,v)\in\mathcal L\times\{0,\ldots,Q-1\}\times\mathcal V ,
+\end{equation}
+where $L,H$ are nonnegative integer-valued functions and $Q$ is a
+positive integer. Write
+$c_i=|\{v:H(v)=i\}|$. No symmetry or unimodality is needed.
+
+\begin{theorem}\label{thm:window}
+Let $B=\max_i c_i$ and let $w,j,C$ be integers with $C\ge0$.
+Suppose that $L(l)<wQ$ for every $l$, with
+$1\le w\le j+1$, and that $c_i\ge C$ for $j+1-w\le i\le j$. Then
+\begin{equation}\label{eq:window}
+ |\mathcal L|\,C \ \le\ \max_t |F_t|\ \le\ |\mathcal L|\,B .
+\end{equation}
+If $C>0$ and the endpoints have the same binary length, that
+length is $b_*$. More generally a positive lower bound can
+be combined with any upper bound from an explicit tag or mask.
+\end{theorem}
+\begin{proof}
+Given $l$ and $t$, Euclidean division of $t-L(l)$ by $Q$ forces
+$u$ and $H(v)$ whenever a solution exists. Thus there are at most
+$B$ choices for each $l$. A tag may carry $l$ and the rank of $v$
+at the resulting high sum. Conversely take $t=(j+1)Q-1$. Then
+\[
+  j+1-w\ \le\ \left\lfloor\frac{t-L(l)}{Q}\right\rfloor\ \le\ j.
+\]
+Every $l$ therefore gives at least $C$ solutions at this common $t$.
+The conclusion follows from Lemma~\ref{lem:card}.
+\end{proof}
+
+\begin{remark}
+Integrality of $w$ is essential. For $Q=4$, $L\in\{0,4\}$,
+$H\in\{0,2\}$, with each choice represented once, the sums range
+from zero through fifteen without duplication. Taking a fractional
+$w=3/2$, $j=2$ would test only $c_2=1$ yet predict at least two
+solutions. In fact $t=11$ and $L=4$ require the absent index one.
+\end{remark}
+
+\subsection{Choosing the cut}
+Take $Q=2^h$ and write $a_i=2^{e_i}f_i$ with $f_i$ odd. Assume
+$h\ge\max e_i$ and choose one field of coefficient $1$ and width
+at least $h$. Its lowest $h$ digits form $u$. In each field put
+$\ell_i=\min(d_i,h-e_i)$ digits below the cut. For each nonempty
+high field the high coefficient after division by $Q$ is $f_i$.
+If $n=\sum_i(d_i-\ell_i)$, then $|\mathcal L|=2^{N-h-n}$. Take
+\[
+ w=1+\left\lfloor\frac{\sum_{i\ne i_0}a_i(2^{\ell_i}-1)}{Q}
+                   \right\rfloor ,
+\]
+where $i_0$ supplied $u$. Compute only the polynomial of the high
+fields. A certified saving of at least
+\[
+ s_0=\max\{k_*,h+n-\len B\}
+\]
+follows. Put $K=\lfloor\log_4 V\rfloor$. If $s_0=K$, it is
+optimal by Proposition~\ref{prop:variance}. Otherwise the same
+conclusion holds if a window with $2C>2^{h+n-s_0}$ exists.
+The strict inequality excludes a tag with one bit less. These are
+sufficient tests. We do not assume there is always a successful cut.
+
+\begin{figure}[t]
+\centering
+\vectorFig{high-coefficients.pdf}
+\caption{High coefficients in Example~\ref{ex:high}, in units of
+$2^{385}$. Left, the central part of the polynomial and the lower
+threshold at one. Right, the same $65$ shaded coefficients enlarged.
+The curves are drawn from exact integer coefficients.}
+\label{fig:high}
+\end{figure}
+\begin{example}\label{ex:high}
+In case $41000$, frame zero, row $11132$ among the
+\fl{PARTIAL} groups (numbering from zero), $64$ fields have width
+$31$ and two have width $30$, all with coefficient one.
+Here $N=2044$, $k_*=31$ and $K=34$. Choose $h=25$.
+The high polynomial
+\[
+ (1+z+\cdots+z^{63})^{64}(1+z+\cdots+z^{31})^2
+\]
+has degree $4094$ and coefficient sum $2^{394}$. Its maximum is at
+most $2^{386}$, and the $65$ coefficients from $2015$ through
+$2079$ are all strictly greater than $2^{385}$
+(Figure~\ref{fig:high}). The unrecorded low field has $25$ bits,
+and $65$ other low fields give $w=65$. Hence $b_*=1625+386=2011$
+and exactly $33$ bits can be saved. Both coefficient comparisons
+are small enough to check by repeated multiplication by a string of
+ones, as done in the figure source.
+\end{example}
+
+\subsection{An intermediate code for two fields}\label{sec:pair}
+After transmitting all but two fields and subtracting the visible
+contributions, suppose the remaining equation is
+\[
+ ax+by=T,\qquad 0\le x<X,\qquad 0\le y<Y.
+\]
+Assume the fibre is nonempty. Divide $a,b,T$ by $\gcd(a,b)$ to
+obtain $\alpha,\beta,t$. Set
+\[
+ L=\max(0,\lceil(t-\beta(Y-1))/\alpha\rceil),\qquad
+ H=\min(X-1,\lfloor t/\alpha\rfloor).
+\]
+Choose the smallest $x_0\ge L$ with $\alpha x_0\equiv t\bmod\beta$,
+taking $x_0=L$ if $\beta=1$. The points have consecutive ranks
+$0\le j<M$, where
+\[
+ M=1+\lfloor(H-x_0)/\beta\rfloor,\quad
+ x=x_0+\beta j,\quad y=(t-\alpha x_0)/\beta-\alpha j .
+\]
+Indeed the inequalities for $y$ give the interval, and coprimality
+gives a single residue class. Over \emph{all} right sides the maximum
+size is $1+\min(\lfloor(X-1)/\beta\rfloor,\lfloor(Y-1)/\alpha\rfloor)$.
+The step bounds give necessity and the line through
+$(0,\alpha(M_{\max}-1))$ attains the maximum. Using the actual $M$
+can reduce the length even when this maximum gives no gain over
+the mask. The same calculation covers an isolated field by adjoining
+a dummy coordinate of range one.
+
+\section{How the decoder learns each balance}\label{sec:ledger}
+
+We now specify the scalar problem used on the sampling data. The
+letters are numbered $0$ through $4$, with a distinct marker
+$\bot$ for an unobserved letter. A case $c$ is one of the seven
+sorted histograms after the first five observations, recorded in
+decreasing order with zero counts retained. A case file
+in the published format, here called V3, consists of frames.
+Each frame has a sign, a byte count, a flag, a compressed structural
+stream and a densely packed tail. We preserve the flag and the
+compressed stream verbatim. Lengths in the frame headers can change.
+The transport is an experiment on these particular files. We check
+the premises below on their contents.
+
+\subsection{Integer coordinates}
+Each case has a scale $R$ and a mass unit
+$D=72072\cdot10^{12}R$. An explicitly stored weight is
+$W=Rq+r$ with $0\le r<R$ and $0<W\le D$. Its remainder and
+the bit length of $q$ are in the structural stream. For $q=0,1$
+there are no unknown bits. Otherwise write
+$q=2^d+x$, where $d$ is the bit length less one. Only the $d$ low
+bits are in the tail. All extremes allowed by these bit lengths
+are checked to satisfy the mass bounds on the variable fields.
+
+A \fl{PARTIAL} group, or row, is identified by its context
+$(g,h)$. Here $g$ is a vector of five retained counts and $h$
+is an ordered history of letters and markers. When coordinates
+are renamed, the initial histogram is kept in decreasing order,
+then ties are ordered by increasing retained count and first
+occurrence in $h$, with absent letters last. The resulting context
+is denoted by $[g,h]$. Remaining ties make no difference to this
+key. Each row has distinct slots with positive multiplicities $m_i$.
+For each block of as-yet unnamed letters with equal $(c_i,g_i)$
+the multiplicity of a representative answer is the number of
+distinct permutations of its coordinates in that block. Multiply
+these numbers over the blocks.
+
+The following data are fixed. We keep the original masks, addresses
+of prior omissions, bit lengths, remainders and weights outside
+the rows under study. The V3 commands for recovering omitted
+non-row weights are executed first. We check that none of these
+commands requires a \fl{PARTIAL} coordinate. Each context represented
+among these rows occurs there just once in a case and has a
+corresponding read total. We take
+no information from the low bits about to be replaced.
+
+\subsection{An acyclic schedule}
+Write $I(g,h)$ for incoming mass and $A(g,h)$ for read mass.
+We reconstruct a required row total $P(g,h)$ by
+\begin{equation}\label{eq:mass}
+ \sum_i m_i W_i=P(g,h)=I(g,h)-A(g,h).
+\end{equation}
+The action used for $A$ is letter zero. Its contributions from
+\fl{ORBIT} records are accumulated over \emph{all} frames,
+including those with negative length headers. Back-references
+to individual weights are resolved within a frame. By contrast,
+a reusable group of weights is recorded by context across frames.
+For this reusable group a reference flag alone supplies no mass.
+The action-zero bit must also be set. In contrast, directly stored
+slots for action zero contribute independently of that bit. When
+computing their multiplicities the action letter is fixed.
+
+Put $b=7$ for $50000$, $b=6$ for $41000$ and $b=5$ otherwise.
+The split cases are $11111$, $21110$ and $22100$. Process contexts
+by increasing $|h|$. The branches in order are as follows.
+\begin{enumerate}
+\item For $|h|=1$ in a split case or $|h|=0$ otherwise use the
+initial incoming table at $(g,h)$ or $(b,g)$, respectively.
+\item If $h=h'a$ with $a\ne\bot$, take $A(g,h')$.
+\item For $h=h'\bot$, if $|g|=\sum_i g_i<b$ or $\bot$ occurs in
+$h'$, take $P(g,h')$.
+\item Otherwise $|g|=b$ and $h'$ has no marker. Let
+$z_i=c_i+g_i+\#\{j:h'_j=i\}$, $n=\sum_i z_i$ and $G(z)$ be
+the product of the four smallest entries of $z$. Use
+\begin{align}
+ I(g,h'\bot)&=
+ D\,\frac{\binom n5+G(z)}{\binom{n+1}5}
+ - \sum_{(u,v)\ne(g,h')}
+    \left(\prod_i\binom{g_i}{u_i}\right)P([u,v]) .
+ \label{eq:forced}
+\end{align}
+Here $0\le u_i\le g_i$ and $v$ is obtained by independently
+keeping or masking each position of $h'$. Repeated canonical keys
+in this sum retain their full multiplicities.
+\end{enumerate}
+The first term of~\eqref{eq:forced} is the full skip mass for the
+given histogram. Indeed, the common part of the five next-answer
+laws includes all samples avoiding the new position. Among samples
+using it, only the all-ones histogram can contribute to the common
+part, with minimum numerator $G(z)$, possibly zero. The decomposition
+subtracts the other retained-count and history contributions.
+The finite checks use~\eqref{eq:mass} as an exact balance, including
+the fourth branch. In case $50000$ the contribution $G(z)$ vanishes
+on $132$ of the $171$ uses of~\eqref{eq:forced}. For example the
+row numbered $368$ has $z=(5,0,0,0,7)$. In the same case $960$
+\fl{ORBIT} records contribute directly to read mass at zero even
+though the reusable-group bit for that action is unset.
+
+All dependencies on unknown row totals are strictly shorter in
+history length. There are $930$ initial entries, $243\,233$ read
+predecessors, $54\,409$ skip predecessors and $21\,018$ uses
+of~\eqref{eq:forced}. The premises include exact integral arithmetic,
+the existence of the referenced keys, and
+$0<P(g,h)\le I(g,h)\le D$.
+
+\begin{lemma}\label{lem:rectangle}
+Suppose every row has its own local domain and the only constraints
+between rows specify each total as a function of fixed data and
+totals at smaller levels. Given one valid assignment, the set of
+valid assignments is the Cartesian product of the local fibres at
+its totals.
+\end{lemma}
+\begin{proof}
+Induction on the level shows that every valid assignment has the
+same vector of totals. Conversely replacing the rows independently
+within these fibres leaves every right-hand side unchanged.
+\end{proof}
+This lemma describes the \emph{scalar} model. Other constraints on
+the sampling policy, or the choice made by an earlier heuristic
+encoder, could exclude many of these assignments.
+
+\subsection{Rows with and without a prior omission}
+For each stored variable field let $C_i=R2^{d_i}+r_i$. For a
+constant field take $C_i=W_i$. Subtract the weighted sum of
+these known parts from $P$ to obtain $p$. In $305\,661$
+\emph{free} rows V3 recorded every weight, so
+$R\sum m_i x_i=p$ and the supplied sum is $p/R$.
+In $13\,929$ other rows V3 had already omitted one entire positive
+weight $z$ with coefficient $m_0$. Here the balance is
+\begin{equation}\label{eq:prior}
+ m_0 z+R\sum_i m_i x_i=p,\qquad 0<z\le D .
+\end{equation}
+The omitted coordinate is excluded from the known parts. On
+these rows $0<p\le D$ and $m_0$ divides both $p$ and $R$.
+
+\begin{lemma}\label{lem:slack}
+Under these divisibility and range conditions set
+$B_0=\lfloor(p-1)/R\rfloor$. Solutions of~\eqref{eq:prior}
+correspond bijectively to solutions of
+$\sum_i m_i x_i+y=B_0$, where $y$ is a nonnegative binary field
+of width $\len(B_0+1)$.
+\end{lemma}
+\begin{proof}
+For fixed $x$, divisibility gives an integral quotient
+$z=(p-R\sum m_ix_i)/m_0$. Positivity is equivalent to
+$\sum m_i x_i\le B_0$. The upper bound follows from $p\le D$.
+The difference $B_0-\sum m_i x_i$ is the unique required $y$.
+The equation itself excludes bit patterns giving $y>B_0$.
+\end{proof}
+
+\subsection{A separate optimum for whole fields}
+Suppose we can erase only entire low fields, keeping the others
+literally. In any free row one such erasure is possible by solving
+the single equation. On the present data two cannot be justified
+even at the specific balance. For every variable field the source
+quotient is at least $\max_i m_i$ steps from each end of its
+allowed interval. The same test for an omitted weight uses its
+actual remainder for this construction and the full interval
+$0<Rq+r\le D$. Thus if fields $i,j$ are both hidden, the change
+\[
+ q_i\longmapsto q_i+m_j,\qquad q_j\longmapsto q_j-m_i
+\]
+gives another solution with the same visible fields. For a row
+with a prior omission use that omitted field as $j$. Lemma~\ref{lem:rectangle}
+preserves all later totals. This margin test covers $224\,975\,257$
+pairs, counting pairs with the prior omission in such rows and all
+pairs of variable fields in free rows. Therefore erasing a longest
+field in each free row and no additional field in a prior row is
+optimal among these projections. The conclusion depends on the
+verified margins.
+
+\section{An exact index at the actual balances}\label{sec:joint}
+
+Treat the slack in Lemma~\ref{lem:slack} as one more field.
+For each row we must count the solutions of $S(x)=T$. Write all
+fields in binary and group their labelled bits by level. A bit of
+weight $2^j a_i$ can be placed in column $j$ with charge $a_i$, or
+in column $j+e_i$ with charge $f_i$ if $a_i=2^{e_i}f_i$.
+Either representation preserves every labelled assignment.
+For column $k$ put
+\[
+  p_k(u)=[z^u]\prod_{\text{bits in column }k}(1+z^{\text{charge}}).
+\]
+In a column with $a$ unit charges and $b$ triple charges the
+polynomial is $(1+z)^a(1+z^3)^b$. In particular the coefficient
+counts patterns, even when several give the same total.
+
+\begin{theorem}\label{thm:joint}
+Suppose columns are numbered $0,\ldots,H-1$. Define
+\begin{align}
+ D_H(c,t)&=\mathbf1_{\{c=t\}},\nonumber\\
+ D_k(c,t)&=\sum_{\substack{u\ge0\\c+u\equiv t\pmod2}}
+ p_k(u)\,D_{k+1}\left(\left\lfloor(c+u)/2\right\rfloor,
+                         \lfloor t/2\rfloor\right).
+ \label{eq:carry}
+\end{align}
+The cardinality of the row fibre is $M=D_0(0,T)$. For any finite
+collection of these rows having jointly consistent balances as in
+Lemma~\ref{lem:rectangle}, the shortest fixed-length binary index
+of all assignments has length
+\begin{equation}\label{eq:index}
+ \len\left(\prod_i M_i\right).
+\end{equation}
+\end{theorem}
+\begin{proof}
+With carry $c$ and higher contribution $v$ yet to be determined,
+the current equation is $c+u+2v=t$. Euclidean division gives the
+parity test and the two arguments in~\eqref{eq:carry}. At the end
+the higher contribution is zero, so the carry must equal the
+remaining target. Induction proves the count. The slack substitution
+is bijective and Lemma~\ref{lem:rectangle} gives the product. Any
+injection into $b$ bits requires $\prod M_i\le2^b$. Conversely
+rank the solutions in each row and concatenate their ranks by mixed
+radix. To combine indices $i<m$ and $j<n$ use $ni+j<mn$. The
+quotient and remainder by $n$ invert this operation.
+\end{proof}
+For instance two unit bits both equal to one, with target two,
+leave a terminal carry of one after the single column. A terminal
+test against zero alone would miss this solution.
+
+\subsection{Computing the rank}
+For the stored indices use shifted columns with odd charges.
+The field order is the original order, with the slack field last
+when present. Label bits within a column and class by that order,
+starting at zero. Order the admissible $u$ increasingly. Within
+a fixed $u$, for rows with more than three fields, order patterns
+by the number of triple bits set, then by the subset index for
+unit charges, then by that for triple charges. In one class,
+subsets with $j$ selected labelled positions
+$0\le i_1<\cdots<i_j$ have rank
+$\sum_{\ell=1}^{j}\binom{i_\ell}{\ell}$ in order of increasing
+binary mask. This follows by splitting at the largest position.
+For rows with at most three variable fields, counting the slack if
+present, use increasing binary mask at fixed $u$ across the full
+column, with the first bit least significant. This also covers
+the few other odd charges.
+
+Each $u$ contributes $p_k(u)$ consecutive blocks of equal size
+given by its continuation in~\eqref{eq:carry}. Add the sizes of
+all earlier blocks, then the rank in the chosen continuation.
+For inversion find the unique nonempty block containing the index.
+Division by its continuation count gives the pattern index and
+the suffix rank after removing the sizes of earlier $u$ groups.
+Empty blocks receive no index. Combining rows in a balanced product
+tree avoids a long chain of operations with a large accumulated
+modulus. Rows are ordered by increasing history length with ties
+broken by source order. The first is most significant. Write the
+index in little-endian order in exactly $\lceil b/8\rceil$ bytes
+for $b$ index bits, after the frame terminator. No ranks or
+cardinality lists are transmitted separately.
+
+\subsection{An independent bound on binary length}
+The exact program counts from the top by~\eqref{eq:carry} and,
+while decoding, also checks a forward calculation. The latter starts
+with one path at carry zero. Add each labelled digit in a column
+individually by multiplying by $1+z^a$, then retain the required
+parity and divide the remaining indices by two.
+
+A second implementation reads the original V3 data using their
+published inverse. It generates multiplicities by explicit
+permutations, obtains balances from the source coordinates and
+uses the unshifted charges in this forward calculation. Instead
+of computing every large integer exactly, it encloses counts by
+$[l,h]2^e$ with a common nonnegative exponent. Additions preserve
+the enclosure. When rescaling by $2^9$ round the lower endpoint
+down and the upper endpoint up. Each block begins with endpoints
+below $2^{54}$, so at most eight doublings stay below $2^{62}$.
+If needed, rescale before the next block. The current unshifted
+sum of all charges is at most $127$ on every row. The largest
+carry after a column is at most $127$ by induction, so the
+intermediate index never exceeds $254$.
+
+If the lower bound is zero or the two ends imply different binary
+lengths, recompute this row exactly. This was needed in $23\,535$
+rows. Products are enclosed similarly with outward rounding to
+$160$ leading bits. For the joint product the resulting interval is
+$[l,h]2^{385682238}$ with $2^{159}<l<h<2^{160}$, proving a single
+integer length. The two endpoints are given in the verification
+record. This calculation shares the V3 inverse and input files
+with the first one. It does not use the latter's ranks, product
+tree, global balance computation or multiprecision library.
+
+\section{Finite results}\label{sec:results}
+
+The seven V3 files have $37$ frames. They supply $10\,890\,340$
+variable fields in the rows studied here. The $399\,254\,610$
+bits of these fields split into $388\,667\,689$ on free rows and
+$10\,586\,921$ on prior rows. The cost of the remainder of the
+files is accounted for separately. No checksum or build script
+length is included as payload.
+
+\subsection{Separate tags for all sums}
+Every free row satisfies the two-odd-part hypothesis of
+Theorem~\ref{thm:mask}. The $305\,661$ free rows have one occupied
+component each. The level union contributes $13\,020\,215$ erased
+bits. A further $1\,331$ come from doubles. The summed variance
+bound on savings is $13\,090\,520$ bits. The mask meets this
+integer bound on $238\,364$ rows. For the remaining $67\,297$
+we evaluate the high polynomial twice, by packing coefficients in
+disjoint integer slots and by moving sums along residue classes.
+The two evaluations agree. The high-digit code meets the variance
+bound on $16\,693$ of these rows. On $50\,604$ rows a window
+certifies the final length. For this data the cuts can be selected
+by trying $h=k_*-d$ for
+$d\in(2,4,6,8,9,10,11,12,13)$ in that order, skipping inadmissible
+cuts and stopping at the first successful certificate. For a high
+polynomial of degree $D'$ with $w\le D'+1$, test the $w$ consecutive
+coefficients starting at $\lfloor(D'+1-w)/2\rfloor$. Otherwise the
+window test is unavailable for that cut.
+
+\begin{table}[t]
+\centering
+\caption{Separate fixed binary tags on the $305\,661$ free rows.
+Each length is valid for all sums of the corresponding box.}
+\label{tab:tags}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Permitted code & Bits retained & Bits saved\\
+\midrule
+All original low fields & $388\,667\,689$ & $0$\\
+Erase entire fields & $375\,663\,216$ & $13\,004\,473$\\
+Erase a fixed mask & $375\,646\,143$ & $13\,021\,546$\\
+Arbitrary fixed tag & $375\,627\,773$ & $13\,039\,916$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Among all free rows, the arbitrary tag ties the best fixed mask
+on $287\,380$, gains one bit on $18\,192$ and gains two on $89$.
+The mask therefore obtains $99.8591\%$ of the \emph{possible
+savings} in Table~\ref{tab:tags}. This ratio uses a specific model
+and a specific denominator. It says nothing about the time to
+encode, the state cost of the sampler, or the minimum size of a
+formal proof.
+
+\subsection{Conditional indices}
+Table~\ref{tab:product} gives the lengths obtained by fixing the
+actual sums. Rounding each row index separately would take
+$375\,224\,004$ bits on free rows and $10\,584\,793$ on prior rows.
+Their sum is $385\,808\,797$. One index per case instead needs
+$385\,682\,402$ bits. If one were to combine the seven cases too,
+the answer would be $385\,682\,398$ bits. We computed this last
+product and the associated length. The files retain independent
+case indices for decoding.
+\begin{table}[t]
+\centering
+\caption{A single fixed-length index per case. The last column
+includes all other data and byte alignment.}
+\label{tab:product}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Case & Free rows & Prior rows & Index bits & File bytes\\
+\midrule
+$50000$ & 0 & $2\,065$ & $876\,512$ & $266\,023$\\
+$41000$ & $12\,605$ & $6\,863$ & $15\,539\,601$ & $3\,831\,815$\\
+$32000$ & $61\,488$ & 0 & $62\,190\,180$ & $11\,291\,381$\\
+$31100$ & $85\,094$ & 0 & $103\,547\,587$ & $18\,757\,150$\\
+$22100$ & $85\,036$ & 0 & $111\,410\,805$ & $20\,768\,246$\\
+$21110$ & $61\,438$ & 0 & $86\,518\,968$ & $16\,451\,640$\\
+$11111$ & 0 & $5\,001$ & $5\,598\,749$ & $1\,561\,850$\\
+\midrule
+Total & $305\,661$ & $13\,929$ & $385\,682\,402$ & $72\,928\,105$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Actual file sizes}
+Table~\ref{tab:files} compares complete encodings including byte rounding.
+They all recover the same seven V3 byte strings. The original
+compressed structural streams remain in place. The short names
+identify experiments in the accompanying code.
+\begin{table}[htbp]
+\centering
+\caption{Seven files altogether. A conditional length may depend
+on the sum or on other transmitted coordinates.}
+\label{tab:files}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Code & Change to the original tails & Bytes\\
+\midrule
+V3 & Published baseline & $74\,624\,644$\\
+R4 & One whole field per free row & $72\,999\,086$\\
+B5 & Fixed erasure masks & $72\,996\,953$\\
+T7 & Optimal separate fixed-length tags & $72\,994\,732$\\
+C6 & Conditional ranks of two fields & $72\,971\,589$\\
+U8 & Conditional high-digit ranks & $72\,930\,506$\\
+J9 & All rows at the actual totals & $72\,928\,105$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In C6 the pair is chosen from the shape before examining the sum.
+Maximize the lexicographic key
+$(d_i+\lfloor\log_2 a_i\rfloor,d_i,-i)$ among variable fields.
+For the partner prioritize coprimality with the first coefficient
+and then the same key. On $18$ rows with a single variable field
+use the dummy of range one. The conditional
+ordinals of Section~\ref{sec:pair} are packed in blocks of at most
+$256$. The widths of separate ranks improve on the respective
+worst-case widths on $79\,478$ rows. In T7 the fixed mask suffices
+whenever the high construction cannot improve the length.
+In U8 use $h=k_*-6$ on $305\,597$ eligible free rows. Send the
+other low digits and rank the high part at its \emph{actual} high
+sum. The remaining $64$ use the mask. Both high-digit methods
+use blocks of at most $256$ ranks, with an additional deterministic
+limit on the accumulation of coefficient tables.
+
+For J9, removing the variable low bits reduces the byte-aligned
+frame tails by $49\,906\,829$ bytes. The changed decimal length
+headers save another $13$. Adding $48\,210\,303$ bytes for the
+seven indices gives
+\[
+ 74\,624\,644-49\,906\,829-13+48\,210\,303
+     =72\,928\,105 .
+\]
+This is $1\,696\,539$ bytes below V3 and $2\,401$ bytes below U8.
+Only three more bytes could be saved in the indices by using one
+common byte-aligned rank for all cases. These byte totals include
+neither source code nor a surrounding archive.
+
+\section{Boundaries and verification}\label{sec:verification}
+
+\subsection{Why the domain matters}
+Consider an actual two-field row in case $41000$, frame zero,
+\fl{PARTIAL} group $15218$. Both quotients have width $40$
+including their leading bit. The point
+$(1067424283292,916635571749)$ has zero remainders and both
+coefficients are one. Across all sums the two low fields require
+a $39$-bit tag, by the central diagonal of the square. At this
+particular sum the first quotient ranges from $884548227266$ to
+$1099511627775$ inclusive, giving $214963400510$ solutions. Only
+$38$ bits are needed. Even with the same shape, the two questions
+can have different answers.
+
+A second distinction concerns the old selector. In a synthetic
+frame with incoming mass $9R$ and read mass $4R$, let two slots
+have coefficients one and let the first be omitted. The assignments
+$(3R,2R)$ and $(2R,3R)$ both respect the fixed address, the
+balance, the stored exponent and the stored remainder. Reapplying
+the original V3 heuristic, which prefers a nonzero remainder and
+then a larger weight, would omit the second slot in the second
+assignment. The fixed-address fibre has size two. Requiring the
+same encoding decision would leave only the first point. These
+are examples of frames, with no assertion that either extends to
+a lawful online policy.
+
+Finally, two individually decodable frames can disagree with a
+case-wide balance. In the second test in \fl{boundary.py} a later
+frame contributes another $4R$ of read mass to a context already
+used to restore a prior omission. Decoding the earlier frame
+alone cannot see that contribution. In the actual data the local
+V3 total and the case-wide total agree for every one of the
+$13\,929$ prior omissions. The encoder checks this explicitly.
+Our inverse is specified for the verified data with these
+premises, and the mathematical lower bound concerns the larger
+scalar product of fibres. It does not impose canonical re-encoding
+or the full stopping laws of the sampler.
+
+\subsection{What has been proved in Lean}
+The accompanying Lean~4.19.0 files use Mathlib. They are separate
+from the proof of the sampling policy in~\cite{series}.
+\begin{itemize}
+\item \fl{Balance} proves the causal product reduction.
+\fl{CompleteRows} gives a whole-field criterion and the longest
+field rule under margin hypotheses.
+\item \fl{BitCapacity} proves the sharp mask formula using a
+suffix test and includes the reduction from arbitrarily many
+labelled copies. \fl{Spread} proves the finite variance bound.
+\item \fl{Fibres} proves the tag criterion and window bounds,
+including the integer threshold test. \fl{Ordinal} treats the
+two-coordinate progression and composition of ranks.
+\item \fl{JointIndex} proves the carry count, regrouping of column
+patterns, the slack transformation, the product criterion for a
+fixed binary length, and lemmas for partitioning an index into
+blocks and for mixed radix.
+\end{itemize}
+The replay inspects $88$ theorem declarations across these seven
+modules. Dependencies are confined to the usual Lean axioms for
+propositional extensionality, classical choice and quotient soundness.
+The correspondence between the concrete files and the hypotheses of
+these theorems, the numerical tables, the C++ and Python implementations
+and their integration are checked by executable tests outside Lean.
+
+\subsection{Executable checks}
+The fixed-mask tests include all $4^9$ offerings on nine levels and
+$25\,317$ decoding instances on five levels. The two-field tests
+include $132\,010$ nonempty fibres. A separate test checks all
+$47\,401$ explicit ranks in $8\,010$ fibres across $99$ small
+boxes. Negative controls cover malformed ordinals, incomplete or
+extra payload, a different valid rank with the wrong source identity,
+and disagreement between the local and case-wide balances.
+The reproducibility guide distinguishes reading the archived results
+from recomputing them. None of these tests estimates runtime
+advantages. In particular a shorter conditional index can require
+substantial arithmetic and memory.
+
+\subsection{Two checks at different scales}
+For a short reproduction, case $50000$ has $2\,065$ prior rows and
+no free rows. The independent Python reconstruction starts with
+the published V3 inverse. It reads the row balances from those
+source values, enumerates the orbits directly and computes ranks
+without using the main index implementation. The low fields contain
+$877\,108$ bits. Rounding the conditional lengths separately costs
+$876\,713$ bits. One shared index costs $876\,512$ bits, exactly
+$109\,564$ bytes. The reconstructed file agrees in all $266\,023$
+bytes. This check exercises ranking and framing but takes the
+balances as given.
+
+For the whole corpus the two calculations are matched by context
+in each case. The test compares targets, the ordered field widths
+and coefficients, and the presence of a prior omission. It also
+checks inclusion of each exact count in its independent interval
+and exact equality when the interval test requires a fallback.
+This guards against compensating errors in the sums of bit lengths.
+The code for this comparison is \fl{per\_row.py}.
+
+\medskip
+\noindent\textit{Development note.} AI assistance was used in proof
+development, software, counterexample searches, checks and writing.
+The code, finite checks, source and verification instructions accompany
+this draft note.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{bmm} S. G. Bobkov, A. Marsiglietti and J. Melbourne,
+\href{https://doi.org/10.1017/S096354832100016X}{Concentration
+functions and entropy bounds for discrete log-concave distributions},
+Combin. Probab. Comput. \textbf{31} (2022), 54--72.
+\href{https://arxiv.org/abs/2007.11030}{Preprint}.
+\bibitem{cover} T. M. Cover,
+\href{https://doi.org/10.1109/TIT.1973.1054929}{Enumerative source
+encoding}, IEEE Trans. Inform. Theory \textbf{19} (1973), 73--77.
+\bibitem{dfx} Q. Dubroff, J. Fox and M. W. Xu,
+\href{https://arxiv.org/abs/2006.12988}{A note on the Erd\H{o}s
+distinct subset sums problem}, arXiv:2006.12988, 2020.
+\bibitem{series}
+\href{https://doi.org/10.5281/zenodo.25758249}{Read costs, memory
+and hidden probabilities in exact online sampling}, Zenodo, 2026.
+See especially the supplement to papers E and F, file
+\fl{private-weights-lean.zip}.
+\end{thebibliography}
+\end{document}

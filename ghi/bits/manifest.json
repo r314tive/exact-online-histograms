@@ -1,0 +1,225 @@
+{
+  "11111": {
+    "b5": {
+      "counts": {
+        "forced": 298,
+        "initial": 45,
+        "old": 5001,
+        "read": 3612,
+        "skip": 1046
+      },
+      "file": [
+        1562007,
+        "6a276e5308cdb71a7dcee2b61237529ab98aa280cabf83dd1ee7c4bf1c0aa685"
+      ]
+    },
+    "r4": {
+      "counts": {
+        "forced": 298,
+        "initial": 45,
+        "prior": 5001,
+        "read": 3612,
+        "skip": 1046
+      },
+      "file": [
+        1562007,
+        "67e934e6cae6e112b6686d6cbbf2faebd9fd00394851d16ac9b9839406bfb175"
+      ]
+    }
+  },
+  "21110": {
+    "b5": {
+      "counts": {
+        "bits": 2624343,
+        "double": 875,
+        "forced": 3960,
+        "groups": 61438,
+        "initial": 277,
+        "read": 46614,
+        "rows": 61438,
+        "skip": 10587,
+        "whole": 2619487
+      },
+      "file": [
+        16465040,
+        "0bef310a47ac4a8d209de0d07653a046e9c8c98041ac12652f44c231a4d8819e"
+      ]
+    },
+    "r4": {
+      "counts": {
+        "bits": 2619487,
+        "forced": 3960,
+        "initial": 277,
+        "new": 61438,
+        "read": 46614,
+        "skip": 10587
+      },
+      "file": [
+        16465647,
+        "e87b5d6d55ad188fef44b217e000d9a1c3019a26aaf504ee72c796fe223c6b26"
+      ]
+    }
+  },
+  "22100": {
+    "b5": {
+      "counts": {
+        "bits": 3636155,
+        "double": 0,
+        "forced": 5550,
+        "groups": 85036,
+        "initial": 338,
+        "read": 65014,
+        "rows": 85036,
+        "skip": 14134,
+        "whole": 3631282
+      },
+      "file": [
+        20786959,
+        "7999d63616e335b5492ba43d95f42017e6ddcacc995e8c7e7bfec80b70086b05"
+      ]
+    },
+    "r4": {
+      "counts": {
+        "bits": 3631282,
+        "forced": 5550,
+        "initial": 338,
+        "new": 85036,
+        "read": 65014,
+        "skip": 14134
+      },
+      "file": [
+        20787567,
+        "2d75c316f2aa909578b3cde8d264b860c902df0a116987f4f6439832827d2078"
+      ]
+    }
+  },
+  "31100": {
+    "b5": {
+      "counts": {
+        "bits": 3633076,
+        "double": 0,
+        "forced": 5600,
+        "groups": 85094,
+        "initial": 58,
+        "read": 65244,
+        "rows": 85094,
+        "skip": 14192,
+        "whole": 3628795
+      },
+      "file": [
+        18776877,
+        "9614e872db96fb251f1b5862b264ef21406550f303a867c1fdab2f7494e4e4e0"
+      ]
+    },
+    "r4": {
+      "counts": {
+        "bits": 3628795,
+        "forced": 5600,
+        "initial": 58,
+        "new": 85094,
+        "read": 65244,
+        "skip": 14192
+      },
+      "file": [
+        18777412,
+        "0d254a68e77e72dff3334ffa438bcbd410b4242a91086127750d4270d59a0d77"
+      ]
+    }
+  },
+  "32000": {
+    "b5": {
+      "counts": {
+        "bits": 2623739,
+        "double": 381,
+        "forced": 4001,
+        "groups": 61488,
+        "initial": 50,
+        "read": 46800,
+        "rows": 61488,
+        "skip": 10637,
+        "whole": 2621268
+      },
+      "file": [
+        11304664,
+        "12224ebbd6007454b15386f854114b46d9b149ab3edd3a438a7289c307334f38"
+      ]
+    },
+    "r4": {
+      "counts": {
+        "bits": 2621268,
+        "forced": 4001,
+        "initial": 50,
+        "new": 61488,
+        "read": 46800,
+        "skip": 10637
+      },
+      "file": [
+        11304973,
+        "603502d1262c3eb54ab8117b92f88b06aa776916d8f18105e7fe03a2aff7c5bb"
+      ]
+    }
+  },
+  "41000": {
+    "b5": {
+      "counts": {
+        "bits": 504233,
+        "double": 75,
+        "forced": 1438,
+        "groups": 12605,
+        "initial": 91,
+        "old": 6863,
+        "read": 14532,
+        "rows": 12605,
+        "skip": 3407,
+        "whole": 503641
+      },
+      "file": [
+        3835309,
+        "cac3ab551239669a7d56eff5e011c27056bd26055ddc3f214aec2152805fa7d2"
+      ]
+    },
+    "r4": {
+      "counts": {
+        "bits": 503641,
+        "forced": 1438,
+        "initial": 91,
+        "new": 12605,
+        "prior": 6863,
+        "read": 14532,
+        "skip": 3407
+      },
+      "file": [
+        3835383,
+        "65529deb3e8730a96bbd869242ad2107048bdd6f7a99b9975140a9668718e432"
+      ]
+    }
+  },
+  "50000": {
+    "b5": {
+      "counts": {
+        "forced": 171,
+        "initial": 71,
+        "old": 2065,
+        "read": 1417,
+        "skip": 406
+      },
+      "file": [
+        266097,
+        "729c14fa63fbe4ebf1a57283e70d8bcf4d408d8e5d0d0724696266d7e9fcf926"
+      ]
+    },
+    "r4": {
+      "counts": {
+        "forced": 171,
+        "initial": 71,
+        "prior": 2065,
+        "read": 1417,
+        "skip": 406
+      },
+      "file": [
+        266097,
+        "4c54eb62ca7e99c4fe8886dc8241bdfb14faf60d102727e3ab896184212d71f5"
+      ]
+    }
+  }
+}

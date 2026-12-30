@@ -1,0 +1,209 @@
+EF 85f66e3e25d60d1b2b7026c3778345ad1e42c5daebd85fdaef629ce6b827ff9b
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+LEAN FLAGS -t0 -j1 -s65536 -DElab.async=false -DwarningAsError=true
+CHECKED CF6753/Law.lean 71e8f8ad8b401adc1568207be847a9e6718f24557d7aa0376ae75e7af19fb7c9
+CHECKED CF6753/Relabel.lean 058aaee196e35a8b886306fe041e43ae1fd3740397d694ea70c49b62e20325f3
+CHECKED CF6753/Model.lean e73ce005cf06657df4d4968af61adb903e67566d0d0b1c656b2ce95d91edaaf2
+CHECKED CF6753/Box.lean d12e05baf2b0071f95ebaa1830af68ecd243577ebd3343e58c00850c098b30c4
+CHECKED CF6753/Checker.lean 172b6f10218443a343920bd8875d12b5c43801651cf6090e7b1bb96f8140d05a
+CHECKED CF6753/Seven.lean 1ee982abb7fcccf3f8b1d0b16bcd0ae64680d87cdc2b2ad97286d4bbb355578d
+CHECKED CF6753/Glue.lean 25e3357e88354769657f6202c1cc1aa1cc6dc3dff20bf6bfa41f0194130c1b84
+CHECKED CF6753/Minimax.lean 7b1c2e7e9a51b1a0f72fa8fee4d06f265128edc2d32339f39b433db94643e004
+CHECKED Sparse/Decoder.lean edbc92aeb0787f0998be1545107629ae3f4f73e38f9975142a46683a6abeb95d
+CHECKED Sparse/Bags.lean abd85400521f061377d81767ce29d3aae111a664bdb11a0fb4128f418384cf48
+CHECKED CF6753/Numeric.lean 7153aad8bfa8959cd35788774debed57dc925dce961c272f6eb578ee190ca2aa
+CHECKED CF6753/NumericProof.lean 147ba844ad246c171ff79014a3ccf5d07acb17a3b9ce77f7205af406fceb655a
+CHECKED Sparse/Packed.lean f0915652a9432c2845c4497b629631176472d7f51d7ae7ca5ba897ac334072b3
+CHECKED CF6753/Parser.lean 4bd815e32ada0a42607bacfddc4c1ee9ce734523318b9b24b7d695cdbed267b9
+CHECKED Sparse/Codec.lean 5db5f97a7b346672d3225b2d9ccb82b3cb732e78bfe1103bd55c055e2fb1cbff
+CHECKED Sparse/Table.lean a83f4618df946f3ea653db7cf2c2df38afe2b77236eeab8f1a88459ebcd41b31
+CHECKED Sparse/Orbit.lean e4f1ac469a62a15993acc9a0d9bc39d756a2efa116c47961d5d6fceb55a54857
+CHECKED Sparse/Lift.lean 29da0a665edaaad83a9e3c0e80dcde6e28373b28df515be3423a3b4c122fc883
+CHECKED CF6753/Binding.lean 7e62007782f01e577a2dac693bc465ae6aa9f056accee1b0ae3d47fb78d2c938
+CHECKED Sparse/Goals.lean d5b5706fe66b3c40e5bfe4a60e014d34100d59d0d09cccc939b8d50bfed862e6
+CHECKED Sparse/Verify.lean 1f4346924d1c66e93ca6abfe0131f1c041ed861ec1474fe788d755da2d9c9660
+CHECKED Sparse/Horizon.lean f0684c3f1a1c56f436404a7a1848d82f561b0a041e245f128f60a56694f45eb1
+CHECKED CF6753/Protocol.lean 57729742b26843a2ae72a0d8d3d8ae2e4db98744afb8b27ebf87f80295a56db4
+CHECKED proofs/Attainment.lean 569f466932f35946ab466ac53de14d27dcef833581d136ac4a911c4571f68833
+CHECKED TwoRows.lean 407b7f8571234cece574f3bfc3f3ed71f10589fb8f37c836e4fc18ee3de2d785
+CHECKED ObservedSplit.lean 757873302f06ea82ad5e8702c16c19e868ea30570acf41dc14d955ddcc05b6d1
+CHECKED PrivateCoin.lean 81a4e7e8f96875293b89116833a89d43e06858e5fdb471161302dea9e34b09ba
+CHECKED Redirect.lean 06d0eaa0a6e13cb1e2f264b58cbf5339515647890b9d900fffccce559d187cb0
+CHECKED Excess.lean d94a357beb3d4c8b139511cbf0ff8c2ab97ae2c85f797ca2fd15093353317e39
+CHECKED ObservableLaw.lean 5ee9cca24b34611b3ec571656ac8a0c42165d6ba20bd156c107fb1e419eaf5a6
+CHECKED Peak.lean 3bd3a67016f1a637f7885e475ac728c5e96d722c1bef729cc15ce7223352fd16
+CHECKED PairMean.lean f7c36520a355acb2f7013c35c6fc5ee12f55c5640e43005774b74935e122e531
+CHECKED PairMove.lean 2861cae0ff5f08d68106b0c86d6bda9ba2272d59e52a767210defbb6c4f2106c
+CHECKED Equalize.lean 4d3cac14d69855875bddc9262ad2f4c19e05988c6cf18ff2bb18fa8128e2fb10
+CHECKED Gain.lean 7d3925237dfdcadd204a8df36aec79797541539e8b143f2c9929d296e52f677f
+CHECKED Envelope.lean 8da3e53bc6405be979509c137a8be079e3c903fb89d392a1d06142997602a1a0
+CHECKED Reading.lean 8aaa481c540c3852d7854c91364dbec90796b1f946ea44dea6e997fd7ea7960c
+CHECKED Five.lean 69d74c8c973d279eeb7be5ed6a69095e14f90b15f5d8b04191ba95fbbabed4b8
+CHECKED Table.lean 2cc07282d2e1dc8dd8c15002484dc5da59c10bb7ab697e5273ff24dac6cb3aed
+CHECKED Reading15.lean cc382c750e337981ba1d9375c6b5255519b3e7be0a9d1a4105a786c26d209298
+CHECKED Reflected.lean 2700c6434298a2132f231a76f99f4d252db9deb0425d416d263ebd1fed805e5b
+CHECKED Closer.lean 7482d3dd6773b3aea375e2555f2d408d69f450e10e3738b2695f07f2c115bf6b
+CHECKED FoldPair.lean 002ea0f468b2ca30c0a8d021850013de6a638327184bd43386ad5db73ea52dd9
+CHECKED MatchStep.lean b9f529fa28bf3ba275aaac77fab359052a548eb9613c665f40c9227088c6f02a
+CHECKED TraceOrder.lean 03b03e3022946ec93e3b9820af2cb6df77c194838bc3f1269881d7ff5ed0fd93
+CHECKED UniformPath.lean 3d9603f2c6bbe8be74097c2525267aa180abfd5089be23d3bd89ff23382b5458
+CHECKED WordTail.lean e47b0b36eaa2f8b25e0d5b39fe157695790b123cbcc66fe59e2863704865754a
+CHECKED AttainedTails.lean 0e614da0aab897b3fb1510ebe46bd2c96627c4ee658e2376278e6570627dcd90
+CHECKED Digits.lean f452a1e507a89575710cd890bc46814f4d06fbd8d1d028de1bbe6704de4061d1
+CHECKED Distribution.lean a04c6d055d72dfba9b9a1b663d42ea1bc95f40657c52a0c1e0b50932d53174b4
+CHECKED Rows.lean c9a36e78c0353d6c501ef9ab524469afd6eeb860108133c9d8a44e9b6a9b8d63
+CHECKED PackedTable.lean 11c53a9479b9db6ec42651a6684420d708c425da1cc0ce205ce3c23cf2fadda2
+CHECKED Chunked.lean f522697786b3fe9797b16e855297d0b5dcc80362cd62aad6faf293266f606d10
+CHECKED Threshold15.lean e72c9d90029edff00a0e50a9366c12fdd717fb4b1bec2ff380bf3c7dbdfb28ea
+CHECKED Mark.lean fa5a948d2d7cd10e05fad4f9520f3056bca5a1cae53255ceac216f674ddb0e48
+CHECKED Occupancy.lean 4f296d293d7912ab05771900a5f3bf967c3780cdb106f0e50a1698408f649d5f
+CHECKED Ratio.lean afdb7fab5394fecbe5723b3e23d7014065b939b01a7404d3bb7ed2a01188e45a
+CHECKED PairProduct.lean 60f0633de7f686cae371a5f88005129e58af325b2417dce6bc2766c2f093d7ad
+CHECKED Diversity.lean 1860916eca3295404d936e7f8b3020126990d7802117e2dcefd04428ba8bfcdd
+CHECKED Regret.lean 3ef061413b6865d5db9dc7546a8c0257ba7e7a7569927b9e6a7c54477bac17b8
+CHECKED SharpControl.lean eb5d17bb5fb183ed6cdb52e502a57a9eadb2f2022534c5939f5f84dcfeaf06b3
+CHECKED Correction.lean 97418ec033fb943faf6766f323844beca4a4466d69a0b9e576e86852864ad9ea
+CHECKED Cover.lean 6b3c2982ac606be0d66f18cdf76a6dab5401d44fd0aff3653df824de4cda6f07
+CHECKED CoverBound.lean dcaaa3bd8680dec00cc6a3d72f16142f38621b9f3c5ddc79ea82820af6dad053
+CHECKED Positive.lean 9523857d9ba3db886dae2a012b5800cd79cf0eb689b7aa7276e13ff5fb5b95ce
+CHECKED Blocks.lean b908ce4a0c1001f6c25d47e257952d8936b608e7ceaf326bc234906c1fddad21
+CHECKED Elementary.lean 7867cfd2a7c80c24ee8d839a9e3f82590e6f32b477962d02e2e0765c1a75205b
+CHECKED Crown.lean 6d8de49592d42f958560ec69060a37b71c4600d991391c1991059d0048d8ffa9
+CHECKED LowerTail.lean 65b8996b8e276737619ce2fd22ddf92f94cfe99373d27b00acf5dd2e3b2492cc
+CHECKED StabilityReview.lean 9d80e19fdef1c4c3f0e383a44adf6a96428009218c3da12e4587b7ba9dc2444b
+'CF6753.Sparse.Horizon.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Sparse.Horizon.Attained.minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.one_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.shift_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.mean_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.mean_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.count_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.all_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.peak_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.product_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.reward_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.peak_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.peak_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.at_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.reciprocal_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.reciprocal_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.nn_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.rise_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.product_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.layer_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.squeeze_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.amgm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.pairs_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.pairs_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.pairs_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.pairs_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.order_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.factor_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.prod_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.sum_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.square_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.denom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.diversity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.diversity_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.diversity_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.diversity_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.factor_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.factor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.one_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.prefix_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.floor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.control15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.spike_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.spike_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.spike_diversity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.spike_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.uniform_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.best_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.quadratic15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.slope_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.best_slope15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.two_draws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.two_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.two_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.layer_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.correction5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.combined15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.covered_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.residual_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.volume_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.volume_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.volume_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.residual_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.reverse_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.cov_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.residual_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.size_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.residual_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.residual_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.one_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.cover_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.cover_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.cover_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.cover_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.gain_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.ignore_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.incomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.covered_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.hit_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.mean_hist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.first_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.prefix_count' depends on axioms: [propext]
+'Draws.Stability.all_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.full_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.short' depends on axioms: [propext, Quot.sound]
+'Draws.Stability.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.regular_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.balance_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.split_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.last_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.top_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.used_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.selected_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.select_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.selected_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.rise_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.avg_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.left_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.right_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.left_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.same_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.concat_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.block_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.top_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.crown15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.corner_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.corner_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.corner_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.first_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.uniform_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.cover_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.factor_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.lower_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Stability.least_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 70 modules, 2 foundation and 133 stability reports

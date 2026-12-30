@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Три вхождения одной метки</title>
+<style>
+:root{--ink:#112d42;--muted:#425d70;--grid:#c7d7de;--accent:#006960;--faint:#e0f1ec;--orange:#9a4119;--base:#fbfcfd;--paper:#fff;--sky:#e5edf3;--alt:#fbede3}
+@media(prefers-color-scheme:dark){:root{--ink:#e7f2fa;--muted:#aec3d1;--grid:#365465;--accent:#72e3cc;--faint:#123a38;--orange:#ffc398;--base:#0d1d28;--paper:#142834;--sky:#203e51;--alt:#452f24}}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:24px clamp(14px,4vw,36px) 40px;max-width:980px;color:var(--ink);background:var(--base);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--grid);padding-bottom:14px}
+header span,h2{font-size:.78rem;color:var(--accent);font-weight:710;letter-spacing:.085em;text-transform:uppercase}
+h1{font:600 clamp(2rem,4vw,2.95rem)/1.12 Georgia,serif;letter-spacing:-.03em;margin:28px 0 12px}
+h2{margin:0 0 6px}
+p{margin:0 0 16px}
+.intro{max-width:49em;color:var(--muted)}
+main{padding:clamp(12px,3vw,26px);border:1px solid var(--grid);border-radius:16px;background:var(--paper)}
+button,input{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--grid);border-radius:8px;cursor:pointer;min-height:40px;padding:7px 12px}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--faint);border-color:var(--accent);color:var(--accent);font-weight:700}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+#lang{padding:3px 12px;font-weight:650;font-size:.88rem;min-height:38px}
+label{font-weight:600}
+input{cursor:text;width:7.8em;font-weight:600}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#presets{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 15px}
+#presets button{min-width:42px}
+#msg{color:var(--orange);font-weight:600}
+.layout{display:grid;grid-template-columns:1.04fr 1fr;gap:23px;align-items:center}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 16px system-ui;fill:var(--ink);text-anchor:middle}
+circle{fill:var(--paper);stroke:var(--grid);stroke-width:1.6}
+#selected{stroke:var(--accent);stroke-width:2.7;fill:none;stroke-linecap:round}
+#selected.older{stroke:var(--orange)}
+#caption{color:var(--muted);font-size:.87rem;text-align:center;margin:0}
+.pick{display:grid;gap:8px}
+.pick button{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:5px;text-align:left;padding:10px 13px}
+.pick button small{color:var(--muted);font-weight:460}
+.pick button strong{grid-row:1/3;grid-column:2/3;font-size:1.36rem}
+#old[aria-pressed=true]{background:var(--alt);border-color:var(--orange);color:var(--orange)}
+#state{min-height:2em;font-size:.92rem;margin:14px 0 0}
+#state.warn{color:var(--orange)}
+#state.pass{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.97rem}
+td,th{border-bottom:1px solid var(--grid);padding:11px 5px;text-align:right}
+td:first-child, th:first-child{text-align:left}
+th{color:var(--muted);font-size:.85rem;font-weight:600}
+td:last-child{font-weight:700;color:var(--accent)}
+section{margin-top:24px}
+aside{background:var(--sky);padding:16px 18px;border-radius:12px;margin:20px 0}
+aside p:last-child{margin:0}
+#why{font-weight:620}
+code{font:600 .94rem ui-monospace,Menlo,monospace;white-space:nowrap;letter-spacing:.015em}
+small,footer{font-size:.88rem;color:var(--muted)}
+a{color:var(--accent)}
+@media(max-width:700px){.layout{grid-template-columns:1fr;gap:16px} svg{max-width:445px;margin:auto}td,th{padding:9px 3px}main{border-radius:12px}#state{min-height:auto}body{font-size:15px}}
+@media(max-width:420px){table{font-size:.86rem} th{font-size:.79rem}#presets button{padding:6px 9px}#lang{padding:4px 8px}header span{font-size:.7rem}.pick button{padding:8px 10px}}
+</style>
+<header><span>K10</span><button id="lang" type="button" lang="en">English</button></header>
+<h1 id="title"></h1>
+<p class="intro" id="intro"></p>
+<main>
+<div class="row"><div class="controls"><label id="label" for="pos"></label><input id="pos" type="number" step="1" min="2" max="709999" value="128" aria-describedby="range" inputmode="numeric"></div><small id="range">2 … 709 999</small></div>
+<div id="presets"></div>
+<div role="alert" id="msg"></div>
+<div id="live" aria-live="polite" aria-atomic="true">
+<div class="layout"><div>
+<svg viewBox="0 0 390 120" aria-hidden="true">
+<path d="M37 92 H353" stroke="var(--grid)" stroke-width="2"/>
+<path d="M160 71 C147 30 55 30 42 71 L40 62 M42 71 L50 66" fill="none" stroke="var(--muted)" stroke-width="2.1" stroke-linecap="round"/>
+<circle cx="40" cy="92" r="20"/><circle cx="162" cy="92" r="20"/><rect x="286" y="72" width="93" height="40" rx="20" fill="var(--faint)" stroke="var(--accent)"/>
+<text x="40" y="98">0</text><text x="162" y="98">1</text><text id="svgpos" x="332" y="98"></text>
+<path id="selected"/>
+</svg>
+<p id="caption"></p>
+</div>
+<div class="pick">
+<button id="near" type="button"><span id="to1"></span><small id="nearCost"></small><strong id="nearD"></strong></button>
+<button id="old" type="button"><span id="to0"></span><small id="oldCost"></small><strong id="oldD"></strong></button>
+</div></div>
+<p id="state"></p>
+</div>
+</main>
+<section>
+<h2 id="heading"></h2>
+<table>
+<thead><tr><th id="condition"></th><th id="choices"></th><th id="cost"></th></tr></thead>
+<tbody><tr><td id="any"></td><td>2</td><td>1</td></tr>
+<tr><td id="min"></td><td id="under"></td><td id="bits"></td></tr>
+<tr><td id="closest"></td><td>1</td><td>0</td></tr></tbody></table>
+<aside><p id="why"></p><p id="promise"></p></aside>
+</section>
+<footer><span id="foot"></span> · <a href="distance-words.pdf" id="paper"></a> · <a href="References.lean">Lean 4</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let en=false, older=false;
+const t=(ru,eng)=>en?eng:ru;
+const cases=[2,127,128,129,16384,16385,709999];
+for (const n of cases) {
+ const b=document.createElement('button');b.type='button';b.textContent=n;
+ b.addEventListener('click',()=>{$('pos').value=n;update()});
+ $('presets').append(b);
+}
+function payload(x) {
+ const bytes=[];
+ do{const t=x%128;x=Math.floor(x/128);bytes.push(t+(x?128:0))}while(x);
+ return bytes;
+}
+function details(x) {
+ const a=payload(x);
+ return a.length+t(' Б',' B')+' · '+a.map(y=>y.toString(16).padStart(2,'0').toUpperCase()).join(' ');
+}
+function point(pos) {
+ const near=pos-1,old=pos, tie=payload(near).length===payload(old).length;
+ return {near,old,tie,delta:pos===2?2:2*(pos-1)};
+}
+function update() {
+ const n=$('pos').valueAsNumber,ok=Number.isSafeInteger(n)&&n>=2&&n<=709999;
+ $('pos').setAttribute('aria-invalid',!ok);
+ $('msg').textContent=ok?'':t('Нужна целая позиция от 2 до 709 999.','Enter an integer from 2 through 709,999.');
+ $('live').hidden=!ok;
+ document.querySelector('section').hidden=!ok;
+ for(const b of $('presets').children)b.setAttribute('aria-pressed',ok&&Number(b.textContent)===n);
+ if(!ok)return;
+ const {near,old,tie,delta}=point(n);
+ $('nearD').textContent=near;$('oldD').textContent=old;
+ $('nearCost').textContent=details(near);$('oldCost').textContent=details(old);
+ $('under').textContent=tie?'2':'1';$('bits').textContent=tie?'1':'0';
+ $('near').setAttribute('aria-pressed',!older);$('old').setAttribute('aria-pressed',older);
+ $('svgpos').textContent=n;
+ $('selected').setAttribute('d',older?'M332 70 C317 -16 65 -16 43 70 L41 60 M43 70 L51 64':'M332 70 C317 13 182 13 165 70 L163 60 M165 70 L173 64');
+ $('selected').classList.toggle('older',older);
+ $('state').className=older?'warn':'pass';
+ $('state').textContent=older?t('V3 допускает такую ссылку. K10 её отвергает, потому что последняя метка 0 была в позиции 1.','V3 allows this target. K10 rejects it because the last occurrence of label 0 was at position 1.'):
+ t('При преобразовании K10 для этой ссылки получится токен ','The K10 transform accepts this target and produces token ')+delta+' ('+details(delta).replaceAll(' ','\u00a0')+').';
+ $('why').textContent=tie?
+ t('Обе ссылки стоят одинаково. Гарантия минимальной длины оставляет два варианта.','The two targets cost the same. The promise of a shortest input leaves both possibilities.'):
+ t('Граница разряда. Дальняя ссылка длиннее на байт. При гарантии минимальной длины подходит только ближняя.','A width boundary adds a byte to the older target. Only the nearer one can occur in a shortest input.');
+}
+function translate(){
+ document.documentElement.lang=en?'en':'ru';
+ $('lang').lang=en?'ru':'en';$('lang').textContent=en?'Русский':'English';
+ const values={
+ title:t('Три вхождения одной метки','Three occurrences of one label'),
+ intro:t('Метка 0 появляется в позициях 0, 1 и ещё одной на ваш выбор. Каждая другая метка встречается один раз. Меняйте позицию и выбирайте, куда указывает последняя ссылка.','Label 0 occurs at positions 0 and 1 and at a position you choose. Every other label occurs once. Move the last occurrence and choose its target.'),
+ label:t('Позиция повтора','Last position'),
+ caption:t('Позиции показаны без масштаба','Positions shown without scale'),
+ to1:t('В позицию 1','To position 1'),to0:t('В позицию 0','To position 0'),
+ heading:t('Сколько бит нужно, если метки уже известны','Extra bits when labels are already known'),
+ condition:t('Что гарантировано','Source condition'),choices:t('Вариантов','Choices'),cost:t('Битов','Bits'),
+ any:t('Любая предыдущая позиция с той же меткой','Any earlier occurrence of the label'),
+ min:t('Исходная запись имеет минимальную длину','The source has minimum byte length'),
+ closest:t('Ссылки только на ближайшее вхождение','Only nearest targets are allowed'),
+ promise:t('Минимальную длину можно вычислить из самих меток. Вторая строка требует гарантии, что исходная запись её достигает. В таблице считаются только биты для выбора исходных ссылок. K10 меняет столбец, если сжатый префикс кадра стал короче.','The labels already determine the minimum possible length. The second row requires a promise that the original attains it. The table counts only the extra bits needed to identify the original targets. K10 changes a column only when the compressed frame prefix shrinks.'),
+ foot:t('Крупные числа на кнопках — расстояния. Снизу показаны байты в шестнадцатеричной записи до сжатия XZ.','Large numbers on the buttons are distances. The smaller text shows hexadecimal bytes before XZ.'),
+ paper:t('Техническое приложение','Technical appendix')};
+ for(const [id,value] of Object.entries(values))$(id).textContent=value;
+ document.title=values.title;update();
+}
+$('lang').addEventListener('click',()=>{en=!en;translate()});
+$('pos').addEventListener('input',update);
+$('near').addEventListener('click',()=>{older=false;update()});
+$('old').addEventListener('click',()=>{older=true;update()});
+translate();
+</script>
+</html>

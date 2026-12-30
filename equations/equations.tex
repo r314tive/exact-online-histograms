@@ -1,0 +1,2774 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{navy}{HTML}{143B58}
+\definecolor{teal}{HTML}{05655F}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+ pdfauthor={},
+ pdftitle={How many equations of bounded degree define a set on a simplex?},
+ pdfsubject={Degree-preserving descriptions of polynomial zero sets},
+ pdfkeywords={Polynomial zero sets, degree bounds, quadrics, multivariate interpolation, Lipschitz functions}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ssu}{\mathrm s}
+\newcommand{\ph}{\varphi}
+\newcommand{\Dt}{\mathcal D}
+\newcommand{\mt}[1]{\mathrm{#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\prf}{\textup{[P]}}
+\setlength{\emergencystretch}{1.2em}
+\addtolength{\textwidth}{2em}
+\addtolength{\oddsidemargin}{-1em}
+\addtolength{\evensidemargin}{-1em}
+\addtolength{\textheight}{33pt}
+\addtolength{\topmargin}{-16.5pt}
+\raggedbottom
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Cen}{\mathcal C}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\eij}[2]{[#1#2]}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ax}{\operatorname{ax}}
+\newcommand{\ol}{\overline}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\del}{\mathop{\rm d}\nolimits}
+\newcommand{\price}{\operatorname{pr}}
+\newcommand{\code}[1]{\textit{#1}}
+\newcommand{\sm}{\smallskip\noindent}
+\newcommand{\row}[1]{\boldsymbol{#1}}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\binomop}[2]{\operatorname{binom}(#1,#2)}
+\begin{document}
+
+\newcommand{\Js}{\mathcal J}
+\newcommand{\Bcap}{B}
+\newcommand{\PL}{P_{\times}}
+\title[Equations on a simplex]{How many equations of bounded degree define a set on a simplex?}
+\date{30 December 2026. Research draft}
+\keywords{Polynomial zero sets, degree bounds, quadrics, multivariate interpolation, Lipschitz functions}
+\begin{abstract}
+Let a subset of a real simplex of dimension $n$ be given by
+polynomial equations of total degree at most $D$. How many
+equations of the same degree bound are needed to define it?
+For positive $n,D$ the worst minimum is $n+1$ precisely when
+$n,D\ge2$ and $n+D\ge6$. Otherwise it is $n$. In every
+case requiring $n+1$, a finite set of rational interior points
+with rational equations attains the bound even against real
+replacements. In each such case the two answers $n$ and
+$n+1$ occur on open sets of configurations with the same
+size, evaluation rank and ranks of all the product spaces
+$I_D(X) S_{L-D}$ for $L\ge D$. We obtain the classification
+on arbitrary real domains with interior and for nonempty real
+projective zero sets. The quadratic examples use a deformation of five
+lines in dimension four and a five-cycle on a Boolean cube in
+higher dimensions. For the other degrees we use signs on
+explicit rational grids in every dimension.
+A formal proof covers sixteen points in dimension three.
+A separate finite calculation proves minimality under inclusion.
+We also relate the three-dimensional
+problem to recognizing optimal families of exact online samplers.
+\end{abstract}
+\maketitle
+
+\providecommand{\F}{\mathcal F}
+\providecommand{\Lip}{\operatorname{Lip}}
+
+\section{Equations in a fixed space}\label{intro}
+
+Over the reals one can replace finitely many polynomial
+equations by the vanishing of the sum of their squares.
+This operation can double the degree. We ask how far one
+can reduce the number of equations while keeping the
+original degree bound.
+
+Let $\Delta_n$ be any closed simplex with nonempty interior in
+$\RR^n$, and write $\PP_D$ for restrictions of real polynomials
+of total degree at most $D$ in $n$ variables. Put
+$M_{n,D}=\dim\PP_D=\binomop{n+D}{n}$.
+An affine change of coordinates preserves the problem.
+For any real vector space $\F$ of functions on the simplex
+and $E\subset\F$ write
+\[
+  Z_{\Delta_n}(E)=\{q\in\Delta_n:f(q)=0\text{ for every }f\in E\}.
+\]
+Call $C$ admissible for $\F$ if $C=Z_{\Delta_n}(E)$ for some
+$E\subset\F$. For such a set write
+\[
+ e_{\F}(C)=\min\{|T|:T\subset\F,\ Z_{\Delta_n}(T)=C\}.
+\]
+The new equations can be chosen from the whole space $\F$.
+Their common zeros outside the simplex are immaterial.
+The empty list defines the entire simplex, and the constant
+$1$ defines the empty set whenever it belongs to $\F$.
+
+\begin{theorem}\label{classification}
+For all positive integers $n,D$,
+\[
+ \max_{C\text{ admissible for }\PP_D} e_{\PP_D}(C)
+ =
+ \begin{cases}
+ n+1 & \min(n,D)\ge2\text{ and }n+D\ge6,\\
+ n & \text{otherwise}.
+ \end{cases}
+\]
+In each case requiring $n+1$ equations there is an example of
+$M_{n,D}-n-1$ distinct rational interior points defined by
+rational polynomials of degree at most $D$.
+\end{theorem}
+
+For $D=1$ the result follows from linear algebra.
+If a solution exists, translate it to the origin and use
+a basis of the linear forms. An isolated interior point needs
+$n$ equations. In one variable every proper nonempty admissible
+set consists of at most $D$ points, so one polynomial suffices.
+
+We begin with dimension three. Identify the simplex with
+\[
+  \Delta=\{q\in\RR^4:q_i\ge0,\ \textstyle\sum_i q_i=1\}
+\]
+and take $q_1,q_2,q_3$ as independent variables.
+Set $M_D=M_{3,D}$. The following special case will also
+be used in the application.
+
+\begin{theorem}\label{main}
+For every integer $D\ge1$,
+\[
+   \max_{C\text{ admissible for }\PP_D} e_{\PP_D}(C)
+   =
+   \begin{cases}
+     3 & D=1,2,\\
+     4 & D\ge3.
+   \end{cases}
+\]
+For $D=2$ three noncollinear interior points attain the
+maximum. For each $D\ge3$ it is attained by a set of
+$M_D-4$ distinct rational interior points. The latter sets
+have defining equations with rational coefficients.
+\end{theorem}
+
+The four-equation upper bound for polynomials is
+classical. Kronecker's reduction in $n$ variables
+uses $n+1$ linear combinations of a given family,
+even with rational combination weights. For this
+formulation over the complex numbers see
+D'Alfonso, Jeronimo and Solern\'o~\cite[p.~590]{K}.
+It also gives the bound on a real simplex by restriction.
+The result of Eisenbud and Evans~\cite{EE} gives $n$
+hypersurfaces in affine $n$-space without keeping the
+degree bound. The distinction matters here because
+every equation in the replacement list must belong to
+the specified space. We include the elementary reduction
+and study its sharpness for this particular domain.
+Two related invariants have different constraints.
+Arithmetical rank asks for equality up to radical
+\cite[Section 1]{Mor}, with no fixed degree cap.
+A Helly bound for polynomial systems selects a subsystem
+of a given list using its coefficient rank
+\cite[Theorems 1.1 and 4.11]{DPS}. Here one may choose
+any replacements of the prescribed degree once the real
+set on the given domain is known.
+We make no claim of bibliographic priority.
+
+The problem arises in the sampling model of~\cite{J}.
+There a parameter $q$ indexes slices of a family of output
+laws. The slices on which the fewest labels change are
+described by simultaneous scalar equations. The construction
+in~\cite{J} uses up to four functions of $q$. Theorem~\ref{main}
+determines when the sets themselves require four equations.
+We give the precise connection in Section~\ref{sampling}.
+
+After the projection argument we treat three quadrics by
+projective geometry in Section~\ref{quadrics}. Sections~\ref{cubic}
+and~\ref{finite} construct finite examples starting with sixteen
+points on a signed grid. The count $M_{n,D}-n-1$ is the size
+of our examples. We make no minimality claim for their cardinality.
+Section~\ref{deletions} treats all proper subsets of one example.
+Section~\ref{otherdim} settles the remaining planar cases.
+Section~\ref{morequad} supplies the quadratic
+examples in dimensions four and higher. Section~\ref{variation}
+studies open sets of point configurations and
+Section~\ref{otherdomains} gives the domain extensions. Section~\ref{certificate} determines
+the first degree at which a product-space check of the
+finite examples can succeed.
+
+\section{Directions of evaluation}\label{directions}
+
+For an admissible $C$ in a finite-dimensional space put
+\[
+   K_{\F}(C)=\{f\in\F:f|_C=0\}.
+\]
+Then $Z_\Delta(K_{\F}(C))=C$, since this space contains
+every equation of any given description of $C$.
+The same reasoning works for an infinite initial family.
+Choose a basis $f_1,\ldots,f_d$ of $K_{\F}(C)$ and put
+$f=(f_1,\ldots,f_d)^{\top}$. A list of $k$ equations
+vanishing on $C$ has the form $Af=0$ for a real
+$k\times d$ matrix $A$. It defines $C$ precisely when
+\begin{equation}\label{avoid}
+        \Ker A\ \cap\ f(\Delta\setminus C)=\varnothing .
+\end{equation}
+In particular, if the nonzero values of $f$ meet every
+line through the origin, $d$ equations are necessary.
+
+\begin{proposition}\label{four}
+In every finite-dimensional subspace of $\Lip(\Delta)$,
+four equations suffice for each admissible set.
+For polynomial equations with rational coefficients one
+can make this reduction by rational linear combinations.
+\end{proposition}
+
+\begin{proof}
+We recall the projection argument of~\cite[Section 4]{J}.
+Start with a basis of the span of the given equations.
+For a list $f$ of length $d>4$ its normalization
+$f/\|f\|_2$ is Lipschitz on each set
+$\{\|f\|_2\ge 1/j\}$. Each such image can be covered by
+$O(\epsilon^{-3})$ spherical balls of radius
+$O_j(\epsilon)$, since the domain is bounded and
+three-dimensional. Its $(d-1)$-dimensional surface measure
+is zero. Taking the union over positive integers $j$ and
+adding the antipodal images still leaves a direction
+unused. Projecting along this line reduces the list by
+one and preserves all common zeros. Repeat until at most
+four equations remain.
+
+For a polynomial list of degree at most $D$ in $n$ variables
+with $d>n+1$, choose $s$ so large that
+$\binomop{s+d-1}{d-1}>M_{n,sD}$. This is possible since
+$d-1>n$. Substituting $f$ into the homogeneous monomials
+of degree $s$ gives
+a linear dependence, rational for rational data. Thus
+$H(f)=0$ for a nonzero homogeneous polynomial $H$.
+Choose $v\in\mathbb Q^d$ with $H(v)\ne0$. The line
+$\RR v$ contains no nonzero value of $f$ and a projection
+with this kernel can be chosen over $\mathbb Q$.
+\end{proof}
+
+\section{Three quadrics}\label{quadrics}
+
+We work first in $\mathbb P^3(\RR)$. In projective
+coordinates a quadric means a homogeneous quadratic form,
+possibly reducible. Write $AB$ for the line through two
+points and use a product of two lines in a plane to
+denote the product of their linear equations there.
+
+\begin{proposition}\label{projective}
+Let $S$ be any nonempty subset of $\mathbb P^3(\RR)$,
+and $K$ the vector space of all quadrics through $S$.
+There is a list of at most three members of $K$ whose
+common projective zero set equals that of $K$.
+\end{proposition}
+
+\begin{proof}
+Write $Z(K)$ for this projective zero set. If
+$\dim K\le3$, use a basis. Otherwise evaluation on $S$
+has rank at most $10-4=6$, using any choice of nonzero
+representatives. We give the cases explicitly.
+
+\subsection*{Points in a plane}
+A single point is cut out by the squares of three linear
+forms. For a set spanning a line use the squares of two
+equations of the line. If there are just two points,
+add a product of two linear forms cutting out those
+points on the line. Three distinct points on a line
+force every quadric through them to contain the line.
+
+Suppose $S$ spans a plane. Use the square of its equation.
+Every plane conic through $S$ lifts to a member of $K$,
+so it is enough to produce two conics in the plane.
+If three points are collinear, every such conic is
+divisible by the equation of their line. The linear
+factor must vanish at a point off the line, leaving a
+space of dimension at most two.
+
+With no three collinear, five points impose five
+independent conditions on conics. To separate any one
+from the other four take the product of the lines through
+two disjoint pairs of the four. Thus for five or more
+points the conic space has dimension at most one.
+Four points $A,B,C,D$ are cut out by $AB\cdot CD$ and
+$AC\cdot BD$. Three noncollinear points, made the
+coordinate points of the plane, are cut out by $xy$
+and $(x+y)z$.
+
+\subsection*{A line with three points in a spanning set}
+Assume henceforth that $S$ spans space. If three points
+are on a line, make it $z=w=0$ in coordinates $x,y,z,w$.
+Two further points of $S$ can be taken as the $z$ and $w$
+coordinate points. Thus
+\[
+    K\subset W=\Span\{xz,yz,xw,yw,zw\}.
+\]
+For $K=W$ use $zw,\ x(z+w),\ y(z+w)$. Indeed if $z$ or
+$w$ is nonzero the first equation forces the other to
+vanish, and the last two then give $x=y=0$.
+
+If $\dim K=4$, one point $R\in S$ imposes a nonzero
+condition on $W$, and this condition alone cuts out $K$
+in $W$. By changing the basis along the line and rescaling
+or interchanging the last two coordinates, the possible
+forms of $R$ and the three equations are as follows.
+\[
+\begin{array}{c|ccc}
+ R &\multicolumn{3}{c}{\text{quadrics}}\\ \toprule
+ (0,0,1,1) & xz & yw & xw+yz\\
+ (1,0,1,0) & yz & xw & w(y+z)\\
+ (1,0,1,1) & x(z-w)& z(x-w)& y(z+w)\\
+ \bottomrule
+\end{array}
+\]
+All three forms in each row belong to $K$.
+In the first row the equations give $x=y=0$ or $z=w=0$,
+exactly the zeros of $xz,yz,xw,yw$. In the second,
+$w\ne0$ forces $x=y=z=0$, while for $w=0$ only $yz=0$
+remains. These are the zeros of $yz,xw,yw,zw$.
+In the last row a nonzero triple $(x,z,w)$ is a coordinate
+point of its plane or is proportional to $(1,1,1)$.
+Unless $z=w=0$, the last equation gives $y=0$. Hence
+only the original line, the two additional coordinate
+points and $R$ remain. All are in $Z(K)$.
+
+\subsection*{Four coplanar points, no three collinear}
+Take a plane $w=0$ containing four points of $S$.
+Let $s$ be the evaluation rank on plane conics of the
+points there, and $r$ the dimension of the linear span
+in $\RR^4$ of the representatives outside. The quadrics
+$w\ell$ for all linear forms $\ell$ show that
+$s+r\le6$. Since $s\ge4$ and there are no three collinear
+points, there are one or two points outside.
+
+For one outside point $A$ take it as the $w$ coordinate
+point. Extend plane forms using only $x,y,z$.
+If $s=4$, the two conics through the four points
+constructed above suffice together with $w\ell$, where
+the line $\ell=0$ avoids the four points. If $s=5$, take
+the unique conic up to scale and add $w\ell_1,w\ell_2$
+with the two lines meeting off the conic. In either
+case the only common zero outside the plane is $A$.
+The zeros inside it belong to $Z(K)$ because they
+annihilate all the plane conics through the given points.
+
+For two outside points $A,B$ we have $s=4$, hence exactly
+four points in the plane. The point $X=AB\cap\{w=0\}$
+is distinct from all four. Let $Y$ be one of the four.
+Take $X=e_1$, $Y=e_2$, $A=e_4$, $B=e_1+e_4$ using
+suitable representatives. Choose a basis $F,G$ of the
+two plane conics through the four points with
+$F(X)=1$ and $G(X)=0$. This is possible since the two
+products of lines used above have exactly those four
+common zeros. We have
+\[
+ F(x,y,0)=x^2+bxy,\qquad G(x,y,0)=gxy .
+\]
+Set $\delta=1$ for $g=0$ and $\delta=0$ otherwise. Use
+\[
+    zw,\qquad F(x,y,z)-xw+yw,\qquad G(x,y,z)+\delta yw .
+\]
+For $w=0$ these cut out the four points. If $w\ne0$,
+then $z=0$. If also $y\ne0$, the third equation forces
+$g\ne0$ and $x=0$, contradicting the second. Thus $y=0$
+and $x(x-w)=0$, giving just $A,B$.
+
+\subsection*{No four coplanar}
+There are at most six points. Among seven points each
+could be separated from the other six by a product of two
+planes through triples, contradicting the rank bound.
+Make four points the coordinate points. For four points
+alone use
+\[
+             xy,\qquad (x+y)z,\qquad (x+y+z)w .
+\]
+Successively these force at most one coordinate to be
+nonzero. For five points rescale so that the fifth is
+$(1,1,1,1)$ and use
+\[
+          x(y-z),\qquad y(z-w),\qquad w(x+z)-2xz .
+\]
+If $x=0$, the last two equations give a coordinate point.
+Otherwise $y=z$. If both vanish, so does $w$. If both are
+nonzero, $w=z$ and then $x=z$.
+
+For six points $A,B,C,D,E,F$ let $U=0$ be the plane
+$ABC$ and $V=0$ the plane $DEF$. Lift $AB\cdot AC$
+from $U=0$ to a quadric $Q_1$ through $D,E,F$.
+Indeed we may add $U\ell$ to any lift and prescribe
+the three values of $\ell$ independently at $D,E,F$.
+Likewise lift $DE\cdot DF$ from $V=0$ to a quadric
+$Q_2$ through $A,B,C$. Take
+\[
+                       UV,\qquad Q_1,\qquad Q_2 .
+\]
+On the first plane only $AB$ and $AC$ need be checked.
+Each meets the second plane away from both $DE$ and $DF$,
+since intersecting lines from the two pairs would give
+four coplanar points. Thus $Q_2$ is nonzero somewhere
+on each of $AB,AC$ and already has two prescribed zeros
+there. The same argument on the second plane completes
+the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} for $D=1,2$]
+For $D=1$ a consistent linear system in three variables
+reduces to at most three equations. An interior point
+requires three, since an affine line through it meets
+$\Delta$ in more than one point.
+
+For $D=2$ embed the affine span of $\Delta$ in the chart
+$[q_1:q_2:q_3:1]$. Homogenization identifies $\PP_2$ with
+the space of quadrics. Apply Proposition~\ref{projective}
+to a nonempty admissible $C$ and restrict back to
+$\Delta$. The common zeros of the full space of quadrics
+through $C$ in this chart, intersected with $\Delta$,
+are exactly $C$ by admissibility. In particular no
+assumption about the projective closure of $C$ is needed.
+
+For the lower bound choose three noncollinear interior
+points. Their plane and the two plane conics above show
+admissibility. Suppose two quadrics suffice. Use the three
+points as the coordinate points of their projective plane.
+In the restrictions of the two quadrics only $xy,xz,yz$
+can occur. The vector of the two coefficients of each
+monomial is nonzero, since otherwise a whole segment
+between two of the points would be included.
+
+At each point the two incident coefficient vectors are
+dependent. Otherwise the two differentials restricted to
+the plane, hence also the two ambient differentials, are
+independent. The implicit function theorem then gives a
+real curve of common zeros through the point in the
+interior of $\Delta$. Thus all three coefficient vectors
+are proportional. On the plane we are left with one
+conic with nonzero differential at each point, again
+giving additional real zeros locally.
+\end{proof}
+
+For comparison, two distinct points can be cut out by
+two quadratics. Use the sum of the squares of two affine
+equations of their line, and a product of two affine
+functions with the prescribed zeros on the line.
+
+\section{Sixteen points and a change of degree}\label{cubic}
+
+In dimension three the first obstruction occurs already on a
+signed grid. It also shows why the type of degree bound matters.
+Use the affine chart
+\[
+ q_i=(u_i+3)/16\quad(1\le i\le3),\qquad
+ q_4=(7-u_1-u_2-u_3)/16 .
+\]
+Every coordinate on $[-2,2]^3$ is at least $1/16$.
+Even the box $[-2,9/4]^3$ has a margin of $1/64$.
+Write $(x,y,z)=u$.
+
+\begin{proposition}\label{explicit}
+For $\alpha=1$ or $2$ put
+\[
+ g(t)=t(t+1)(t-\alpha),\qquad
+ h=xy(1+y)+yz(1+z)+zx(1+x)+(1+\alpha)xyz .
+\]
+The common zero set $C$ of $g(x),g(y),g(z),h$ consists of
+sixteen distinct interior points. It requires four equations
+of total degree at most three. For $\alpha=1$, three equations
+of individual degree at most three suffice.
+\end{proposition}
+
+\begin{proof}
+The first three equations give the grid $\{-1,0,\alpha\}^3$.
+There are seven zeros of $h$ with at most one nonzero entry.
+Of the points with two nonzero entries, exactly six work. In
+the cyclic order $x,y,z,x$ the head of the occupied edge must
+be $-1$, and its tail is either $-1$ or $\alpha$. The last
+three points each have two negative entries and one positive
+entry. These claims follow by substitution. All common zeros
+are simple by the first three gradients, and the leading
+cubes exclude projective zeros at infinity.
+
+Reduce a cubic vanishing on $C$ by the three monic cubics.
+The seven axis points remove its constant and pure terms.
+Among $xy,x^2y,xy^2$ the two nodes with $y=-1,z=0$
+leave only $xy(1+y)$, up to scale. Cycling leaves three
+such terms and $xyz$. Each full-support node forces the
+coefficient of $xyz$ to equal $1+\alpha$ times the
+coefficient of the term entering the positive coordinate.
+This proves that the displayed list spans the whole
+four-dimensional kernel.
+
+Use the first box for $\alpha=1$ and the second for
+$\alpha=2$. We show that its values meet every line in
+$\RR^4$ in a nonzero vector. For a direction $(a,b)$
+with $a\in\RR^3$ nonzero, cycle the variables to put
+a largest $|a_i|$ first. Let $x$ traverse $[-1,0]$ and
+put $t=g(x)/a_1$. Starting from $\alpha$, solve
+$g(y)=ta_2$ and $g(z)=ta_3$ on the rightmost inverse
+branch. This is possible continuously. Indeed the maximum
+of $|g|$ on $[0,\alpha]$ is at least that on $[-1,0]$.
+For $0<w<1$ the difference $|g(w)|-|g(-w)|$ equals
+$2w^2(\alpha-1)$. For positive target values the branch
+continues to the right of $\alpha$. In the two cases
+$g(2)=6$ and $g(9/4)=117/64$, respectively, both larger
+than the bound $(1+\alpha)/4$ for $|g(x)|$.
+
+At the two ends of the path, $y=z=\alpha$.
+The values of $h-tb$ there are
+$-\alpha(1+\alpha)$ and $\alpha^2(1+\alpha)$.
+An interior zero therefore occurs with $t\ne0$, even for
+ties. The vertical direction is obtained at
+$(\alpha,\alpha,\alpha)$. Equation~\eqref{avoid} gives the
+obstruction.
+
+For $\alpha=1$ the three equations $g(x)=g(y)=J=0$ suffice
+if we relax total degree to four, where
+\[
+ \begin{split}
+ J={}&(1-x)z^3+(y^2-3xy)z^2\\
+    &+(y^2-1+3x-2xy-3xy^2+2x^2)z-xy(y+1).
+ \end{split}
+\]
+Indeed the entries of the following table are $J$ as a
+polynomial in $z$ on the nine fibres.
+\[
+\begin{array}{c|ccc}
+ x\backslash y&-1&0&1\\\hline
+ -1&2z^2(z-1)&2z(z-1)(z+1)&2(z+1)(z^2+z+1)\\
+ 0&z^2(z+1)&z(z-1)(z+1)&z^2(z+1)\\
+ 1&4z(z+1)&4z&-2(z^2+1)
+\end{array}
+\]
+The two quadratic factors without real roots add no points.
+The individual degrees of $J$ are $2,2,3$.
+\end{proof}
+
+\begin{remark}
+The supplement gives a Lean 4 proof for $\alpha=1$.
+It treats the full space of twenty monomials, including
+the constant term. At the exceptional value where two
+inverse branches meet, continuity on the right branch
+follows from
+\[
+ |y-z|^3\le |g(y)-g(z)|\qquad (y,z\ge 1/\sqrt3),
+\]
+since $y^2+yz+z^2-1-(y-z)^2=3yz-1\ge0$.
+The formal lower bound holds in the interior itself.
+The supplement also proves equivalence with Mathlib's
+polynomials in three variables of total degree at most three.
+A second theorem checks all three individual degree limits
+and the total degrees in the alternative system.
+For $\alpha=2$ the two maxima are strictly different,
+a useful feature in the next section.
+\end{remark}
+
+\section{Grids with a change of sign}\label{finite}
+
+Put $N=M_{n,D}-n-1$. We now construct the larger examples
+from finite grids. The geometry is controlled by one interval on
+each axis. The order in which the roots are listed for interpolation
+will differ from their order on the real line.
+
+\begin{lemma}\label{edge}
+Let $g_i$ be monic univariate polynomials of degree $D$ with
+distinct real roots. Suppose that a polynomial $h$ of total
+degree at most $D$ vanishes at exactly $N$ points of their
+product grid and that these points have independent evaluations
+in degree $D$. On each axis $i$ choose a gap $E_i$ between
+consecutive roots and put $M_i=\max_{E_i}|g_i|$.
+
+For each $i$ suppose we can fix roots on all other axes such that
+the following two conditions hold.
+\begin{enumerate}
+\item On the two resulting endpoints of $E_i$ the signs of $h$
+are strictly opposite.
+\item At the fixed root on axis $j\ne i$, both adjacent gaps have
+maximum absolute value of $g_j$ strictly greater than $M_j$.
+An outer ray counts as unbounded.
+\end{enumerate}
+After placing a sufficiently large box inside the simplex the
+$N$ points require $n+1$ equations. This is still true on a
+neighbourhood of their ordered tuple. Moreover, before any
+perturbation, the common complex projective zeros are precisely the
+given points and are simple.
+\end{lemma}
+
+\begin{proof}
+The $g_i(u_i)$ and $h$ form a basis of the kernel by independence,
+the nonzero values of $h$ on the grid, and the dimension count.
+The coordinate equations have diagonal invertible derivative
+at every grid point. Their leading powers exclude points at infinity.
+
+Let $(a,b)\in\RR^n\times\RR$ represent a direction with $a\ne0$.
+Choose $i$ maximizing $|a_i|/M_i$. While $u_i$ traverses $E_i$,
+solve
+\[
+  g_j(u_j)=(a_j/a_i)g_i(u_i)\qquad(j\ne i)
+\]
+on the branches from the chosen fixed roots. Each right side
+has absolute value at most $M_j$. Rolle's theorem and degree
+counting give one critical point in each finite gap and none on
+the rays. The strict bounds therefore give continuous branches
+with nonzero derivatives of $g_j$ throughout, including ties
+in the choice of $i$. They return to the same fixed roots.
+Now $h-(b/a_i)g_i$ has opposite signs at the two ends of the
+path. Shorten it slightly at both ends, keeping these signs
+and making $|g_i|$ bounded away from zero. The intermediate
+value theorem realizes the requested line away from the origin.
+
+The equations for the transverse coordinates have invertible
+diagonal derivative along the shortened path. The implicit
+function theorem continues it for nearby polynomial bases and
+nearby directions. On overlaps the local continuations agree
+by uniqueness near the original compact graph. The strict
+signs persist. For the vertical direction use any grid point
+where $h\ne0$ and solve for the first $n$ components divided
+by $h$ near zero. Their derivative is invertible there.
+Compactness of real projective space now gives one bounded
+box and a single neighbourhood of the basis for all directions.
+
+A rational translation and contraction put this box and all
+the nodes in the interior of the simplex. For instance, take
+an integer $R\ge1$ bounding the absolute values of every
+root. Each $M_j$ is at most $(2R)^D$, while at $\pm4R$
+one has $|g_j|\ge(3R)^D$. Thus the paths lie strictly
+inside $[-4R,4R]^n$. A chart into the standard simplex is
+$q_i=(u_i+5R)/(10nR)$ with one final coordinate given
+by subtraction from one. As the tuple moves,
+an invertible evaluation minor gives a continuous basis
+starting at the prescribed one. Near each node the first $n$
+equations have a unique common zero, namely the moving node.
+Compactness on the remaining part of the simplex excludes
+extra common zeros of the list. The conclusion follows from
+\eqref{avoid}, applied in dimension $n$.
+\end{proof}
+
+The example with $\alpha=2$ in Proposition~\ref{explicit} meets
+the strict hypotheses of Lemma~\ref{edge}. We use the same test
+for most remaining degrees.
+
+\subsection{An interpolation rule}
+
+Allow different ordered roots $r_{i,j}$ on the different axes,
+$0\le j<D$. On each axis suppress the first index and take
+$r_j=m_j-j/p$, where $p>\max(100D^2,n(D-1))$ is prime,
+$m_j$ is integral and $r_0=0$. Require distinct roots on that
+axis. Write
+\[
+ C_0=1,\quad C_k(t)=\prod_{\ell=1}^k(1-t/r_\ell),
+ \qquad d_0=1,\quad d_k=C_k-C_{k-1}\quad(1\le k<D).
+\]
+Restoring the axis subscript, take
+\begin{equation}\label{interp}
+ h(u)=\sum_{0\le k_i<D,\ \sum k_i\le D}\prod_i d_{i,k_i}(u_i).
+\end{equation}
+
+\begin{lemma}\label{grid}
+This $h$ vanishes on the product grid exactly at indices
+$j$ with $1\le\sum_i j_i\le D$. These $N$ evaluations are
+independent. If $b$ entries of $j$ are positive, $b>0$, write
+$R_{i,j_i}(z)=\sum_{k=0}^{j_i-1}C_{i,k}(r_{i,j_i})z^k$
+for each of them. At that node,
+\[
+ h=[z^D](1-z)^{b-1}\prod_{i:j_i>0}R_{i,j_i}(z).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $s=\sum j_i$. At $r_j$ the differences $d_k$ vanish for
+$k>j$. When $s\le D$ the full sum telescopes to $1$ at the
+origin and $0$ elsewhere. For $s>D$, the ratios $r_j/r_\ell$
+reduce modulo $p$ to $j/\ell$ for $\ell>0$, so that
+$d_k(r_j)\equiv(-1)^k\binomop{j}{k}$. Vandermonde's identity
+and Pascal's rule give
+\[
+   h\equiv\sum_{k=0}^D(-1)^k\binomop{s}{k}
+    =(-1)^D\binomop{s-1}{D}\not\equiv0\pmod p ,
+\]
+since $s<p$. There are $N$ retained nodes, the integer index
+simplex of height $D$ minus its $n+1$ vertices. Their tensor
+Newton polynomials $\prod_i\prod_{\ell<j_i}(u_i-r_{i,\ell})$
+give a triangular evaluation matrix with nonzero diagonal
+in order of increasing index sum. Finally the generating
+polynomial of the differences on a positive index is
+$(1-z)R_{i,j_i}$, and it is $1$ at index zero. Sum the
+coefficients through degree $D$ by dividing by $1-z$.
+\end{proof}
+
+For later use the ordinary roots $r_j=j$ give the same rule
+directly over $\mathbb Q$. In this case the kernel has basis
+\[
+  A_i=\prod_{j=0}^{D-1}(u_i-j),\qquad
+  B=\prod_{j=1}^D(\textstyle\sum_i u_i-j).
+\]
+Indeed the $A_i$ are independent and $B$ vanishes precisely
+on the selected grid points within the grid.
+
+\subsection{The root choices}
+
+In the next four constructions put $e=1/p$ and use
+\eqref{interp}. All unused fixed indices are zero.
+
+\paragraph{Degree at least five, except in the plane at degree five.}
+Set $m=D-3$ and $K=p+e$. On every axis take
+$r_j=-jK$ for $0\le j\le m$ and
+\[
+  A=r_{D-2}=5-(D-2)e,\qquad B=r_{D-1}=3-(D-1)e.
+\]
+Use the gap $[B,A]$. Fix one other index at $3$ for $D\ge6$.
+For $D=5$ fix two other indices at $1,2$.
+Since $R_j=(1-z)^{j-1}$ for $1\le j\le m$, the endpoint
+formula becomes $[z^D](1-z)^3 R_{\rm moving}$.
+Put $a=C_m(A)>0$ and $b=C_m(B)>0$. Reading the highest
+coefficients of the two remaining factors gives
+\[
+       h(A)=-a,\qquad h(B)=b(2-3B/A)>0,
+\]
+where $B/A<3/5$.
+
+Divide the monic polynomial by $K^m m!$ for comparison, giving
+\[
+        G(t)=t(t-A)(t-B)\prod_{j=1}^m(1+t/(jK)).
+\]
+On the chosen gap
+\[
+ \max |G|\le 5(2+e)^2(1+5/K)^m/4<6,
+\]
+using $(1+5/K)^m\le(1-5m/K)^{-1}$. At $3/2$ it exceeds $7$.
+For the remaining finite gaps adjacent to the fixed roots, test
+$t=-iK\pm1$,
+$1\le i\le\min(3,m)$. The product after the cubic has absolute
+value at least
+\[
+           \frac{(1-1/K)^{m-1}}{Ki\binomop{m}{i}}.
+\]
+Indeed the $i$th factor has absolute value $1/(iK)$ and the
+others are at least $(1-1/K)|j-i|/j$ in absolute value.
+The cubic contributes at least $(K-1)^3$. Since
+$i\binomop{m}{i}\le D^3$, we get $|G|>K^2/(16D^3)>6$.
+This also covers the gap just to the left of zero.
+
+\paragraph{Quartics in at least three variables.}
+On each axis put $r_1=B=5-e$, $r_2=A=3-2e$,
+$r_3=C=-5-3e$. Traverse $[A,B]$ and fix two other
+coordinates at $C$. Write $t=1-A/B$, $u=1-C/B$ and
+$v=u(1-C/A)$. Lemma~\ref{grid} gives
+\[
+ \begin{split}
+ h(B)&=v^2-4uv+2v+u^2,\\
+ h(A)&=h(B)+t(2uv-2u^2-4v+2u).
+ \end{split}
+\]
+As $e<1/1600$, we have $t>2/5$, $2<u<2.002$,
+$16/3<v<5.35$. Thus $1/4<h(B)<2/3$, and the parenthesis
+is below $-3.9$, giving $h(A)<0$. On $[A,B]$,
+$|g|\le(B-A)^2B(B-C)/4<51$. The values of $|g|$ at
+$-5/2,3/2$ both exceed $51$. These comparisons cover the
+fixed roots $C$ and $0$.
+
+\paragraph{Cubics in at least four variables.}
+On four distinguished axes put $(r_1,r_2)=(2-e,-9-2e)$,
+use the gap $[0,r_1]$ and fix at $r_2$ whenever this axis
+is stationary. Elsewhere take $(r_1,r_2)=(5-e,9-2e)$,
+use $[r_1,r_2]$ and fix at zero. Each moving gap is the
+shorter one. For adjacent lengths $a<b$ the longer gap
+has strictly larger maximum, by reflection at the shared
+root. The difference at distance $0<w<a$ is
+$w(a+w)(b-w)-w(a-w)(b+w)=2w^2(b-a)$.
+
+Write $t=1-r_2/r_1$ on a distinguished axis and $u$ for
+the same expression elsewhere. Then $11/2<t<5.51$ and
+$u<-3/4$. Moving on a distinguished axis gives the two values
+\[
+       t(t^2-6t+3)>0,\qquad (t-1)(t^2-8t+1)<0.
+\]
+For a remaining axis, all four distinguished axes are fixed.
+Putting $P_k=[z^k](1-z)^3(1+tz)^4$ gives values
+\[
+       L=P_3-P_2=4(t-1)(t^2-5t+1),\qquad
+       L+u(P_2-P_1)=L+u(6t^2-16t+6).
+\]
+Here $0<L<69$ and $6t^2-16t+6>99$, so the signs differ.
+
+\paragraph{A common quintic rule, including the plane.}
+Here is another choice for $D=5$ which only needs two axes.
+For one axis choose the integer data $X$ and for the others $Y$,
+always subtracting $je$ at index $j$, where
+\[
+ X=(0,13,14,20,25),\qquad Y=(0,27,26,20,15).
+\]
+Move between $A=r_2$ and $B=r_3$, fixing the fourth
+positive-index root $C=r'_4$ of the other type. Primes here
+label the other axis. Put $V=r'_3$. The last two coefficients
+in Lemma~\ref{grid} give
+\[
+ h(A)=-C_1(A)C'_3(C),\qquad
+ \frac{h(B)}{h(A)}=\frac{C_1(B)}{C_1(A)}
+     \frac{1-BC/(AV)}{1-C/V}.
+\]
+Indeed $C_2(B)=C_1(B)(1-B/A)$ and
+$C'_3(C)=C'_2(C)(1-C/V)$. The first ratio is positive by
+adjacency. The second is negative since $V=B$ and $C$ lies
+strictly between $A$ and $B$. To bound the moving maximum,
+pair the factors indexed $2,3$ and $1,4$, respectively.
+Both pairs straddle the moving gap, so
+$M\le26(6.01)^2(12.01)^2/16<8500$. At the test values
+$4,23$ for $X$ and $4,17$ for $Y$, direct substitution gives
+$|g|>8500$ since $0<e<1/2500$. These points cover the
+required finite gaps at $0,C$. This completes the single
+interpolation rule in the fifth degree.
+
+\subsection{Eighteen points with small integer coordinates}
+
+For a second planar quintic take $f,g$ monic with respective
+roots $-4,0,1,3,4$ and $-5,-4,-1,0,1$. Remove the seven
+points $(u,v)$ in the first two rows, with weights in the third.
+\[
+ \begin{array}{c|rrrrrrr}
+ u&0&1&4&4&0&1&3\\
+ v&-4&-4&0&1&-5&-5&-1\\
+ w&-1&-12&-3&-2&6&2&10
+ \end{array}
+\]
+The weights annihilate $1,u,v,u^2,uv,v^2$ by substitution.
+The relation is unique up to scale. A quadratic vanishing
+on $\{0,1\}\times\{-5,-4\}$ has the form
+$a x(x-1)+b(y+4)(y+5)$, and the points $(4,0),(4,1)$
+force $a=b=0$.
+
+Set
+\[
+       h=\sum_{(u,v,w)} w\,\frac{f(x)}{x-u}\frac{g(y)}{y-v}.
+\]
+In each product of quotients the coefficient of
+$x^{4-i}y^{4-j}$ has degree at most $i+j$ in $(u,v)$
+by division. Thus all terms of degree greater than five
+cancel. On the grid $h$ is nonzero only at the removed
+points, with values $wf'(u)g'(v)$.
+Conversely if a quintic $P$ vanishes at every retained point,
+the seven numbers $P(u,v)/(f'(u)g'(v))$ annihilate all
+quadratics. Indeed, reducing a product of $P$ and a quadratic
+by $f,g$ leaves zero coefficient of $x^4y^4$ since the total
+degree is at most seven. Tensor interpolation gives the
+assertion. Subtract a multiple of $h$ and divide by $f,g$.
+The remainder vanishes on the whole grid and has individual
+degrees below five, hence is zero. This proves that $f,g,h$
+span the kernel.
+
+On each axis take $[0,1]$. Fix $y=-4$ while moving $x$
+and $x=4$ while moving $y$. Equal signs of the paired weights
+give opposite signs of $h$ by alternation of the derivatives.
+Each moving maximum is at most $15$ by bounding the product
+of the gap factors by $1/4$. The required comparisons are
+\[
+ |f(7/2)|=525/32,\qquad |g(-9/2)|=693/32,\qquad
+ |g(-5/2)|=1575/32.
+\]
+Each exceeds $15$. This proves all assertions needed for
+Lemma~\ref{edge}.
+
+\section{The plane}\label{otherdim}
+
+\subsection{Twelve points on a product grid}
+
+There is an obstruction to using Lemma~\ref{edge} in this case.
+For monic quartics $f,g$ with distinct real roots, let $H$
+be a quartic vanishing on twelve of the sixteen nodes.
+At the other four suppose $H$ is nonzero. The weights
+$H(x,y)/(f'(x)g'(y))$ annihilate all affine functions by
+tensor interpolation, since the total degree after multiplication
+is at most five. An edge between adjacent roots with opposite
+values in sign gives equal signs of its weights. Two such
+perpendicular edges are impossible. If they shared a vertex,
+the fourth point would lie strictly inside the triangle of
+the other three, between adjacent abscissae. If disjoint,
+the relative interiors would have to meet at the common
+weighted mean, again impossible on adjacent gaps.
+
+A regular path starting at a single omitted node works instead.
+Put $a=1/2-1/4096$, order the roots as $(a,2,1,0)$ and set
+\[
+\begin{split}
+ f(t)&=t(t-a)(t-1)(t-2),\\
+ Q_a&=(a-1)[(x-a)(x-1)+(y-a)(y-1)]+a(x-1)(y-1),\\
+ H_a&=f(x)+f(y)+(x-2)(y-2)Q_a.
+\end{split}
+\]
+Use $f(x),f(y),H_a$. At the four grid points $(a,a)$,
+$(0,0)$, $(1,0)$ and $(0,1)$ the values of $H_a$ are
+\[
+  a(a-1)^2(a-2)^2,\quad 4a(2a-1),\quad 2a(a-1),\quad 2a(a-1)
+\]
+in that order. On the other nodes, with index sums one
+through four, $H_a$ vanishes. The triangular argument in Lemma~\ref{grid} still
+gives rank twelve, independently of the ordering or any
+congruence. The coordinate equations give simplicity and
+exclude infinity.
+
+On the square $|x|,|y|\le r=1/8$ we have
+$f'\le4r^3+7r-2a<0$, and $H_a(0,0)<0$. On the boundary
+$H_a>0$. Indeed,
+\[
+\begin{split}
+ H_{1/2}={}&x^2+xy+y^2-\tfrac52(x^3+y^3)+\tfrac14xy(x+y)\\
+ &+x^4+y^4-\tfrac12xy(x^2+y^2)+\tfrac12 x^2y^2.
+\end{split}
+\]
+The quartic part is nonnegative by
+$|xy|(x^2+y^2)\le x^4+y^4$, so the boundary value is at
+least $(1/2-11r/4)r^2=5/2048$. Direct subtraction bounds
+$|H_a-H_{1/2}|$ by
+$[(2+r)^2(3r^2+4r+1)+2r(1+r)(2+r)]/4096<8/4096$.
+
+For a direction $(v,b)$ with $v\ne0$ take its sign so
+that $b\le0$. Follow $(f(x),f(y))=\tau v$ from the origin
+for increasing $\tau$ until the first face. Then
+$H_a-\tau b$ goes from negative to positive. A coordinate
+with $v_i\ne0$ parametrizes this regular graph, so the
+same shortening and stability argument as in
+Lemma~\ref{edge} applies. At the origin the vertical
+direction is regular. Here $q_i=(u_i+1)/7$ for
+$(u_1,u_2)=(x,y)$ puts the nodes and paths inside the
+standard simplex.
+
+\subsection{A second quartic and a criterion for continuous maps}
+
+We give another rational example with short coordinates.
+The following criterion also applies in arbitrary dimension.
+Put $R_r=[-r,r]^n$.
+
+\begin{lemma}\label{cube}
+Suppose $g:R_r\to\RR^n$ and $h:R_r\to\RR$ are continuous,
+$r>0$, and satisfy the following conditions.
+\begin{enumerate}
+\item On the two faces $u_i=\pm r$, the component $g_i$
+has the strict sign of $u_i$.
+\item On the boundary $h>0$, and at every zero of $g$
+one has $h<0$.
+\end{enumerate}
+Then $(g,h)$ has no common zero and its values meet
+every line through the origin in $\RR^{n+1}$. Both conclusions
+persist under sufficiently small uniform perturbations by
+continuous maps.
+\end{lemma}
+
+\begin{proof}
+For a direction $(a,b)\in\RR^n\times\RR$ with $b\ne0$
+use the vector field
+\[
+       v(u)=g(u)-(a/b)\min\{h(u),0\}.
+\]
+It agrees with $g$ on the boundary. Apply the Brouwer
+fixed point theorem to the map sending $u$ to $u-v(u)$
+with each coordinate clipped to $[-r,r]$. The strict
+signs exclude fixed points on the boundary. At an
+interior fixed point $v=0$, so $h<0$ since otherwise
+$g=0$ would force $h<0$. There $(g,h)=(h/b)(a,b)$.
+The image is compact and avoids zero, so its projective
+image is closed and includes the directions with $b=0$
+as well.
+
+The face and boundary inequalities persist by compactness.
+If the last condition failed for perturbations converging
+uniformly to $(g,h)$, the corresponding zeros of the first
+$n$ components would have a limit point with $g=0$
+and $h\ge0$, a contradiction.
+\end{proof}
+
+Continuity of the perturbation matters. Take $g(u)=u$,
+$h(u)=\|u\|_2^2-r^2/2$. Alter just $g(0)$ to $\eta e_1$
+with $\eta>0$. The face and boundary signs persist and
+the condition on zeros of $g$ holds vacuously, but the
+last coordinate axis is missed.
+
+In dimension two put $U(t)=t(1-t)(2-t)$, $c=8/5$. Take
+\[
+  \begin{split}
+   g&=((c-x)U(x),(c-x)U(y)),\\
+   h&=(200x+5y)U(x)+(770y-48x)U(y)\\
+    &\hspace{18mm}-(1-x)(2-x)(1-y)(2-y).
+  \end{split}
+\]
+On $x=c$ one has
+\[
+   25h=2(5y+1)(7y-5)(11y-6)(25y-51).
+\]
+The four roots are distinct and rational. The eight remaining
+zeros are the nonzero vertices of $\{0,1,2\}^2$. The leading
+forms of the first and last equations exclude points at
+infinity. At the eight vertices the two components of $g$
+have independent gradients. At the four remaining points
+use the first component and $h$.
+
+Every quartic vanishing at all twelve points restricts
+on $x=c$ to a scalar multiple of $h$. Subtract that multiple
+and divide by $c-x$. The quotient is a cubic vanishing at the
+eight vertices. On the full nine-point grid the tensor weights
+$(1,-2,1)^{\otimes 2}$ annihilate any cubic, since each monomial
+has individual degree at most one in some variable. Thus
+the quotient vanishes at the origin too, and division gives
+a linear combination of $U(x),U(y)$. The list is a basis.
+
+On $R_{1/4}$ the factor $(1-t)(2-t)$ lies in $[21/16,45/16]$.
+On the boundary $x^2+y^2\ge 1/16$, so $2|xy|\le x^2+y^2$ gives
+\[
+ h\ge\frac{1}{16}
+ \left(\frac{21\cdot200}{16}-\frac{45(5+48)}{32}\right)
+ -\left(\frac{45}{16}\right)^2=\frac{1965}{512}>0 .
+\]
+The signs on the faces are as required, and the sole zero
+of $g$ in this square is the origin, where $h=-4$.
+After placing the square and all twelve nodes inside the
+simplex, Lemma~\ref{cube} and \eqref{avoid} force three equations.
+The obstruction is open by the same evaluation-minor and
+local uniqueness argument as for Lemma~\ref{edge}.
+
+\begin{theorem}\label{upperdim}
+Suppose either $n\ge3$ and $D\ge3$, or $n=2$ and $D\ge4$.
+The worst minimum is $n+1$.
+It is attained on an open set of $N$-tuples with independent
+evaluations, including an explicit rational tuple on a product
+grid with simple common zeros and no additional complex
+projective zeros.
+\end{theorem}
+\begin{proof}
+The upper bound follows by the polynomial argument of
+Section~\ref{directions}. The lower bounds are given in
+Sections~\ref{cubic} and~\ref{finite} and by the first planar
+quartic above. For rational tuples, solving the evaluation
+system gives rational equations.
+\end{proof}
+
+\subsection{Planar cubics}
+We use two observations on prescribing a second cubic
+on a reducible first cubic in $\mathbb P^2(\RR)$.
+
+\begin{lemma}\label{pieces}
+Let $S$ be contained in the union of a nonsingular conic
+$Q$ and a line $L$ sharing a point of $S$. Suppose that
+$Q$ contains between two and six points of $S$, and $L$
+contains two or three. There is a cubic whose common real projective
+zeros with $LQ$ are exactly $S$.
+The same is true on a union of three distinct lines each
+containing between one and three points, if at least
+one intersection of two lines belongs to $S$.
+\end{lemma}
+\begin{proof}
+Choose a binary cubic on $L$. On $Q$ prescribe a binary
+sextic in a projective parametrization. Choose their roots exactly at
+the given points, repeating roots as needed.
+At an intersection in $S$ both values vanish. If the
+other intersection is distinct and outside $S$, scale
+one form to obtain equal values there. In the case
+of tangency choose both zeros at the tangency simple
+and match the first derivatives along the common tangent.
+There is at least one other point on each component
+to absorb the repetitions. Compute values and
+derivatives in the same local affine chart.
+
+Every binary sextic lifts to a cubic on the plane, by
+using the conic parametrization $(a^2,ab,b^2)$ in suitable
+coordinates. Subtract the restriction of this lift on
+$L$ from the prescribed cubic on $L$. The difference
+is divisible by $Q|_L$, including the double factor
+in the case of tangency. Add $Q$ times a lift of the
+resulting linear form. The new cubic has the desired
+restrictions.
+
+On three nonconcurrent lines choose binary cubics with
+the specified roots, repeating as necessary. At an
+intersection outside $S$ the two nonzero values have
+to agree. These matching constraints form a forest
+on the three lines since at least one intersection is
+in $S$. Thus nonzero rescalings suffice. The compatible
+forms lift to a plane cubic by taking the lines as
+coordinate lines. For concurrent lines the common point
+belongs to $S$. If a line contains only that one point,
+use a simple root there times a positive definite quadratic
+on the line. Otherwise the remaining points allow
+that root to be simple as well. In an affine chart
+with this point at the origin choose a linear form
+nonzero on each of the three directions. Rescale the
+three cubics to have these first derivatives. The
+quadratic and cubic homogeneous parts can then be
+prescribed separately in three distinct directions by
+binary interpolation. Homogenizing gives the desired cubic.
+\end{proof}
+
+\begin{proposition}\label{plane}
+On $\Delta_2$ the worst minimum is two for $D=1,2,3$.
+\end{proposition}
+\begin{proof}
+For lines use a basis of the linear forms through a nonempty
+set. For conics use the plane argument in Section~\ref{quadrics}.
+In the nonspanning cases use two squared line equations for a
+singleton, or the squared equation of the supporting line and,
+for just two points, a product cutting out the pair on that line.
+An interior
+point requires two linear equations. Two distinct
+interior points cannot be the zero set of one polynomial
+of degree at most three. Otherwise the gradient would
+vanish at both by the implicit function theorem. Its
+restriction to their line would have two double roots,
+so the whole segment would belong to the zero set.
+Two points are admissible already in degree two.
+
+For the cubic upper bound homogenize and let $K$ be
+the space of all plane cubics through the given nonempty
+set $S$. The common real projective zeros of $K$ restrict to
+$S$ by admissibility. If $\dim K\le2$, take a basis.
+Assume $\dim K\ge3$, so the evaluation rank
+is at most seven. If four points are collinear, divide
+out their line. The remaining conics are precisely
+those through the points off the line and reduce to
+at most two by the plane argument. If there are no
+such points use a positive definite quadratic.
+If seven points lie on a nonsingular conic, divide
+out that conic, since a binary sextic with seven
+zeros vanishes. The remaining linear forms reduce
+to two when there is an outside point. If there is
+none, take two lines meeting on the conic as factors
+of two cubics. These cases are settled.
+
+We may now assume no four on a line and no seven on
+a conic. Five real points with no three collinear determine a
+unique conic even over the complex numbers, by the separating
+products of lines in Section~\ref{quadrics}. It is defined over
+the reals and is nonsingular, since two complex lines cover at
+most four of the five points. There are at most seven points. Indeed among
+any eight each point $P$ can be separated from the
+other seven by a cubic. If a triple among the seven
+is collinear, take its line and pair the remaining
+four so that both joining lines miss $P$. The forbidden
+pairs are disjoint, since no four are collinear.
+Otherwise no three among the seven are collinear.
+If some joining line passes through $P$, choose five
+of the seven including both endpoints of one such
+pair and at least one endpoint of every other such
+pair. Their unique conic is nonsingular and cannot
+contain $P$. The remaining pair misses $P$ as well.
+If no three of the eight are collinear, some five
+among the seven have a conic missing $P$, for
+otherwise all conics through $P$ and the same four
+others would coincide, putting all eight on a conic.
+The product of the conic and the remaining line
+separates $P$. This proves the rank assertion.
+
+If three in $S$ are collinear, use their line $L$.
+There are at most four points off it. With at most
+three outside, cover them by two more distinct lines,
+one through a point on $L$ in $S$. Cover two outside
+points first if necessary and use any unused line
+through a point of $S$ when nothing remains.
+Apply Lemma~\ref{pieces}.
+For four outside, the same construction works if
+three of them are collinear or if a pair joins through
+a point of $S$ on $L$. Otherwise the four and any
+one of the three on $L$ lie on a nonsingular conic.
+Use the first part of the lemma.
+
+It remains to consider sets with no three collinear.
+One point is defined by the cubes of two line equations.
+For two to five points choose a nonsingular conic
+through them and a line through two of them.
+Such a conic exists by completing to five points with
+no three collinear. With six points take a conic through
+five, and join the sixth to one of the five. With
+seven and six on a conic make the same choice using
+the remaining point. All these cases use Lemma~\ref{pieces}.
+
+Finally suppose there are seven, no three collinear
+and no six on a conic. Choose distinct points $P,R$
+among them. Take nonzero cubics in $K$ singular at $P$
+and at $R$, respectively. Each singularity imposes
+at most two more conditions. They are distinct up to
+scale, since a cubic singular at both contains their
+joining line and its residual conic must pass through
+all seven. They have no common component even over
+the complex numbers. A common line leaves conics
+through at least five of the points, hence proportional.
+A common conic leaves lines through at least two,
+also proportional. By B\'ezout the total intersection
+multiplicity is nine. The contributions at $P,R$
+are at least two each and at the other five at least
+one each. This exhausts nine and proves the assertion.
+\end{proof}
+
+\section{Quadrics in four or more variables}\label{morequad}
+
+\begin{proposition}\label{many-quadrics}
+For $n\ge5$ the worst minimum for $\PP_2$ on $\Delta_n$ is $n+1$.
+It is attained by $n(n+1)/2$ rational interior points with
+rational defining equations. In the standard simplex one may take
+all barycentric coordinates in $(n+4)^{-1}\mathbb Z$.
+\end{proposition}
+
+\begin{proof}
+On the first five coordinates draw a five-cycle with edge set
+$E$, leaving the other vertices isolated. For $S=\sum_i u_i$ put
+\[
+  g_i=u_i(u_i-1),\qquad h=(S-1)(S-2)-\sum_{ij\in E}u_iu_j.
+\]
+At a Boolean vertex the subtracted term counts induced edges.
+The common zeros are the singletons, all nonedge pairs and the
+five triples of consecutive cycle vertices. Indeed weight three
+requires exactly two induced edges, and from weight four on the
+first term exceeds five. This gives
+$n+\binomop n2-5+5=n(n+1)/2$ points.
+
+Modulo the $g_i$ a quadric is multilinear. If the constant of
+one vanishing at these nodes is $\lambda$, then its linear
+coefficients are $-\lambda$ and its nonedge coefficients are
+$\lambda$. The coefficients $c_i$ on successive edges satisfy
+$c_i+c_{i+1}=\lambda$ cyclically, by the triples. The odd
+cycle forces every $c_i=\lambda/2$. This gives exactly
+$\lambda h/2$ modulo the $g_i$. Thus the displayed equations
+are a basis of the kernel. Use $q_i=(u_i+1)/(n+4)$ and obtain
+the last barycentric coordinate by subtraction. All nodes are
+strictly interior. We will realize all lines with $u_i>-1$
+and $S<4$.
+
+The origin gives the vertical direction. Otherwise take a
+direction $(a,b)$ and choose $k$ maximizing $|a_k|$.
+Choose an edge $ij$ with neither endpoint equal or adjacent
+to $k$. For $k$ on the cycle take its two nonneighbors.
+Write $i',j'$ for the other neighbors of $i,j$.
+For $t$ between zero and $t_*=-1/(4a_k)$ put
+\[
+ r_l=\sqrt{1+4ta_l},\quad r=r_k,\quad d=r_i+r_j,\qquad
+ r\le r_l\le\sqrt{2-r^2}.
+\]
+Take three paths with $g=ta$. On $O$ use $(1-r_l)/2$ everywhere.
+On $P$ add $r_i,r_j$ in coordinates $i,j$ and on $T$ add
+also $r_k$ in coordinate $k$. Initially $h$ has values
+$2,-1,1$ on $O,P,T$ respectively. Paths $P,T$ meet at $t_*$.
+
+Write $Y=S(O)$. Direct subtraction gives
+\[
+ h(P)-h(O)=d(2Y+d-4)+(r_i r_{i'}+r_j r_{j'})/2 .
+\]
+Indeed the edge sum increases by $d-(r_i r_{i'}+r_j r_{j'})/2$.
+If $S(P)=Y+d$ first reaches $7/2$, the difference at that
+time is at least $d(3-d)\ge0$. Since initially
+$h(P)<tb<h(O)$, one of these paths gives $h=tb$ at
+nonzero $t$, within the chart.
+
+Otherwise both $O,P$ stay in the chart. Unless already done,
+$h(P)<tb<h(O)$ throughout, so $d>0$ and
+$Y<2-d/2-r/4$. Thus
+\[
+ S(T)<2+d/2+3r/4\le 2+\sqrt{2-r^2}+3r/4
+       \le 2+5\sqrt{2}/4<4 .
+\]
+Every coordinate stays above $-1$. Now $h(T)-tb$ starts
+positive and ends negative, giving a nonzero parameter as
+required. Tied largest coordinates cause no exception.
+Apply~\eqref{avoid} for the lower bound and projection for
+the upper bound.
+\end{proof}
+
+\subsection{Five lines in dimension four}
+The following deformation covers the exceptional dimension
+in the quadratic construction. We include a separate quantitative
+argument so that the ten points can be specified explicitly.
+
+\begin{proposition}\label{pentagon-quadrics}
+For $\PP_2$ on $\Delta_4$ the worst minimum is five.
+Ten rational interior points with rational defining equations suffice
+to attain it.
+\end{proposition}
+
+\begin{proof}
+Use homogeneous coordinates $X=(X_i)_{i\in\mathbb Z/5}$, with the
+chart $\sum_i X_i=1$. By a rational affine change of coordinates put
+the part of this chart in $[-5,5]^5$ inside the given simplex.
+Every polynomial of degree at most two on the chart is the
+restriction of a unique homogeneous quadric.
+The five quadrics
+\[
+                 F_i=X_{i-1}X_{i+2}
+\]
+have as their common projective zeros the five lines
+$L_i=\mathbb P\Span\{e_i,e_{i+1}\}$.
+Indeed the support cannot contain two nonadjacent indices.
+We mark two points on each line, away from the segment of nonnegative
+coordinates. A deformation will leave exactly ten common zeros.
+We find all directions needed in~\eqref{avoid} near the nonnegative
+part of the chart, using the five segments for the mixed cases.
+
+\smallskip\noindent
+\emph{The deformation.}
+Write $G(r)=(r+2/3)(r+3/4)$ and take
+\[
+\begin{split}
+ H_i={}&\tfrac12 X_i^2+\tfrac{17}{12}X_iX_{i+1}+X_{i+1}^2
+       -5X_{i-2}^2\\
+      &-\tfrac{31}{24}X_{i-1}X_i+\tfrac{31}{12}X_{i+1}X_{i+2}.
+\end{split}
+\]
+At $P_i(r)=e_i+r e_{i+1}$ these satisfy
+\begin{equation}\label{pentagon-values}
+ H_i=G(r),\qquad H_{i-1}-rH_{i+1}=(2-r/2)G(r).
+\end{equation}
+For each of the two roots $r$ of $G$ move $P_i(r)$ to
+\[
+ P_i(r)+\epsilon\left(
+    \tfrac5r e_{i-1}+5r^2 e_{i+2}
+     -H_{i+1}(P_i(r)) e_{i-2}\right).
+\]
+All five $F_j+\epsilon H_j$ are $O(\epsilon^2)$ at these ten points.
+In fact $H_{i+2}(P_i(r))=-5$, $H_{i-2}(P_i(r))=-5r^2$,
+and the remaining cancellations follow from~\eqref{pentagon-values}.
+
+Evaluation at the original ten points is invertible on the span
+of $X_i^2,X_iX_{i+1}$, $i\in\mathbb Z/5$.
+Indeed a member of its kernel restricts to
+$u_i+v_i r+u_{i+1}r^2$ at $P_i(r)$.
+It must equal $u_{i+1}G(r)$, so $u_i=u_{i+1}/2$ cyclically.
+All $u_i,v_i$ vanish. Invertibility persists for small $\epsilon$.
+Correct $F_i+\epsilon H_i$ in this span to vanish at the ten moved
+points, giving
+\[
+          f_i=F_i+\epsilon H_i+O(\epsilon^2)
+\]
+coefficientwise. The coefficients are rational functions over
+$\mathbb Q$ regular at zero. These five independent quadrics form a
+basis of all quadrics through the moved points.
+
+There are no other common real projective zeros for all sufficiently
+small $\epsilon>0$. Otherwise take a convergent sequence of extra
+zeros as $\epsilon\to0$. Its limit belongs to the five lines.
+Near $e_i$, normalizing $X_i=1$, the equations with indices
+$i+1,i-2$ give $X_{i-2},X_{i+2}=O(\epsilon)$.
+Then $f_i/\epsilon\to1/2$, a contradiction.
+At any other limit $P_i(r)$, $r\ne0$, the equations with indices
+$i+1,i-2,i+2$ make the three off-line coordinates $O(\epsilon)$.
+Hence $G(r)=0$. These same three equations solve for the off-line
+coordinates smoothly in terms of $X_{i+1},\epsilon$, with invertible
+diagonal linear part up to permutation at $\epsilon=0$.
+After substitution $f_i/\epsilon$ extends smoothly with value
+$G(X_{i+1})$ at $\epsilon=0$. Both roots are simple, so local
+uniqueness leaves just the prescribed points.
+
+\smallskip\noindent
+\emph{Directions.}
+We show that for all sufficiently small $\epsilon>0$ the vector $f$
+takes a nonzero value on every line through zero in $\RR^5$ within
+the fixed chart box. Suppose otherwise and take a sequence
+$\epsilon\to0^+$ with missed directions $a'\to a$,
+normalizing $\|a'\|_\infty=1$. Change signs so $a_j=1$ for some $j$.
+If all $a_i>0$, set $X_i=1/(a_{i-1}a_i)$. Then
+$F_i(X)=a_i/\prod_k a_k$. The derivative of $F$ is invertible here,
+since a vector in its kernel would give
+$u_{i-1}+u_{i+2}=0$ cyclically for the relative increments $u_i$.
+The implicit function theorem gives a nearby positive solution
+$f(X')=a'/\prod_k a_k$, and we normalize by the coordinate sum.
+
+In the other case put $B_i=a_i-a_{i-1}/2$. We have $B_j>0$
+and some $B_i<0$, since otherwise all entries of $a$ would be
+positive. Let $k$ be the first index with $B_k<0$ after $j$
+in cyclic order. On the consecutive edges $L_i$, $j\le i<k$,
+\[
+                    a_i\ge 2^{-(i-j)}\ge1/8.
+\]
+Here and below we unwrap this part of the cycle, so $k\le j+4$.
+We follow solutions of
+\begin{equation}\label{pentagon-path}
+          f(X)/\epsilon=\tau a'+\sigma W
+\end{equation}
+along these edges and around the intervening vertices. The extra
+direction $W$ will vary continuously. The scalar $\sigma$ will
+start positive and end negative.
+
+\smallskip\noindent
+\emph{Edges.}
+Near $L_i$ take $X_i=1$, $X_{i+1}=r$ for
+$\delta\le r\le1/\delta$, with a sufficiently small fixed
+$0<\delta<1/17$. Write the three remaining coordinates as
+$\epsilon$ times three unknowns. At $\epsilon=0$ the left side
+of~\eqref{pentagon-path} extends to an affine function of those
+unknowns, with constant term $H(P_i(r))$ and range of its linear
+part spanned by
+\[
+                 e_{i+2},\quad e_{i-2},\quad e_{i+1}+r e_{i-1}.
+\]
+These vectors together with $a$ are independent, with annihilator
+spanned by the linear functional
+\[
+ N_i(v)=v_{i-1}-r v_{i+1}
+              -\frac{a_{i-1}-r a_{i+1}}{a_i}v_i .
+\]
+Take $W=e_{i-1}$ throughout the last edge.
+On every earlier edge take $W=e_{i-1}$ up to $r=16$,
+then interpolate linearly to $e_i$ at $r=17$ and keep it there.
+Thus $N_i(W)>0$, since on an earlier edge
+$r a_{i+1}>a_{i-1}$ for $r\ge16$.
+At the limit the five unknowns, including $\tau,\sigma$, have a
+unique solution, with
+\begin{equation}\label{pentagon-sign}
+          \sigma N_i(W)=\frac{G(r)}{a_i}(2B_i+r B_{i+1}).
+\end{equation}
+This follows by applying $N_i$ and using~\eqref{pentagon-values}.
+The invertible linear systems on the compact intervals give continuous
+nearby solutions for small $\epsilon$ and $a'$ close to $a$ by the
+implicit function theorem. They are unique among solutions with
+uniformly bounded unknowns as $\epsilon\to0$, by compactness and
+local uniqueness at the limit. Taking $\delta$ small gives strictly
+positive initial and strictly negative final signs in
+\eqref{pentagon-sign}, and hence on the perturbed edges.
+At any zero of $\sigma$ on an edge, $\tau>0$ by the $i$th equation,
+since its left side tends uniformly to $G(r)>0$.
+
+\smallskip\noindent
+\emph{Vertices.}
+At each intervening $e_i$, $j<i<k$, both adjacent ends use
+$W=e_{i-1}$. Put
+\[
+ X_i=1,\quad X_{i-1}=x,\quad X_{i+1}=y,\quad
+ X_{i-2}=\epsilon z,\quad X_{i+2}=\epsilon w.
+\]
+Solve the components $i+1,i-2,i,i-1$ of~\eqref{pentagon-path}
+for $z,w,\tau,\sigma$ near $x=y=0$.
+They extend smoothly to $\epsilon=0$, with invertible linear part
+in these four unknowns at the origin. Indeed the first two have
+leading variables $z,w$, the third gives $\tau=1/(2a_i)$,
+and the fourth determines $\sigma$. Thus $\tau>0$ locally.
+The remaining component is
+\[
+          xy=\epsilon D(x,y,\epsilon,a'),\qquad
+          D(0,0,0,a)=5+\frac{a_{i+2}}{2a_i}\ge1 ,
+\]
+where $D$ is smooth after substitution.
+Shrink the common $\delta$ so on $[0,\delta]^2$ we have
+$D>0$, $D-xD_x>0$ and $D-yD_y>0$ for all parameters sufficiently
+close to the limit. Consequently $xy/D$ increases strictly in either
+variable when the other is positive. Its level $\epsilon$ joins
+$x=\delta$ to $y=\delta$ by a continuous arc in this square for
+small $\epsilon>0$.
+
+At $y=\delta$ we have $x=O(\epsilon)$, so the endpoint is exactly
+the solution on the outgoing edge by the bounded uniqueness above.
+At $x=\delta$ we have $y=O(\epsilon)$. Divide $X$ by $\delta$ and
+$\tau,\sigma$ by $\delta^2$ to obtain the incoming edge solution
+at $r=1/\delta$, again with bounded unknowns for fixed $\delta$.
+In particular $\sigma/(\sum X_i)^2$ is unchanged at the
+join and is continuous along the path. This proves that the signs on
+consecutive edges are connected through the vertex arcs, even when
+several successive $B_i$ vanish.
+
+All points along these paths, normalized by their coordinate sums,
+lie inside the fixed box for small $\epsilon$, since their limits
+have nonnegative coordinates and nonzero sum.
+The change of sign gives $\sigma=0$ with $\tau>0$,
+contradicting the missed direction. This completes the proof of
+the assertion about directions.
+
+Choose a sufficiently small positive rational $\epsilon$.
+The ten moved points normalize into the same box, since at zero
+their normalized coordinates lie in $[-3,4]$.
+By~\eqref{avoid} four equations cannot suffice. The upper bound
+follows from the projection argument.
+\end{proof}
+
+\begin{remark}[A rational example with short coordinates]
+The geometric conclusions hold for every $0<\epsilon\le10^{-9}$.
+The points and the displayed equations are rational for rational
+$\epsilon$. To see the coordinates write
+$N=1/\epsilon$. In particular take $N=10^9$ and use the
+cyclic shifts of the following two rows as homogeneous coordinates
+in the $X$ chart.
+\[
+ (36N,-24N,80,-39,-270),\qquad (48N,-36N,135,-60,-320).
+\]
+For the standard simplex use
+$Y_i=(X_i/\sum_j X_j+6)/31$. In an arbitrary simplex
+use the rational affine embedding specified above.
+For a direct determinant formula let $m$ list the five squares and
+five adjacent products. Evaluate $m$ on the ten rows to obtain $M$,
+and similarly let $b_i$ be the column of values of $F_i$.
+For a short rank check order the rows in pairs, shifting right
+by $0,\ldots,4$ positions. Order the squares first and the adjacent
+products second, starting each group at index zero. Then
+$\det M\equiv5\pmod{13}$ for $N=10^9$.
+The five equations are
+\[
+  \det\begin{pmatrix}M&b_i\\m(X)&F_i(X)\end{pmatrix}=0,
+  \qquad X_j=31Y_j-6\sum_\ell Y_\ell .
+\]
+Indeed dividing by $\det M$ gives the unique form $F_i$ plus a
+linear combination of $m$ vanishing on the ten points.
+
+Here are details of the bounds in maximum norm.
+At $\epsilon=0$, let $g_{i,1},g_{i,2}$ be the values to interpolate at the two
+roots in the stated order. The coefficient equations give
+\[
+ u_i-u_{i+1}/2=9g_{i,1}-8g_{i,2},\qquad
+ v_i=12(g_{i,1}-g_{i,2})+(17/12)u_{i+1}.
+\]
+Thus the inverse has norm below $73$. Use the representatives with
+$X_i=1$ before clearing denominators. Each displacement is at most
+$8\epsilon$, so the matrix changes by at most $200\epsilon$ and
+its inverse has norm below $74$. The coefficient sums of $H_i$ in
+absolute value are below $12$. The uncancelled values have size at
+most $(64+192+768\epsilon)\epsilon^2<257\epsilon^2$.
+Hence $f=F+\epsilon h$, $h=H+\epsilon R$, with coefficient sums
+of $R_i$ below $10\cdot74\cdot257<2\cdot10^5$.
+In particular $\|h(X)\|\le13\|X\|^2$ and $\|Dh(X)\|\le26\|X\|$.
+
+We can also exclude every additional complex projective
+zero by a rank check. There are exactly $35-10=25$ independent
+cubics through the ten points. We claim the $25$ products
+$X_j f_i$ are independent. They then fill the cubic kernel.
+The separation and differential arguments of Section~\ref{certificate}
+give exactly the ten simple points, with no others.
+
+Suppose $\sum_i\ell_i f_i=0$ with linear forms $\ell_i$
+whose largest absolute coefficient across the five forms is one.
+Let $a_i,b_i$ be
+the coefficients of $X_i,X_{i+1}$ in $\ell_i$.
+Every coefficient of $\sum_i\ell_i F_i$ has modulus at most
+$65\epsilon$. For a fixed cubic monomial and fixed $i$,
+each quadratic monomial of $f_i-F_i$ contributes at most once.
+The bound is therefore $5\cdot13\epsilon$. Thus in $\ell_i$
+the coefficients of
+$X_{i-1},X_{i+2},X_{i-2}$ have modulus at most $65\epsilon$.
+The first two use monomials with a square. The third uses
+the three consecutive indices $i+2,i+3,i+4$, containing only
+one nonadjacent pair. The coefficient of $X_i X_{i-1} X_{i+2}$
+gives $|a_i+b_{i-2}|\le65\epsilon$. Evaluating at $e_i$,
+dividing by $\epsilon$ and using the coefficient bound on $R$
+now gives
+\[
+ |a_i/2+b_{i-1}|\le(325+10^6)\epsilon .
+\]
+Indeed the only other term from $H$ is $-5\ell_{i+2}(e_i)$.
+It follows that $|2b_{i-1}-b_{i-2}|\le(715+2\cdot10^6)\epsilon$.
+Taking the maximum first bounds every $|b_i|$ by the same
+quantity and then every $|a_i|$ by $(780+2\cdot10^6)\epsilon$,
+contradicting the normalization.
+
+For directions choose $a_j=\|a\|_\infty=1$ and stop at the first
+$B_k\le-1/128$ after $j$. If there is none, iteration gives
+$\min a_i\ge1/16-(15/8)/128>1/32$. Set
+$m_*=\min_i a_{i-1}a_i$, $p_i=m_*/(a_{i-1}a_i)$ and $b=F(p)$.
+Then $\|p\|=1$ and $b_i=m_*^2a_i/\prod_\ell a_\ell\ge32^{-3}$.
+For $\|X-p\|\le1/2$ put $d_i(X)=1-\epsilon h_i(X)/b_i$.
+Here $\|d-\mathbf1\|<0.001$ and $\|Dd\|<0.002$.
+The positive inverse $\Phi_i(y)=\sqrt{\prod_\ell y_\ell}/(y_{i-1}y_i)$
+of $F$ has derivative norm below four on $[0.99,1.01]^5$.
+Thus the function with components $p_i\Phi_i(d(X))$
+is a contraction into this ball. At its positive fixed point $f(X)=b$.
+
+Otherwise $a_i\ge A=57/512$ on all chosen edges, by the
+same iteration through at most three steps. Intermediate $B_i$
+may be negative. Only the two outer signs will be used.
+Use the same $W$ as in the proof, with $\delta=10^{-3}$, and
+use $a$ in place of $a'$ in~\eqref{pentagon-path}.
+On an edge use local indices $i=0$ and take $P=(s,t,0,0,0)$,
+$\max(s,t)=1$, $\min(s,t)\ge\delta$, $r=t/s$.
+Write $X=P+\epsilon U$, $U_0=U_1=0$, and put
+\[
+ V=(tU_4,sU_2,sU_3),\qquad q=h(X)+\epsilon U_4U_2 e_0 .
+\]
+Then $f/\epsilon=q+(0,V_3,V_1,V_2,rV_3)$, numbering $V$ from one.
+For $W=\lambda e_0+\mu e_4$ let $c=t a_1-s a_4$ and
+$L=s\mu a_0+\lambda c$. The linear solution for fixed $q$ is
+\[
+ \begin{gathered}
+ \tau=\frac{s\mu q_0+\lambda(tq_1-sq_4)}L,\qquad
+ \sigma=\frac{a_0(sq_4-tq_1)+c q_0}L,\\
+ V=\tau(a_2,a_3,a_1)-(q_2,q_3,q_1).
+ \end{gathered}
+\]
+When $\lambda>0$, $t=1$ and $c\ge A-1/16$.
+Consequently $L>0$, $|\tau|\le22\|q\|$ and $\|V\|\le23\|q\|$.
+
+For $\|V\|\le K\le300$, $st\ge\delta$ gives
+\[
+ \|q-H(P)\|\le E(K)=(24K+K^2)\epsilon/\delta+2\cdot10^5\epsilon,
+ \qquad \|D_Vq\|\le(26+2K)\epsilon/\delta.
+\]
+Since $E(300)<0.1$, the equation for $V$ defines a contraction
+into the box of size $300$. Its fixed point varies continuously.
+If $\sigma=0$, then $\tau a_0=q_0>0.4$.
+At the first and last endpoints $\mu=1$ and
+$|\tau|=|q_0|/a_0<10$, so $\|V\|<23$ and $E(23)<0.0013$.
+Write $G(s,t)=(t+2s/3)(t+3s/4)$ for the homogenization of
+$G$. The numerator of $\sigma$ at $q=H(P)$ is
+$G(s,t)(2sB_0+tB_1)$, initially above $0.49$ and finally
+below $-0.0048$. Its error is at most $2(1+\delta)E(23)<0.003$.
+
+At an intervening vertex put $X=(1,y,\epsilon w,\epsilon z,x)$
+in local indices, with $0\le x,y\le\delta$, $|z|,|w|\le20$.
+Use
+\[
+ \tau=\frac{h_0-xh_3}{a_0-xa_3},\quad
+ (z,w)=\tau(a_1,a_3)-(h_1,h_3),\quad
+ \sigma=yz+h_4-\tau a_4,\quad D=\tau a_2-h_2.
+\]
+The three quantities $|h_0-1/2|,|h_2+5|,|h_3|$ are below $0.003$
+by substitution. The denominator exceeds $0.11$, so
+$0<\tau<4.6$. The map in $(z,w)$ takes its box into itself.
+Both this map and $D$ have partial derivative norms below
+$263\epsilon$ in $(z,w)$ and below $305$ in $(x,y)$, using
+$(26(1+\delta)+0.003+4.6)/0.11+26<305$ for the latter.
+After substitution $0.397<D<10$ and
+$\|D_{(x,y)}D\|<306$. Thus $D-xD_x,D-yD_y>0$ and
+$\delta^2>10\epsilon$. The arc $xy=\epsilon D$ joins the ends as
+in the proof. At $x=\delta$ the incoming $V$ equals
+$(z,D,\delta w)$, and at $y=\delta$ the outgoing $V$ equals
+$(D,w,z)$. Both are inside the uniqueness box.
+No rescaling is needed at these joins.
+All sums for the edge and vertex representatives exceed $0.99$.
+The fixed point in the first case has positive coordinates,
+and the moved points have coordinate sums at least $1/4-24\epsilon$
+before clearing denominators. Thus normalization places all required
+points in the stated box.
+\end{remark}
+
+Together with the planar and three-dimensional results,
+Propositions~\ref{many-quadrics} and~\ref{pentagon-quadrics}
+complete the proof of Theorem~\ref{classification}.
+
+\section{Variation with the nodes}\label{variation}
+
+The rank of point evaluation does not decide the number of
+equations, even for configurations with no special incidences.
+We make the meaning of this statement precise.
+
+\begin{theorem}\label{tworegimes}
+Suppose $\min(n,D)\ge2$ and $n+D\ge6$. Put $N=M_{n,D}-n-1$.
+There are two nonempty Euclidean open sets of ordered $N$-tuples
+of distinct interior points of $\Delta_n$, with the following
+properties. In both sets the evaluations are independent, and
+the points are the entire common zero set on the simplex of the
+degree-$D$ kernel. On the first open set $n$ equations are
+necessary and sufficient, and on the second $n+1$ are necessary.
+Each open set meets every nonempty Zariski open subset of the
+space of tuples in rational configurations.
+\end{theorem}
+
+\begin{proof}
+We first give a generic lower bound of $n$ for both regimes.
+Near a full-rank configuration $X$ choose a basis of its kernel
+by solving for pivot coefficients. At $X_i$ let $J_i$ have
+as its $n+1$ columns the gradients of the basis polynomials.
+Suppose $J_i$ has rank $n$ at each of $n$ specified nodes,
+and the $n$ lines $\Ker J_i$ there are independent in $\RR^{n+1}$.
+Then no $n-1$ equations suffice. Indeed, extend their coefficient
+space if necessary to a subspace of dimension $n-1$. This
+space misses at least one of the specified kernel lines, so its
+equations have independent gradients at the corresponding point.
+The implicit function theorem produces a curve of solutions in
+the interior, a contradiction.
+
+The conditions hold on a nonempty Zariski open set. To see this,
+use the grid of Section~\ref{finite} in $n$ variables, omitting
+the origin and the $n$ axis nodes at height $D$. The kernel has
+basis $A_1,\ldots,A_n,B$ as in Lemma~\ref{grid}, also for $D=2$.
+At the unit vectors $e_i$ the gradients of the $A_j$ are
+independent, and the lines in question have representatives
+\[
+                        (D e_i-\mathbf 1,1).
+\]
+These are independent. In general the signed maximal minors of
+$J_i$ give a vector of rational functions representing each
+line. Clear denominators in the nonzero minors at this example.
+This proves the generic assertion.
+
+For the first regime use the entire grid $\{0,\ldots,D-1\}^n$.
+Among its points satisfying $\sum u_i\le D$ remove just
+$(D-1,1,0,\ldots,0)$. Exactly $N$ remain. One can put these,
+and no other grid points, in the interior of a closed simplex
+with no grid points on its boundary. Use $u_i\ge-\eta$ with
+$\eta>0$ small, and a final inequality $\sum w_i u_i\le c$.
+Take $w_1>\cdots>w_n$ positive and sufficiently close to one.
+The layers of equal integer sum stay strictly ordered, and on the
+layer of sum $D$ the deleted point uniquely maximizes the weighted
+sum. Cut immediately below its value. Send this simplex affinely
+to $\Delta_n$. The evaluations are independent by triangularity,
+and the $n$ equations $A_i=0$ suffice.
+
+These properties persist for nearby tuples. Correct each $A_i$
+continuously to vanish at the moving points, using an invertible
+evaluation minor. Their joint derivative is invertible at every
+original point. Thus the moving points are locally the only
+solutions. Compactness of the remaining part of the simplex
+excludes other solutions. Intersect this open set of tuples with
+the generic lower bound just proved.
+
+Theorem~\ref{upperdim} gives the second regime for $D\ge3$.
+For the ten nodes
+in dimension four fix $\epsilon=10^{-9}$ in the quantitative
+estimates above. All the inequalities bounding the coefficient
+sums of $R_i$ are strict. With this fixed $\epsilon$, the
+normalized basis obtained by interpolation depends continuously
+on the ten nodes. Thus those bounds persist in a neighbourhood,
+as does independence of evaluations. The cubic rank and
+direction arguments
+still apply. For $D=2$, $n\ge5$ we give a separate construction
+in the following lemma. Finally each of the two open sets meets
+the prescribed Zariski open set in a nonempty Euclidean open
+set, which contains rational tuples.
+\end{proof}
+
+
+\begin{lemma}\label{hypersimplex}
+For $m=n+1\ge6$, there is a nonempty open set of configurations
+of $m(m-1)/2$ interior points in dimension $m-1$ on which
+the evaluations on quadrics are independent, the full kernel
+defines those points, and $m$ equations are necessary.
+\end{lemma}
+
+\begin{proof}
+Use coordinates $\sum_i v_i=2$ and $x_i=1-2v_i$,
+so $\sum_i x_i=m-4$. Start with the vertices
+$v_S=\sum_{i\in S}e_i$ indexed by pairs $S$. The products
+$v_i v_j$ for $i<j$ form a cardinal family at these points.
+The remaining kernel has basis $x_i^2-1=4v_i(v_i-1)$,
+as independence of the leading terms follows by testing on
+$e_i-e_j$ for all pairs. For nearby configurations correct
+each equation uniquely by a combination of the cardinal family
+to make it vanish at the moved points. Denote the resulting
+map, still defined on all of $\RR^m$, by $f$.
+The common zeros on the hyperplane are exactly the prescribed
+points. Indeed the original zeros on it are precisely the
+vertices, the ambient Jacobian at each vertex is invertible,
+and the leading squares bound all zeros uniformly for nearby
+coefficients.
+
+Write $L_S=\mathbf1^\top J_S^{-1}$, with $J_S$ the ambient
+Jacobian of $f$ in the $x$ coordinates at the moved point.
+For each pair $\{P,N\}$
+require the rows $L_S$ for $S=\{P,N\}$ or $S$ disjoint from
+$\{P,N\}$ to span $\RR^m$. These are simultaneous open dense
+conditions near the initial configuration. Initially the rows $2L_S$ are the sign vectors with negatives
+on $S$. Their differences span the zero-sum hyperplane and
+each row has coordinate sum $m-4$. For any prescribed $m$
+labels one can therefore permute the original nodes so their
+rows are independent. The cardinal evaluation matrix remains
+invertible and the corrections still vanish. The determinant
+of the chosen rows is a rational function on the space of
+ordered nodes with nonzero numerator. On a dense open set
+every $m$ rows are independent, which suffices since
+$1+\binomop{m-2}{2}\ge m$.
+
+We claim that throughout some neighbourhood, subject to the
+span conditions, all directions are met in one fixed bounded
+part of the hyperplane. Otherwise take a sequence of such
+configurations tending to the initial one and unit directions
+$a'$ missed on balls of radii tending to infinity. Pass to
+a subsequence with $a'\to a$. At the limit solve
+$f(x)=ta$ in the ambient space by
+\[
+ x_i=\sigma_i\sqrt{1+ta_i},\qquad
+ \Phi_S(t)=\sum_i x_i-(m-4).
+\]
+Here the signs $\sigma_i$ are negative precisely on $S$, an
+arbitrary subset. On compact intervals from zero
+with all radicals positive these paths persist for the perturbed
+equations $f(x)=ta'$ by the implicit function theorem.
+A strict change of sign of the sum defect away from $t=0$
+would give a bounded solution with $t\ne0$. Since
+$\Phi_S(0)=4-2|S|$, the limiting defects satisfy
+$\Phi_S\ge0$ for $|S|\le1$ and $\Phi_S\le0$ for $|S|\ge3$,
+including endpoints by continuity.
+
+If $a$ is nonnegative, take the three smallest square roots of
+$a_i$ with negative signs. Their sum is less than half the
+total unless $m=6$ and all are equal. Thus $\Phi_S(t)>0$ for
+some large finite $t$, a contradiction. In the equal case use
+all positive signs at the negative endpoint, giving negative
+defect. Negation handles nonpositive $a$.
+
+The maximum and minimum of $a$ now have opposite signs and
+are unique. If two indices $P,P'$ tie for the maximum, their
+radicals vanish at $t=-1/a_P$. For every other index $i$
+the defects for $\{i\}$ and $\{P,P',i\}$ agree there and
+therefore vanish. All the remaining radicals are equal, say
+to $r$. Then $(m-4)r=m-4$, contradicting the existence of a
+negative entry. Negation proves uniqueness at the minimum.
+
+Write $P,N$ for the unique extreme indices. From any pair $S$
+parameterize the two branches with the sign at $P$ switched
+by $u=x_P$ on $[-1,1]$. Thus
+\[
+   t=(u^2-1)/a_P,\qquad
+   x_i=\sigma_i\sqrt{1+(u^2-1)a_i/a_P}\quad(i\ne P).
+\]
+The Jacobian with respect to the other variables and $t$ is
+invertible throughout a slightly larger interval, its determinant
+equal up to sign to $a_P\prod_{i\ne P}2x_i$. The whole arc
+therefore persists in $C^1$ by the implicit function theorem
+and compactness. Between the two simple zeros of the perturbed
+$t$ the parameter is negative. One end is the prescribed
+point by local uniqueness. The sum
+defect has constant strict sign in the interior since a zero
+would realize the missed direction. At the switched end it
+is positive for $P\in S$ and negative otherwise. Repeating
+the argument with $N$ gives the corresponding sign for $t>0$.
+These assertions hold simultaneously for all pairs in each
+sufficiently late configuration.
+
+At each prescribed point with $S=\{P,N\}$ or disjoint from
+$\{P,N\}$ the defect is zero at $t=0$ with equal signs on
+both sides. Its derivative there is $L_S a'=0$. This
+contradicts the span condition. This proves the claim.
+A single affine contraction now places the bounded region
+and the nodes in the interior, preserving an open set of
+tuples. Apply~\eqref{avoid}.
+\end{proof}
+
+
+\begin{remark}[A converse near the initial vertices]
+For $m\ge5$ failure of the spanning condition for even one
+pair forces the minimum to be $m-1$ near the initial tuple,
+on any simplex containing the moved nodes in its interior.
+Thus in dimension four this construction cannot replace
+the five-line example.
+
+Indeed at the initial tuple the rows for the pair $\{P,N\}$
+and those avoiding it have common kernel spanned by
+$w=e_P-e_N$. The entries of a kernel vector off this pair
+must all be equal to $b$, its entries on the pair sum to
+$2b$, and $(m-4)b=0$. If full rank fails along a sequence
+approaching this tuple, the rank stays $m-1$ and the kernel
+vectors $a'$ normalized by $a'_P=1$ converge to $w$.
+
+There cannot be solutions $f(x)=t a'$ on the hyperplane
+with $t\ne0$ arbitrarily far along this sequence. Otherwise
+the $x$ stay bounded, since after division by $\|x\|^2$
+an unbounded sequence would give the coordinate squares
+of a unit vector proportional to $w$. The $t$ also stay
+bounded. In the limit all coordinates outside the pair are
+$\pm1$ and $x_P+x_N$ is even. Since $x_P^2=1+t$ and
+$x_N^2=1-t$, the only possible sums are $-2,0,2$, each
+forcing $t=0$. We are thus near an original vertex. Solve
+the ambient equations for $x$ in terms of $t$ there.
+The sum defect vanishes at $t=0$ at the moved node. For a
+label containing exactly one of $P,N$ its limiting derivative
+is $\pm1$. Otherwise the derivative is exactly zero by the
+choice of $a'$, and its limiting second derivative is
+$-(\sigma_P+\sigma_N)/4=\pm1/2$. In either case no other
+nearby zero exists.
+
+Projecting along $a'$ therefore yields $m-1$ equations.
+The lower bound follows from the gradient argument of
+Theorem~\ref{tworegimes}, since the lines of gradient
+dependence are spanned by $L_S^\top$, and all the rows
+together have rank $m$ nearby. For $m=5$ every specified
+subcollection has only four rows.
+\end{remark}
+
+\section{Affine domains and homogeneous equations}\label{otherdomains}
+
+\begin{corollary}\label{bigger}
+The answer in Theorem~\ref{classification} holds on every
+$\Omega\subset\RR^n$ containing an open ball, with the same
+size of rational examples in the cases requiring $n+1$.
+It also holds for nonempty real projective zero sets in
+$\mathbb P^n(\RR)$, when all equations and their replacements
+are homogeneous forms of degree exactly $D$ in $n+1$ variables.
+Allowing the empty projective set leaves this answer unchanged
+for even $D$ and gives $n+1$ for every odd $D$.
+\end{corollary}
+
+\begin{proof}
+Any affine polynomial of degree at most $D$ is the restriction
+of a form of degree $D$ to the chart with last coordinate one.
+The polynomial projection argument applies to forms. Indeed the
+space of forms of degree $sD$ has dimension $M_{n,sD}$, and
+projection preserves homogeneity. For nonempty sets the
+reductions in the exceptional cases hold in real projective
+space itself. The proofs for plane conics, plane cubics and
+quadrics in dimension three used that setting. For linear forms
+use the rank bound from a common nonzero solution. On a
+projective line a proper nonempty zero set has at most $D$
+points, and one can repeat linear factors to reach degree $D$.
+Restrict the resulting equations to recover the affine upper
+bounds on any $\Omega$. An empty affine zero set uses the
+constant one.
+
+For the lower bounds put a rational copy of the bounded part
+of the construction, including all witnesses for directions,
+in an open ball. This requires only a rational centre and a
+sufficiently small rational scaling. In the exceptional cases
+the point configurations are defined globally by the given
+forms and the lower bounds are local to the interior. For
+the larger examples there are no additional common projective
+zeros. This was proved for the ten nodes. In the Boolean
+case the leading squares exclude infinity. For $D\ge3$ this follows
+from the leading powers on the product grids of
+Theorem~\ref{upperdim}. Thus the same examples apply on the
+larger domains. Any shorter description would restrict to a
+shorter one on the small simplex.
+
+For even $D$ a power of the sum of the coordinate squares
+has no projective zero. For odd $D$, any $n$ forms restrict
+on the unit sphere to a continuous odd map into $\RR^n$.
+Such a map has a zero by the Borsuk--Ulam theorem~\cite{BU}.
+The $n+1$ coordinate powers have no common projective zero.
+\end{proof}
+
+\section{How early can a product-space check work?}\label{certificate}
+
+The two open sets in Theorem~\ref{tworegimes} can be shrunk so
+that even the ranks of the products of the kernel with the polynomials
+of every bounded degree agree. We give the precise threshold, including nonreduced common zeros.
+The finite-case Hilbert function identity used below is the
+equal-degree formula of Dimca~\cite[Theorem 3.1 and Remark 3.5]{Dimca}
+with $d=D+1$ and complementary index $(n+1)(D-1)-L$ in the
+range of that formula. We give a self-contained derivation
+to identify the ranks and their tail in the present setting.
+In this section we work over $\mathbb C$, both for coefficients
+and for common zeros. Write $S_j$ for the space of forms in $n+1$
+variables of degree $j$ and $I_j(X)$ for those vanishing on $X$.
+In a fixed affine chart this amounts to homogenizing at each
+specified degree. For real data the ranks are unchanged upon
+extension to the complex numbers.
+
+\begin{proposition}\label{product-defect}
+Let $n,D\ge2$, $n+D\ge6$ and $m=M_{n,D}-n-1$.
+Let $X$ consist of $m$ projective points with independent
+evaluations in degree $D$. Put $V=I_D(X)$ and
+\[
+ s=n(D-1),\qquad H_j=\#\{\alpha\in\{0,\ldots,D-1\}^n:|\alpha|\le j\}.
+\]
+For $L\ge D$ write
+\[
+ \delta_L=\dim(I_L(X)/(V S_{L-D})).
+\]
+Its simultaneous minimum over all such tuples is
+\[
+ b_L=\begin{cases}
+ H_L-H_{L-D}-m & D\le L\le s-1,\\
+ 0 & L\ge s .
+ \end{cases}
+\]
+Here $b_D=b_{s-1}=0$ and $b_L>0$ for $D<L<s-1$.
+The following conditions are equivalent.
+\begin{enumerate}
+\item $\delta_{s-1}=0$.
+\item The common complex projective zeros of $V$ are precisely $X$,
+and the differentials of $V$ have rank $n$ at each of them.
+\item $\delta_L=b_L$ for every $L\ge D$.
+\end{enumerate}
+If the common complex projective zeros are finite, of total length
+$e$ counting multiplicities, then $\delta_L=e-m$ for all $L\ge s-1$.
+If there are infinitely many common zeros then
+$\delta_L\ge L-D$ for all $L>D$.
+\end{proposition}
+
+\begin{proof}
+Since $s-1>D$, the first condition implies the second by separation.
+Indeed for any $L>D$ with $\delta_L=0$, choose cardinal forms
+$p_i$ of degree $D$ at fixed representatives of the nodes.
+Together with $V$ they span $S_D$. At an additional common zero,
+say $w$, some $p_i(w)$ is nonzero. Multiply this $p_i$ by a
+linear form vanishing at $X_i$ but nonzero at $w$, and complete
+to degree $L$ by a power of a form nonzero at $w$. This contradicts
+$I_L(X)=V S_{L-D}$. The same products using $p_i$ and linear
+forms vanishing at $X_i$ give arbitrary differentials at $X_i$.
+
+If there are $r$ distinct additional points, choose an element
+of $I_{D+1}(X)$ nonzero at all of them by avoiding finitely
+many proper hyperplanes. At those points its multiples of degree
+$L$ have rank at least $\min(r,L-D)$. Indeed $k$ distinct
+projective points can be separated by products of $k-1$ linear
+forms, and the degree can be raised by powers of a form nonzero
+on the finite set. Every element of $V S_{L-D}$ vanishes at all
+$r$ points. This proves the claimed bound for infinite sets.
+
+We record the elementary algebra used for the converse.
+Suppose $g_1,\ldots,g_r$ are forms of degree $D$ in $r$
+variables whose only common zero is the origin. We claim that
+\begin{enumerate}
+\item[(a)] every polynomial relation $u^\top g=0$ has
+$u=K g$ with $K$ skew-symmetric,
+\item[(b)] the quotient by $(g)$ has Hilbert series
+$(1+z+\cdots+z^{D-1})^r$,
+\item[(c)] no nonzero homogeneous class of degree below $r(D-1)$
+is killed by all variables.
+\end{enumerate}
+Here we use the elementary lifting observation that if (a)
+holds and $a_i(x,t)$ are homogeneous with $a_i(x,0)=g_i(x)$,
+then $t$ acts injectively on $R=\mathbb C[x,t]/(a)$.
+Indeed if $tv=u^\top a$, write $u(x,0)=K g$.
+Subtract $K a$ from $u$ and cancel $t$.
+The same step applied to homogeneous relations on $a$, by
+induction on the degree of the coefficients, proves (a) for
+the lifted list as well. One takes the homogeneous part of
+$K$ of the required degree, using zero for negative degrees.
+Homogeneous representatives of a graded basis modulo $(g)$
+give a basis of $R$ over $\mathbb C[t]$, by reduction modulo
+$t$ and cancellation of $t$. Thus specialization at $t=1$
+is injective on each homogeneous component of $R$. Its image
+in degree $j$ consists of classes represented by polynomials of
+degree at most $j$. The associated graded algebra of this
+filtration is the quotient by $(g)$.
+
+We prove (a)--(c) by induction, starting with one variable.
+For $r>1$ call the last variable $t$. By an invertible linear
+change of the list arrange that the first $r-1$ restrictions
+to $t=0$ have only the origin as common zero.
+Indeed the $r$ restrictions in $r-1$ variables satisfy a
+nonzero homogeneous relation by the homogeneous version of the
+count in Section~\ref{directions}. The dimension in degree $k$
+for $r$ variables grows as $k^{r-1}$, whereas in degree $Dk$
+for $r-1$ variables it grows as $k^{r-2}$. Project along a line on which that
+relation does not vanish identically. Property (a) is invariant
+under a change of list by congruence of skew-symmetric matrices.
+
+Write $a$ for the first $r-1$ forms and $f$ for the last.
+Apply induction on $t=0$ and the lifting observation to $a$.
+In the finite algebra $R/(t-1)$ the class of $f$ is a unit.
+Indeed a nonunit belongs to a maximal ideal, whose residue field
+is $\mathbb C$ by finite dimensionality, giving a forbidden
+common zero at $t=1$. Hence $f$ acts injectively on $R$
+by specialization in each degree. In a relation on $(a,f)$
+the last coefficient thus belongs to $(a)$. Remove it by
+pairwise skew relations, leaving a relation on $a$.
+This proves (a). The Hilbert series on $t=0$ is multiplied by
+$(1-z^D)/(1-z)$, proving (b). For (c) lift a putative class
+of degree $q<r(D-1)$ to $p\in R$. Write
+$tp=fw$, $x_i p=fv_i$ in $R$ for $i<r$. Cancelling $f$
+gives $x_iw=tv_i$. Modulo $t$ the class of $w$ has degree
+$q+1-D<(r-1)(D-1)$ and is killed by the remaining variables.
+Thus $w=tw'$ by induction and $p=fw'$ by cancellation, as required.
+
+Now suppose the common zeros of $V$ are finite and choose
+$t=0$ avoiding them. By the same projection on this hyperplane
+we can take a basis $A_1,\ldots,A_n,B$ of $V$ so that
+the $A_i(x,0)$ have only the origin as common zero. Set
+\[
+ C=\mathbb C[x]/(A_1(x,1),\ldots,A_n(x,1)),\quad
+ b=[B(x,1)],\quad E=C/(b).
+\]
+Write $F_j\subset C$ for the image of polynomials of degree
+at most $j$, using zero for $j<0$. By (a), (b) and lifting,
+\[
+ S_j/\textstyle\sum_i A_i S_{j-D}\simeq F_j,\qquad
+ \dim F_j=H_j,\qquad \dim C=D^n ,
+\]
+where $S_j=0$ for $j<0$. Hence
+\[
+ \delta_L=H_L-H_{L-D}-m+\dim(F_{L-D}\cap\operatorname{Ann}_C b).
+\]
+
+Let $\lambda$ be a nonzero functional killing the hyperplane
+$F_{s-1}$. The pairing $\lambda(uv)$ is nondegenerate.
+Indeed by (c) in the associated graded algebra the leading class
+of any nonzero element can be multiplied by variables successively
+to give a nonzero class of degree $s$. Thus no nonzero ideal
+lies in $F_{s-1}$. Since $H_j+H_{s-1-j}=D^n$ by reflection,
+$F_j^\perp=F_{s-1-j}$, and $(b C)^\perp=\operatorname{Ann}_C b$.
+The common zero scheme lies in $t=1$ and has length $e=\dim E$.
+Writing $h_j$ for the dimension of the image
+of $F_j$ in $E$, we obtain
+\[
+ \delta_L=H_L-H_{L-D}-m+e-h_{s-1+D-L}.
+\]
+Indeed the last two terms equal the codimension of
+$F_{s-1+D-L}+b C$ in $C$.
+
+In degree $D$, the forms in $V$ vanish in $E$ and evaluation on
+$X$ factors through $E$. Hence $h_D=m$.
+Also $I_{D-1}(X)=0$, since a nonzero member multiplied by all
+linear forms would exhaust $V$ and give infinitely many common
+zeros. For $j<D$ evaluation on $X$ is therefore injective,
+so $h_j=H_j$. Using $H_D=m+1$ and reflection
+gives $\delta_L=e-m$ for all $L\ge s-1$.
+
+Under the second condition $E$ is the algebra of functions on $X$.
+For a direct verification take at each $a\in X$ a column of
+$n$ equations with independent differentials and write it as
+$M_a(x)(x-a)$. By the adjugate identity the class
+$e_a=\det M_a(x)/\det M_a(a)$ in $E$ kills each $x_i-a_i$.
+It has value one at $a$ and zero at all other nodes.
+The sum of these classes is a unit by the maximal ideal argument
+above. Any class with zero evaluations kills their sum and hence
+is zero. Thus $e=h_j=m$ for $j\ge D$, proving the third condition.
+It implies the first since $H_{s-1}-H_{s-1-D}=H_D-1=m$.
+
+The $n$-variable grid as in Section~\ref{finite} with
+$1\le\sum_i x_i\le D$ satisfies the second condition by the
+diagonal Jacobian and the leading powers $x_i^D$. Thus the first
+condition holds on a nonempty Zariski open set by nonvanishing
+of minors. Indeed, wherever a chosen evaluation minor is
+invertible we may solve for a basis of $V$ rationally in the
+nodes. Clear denominators in any nonzero product minor. Any smaller defect in any fixed
+degree would likewise hold on a nonempty Zariski open set,
+which would intersect the first, a contradiction.
+
+Finally $c_j=H_j-H_{j-1}$ is symmetric about $s/2$ and strictly
+increasing up to $\lfloor s/2\rfloor$. For $n=2$ this is the
+triangular sequence. For $n>2$ the successive difference
+$c_j-c_{j-1}$ is the difference of the coefficients at $j$ and
+$j-D$ in $n-1$ variables. For $1\le j\le s/2$ the first index
+is in the support and strictly closer to its centre.
+This proves the assertion by induction. The sum of $D$ successive
+coefficients ending at $L$ is symmetric at indices
+$L$ and $s+D-1-L$ and strictly increases for
+$D<L<(s+D)/2$ since $c_L>c_{L-D}$. Its equal endpoint values
+at $D,s-1$ are $m$, giving the required strict inequality.
+\end{proof}
+
+
+In particular, after degree $D$ the first possible equality
+$V S_{L-D}=I_L(X)$ is at $L=s-1$. There are no intermediate degrees for
+$(n,D)=(2,4)$ or $(4,2)$. For every other pair covered by the
+proposition all the intermediate defects are positive.
+
+Intersect each open set in Theorem~\ref{tworegimes} with the
+Zariski open set where $\delta_{s-1}=0$. Both then have exactly
+the stated simple complex projective zeros and the same ranks
+of $I_D(X)S_{L-D}$ at every $L\ge D$, although the minimum number
+of real equations on the simplex differs.
+
+
+\subsection{What a failed test can mean}\label{examples}
+
+A positive defect in the last degree does not identify its cause.
+Here are exact examples in the plane.
+
+\paragraph{One extra point or one double point.}
+For $D=4$ put
+\[
+  U=y(y-1)(y-2)(y-3),\quad B=(x-3)(y-1)(y-2)(y-3),
+\]
+\[
+  A=(x-1)(x-2)(x-3)(x-c(y)).
+\]
+On each of the lines $y=2,3$ take all four roots of $A$.
+On $y=1$ take $x=1,2,3$ and on $y=0$ take only $x=3$.
+For $c=0$ the equations $A,U,B$ have one extra simple point
+$(0,1)$. For $c(y)=3y-2$ the node $(1,1)$ is double instead.
+Indeed $U$ is squarefree in $y$, so the affine quotient is
+computed row by row. There are no zeros at infinity.
+
+In either case any quartic through the twelve prescribed nodes
+can be reduced by $A$ to degree at most three in $x$.
+The two full rows give a factor $(y-2)(y-3)$. The row $y=1$
+gives the additional factor $y-1$, as the remaining quadratic
+has three roots there. The final linear factor must vanish at
+$(3,0)$. Thus $A,U,B$ span the kernel and $\delta_L=1$
+for all $L\ge5$.
+
+\paragraph{An entire line.}
+Instead take five points on $x=-1$ together with the seven
+ordinary grid points $x,y\in\{0,1,2\}$,
+$1\le x+y\le3$. Every quartic through these twelve points
+is divisible by $x+1$. The cubic quotients form the
+three-dimensional grid kernel of Section~\ref{finite}.
+Its products with linear forms have rank eight. The two
+univariate cubics give six independent products. They span
+the quartic kernel on the full grid since tensor interpolation
+gives evaluation rank nine there. The last generator adds
+rank two on this grid through
+the two omitted nodes $(0,0)$ and $(2,2)$. Thus
+$\delta_5=(21-12)-8=1$ again, although the defect now
+grows without bound.
+
+\paragraph{Only a nonreal pair.}
+For $D=6$ put
+\[
+ \begin{split}
+ C&=(x-1)(x-2)(x-3),\qquad G=(y-1)(y-2)(y-3),\\
+ T&=(y-4)(y-5)(y-6),\qquad h=(45y(7-y)-442)/32,\\
+ A&=(x-1)(x-2)
+ \left((x-10/3)(x-11/3)((x-5)^2-h)-5G/144\right).
+ \end{split}
+\]
+Consider $A,CG,GT$. On the first three rows $y=1,2,3$
+the roots in $x$ are $1,2,10/3,11/3,5\pm\sqrt h$.
+The three values of $h$ are $-43/8,1/4,49/16$.
+On $y=4,5,6$ the roots are $1,2,3$, using
+$4-h=5G/32$ there. All points are simple. Use $A,GT$
+in the first three rows and $CG,GT$ in the last three.
+At infinity $GT$ forces $y=0$ and $A$ then forces $x=0$.
+
+Take the twenty-five rational points, omitting only the
+conjugate pair on $y=1$. Reduce a sextic through them by
+$A$ to degree at most five in $x$. The rows $y=2,3$
+give a factor $(y-2)(y-3)$. The quartic quotient vanishes
+on $\{1,2,3\}\times\{4,5,6\}$ and hence has the form
+$C\ell+Tr$ with $\ell,r$ affine. On $y=1$ this belongs
+to the span of $C,xC,1,x$. It must also be a multiple of
+\[
+ (x-1)(x-2)(x-10/3)(x-11/3)
+    =C(x-4)+(2/9)(x-1)(x-2).
+\]
+Its quadratic remainder modulo $C$ rules out a nonzero
+multiple. Thus $\ell,r$ both vanish on that row and
+the stated three forms span the full kernel.
+
+All twenty-seven points admit arbitrary data in degree seven.
+First interpolate on the three six-point rows with products
+of degree five in $x$ and two in $y$. Correct the other rows
+by $G$ times a polynomial of individual degrees at most two
+on their three-by-three grid. Hence $h_7=27$ in the notation
+of the proof above. The defect formula gives
+\[
+    (\delta_6,\delta_7,\delta_8,\delta_9)=(0,2,2,2),
+     \qquad (b_6,b_7,b_8,b_9)=(0,2,2,0).
+\]
+Every earlier rank is maximal. The final test still fails
+even though there is no additional real projective point.
+
+\section{Subspaces containing the affine functions}\label{subspaces}
+
+The ambient space matters even for two points. We give
+the smallest dimension in which four equations can be
+necessary when all affine functions are available.
+
+\begin{theorem}\label{small}
+Let $\F$ be a finite-dimensional subspace of
+$\Lip(\Delta)$ containing all affine functions.
+If $\dim\F\le5$, every admissible set has a description
+by at most three equations. There is a six-dimensional
+$\F\subset\PP_4$ containing all affine functions for
+which two interior points require four equations.
+For $\dim\F=6$ and $\F\subset\PP_3$ three equations
+always suffice.
+\end{theorem}
+
+\begin{proof}
+A singleton is cut out by three affine equations.
+Evaluations at two distinct points are independent on
+the affine functions. Thus for $\dim\F\le5$ and at least
+two points, $\dim K_{\F}(C)\le3$.
+
+In the coordinates of Section~\ref{cubic} put
+\[
+ S=x^2+y^2+z^2-4,\qquad
+ \F=\Span\{1,x,y,z,2zS,(1-z^2)S\}.
+\]
+The six generators are independent by their degrees
+and the independence of the affine coordinates. The
+four functions
+\[
+                  f=(x,y,2zS,(1-z^2)S)
+\]
+vanish together exactly at $(0,0,\pm2)$. They span
+$K_{\F}(C)$ for this pair, since vanishing there
+forces the coefficients of $1,z$ to be zero.
+
+Consider a nonzero direction $(a,b,c,d)$. If $c=d=0$,
+take $z=0$ and $(x,y)$ of length two proportional to
+$(a,b)$. Otherwise choose $z\in[-1,1]$ and $k\ne0$
+with $(2z,1-z^2)=k(c,d)$. The ratio $2z/(1-z^2)$
+ranges over the real line on $(-1,1)$, and an endpoint
+works for $d=0$. The equation
+\[
+          k^2(a^2+b^2)t^2+t+z^2-4=0
+\]
+has a positive solution even when $a=b=0$. Taking
+$x=-kta$, $y=-ktb$ gives $S=-t$ and
+$f=-kt(a,b,c,d)$. The point lies in the ball of radius
+two, hence in the interior of $\Delta$. This proves
+the lower bound by~\eqref{avoid}. In the full space
+$\PP_4$ the same pair is defined by the single equation
+$x^2+y^2+(z^2-4)^2=0$.
+
+Finally let $\dim\F=6$ and $\F\subset\PP_3$. Three
+noncollinear points give three independent evaluations
+on the affine functions, leaving $\dim K_{\F}(C)\le3$.
+For two or more collinear points with all of $C$ on
+their line, use two affine equations of the line.
+The restrictions of $K_{\F}(C)$ to that line have
+dimension at most one if there are at least three points.
+For exactly two points with parameters $t_1,t_2$, divide
+the restrictions by $(t-t_1)(t-t_2)$. The quotients are
+affine in $t$. If they span a space of dimension two,
+one of the linear combinations is $1$, so a single
+restriction cuts out the pair. In dimension at most one,
+a basis suffices. Lifting the selected restriction gives
+at most one further equation.
+\end{proof}
+
+\subsection{The limit of the regularity argument}
+Continuity alone gives no uniform bound of this kind
+over finite-dimensional spaces containing the affine
+functions. For any $m\ge2$ choose a continuous map
+$\gamma:[0,1]\to S^{m-1}$ already onto on $[1/3,2/3]$.
+For example, on a scaled middle-thirds Cantor set within
+this interval split the binary address digits into $m-1$
+subsequences by their indices modulo $m-1$. Interpreting
+these as binary fractions maps the Cantor set continuously
+onto $[0,1]^{m-1}$. Interpolate linearly across the gaps,
+extend constantly at the two ends and compose with the
+usual spherical angle parametrization.
+
+Set $f(q)=(1-\sum_i q_i^2)\gamma(q_1)$ and adjoin its
+$m$ components to the affine functions. The common zero set $C$
+of the $m$ components of $f$ consists of the four vertices. In this
+space any function vanishing on $C$ has zero affine part,
+since the vertices determine an affine function. The
+components are independent and meet every direction,
+because $q_1$ can range over $[1/3,2/3]$ away from the
+vertices. Thus $e_{\F}(C)=m$ in the resulting space $\F$. The phenomenon concerns
+the choice of an ambient linear space. If all continuous
+functions are available, distance to a nonempty closed
+set is a single defining function.
+
+\section{Minimum-price slices}\label{sampling}
+
+For the underlying read and memory questions see~\cite{B,D}.
+In the exact online sampling model of~\cite{J} a terminal
+label $l$ has output law $O_{lc}(p,q)$ on final input $c$,
+with $p,q\in\Delta$. At fixed $q$ its price contribution
+is one if any such law varies with $p$, and zero otherwise.
+Write $\Cen$ for the set of slices of minimum price fourteen.
+Under the hypotheses of~\cite[Section 2]{J}, including the
+width and product price bounds specified below, when $\Cen$
+is nonempty the same fourteen
+labels occur throughout it. Writing $\Lambda$ for their
+list, the characterization in~\cite[Section 2]{J} is
+\[
+ \Cen=\{q: O_{lc}(p,q)=O_{lc}(p',q)
+         \text{ for all } l\notin\Lambda,\ c,\ p,\ p'\}.
+\]
+If all coordinates of $O_{lc}(p,\cdot)$ lie in $\F$,
+each scalar difference in these equalities lies in $\F$.
+The result is an admissible set, even though the displayed
+family is indexed by a continuum of parameter pairs.
+
+For clarity, take the stipulated six-letter memory law
+and all sampling and preparation constraints of~\cite{J},
+width at most $N\in\{188,189\}$ and product price at most
+$21$. With total variation on the simplices and the maximum
+metric on their product, prescribe the separate and joint
+Lipschitz constants
+\[
+ L_p=1/7,\qquad L_q=B,\qquad L=\max(1/7,B).
+\]
+For $\F=\PP_D$ put $K_D=D\cot(\pi/(4D))$ and
+\[
+ b_{188}(D)=\frac{935K_D+48}{1031},\qquad
+ b_{189}(D)=\frac{241K_D+12}{265}.
+\]
+In the range $9/212\le B\le b_N(D)$ the realization
+theorem of~\cite[Section 6]{J} gives every nonempty
+admissible set, with laws affine in $p$.
+Consequently the worst minimum number of scalar equations
+of degree at most $D$ describing $\Cen$ is exactly the value
+in Theorem~\ref{main} for $n=3$. For $9/212\le B\le1/7$ the
+realization in~\cite[Section 4]{J} also applies to the
+six-dimensional example in Theorem~\ref{small}.
+
+This number measures the size of a description of a set
+in a fixed function space. The equations may be chosen
+after the set is known. The number of queries needed to
+identify a property of an unknown set and the number of
+labels used by the sampler are separate quantities.
+
+\subsection{An explicit family with sixteen minimum slices}\label{signedcap}
+
+Here is a short way to reproduce the application without a
+search over samplers. Use $N=188$, $B=9/212$ and the table
+\code{cap.json.gz} in the supplement. Its first part gives
+the machine at the two barycenters. Each record in the second
+part adds an eight-entry linear form in $(p,q)$ to one branch
+probability of a final answer. After six letters the machine has the
+same memory law as the supplied \code{machine179.json}.
+The next transition and the answer at the seventh stop are
+fixed across the family. We specify the four changes to
+the final table, using labels numbered from zero.
+
+Put $u_i=16q_i-3$ for $i=1,2,3$ and take $f$ to be the
+four polynomials of Proposition~\ref{explicit} at $\alpha=1$,
+in the order $g(u_1),g(u_2),g(u_3),h(u)$, divided by $2^{15}$. Each has
+supremum norm and Lipschitz constant below one. Indeed
+$|u_i|\le13$, so the largest numerator is bounded in
+absolute value by $3\cdot13^2\cdot14+2\cdot13^3$.
+For its derivatives with respect to the $u_i$ use the
+bound $13\cdot14+13\cdot27+2\cdot13^2$, which also
+bounds $3\cdot13^2+1$. Multiplication by $32$ accounts
+for the affine change and the total variation metric.
+Set
+\[
+  x=p_2f_1+p_4f_2,\qquad y=p_2f_3+p_4f_4,\qquad
+  \eta=1/20 .
+\]
+For labels $177,178,182,183$ take
+$w=324,-540,-324,540$, respectively. On last input $c$
+change the two read masses at $0001c,0002c$ and the skip
+mass at $00012$, in that order, by
+\[
+        \frac{1}{w}(-1+\eta x,\ \eta y,\ 1-\eta(x+y)).
+\]
+Strings name histograms, so their order is immaterial.
+All entries have total degree at most three in $q$ and
+are affine in $p$.
+
+The following finite verification uses no approximation.
+First free $x,y$ to vary independently in $[-1,1]$.
+For each of the $4\cdot4\cdot2\cdot2=64$ vertices of
+the resulting product, \code{sampling/signed.py} checks
+nonnegativity and all branch sums. At each stop it
+compares the branch and output probabilities, on every
+history, with the counts from all subsets of the positions.
+The common mass of the five target distributions is exactly
+the output mass on a skip, coordinate by coordinate.
+This proves read optimality. All checks extend by affinity
+since the transition laws are fixed. One may collect histories
+by the histogram of their first five letters, keeping the
+last three letters ordered. The branch is chosen before
+the current input is known. Its total probability agrees
+for the output and transition tables. Conditional on the
+branch, the two choices can use independent randomness.
+A read can then use the observed letter. Hence the machine
+needs neither advance knowledge of the stop signal nor any
+extra memory carried forward.
+
+There is one nonlinear check. At each terminal label and
+each possible four-letter old part $v$, the prepared
+read mass is the minimum over $c$ of the read mass at
+the histogram $vc$. The checker intersects the sets of
+minimizers from all vertices. All $188\cdot70$ intersections
+are nonempty. In order of increasing cardinality from one
+to five, the numbers of intersections are $62,23,15,27$
+and $13033$. Consequently each minimum is affine on
+this product as well. The stated deficit profile of~\cite{J}
+holds at the vertices and hence everywhere, including
+after substitution of $x,y$. The mean is $48/15625$ and the two earlier preparation
+deficits are zero. The peak is $17/252$ throughout. This
+value occurs, for instance, on the history $0012340$.
+An independent calculation in \code{sampling/coefficients.py}
+compares the coefficients before substitution using
+hypergeometric formulas directly. Here are the formulas.
+Write $z$ for the histogram of the $k$ old letters, with
+$k=5,6,7$, and put
+\[
+  N_z(a)=\prod_i\binomop{z_i}{a_i},\qquad
+  f_z=\min_i\prod_{j\ne i}z_j .
+\]
+In units of $1/\binomop{k+1}{5}$, the target mass of a
+five-letter histogram $a$ on input $c$ is
+$N_z(a)+N_z(a-e_c)$ with negative counts giving zero.
+The second term is absent on some input unless $a$ is
+the all-ones vector. Its common minimum in that case is
+$f_z$. Thus the skip law is $N_z(a)$ with just this single
+addition. The read mass with old part $v$ is $N_z(v)$ less
+$f_z$ if $v+e_c$ is all ones, and $N_z(v)$ otherwise.
+Exactly five old parts admit such an input. Hence the
+full-history preparation benchmark in the same units is
+$\binomop{k}{4}-5f_z$. The two calculations check the
+same sample laws by different counts.
+
+The original affine responses have fourteen labels varying
+in $p$ and eight varying in $q$, with just label $168$ in common.
+The four modified labels are in the second list alone.
+At $p=e_1$ all original variations in $q$ persist. On input
+zero the three affected outputs are distinct, so testing
+$p=e_1,e_2,e_4$ detects each coordinate of $f$. Thus the
+product price is $21$ and the slice price is $14$ exactly
+on the sixteen marked points, $18$ everywhere else.
+For the original table the two largest separate constants
+are $1/7$ and $9/212$ at labels $170$ and $167$. The sum
+of the separate bounds on each label is at most $1/7$.
+These finite tests need only differences at pairs of
+vertices, since the maps are affine. On the four changed
+labels the original bound is at most $1/36$. Each of $x,y$
+has separate bounds $2,1$, so the extra joint cost is at most
+$6\eta/|w|$. This leaves the four bounds below $9/212$.
+Both witnesses are unchanged, proving the claimed constants.
+
+\section{Inclusion minimality on the signed grid}\label{deletions}
+
+There are two different size questions for the example of
+Proposition~\ref{explicit}. One can remove points from the
+given set, or one can choose an entirely different configuration.
+Here we answer the first question.
+
+\begin{theorem}\label{minimal16}
+Let $S$ be the sixteen points of Proposition~\ref{explicit}
+for $\alpha=1$. Every proper subset of $S$ can be defined
+by at most three real polynomials of total degree at most
+three on any given compact set containing it. On any domain
+containing all sixteen points in its interior, removing one
+leaves a set requiring exactly three such polynomials. Thus in the stated simplex the example is minimal
+under inclusion.
+\end{theorem}
+
+We give a proof with finite calculations. The supplement
+contains three implementations using the same list of
+integer witnesses. The Lean proof
+of the full sixteen-point obstruction does not include
+this theorem.
+
+\subsection{Interpolation above a projected set}
+
+Call the first coordinate $x$ the height and $(y,z)$ a cell.
+We also allow either cyclic permutation. The cells of $S$
+are the eight ternary pairs other than $r=(1,1)$, where the
+ternary levels are $-1,0,1$. For a desired nonempty proper
+subset write $J$ for its occupied cells, $M$ for cells with
+at least two desired heights and $B$ for those with three.
+Write $V_d$ for bivariate polynomials of total degree at most $d$.
+
+Any at most eight ternary cells give independent evaluations
+on $V_3$. Indeed on the full square the evaluation rank is
+eight by reduction modulo $y^3-y,z^3-z$. The eight remaining
+monomials are independent by tensor interpolation, and the
+unique relation up to scale has all weights nonzero. Its
+weights are $\lambda_{yz}=\gamma_y\gamma_z$ with
+$\gamma=(1,-2,1)$. The relations on $V_2$ are exactly
+$\lambda$ times affine functions of the cell. These products
+annihilate $V_2$ and the dimension is three by the same rank
+argument.
+
+\paragraph{At most seven occupied cells.}
+Two plane cubics define exactly $J$, by the construction
+in Proposition~\ref{plane}. Indeed no four cells are collinear,
+and no seven lie on a conic. Three of seven would share
+a row, forcing a line component and leaving at least four
+collinear on the residual line. Use the following sufficient
+conditions for the last equation.
+\begin{enumerate}
+\item Evaluation on $M$ is independent in $V_2$, and stays
+independent upon adding any one cell of $J\setminus M$.
+\item Evaluation on $B$ is independent in $V_1$, and stays
+independent upon adding any one cell of $M\setminus B$.
+\end{enumerate}
+Choose $L\in V_1$ zero on $B$, nonzero on $M\setminus B$,
+and $Q_0\in V_2$ zero on $M$, nonzero on $J\setminus M$.
+The independence hypotheses allow us to avoid these finitely
+many proper linear conditions. Prescribe $Q_1\in V_2$ zero
+on $B$ and equal to $-L(i+j)$, meaning $-L$ times the sum
+of the two desired heights $i,j$, on each double cell.
+Use
+\[
+  x^3+tLx^2+(-1+tQ_1+t^2 Q_0)x+C_t=0 .
+\]
+Choose $C_t\in V_3$ by giving its values on $J$. Use zero
+on triple cells and $tLij$ on double cells. On single
+cells choose the value giving the prescribed root. Triples
+keep $x^3-x$. On a double cell the polynomial is
+\[
+          (x-i)(x-j)(x+i+j+tL).
+\]
+Here $ij(i+j)=0$ and $i^2+ij+j^2=1$ for distinct ternary
+levels. The last root escapes every bounded interval as
+$t$ increases. On a single cell, division by the desired
+linear factor leaves a quadratic with leading term in $t$
+equal to $t^2Q_0$ uniformly on bounded height intervals.
+A sufficiently large $t$ works for all the occupied cells.
+
+\paragraph{Eight occupied cells and no triples.}
+Use $y^3-y,z^3-z$ for the first two equations. Suppose that
+the points on single cells affinely span three-space and that
+$M\cup\{r\}$ gives independent evaluations in $V_2$, still
+independent after adding any one single cell. Use
+\[
+                 Lx^2+(Q_*+tQ_0)x+C_t=0
+\]
+with $L\in V_1$ zero at $r$ and nonzero on $M$.
+Prescribe $Q_*\in V_2$ to have value $-L(i+j)$ on double
+cells and zero at $r$. Choose $Q_0\in V_2$ vanishing on
+$M\cup\{r\}$ and nonzero on each single cell. Give
+$C_t\in V_3$ the value $Lij$ on doubles and the value
+giving the prescribed root $s_j$ on each single cell $j$.
+The double cells are exact and any extra root on a single
+cell escapes to infinity.
+
+To exclude the ninth line we need $C_t(r)\ne0$.
+The coefficient of $t$ in $\lambda_r C_t(r)$ equals
+$\sum_{j\in J\setminus M}\lambda_j s_j Q_0(j)$.
+If it vanished for every $Q_0$ zero on $M\cup\{r\}$, the
+weights $\lambda_j s_j$ on the single cells could be
+extended to a relation on $V_2$ by adding weights on
+$M\cup\{r\}$. This follows by factoring the functional
+through evaluation on these cells. The relation description
+above would then put all the single points in a plane.
+We can therefore avoid one more proper linear condition
+in choosing $Q_0$. This proves sufficiency.
+
+\subsection{Finite verification}
+
+Represent a subset of $S$ by a sixteen-bit mask in
+lexicographic order, the first point corresponding to the
+lowest bit. The empty set takes one constant equation.
+Testing the preceding sufficient conditions in order,
+in each case allowing the three cyclic height choices,
+gives the following partition.
+\[
+ \begin{array}{lr}
+ \toprule
+ \text{Method}&\text{Nonempty proper subsets}\\
+ \midrule
+ \text{At most seven cells}&65\,082\\
+ \text{Eight cells}&188\\
+ \text{Explicit triples}&264\\
+ \bottomrule
+ \end{array}
+\]
+The two rank tests can use rational elimination or full
+ranks modulo $1009$.
+In particular, modular success is a lower bound for real
+rank. Subsets passing neither test need no assertion of
+necessity for the tests.
+
+The last row consists of 86 orbits of size three and six
+singletons. It includes all sixteen single deletions.
+For the least mask in each orbit, \code{witnesses.json} gives
+a cyclic permutation $(u,v,w)$ of $(x,y,z)$ and the
+three polynomials
+\[
+       u^3-u,\qquad
+       F=A(v^3-v)+a(x,y,z),\qquad G=B(w^3-w)+b(x,y,z).
+\]
+The integers $A,B$ are nonzero. The coefficient vectors for
+$a,b$ use the seventeen exponent triples of individual
+degree at most two and total degree at most three, sorted by
+total degree and then lexicographically. The first integer
+in each record is ignored. The next one is the number of
+left cyclic shifts, followed by $A,a,B,b$.
+
+For each ternary $u$, the real zeros of the last two
+polynomials can be checked in one variable at a time.
+One method takes the determinant of the five coefficient
+rows $F,wF,w^2F,G,wG$ in powers zero through four of $w$.
+Any common zero forces this determinant to vanish by
+multiplication by the power column. Thus a drop in the
+degree of $F$ causes no problem. A second method forms the
+matrix of multiplication by $F$ in the quotient by $G$
+in the basis $1,w,w^2$. A common root gives a nonzero
+evaluation functional killing its image. Hence its determinant
+must vanish. Since the leading coefficient of $G$ is constant,
+reduction modulo $G$ never raises total degree in $v,w$.
+The image of $w^i$ therefore has coefficient of $w^j$ of
+degree at most $3+i-j$ in $v$. The determinant has degree
+at most nine and ten evaluations suffice to recover it.
+
+In every case all real roots of the determinant in $v$ are
+ternary. For each of these values the real roots in $w$
+of the univariate greatest common divisor give exactly the
+marked points. The first implementation divides out rational
+roots and certifies constant sign of residual factors.
+For a finite interval $[a,b]$ it substitutes
+$(a+bt)/(1+t)$ and clears the positive denominator.
+Coefficients of one sign and a strictly nonzero constant
+certify the sign for $t\ge0$, with the other endpoint
+checked separately. Bisection and translated rays cover
+the line. The second implementation counts all distinct
+real roots by Sturm sequences and compares with the
+number of distinct ternary roots.
+
+A third calculation forms the symmetric coefficient matrix
+in powers $0,1,2$ of $z,w$ of
+\[
+           \frac{F(z)G(w)-F(w)G(z)}{w-z},
+\]
+with $u,v$ suppressed and $z$ an auxiliary variable.
+At a common root $w$ the polynomial in $z$ vanishes
+identically. So the determinant, a polynomial in $v$, vanishes at
+the projected coordinate. After stripping all ternary roots of
+this determinant, write $p$ for the residual polynomial
+of degree $d$. For $0\le i,j<d$ form the matrix
+$H_{ij}=\sum_{p(t)=0} t^{i+j}$, counting multiplicities.
+Its entries follow from Newton sums. Its signature is the
+number of distinct real roots. Indeed each distinct real
+root contributes a positive square to the form, and each
+nonreal conjugate pair contributes a positive and a
+negative square. These linear forms are independent by
+the Vandermonde determinant on the distinct roots.
+All 276 residual signatures are zero. For each of the 828
+ternary pairs $(u,v)$ one checks the three ternary
+values of $w$ directly. If $F$ vanishes identically in $w$,
+use the same signature test on $G$ after stripping its
+ternary roots. Otherwise the remaining factor of $F$
+has degree at most two and division of $G$ tests the
+possible extra real roots directly.
+
+Thus every triple in the last row, including those for the
+single deletions, works on all of real three-space.
+
+\subsection{The lower bound after a single deletion}
+
+Fix any fifteen of the nodes. Evaluation on the twenty
+monomials has rank fifteen. Choose a basis $f_1,\ldots,f_5$
+of the kernel. For each retained point and each pair of
+coordinate derivatives $r<s$, take a row with columns
+indexed by $i<j$ and entries
+\[
+       (\partial_r f_i)(\partial_s f_j)
+         -(\partial_r f_j)(\partial_s f_i).
+\]
+The resulting $45$ by $10$ matrix has rank ten. The
+first check uses explicit supplementary polynomials and
+reduction modulo $101$ in six cyclic classes. The second
+uses all sixteen choices, with the kernel computed directly
+modulo $1009$. In the latter calculation a nonzero
+evaluation minor of size fifteen lifts the modular basis
+to a rational one with denominators prime to $1009$, by
+solving for the pivot columns. Thus the exterior rank
+also holds in characteristic zero. The third calculation
+uses the sixteen monomials of individual degree at most two
+and total degree at most three other than $xyz$. Their evaluation
+matrix on $S$ has determinant of absolute value $512$. Its adjugate
+provides a polynomial vanishing at all nodes except the one
+removed. Append this polynomial to the original four and
+form the matrix above. Its Gram determinant is positive
+in all sixteen cases over the integers.
+
+Any two independent cubics through the fifteen points
+have nonzero exterior product of their coefficient vectors.
+One of the rows pairs nontrivially with this product, giving
+two independent gradients at a retained point. The implicit
+function theorem gives a real arc of common zeros through
+that point inside the domain. Dependent equations can
+always be extended to an independent pair in the kernel.
+This proves the lower bound and completes
+Theorem~\ref{minimal16}. It uses the interior hypothesis
+only for the lower bound.
+
+\begin{thebibliography}{99}
+\bibitem{B}
+\emph{The state cost of optimal reads in online
+histogram sampling}, preprint B, version 1.0, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25738437}{doi:10.5281/zenodo.25738437}.
+\bibitem{D}
+\emph{The price of a state limit in exact online
+sampling}, preprint D, version 1.0, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25758249}{doi:10.5281/zenodo.25758249}.
+\bibitem{K}
+L. D'Alfonso, G. Jeronimo and P. Solern\'o,
+\emph{Effective differential Nullstellensatz for ordinary
+DAE systems with constant coefficients},
+J. Complexity \textbf{30} (2014), 588--603.
+\href{https://mate.dm.uba.ar/~psolerno/NSS2014.pdf}{Author copy}.
+\bibitem{BU}
+K. Borsuk, \emph{Drei S\"atze \"uber die n-dimensionale
+euklidische Sph\"are}, Fund. Math. \textbf{20} (1933), 177--190.
+\href{https://doi.org/10.4064/fm-20-1-177-190}{doi:10.4064/fm-20-1-177-190}.
+\bibitem{Dimca}
+A. Dimca, \emph{Syzygies of Jacobian ideals and defects of
+linear systems}, Theorem 3.1 and Remark 3.5,
+\href{https://arxiv.org/abs/1210.1795}{arXiv:1210.1795}.
+\bibitem{DPS}
+J. A. De Loera, S. Petrovi\'c and D. Stasi,
+\emph{Random sampling in computational algebra: Helly numbers
+and violator spaces},
+\href{https://arxiv.org/abs/1503.08804}{arXiv:1503.08804}.
+\bibitem{Mor}
+M. Morales, \emph{Equations of 2-linear ideals and arithmetical rank},
+\href{https://arxiv.org/abs/0803.1535}{arXiv:0803.1535}.
+\bibitem{EE}
+D. Eisenbud and E. G. Evans, Jr.,
+\emph{Every algebraic set in n-space is the intersection
+of n hypersurfaces},
+Invent. Math. \textbf{19} (1973), 107--112.
+\href{https://doi.org/10.1007/BF01418923}{doi:10.1007/BF01418923}.
+\bibitem{J}
+\emph{Recognizing minimum-price slices in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{7ffec77b349df51a}.
+\end{thebibliography}
+\end{document}

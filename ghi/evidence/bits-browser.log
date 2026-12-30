@@ -1,0 +1,7 @@
+Chrome 160.0.8195.45
+PASS 49152 masks with scope and point, 384 optima
+PASS 1050 ru light 128 selected rows, keyboard, errors 0 network 0
+PASS 390 en dark 128 selected rows, keyboard, errors 0 network 0
+PASS 320 ru light 128 selected rows, keyboard, errors 0 network 0
+PASS 720 en light 128 selected rows, keyboard, errors 0 network 0
+PASS 832 ru dark 128 selected rows, keyboard, errors 0 network 0

@@ -1,0 +1,51 @@
+Python 3.14.4
+RUN paper-review/route-audit.py
+Darwin 25.6.0 arm64 3.14.4
+8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d affine197.json
+3e1a6a01ab565181ec3e62119087446f629f63eeadf97ce7d764302da6e54dfe affine197-axes.json
+PASS five disjoint rank-160 sets of sizes [183, 181, 183, 188, 187]
+PASS 926 branches. Individual ranks 160 and 160 and joined rank 164
+PASS 959 branches. Individual ranks 175 and 175 and joined rank 179
+PASS 1021 branches. Individual ranks 176 and 176 and joined rank 180
+PASS 12 off-diagonal rows. Rank 11, relation, supports and 288 linear identities.
+PASS 20 markers at p+. 162 pairs blocked by a marker and 28 by a residual cell.
+PASS 0 live rows. Width 201 and difference rank 0 for every choice of rows.
+PASS 1 live rows. Width 200 and difference rank 1 for every choice of rows.
+PASS 2 live rows. Width 199 and difference rank 2 for every choice of rows.
+PASS 3 live rows. Width 198 and difference rank 3 for every choice of rows.
+PASS 4 live rows. Width 197 and difference rank 4 for every choice of rows.
+PASS 16 vertices, common minima, mean 48/15625, four branch masses 8/23.
+PASS two-point certificate. See route-audit.ru.md for the lower bound.
+RUN paper-review/family-price.py
+Darwin 25.6.0 arm64 3.14.4
+8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d affine197.json
+3e1a6a01ab565181ec3e62119087446f629f63eeadf97ce7d764302da6e54dfe affine197-axes.json
+PASS 16 vertices, 1049 branches, 926 pure, 922 constant, 16 clone masks.
+PASS 830 rows R of rank 156, R plus 4 anchors of rank 160, all intersections.
+PASS d=0,3,4 examples. Two p vertices give ordinary rank 163 but d=4.
+Python 3.11.14
+RUN paper-review/route-audit.py
+Darwin 25.6.0 arm64 3.11.14
+8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d affine197.json
+3e1a6a01ab565181ec3e62119087446f629f63eeadf97ce7d764302da6e54dfe affine197-axes.json
+PASS five disjoint rank-160 sets of sizes [183, 181, 183, 188, 187]
+PASS 926 branches. Individual ranks 160 and 160 and joined rank 164
+PASS 959 branches. Individual ranks 175 and 175 and joined rank 179
+PASS 1021 branches. Individual ranks 176 and 176 and joined rank 180
+PASS 12 off-diagonal rows. Rank 11, relation, supports and 288 linear identities.
+PASS 20 markers at p+. 162 pairs blocked by a marker and 28 by a residual cell.
+PASS 0 live rows. Width 201 and difference rank 0 for every choice of rows.
+PASS 1 live rows. Width 200 and difference rank 1 for every choice of rows.
+PASS 2 live rows. Width 199 and difference rank 2 for every choice of rows.
+PASS 3 live rows. Width 198 and difference rank 3 for every choice of rows.
+PASS 4 live rows. Width 197 and difference rank 4 for every choice of rows.
+PASS 16 vertices, common minima, mean 48/15625, four branch masses 8/23.
+PASS two-point certificate. See route-audit.ru.md for the lower bound.
+RUN paper-review/family-price.py
+Darwin 25.6.0 arm64 3.11.14
+8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d affine197.json
+3e1a6a01ab565181ec3e62119087446f629f63eeadf97ce7d764302da6e54dfe affine197-axes.json
+PASS 16 vertices, 1049 branches, 926 pure, 922 constant, 16 clone masks.
+PASS 830 rows R of rank 156, R plus 4 anchors of rank 160, all intersections.
+PASS d=0,3,4 examples. Two p vertices give ordinary rank 163 but d=4.
+PASS bundle

@@ -1,0 +1,344 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\ifdefined\XeTeXpdffile
+\newcommand{\vectorFig}[1]{\leavevmode\XeTeXpdffile "#1" width \linewidth\relax}
+\else
+\usepackage{graphicx}
+\newcommand{\vectorFig}[1]{\includegraphics[width=\linewidth]{#1}}
+\fi
+\definecolor{ink}{HTML}{143B58}
+\definecolor{water}{HTML}{04645D}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=water,urlcolor=water,
+ pdftitle={How many distance strings encode one word?},
+ pdfauthor={},pdfsubject={Exact side information for backward references},
+ pdfkeywords={Predecessor encoding, set partitions, mixed radix, Lean 4}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\fl}[1]{\textit{#1}}
+\newcommand{\tagline}[1]{\par\medskip\noindent\textcolor{water}{\textbf{#1}}\enspace}
+\newcommand{\code}[1]{\textcolor{ink}{\small\itshape #1}}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\N}{\mathbb N}
+\addtolength{\textwidth}{2em}
+\addtolength{\oddsidemargin}{-1em}
+\addtolength{\evensidemargin}{-1em}
+\addtolength{\textheight}{47pt}
+\addtolength{\topmargin}{-15pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+
+\title[How many distance strings encode one word?]{How many distance strings encode one word?}
+\date{30 December 2026}
+\keywords{Predecessor encoding, set partitions, side information, Lean 4}
+\thanks{Draft appendix. No external peer review.}
+\thanks{\copyright\ 2026. Text and data under CC BY 4.0. Code under MIT}
+
+\begin{abstract}
+A copy instruction may point to any earlier occurrence of its label.
+Given the labels, how many bits recover the actual instructions?
+We count all distance strings and those that attain the minimum
+total length in bytes. We then characterize the domain on
+which a change of representation needs no such index. Lean checks
+the statements for individual columns. An experiment saves $2\,474\,450$ bytes
+across seven certificate files. We also reproduce the original
+archive exactly.
+\end{abstract}
+\maketitle
+
+\section{One partition, several descriptions}
+
+Start with an empty word. At position $i$, numbered from zero, the
+instruction $d_i=0$ creates the next unused label, starting with label
+zero. An instruction $1\le d_i\le i$ copies the label at $i-d_i$.
+Positions with the same label form a block of a set partition.
+Numbering blocks in order of first appearance gives a canonical
+word $w$. Equality of labels means identity of a reference. Distinct
+labels may carry equal numerical values.
+
+\medskip
+\noindent\vectorFig{two-spellings.pdf}\par
+\smallskip
+\noindent\small{\textbf{Figure 1.} In both diagrams the positions
+$0,1,2$ carry the word $(0,0,0)$. Both distance strings use three
+bytes. Only the left one always points to the nearest occurrence.}\par
+\normalsize
+
+\medskip
+The nearest rule gives Baker's predecessor encoding
+\cite{baker,prev}. A reader that allows older targets can accept
+several strings for the same word. A lossless change of representation
+must specify which strings it accepts, or record the choices it
+would otherwise forget.
+
+\tagline{Application.}
+A sampling certificate stores masses and instructions for using them.
+We study column five of eleven in each V3 frame of \cite{series}. A zero there allocates a fresh reference, separate
+from slots allocated by other columns. The experiment K10 changes
+the representation of this column and keeps the sampling witness
+fixed. Its use of predecessor encoding and the factorial count below
+draws on classical constructions.
+
+\newpage
+\section{Two exact costs}
+
+For a fixed word $w$, let $m_a$ be the size of block $a$. Let
+$D_i=\{i-j:j<i,\ w_j=w_i\}$ at a repeat, and $D_i=\{0\}$ at a
+first occurrence. Put $p_i=\min D_i$. For a nondecreasing cost
+function $g\colon\N\to\N$, set
+\[
+  L(d)=\sum_i g(d_i),\qquad B_i=\{x\in D_i:g(x)=g(p_i)\}.
+\]
+The problem concerns a single column. No other constraints on
+the target choices are imposed.
+
+\begin{theorem}\label{th:counts}
+Let $N(w)$ count all distance strings for $w$ and let $M_g(w)$
+count those of minimum total cost. Then
+\[
+ N(w)=\prod_a (m_a-1)!,
+ \qquad
+ M_g(w)=\prod_i |B_i|.
+\]
+For a family of size $z$, the exact index width is
+$\bits(z)=\ceil{\log_2 z}$ bits at fixed length. Empty products are one.
+\end{theorem}
+
+\begin{proof}
+Every choice from $D_i$ produces the required label, independently
+of how its earlier occurrences were produced. Conversely, each valid
+string makes one of those choices at each position. The $r$th
+occurrence in a block has $r-1$ targets for $r\ge2$ and the first
+has one instruction. Multiplication gives $N$. Each term in
+$L(d)-L(p)$ is nonnegative, so equality holds precisely when every
+choice lies in $B_i$. This gives $M_g$.
+
+An injection into $2^b$ indices requires $z\le 2^b$. To attain
+the bound, order the allowed distances at each position from
+smallest to largest. Starting at zero, multiply the current index
+by the next number of choices and add the zero-based rank of the
+selected distance. Successive divisions in reverse position order
+recover the ranks. The resulting indices fill $[0,z)$.
+\end{proof}
+
+\tagline{Consequences.}
+The unrestricted representation is unique exactly when every
+block has size at most two. The factorial product is classical.
+Choosing each instruction independently and uniformly from
+$\{0,\dots,i\}$ assigns probability $N(w)/n!$ to the partition
+of $n$ positions. This is the Ewens law at parameter one
+\cite[Eq.~(2)]{nacu}. Equivalently, insert each new position
+after its target in that target's cycle, starting a singleton
+cycle on zero. Deleting positions in descending order inverts
+this construction. The law describes a counting experiment
+only. We impose no distribution on the certificates.
+
+\tagline{Other known totals.}
+If the receiver knows the actual total $t$ of the source string,
+the exact count is the coefficient of $u^t$ in
+\[
+  \prod_i\left(\sum_{x\in D_i}u^{g(x)}\right).
+\]
+Each term in the expansion selects one target at each position.
+Its exponent is the sum of their costs. Only the lowest nonzero
+coefficient is needed here. The minimum $L(p)$ can be computed
+from $w$ alone. The extra information is the promise $L(d)=L(p)$
+about the original string. The general coefficient formula lies
+outside the formalization.
+
+\newpage
+\section{Changing the reference alphabet}
+
+An unsigned integer is written in base $128$, least significant
+digit first. The high bit signals continuation. Positive integers
+have a nonzero final digit. Zero uses one zero byte. Let $g(x)$
+denote this byte length. At a repeat put $b_i=g(p_i)$. Then
+\[
+ |B_i|=\#\{j<i:w_j=w_i,\ i-j<128^{b_i}\}.
+\]
+The lower threshold is automatic because $p_i$ is the smallest
+distance. For example, let one label occur at positions $0,1,128$,
+with other labels appearing once. The last distances $127$ and $128$
+use one and two bytes, respectively. Requiring a shortest input resolves this
+choice. Figure~1 shows that it need not resolve all choices.
+
+\tagline{Reversible conversion.}
+Keep zero for a fresh label. For a repeat with label $a$ and
+immediately preceding label $b$ write
+\[
+ y=1+Z(a-b-1),\qquad
+ Z(t)=\begin{cases}2t&t\ge0,\\-2t-1&t<0.\end{cases}
+\]
+The offset gives code one to a step from $b$ to an existing label
+$b+1$. The inverse recovers $a=b+1+Z^{-1}(y-1)$ and rejects a
+label outside the allocated range. Both directions start afresh
+for each column.
+
+\begin{proposition}\label{th:domain}
+For at most $710\,000$ tokens in canonical byte form the conversion
+is a partial bijection. In the distance alphabet its domain contains
+exactly one string per canonical word, namely $p$. For the ordinary
+distance alphabet the two index widths in Theorem~\ref{th:counts}
+also hold for the corresponding byte strings.
+\end{proposition}
+
+\begin{proof}
+After $i$ positions the history records the labels in order and a
+table records the most recent position of each. On distance $x>0$
+the encoder checks $x\le i$, reads the label at $i-x$ and requires the table entry
+to equal $i-x$. The inverse obtains the same label and outputs $i$
+minus the table entry. Both then replace that entry by $i$. On zero
+they allocate the same label. Induction proves both inverses and
+the stated domain. The inverse needs only the table, allocation
+counter, position and preceding label.
+
+At a repeat $a,b\in[0,i-1]$, so $y\le 2i$. Each token fits in
+three bytes since $2\cdot709\,999<128^3$. Canonical serialization is
+injective, and the length of a concatenation is the sum of its token
+lengths. Thus counting the byte strings gives the same two costs.
+\end{proof}
+
+\tagline{Two cautions.}
+The direction is part of the format. The tokens $(0,0,2)$ are valid
+in either alphabet. Forward conversion gives $(0,0,4)$ while inverse
+conversion gives $(0,0,1)$. Also, reversibility alone gives no size
+guarantee. Following $64$ fresh labels by distance $64$ gives
+difference token $128$. The column grows from $65$ to $66$ bytes.
+The encoder keeps the shorter compressed prefix.
+
+\tagline{Cost of the transform.}
+With constant-time table access, $n$ tokens on $k$ labels take
+$O(n)$ time, $O(n)$ working words forward and $O(k)$ in reverse.
+This excludes I/O buffers, XZ and the counting experiments.
+
+\newpage
+\section{Counts and physical storage}
+
+We count the choices independently across the $37$ reference
+columns in the seven sampling files \cite{series}. Labels restart
+at each frame. The columns contain $12\,201\,179$ instructions,
+including $2\,700\,302$ allocations. The largest column has
+$700\,066$ tokens. Of $9\,500\,877$ repeats, $7\,157\,413$
+admit at least two targets at minimum byte length.
+
+\medskip
+\noindent\vectorFig{choice-bits.pdf}\par
+\noindent{\small\textbf{Figure 2.} Hypothetical costs conditional
+on the words and column boundaries. Each row assumes all choices
+allowed by its rule. No row includes the cost of the labels.}\par
+
+\medskip
+We multiply independent counts before rounding. For example, when
+the decoder is promised that the original strings have minimum length, the joint width is
+$\bits(\prod_{j=1}^{37}M_g(w_j))$. The sum of the $37$ widths is
+$17\,643\,463$ bits. Rounding just once saves $13$ bits.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Index per file, bits} & \multicolumn{2}{c}{Storage, bytes} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Case & Any target & Shortest & Before & After\\
+\midrule
+$50000$ & $3\,518$ & $3\,518$ & $266\,097$ & $266\,099$\\
+$41000$ & $220\,145$ & $220\,145$ & $3\,898\,338$ & $3\,898\,340$\\
+$32000$ & $4\,803\,713$ & $2\,759\,296$ & $11\,632\,632$ & $11\,251\,970$\\
+$31100$ & $8\,144\,025$ & $4\,778\,334$ & $19\,231\,011$ & $18\,573\,793$\\
+$22100$ & $10\,568\,588$ & $5\,711\,066$ & $21\,241\,477$ & $20\,436\,583$\\
+$21110$ & $7\,116\,470$ & $4\,121\,828$ & $16\,793\,082$ & $16\,161\,400$\\
+$11111$ & $51\,442$ & $49\,266$ & $1\,562\,007$ & $1\,562\,009$\\
+\midrule
+Sum & $30\,907\,901$ & $17\,643\,453$ & $74\,624\,644$ & $72\,150\,194$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent{\small\textbf{Table 1.} Each case records the five initial
+counts. The right columns give the sizes of the V3 and K10V files.
+Every repeat in these data used the nearest target.}
+
+\tagline{Measured effect.}
+We replace a frame's XZ prefix only on strict improvement. Among
+$37$ prefixes, $22$ improve, nine tie and six would grow. Prefixes
+shrink by $2\,474\,464$ bytes. The new headers add two bytes per
+file. This also explains the three small increases. The net saving
+is the same for two alternative representations of the payload.
+The block code U8 goes from $72\,930\,506$ to $70\,456\,056$ bytes and the joint index J9 from
+$72\,928\,105$ to $70\,453\,655$. These are measured file sizes.
+The conditional counts in Figure~2 provide no general lower bound
+on these sizes. In particular, the $15$ unchanged frames retain
+their ordinary distance columns. K10 does not pay for arbitrary
+target choices.
+
+The comparisons use identical XZ settings and preserve the rest of
+each payload. We also tested a different dictionary size. It can
+produce distinct compressed bytes for identical source data, even
+when the two compressed lengths agree.
+
+\newpage
+\section{Verification and scope}
+
+\tagline{Formal statements.}
+In \code{References.lean}, \code{Ambiguity.decoder\_fibre}
+characterizes the distance strings for canonical labels.
+\code{Ambiguity.multiplicity} counts all of them.
+\code{Ambiguity.cheapest\_card} treats any nondecreasing cost.
+\code{Link.wire\_length} and \code{Link.wire\_strict} relate the
+three-byte convention to the serialized data. The statements
+\code{Link.bytes\_code} and \code{Link.shortest\_code} give the two
+embedding criteria. They express existence. The explicit ranking
+algorithm is checked separately. \code{Occurrence.byte\_inverse} gives
+the partial inverse law. \code{Link.byte\_domain} and
+\code{Link.readWord\_iff} describe its domain and the ordinary
+reader. Given a successful ordinary read in the stated size range,
+\code{Link.exactly\_one} selects precisely the nearest spelling. The $87$ dependency reports use only
+the standard Lean axioms \code{propext}, \code{Classical.choice}
+and \code{Quot.sound} or subsets of them.
+
+\tagline{Finite checks.}
+Enumerating the $409\,114$ distance strings of lengths zero through
+nine gives $26\,443$ canonical words. Exactly $3\,736$ words have
+one spelling. The tests include mixed-radix inversion, a smaller
+base that forces changes of width on short examples, and both
+actual byte boundaries. For the corpus we compute integer products.
+A second calculation uses sliding windows of $127$ and $16\,383$
+previous labels. It independently counts the choices without a
+length restriction by using the entire history. These counts,
+the Python programs and the XZ containers lie outside the Lean
+statements.
+
+\tagline{Limits.}
+The V3 reader accepts older targets and can read a column of
+$710\,001$ tokens for one slot. The K10 encoder rejects both
+extensions. A changed prefix requires an XZ encoder that reproduces
+the original bytes. We verified a complete reconstruction of the
+$75\,887\,973$-byte research ZIP from K10U and its $1\,263\,329$-byte
+remainder using both liblzma 5.4.3 and 5.8.3 on macOS arm64.
+The decoder verifies the resulting files and refuses mismatches.
+The sampling policy and its read cost stay fixed.
+These experiments address the storage of offline certificates.
+
+\medskip
+\noindent\small{\textit{Development note.} AI assistance was used
+in formalization, implementation, counterexample searches, checks
+and writing. This draft appendix postdates the archived study.}
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{baker} B. S. Baker,
+\href{https://doi.org/10.1145/167088.167115}{A theory of parameterized
+pattern matching: algorithms and applications}, STOC 1993, 71--80.
+\bibitem{prev} M. Lewenstein and E. Porat,
+\href{https://doi.org/10.4230/LIPIcs.CPM.2026.36}{Set parameterized
+matching via multi-layer hashing}, CPM 2026, Definition~5 and Lemma~6.
+\bibitem{nacu} \c{S}. Nacu,
+\href{https://arxiv.org/abs/math/0310091}{Increments of random partitions},
+arXiv:math/0310091v2, 2004.
+\bibitem{series}
+\href{https://doi.org/10.5281/zenodo.25758249}{Read costs, memory and
+hidden probabilities in exact online sampling}, Zenodo, 2026.
+See the published supplement to papers E and F.
+\end{thebibliography}
+\end{document}

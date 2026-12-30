@@ -1,0 +1,16 @@
+2026-12-30T00:50:00+00:00 trial4 smoke JOBS 4 macOS-26.6.2-arm64-arm-64bit-Mach-O arm64 3.14.4
+2026-12-30T00:50:07+00:00 allocated 18979581952
+2026-12-30T00:50:07+00:00 run.py 8b530e0efccb74fb3388656e93db64cadb2f57d62e34969ea6c5d9ebeb697cf5
+2026-12-30T00:50:07+00:00 check.sh 1c77af3a549dad91bcfcf0fefe521d909a127603d2e02fa9200afdc4580eeca1
+2026-12-30T00:50:07+00:00 launch.py b18aaf2d4937b73b554a597ed492db158db1fa3019a9f7786b410f03a44dd5bf
+2026-12-30T00:50:08+00:00 private input roster 87 sources 1846372 bytes
+JOINT base 85f66e3e25d60d1b2b7026c3778345ad1e42c5daebd85fdaef629ce6b827ff9b
+2026-12-30T00:50:09+00:00 closure 19 2184 912 Mathlib 678 bits direct 8 extra ['Mathlib.Algebra.Order.Ring.Int', 'Mathlib.Data.Fintype.Pi']
+2026-12-30T00:50:09+00:00 overrides 952f40b91143848af5fdeeff30293ba03243cad4b113c76f2b475b1575bc45d4
+2026-12-30T00:50:11+00:00 PASS reproduced closure 1bda89f200c386bf083e12927d66b827c18af9451e3bf77af069a21348fb2af9
+PASS ten relative paths, anchor preserves Mathlib lookup after changing directory
+2026-12-30T00:50:32+00:00 PASS all 88 bits theorems with only the published cache closure 465b182bd1be11fddc7461c475a9e778584e24ce5043a35fc8ddeb520de65062
+2026-12-30T01:03:15+00:00 exit 0 seconds 763.43 cpu incl prep 1560.9 peak raw child rss 10960453632
+2026-12-30T01:03:15+00:00 log a5cd61fc151f33a7de55023d81ef642789f048e4ca7db18db802a4a4234225e9
+2026-12-30T01:03:25+00:00 allocated 19214135296
+2026-12-30T01:03:25+00:00 PASS input identity, unmodified EF, clean exit trial4

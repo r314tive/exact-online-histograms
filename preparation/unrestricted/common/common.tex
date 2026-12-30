@@ -1,0 +1,2497 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{navy}{HTML}{143B58}
+\definecolor{teal}{HTML}{05655F}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+ pdfauthor={},
+ pdftitle={Common transitions in exact online sampling},
+ pdfsubject={Sharp transition and response costs with a fixed six-symbol memory law},
+ pdfkeywords={online sampling, stochastic automata, memory, nonnegative factorization}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ssu}{\mathrm s}
+\newcommand{\ph}{\varphi}
+\newcommand{\Dt}{\mathcal D}
+\newcommand{\mt}[1]{\mathrm{#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\prf}{\textup{[P]}}
+\setlength{\emergencystretch}{1.2em}
+\addtolength{\textwidth}{2em}
+\addtolength{\oddsidemargin}{-1em}
+\addtolength{\evensidemargin}{-1em}
+\addtolength{\textheight}{33pt}
+\addtolength{\topmargin}{-16.5pt}
+\raggedbottom
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Cen}{\mathcal C}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\eij}[2]{[#1#2]}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ax}{\operatorname{ax}}
+\newcommand{\ol}{\overline}
+\begin{document}
+
+\title[Common transitions in exact sampling]{Common transitions in exact online sampling}
+\date{30 December 2026. Research draft}
+\keywords{Online sampling, memory, nonnegative factorization}
+\thanks{The accompanying package includes the preceding local papers
+and their certificates. The Zenodo records in the references cover
+the earlier six preprints.}
+\begin{abstract}
+A sampler keeps a prescribed memory distribution after six
+letters. It must prepare as much as possible of an exact
+last answer before inspecting the last input, at minimum read
+probability on every stream. There is a product of two tetrahedra
+of optimal preparation profiles. One transition table can serve
+the entire product with 187 terminal labels, and this width is
+necessary. With 187, 188 or 189 labels the minimum number of
+labels that must change their answer distributions is 21.
+With 190 or more it is 20. The individual branch outputs can be
+chosen freely. The lower bounds use two projections of the same
+nonnegative factorization. The first retains changes across
+profiles, the second distinguishes opposite orientations of
+a local response. The bounds also apply to families close enough
+to all four first-parameter vertices if the second parameter
+varies anywhere on the family.
+\end{abstract}
+\maketitle
+
+\section{The cost of sharing a transition table}\label{intro}
+The machine in preprint D~\cite{D} samples exactly with
+minimum reads at a state limit of 179. Here we retain its
+six-letter memory experiment and impose an additional objective.
+On a read, part of the final answer may already be settled
+before the last input is known. The best mean preparation
+has many possible profiles. We ask how much memory suffices
+to implement all of them while using a single transition table.
+
+\subsection{Data and costs}
+A stream over $\A=\{0,1,2,3,4\}$ and its stopping time are
+fixed independently of the sampler's private randomness.
+At each step it decides whether to inspect the symbol before
+observing that symbol or the stop signal. A skip reveals nothing.
+At any stop $n\le8$ the output must have the histogram law of a
+uniform subset of $\min(n,5)$ positions, with minimum read
+probability on every prefix at every step~\cite{B}. The clock
+is free. Every state includes all retained information.
+
+Write the eight symbols as $wbc$ with $|w|=6$. For each ordered
+$w$, the complete state distribution $\mu_w$ is prescribed by
+\emph{machine179} of~\cite{D}. A terminal label is the state after
+$wb$. From six-letter state $s$ a branch $(s,a)$ either skips
+the seventh letter ($a=\star$) or reads it ($a=b$).
+The probability of that branch and terminal label $l$ together
+is $T_{s,a,l}/56$. The transition weights $T$ are common across
+all profiles. This includes the mass of each branch.
+
+On the last read the sampler adds $c$ to a four-letter old
+part. It may settle that old part before seeing $c$.
+The \emph{deficit} at $wb$ is the maximum mass of such preparation
+given the entire past $wb$, less the mass actually prepared,
+both including the read probability. We require the minimum
+mean over all $5^7$ prefixes. Under the prescribed $\mu$ the mean
+is $48/15625$ and the optimal profiles are indexed by
+$(p,q)\in\Delta^2$, with $\Delta$ the probability simplex
+on $I=\{1,2,3,4\}$~\cite{P}.
+For a past $w$ with three zeros and three distinct nonzero
+letters missing $i$, the deficit in units of $1/336$ is
+\[
+  8+4p_i+q_i\ (b=0),\qquad 7/2+4p_i\ (b=i),\qquad
+  4+4p_i\ (b\in I\setminus\{i\}).
+\]
+The remaining values are given in~\cite[Section 1]{W}.
+All depend affinely on the parameters.
+
+Take a nonempty family $\Theta\subseteq\Delta^2$ and set
+\[
+  \theta=\sum_{i\in I}(1-\sup_{\Theta}p_i),\qquad
+  \epsilon=\ind{q\text{ varies on }\Theta}.
+\]
+The width is the number of terminal labels. The price counts
+the reachable labels for which, at some fixed $c$, the law
+of the final output histogram varies on $\Theta$. Each such
+label is counted once. The seventh-stop decoder may change
+without charge, subject to all stopping requirements.
+No individual branch output is prescribed.
+
+\begin{theorem}\label{main}
+A common transition table on $\Theta$ requires exactly 187
+terminal labels if $\theta<1$. If $\theta<1/2$, the least
+price with unrestricted width is $12+8\epsilon$, and the
+least width attaining that price is 190.
+In particular, for $\theta<1/2$ and varying $q$ the minimum
+price at integer width cap $N$ is
+\[
+ \begin{array}{c|ccc}
+ N&N<187&187\le N\le189&N\ge190\\
+ \hline
+ \text{price}&\text{infeasible}&21&20 .
+ \end{array}
+\]
+\end{theorem}
+
+This includes the entire product. Four points already force
+the same bounds when their first projections are the four
+vertices and their second projections are not all equal.
+One profile at a time the exact width is 185 at a first
+vertex or edge midpoint and 186 elsewhere~\cite{W}.
+Thus even allowing arbitrary response changes cannot match
+the individual widths with a common table.
+
+\begin{proof}[Upper bounds and the price floor]
+The table \emph{static187} in~\cite[Section 6]{W}
+has common transitions, 21 possible response changes
+and the prescribed profile at every pair.
+The table \emph{uniform190} of~\cite[Section 3]{F}
+uses 12 responses depending only on $p$ and eight only on $q$.
+It attains price at most $12+8\epsilon$. The orientation
+lower bound in~\cite{V} and the threshold in~\cite[Section 2]{F}
+give the reverse price inequality when $\theta<1/2$.
+It remains to prove both width lower bounds.
+\end{proof}
+
+\subsection{Road map}
+We use two kinds of information. The ordinary rows at a
+mixture of four profiles force local rank and support patterns.
+When all the available changes are needed for variation of
+residual read laws, certain pure responses must stay fixed.
+This adds strict inequalities to the local patterns. We use
+those inequalities to rule out 189 labels. With no budget on
+changes the strict inequalities can fail. Then a rank argument
+on the \emph{differences} at several profiles rules out 186.
+The two arguments count some of the same directions, so their
+numerical bounds are never added.
+
+\section{Rows and changes across profiles}\label{rows}
+Write multisets as sorted words, $u=01234$, $U_i=u-e_i$
+for $i\in\A$, and $[ij]=00xl$ when $\{i,j,x,l\}=I$.
+We use the factorization of~\cite[Section 2]{W}.
+A normalized terminal label $L$ has nonnegative entries
+$S_y,P_v,F_c(v)$ giving a skip with output $y$, a prepared
+read with old part $v$, and a residual read choosing $v$ on
+input $c$. The sum of the three masses equals one for each
+$c$, so $f=\sum_v F_c(v)$ is independent of $c$.
+In units of $1/56$ the branch row is
+\begin{equation}\label{mix}
+              B_{s,a}=\sum_l T_{s,a,l} L_l .
+\end{equation}
+Its mass is $k_s$ for a skip and $56-k_s$ for every read.
+All $k_s$ are fixed within a realization.
+
+On a reachable label the output distributions determine
+these entries. At each histogram $y$ the minimum over $c$
+equals $S_y$, since a strict excess would pass to a reaching
+history and contradict minimal reading. Subtract the skips
+and remove $c$ from the output. At each remaining $v$ the
+minimum over $c$ is $P_v$, since any excess would allow an
+increase in actual preparation on that label. Both the
+branch probabilities and the usage of a terminal label at
+any history are fixed. In particular a change of $F$ implies
+a change of the output law.
+
+Take four points $(p^{(j)},q^{(j)})$ of $\Theta$ with
+\[
+             \tau=\sum_{j\in I}(1-p^{(j)}_j)<1.
+\]
+Use $\tau<1/2$ for the price assertion. These choices exist
+by strictness, without requiring attained suprema.
+Average the four decoders with equal weights. Because $T$
+is fixed, this preserves the stop laws and the read constraints,
+and gives the average actual preparation. The mean is still
+optimal. This argument uses a mixture of the conditional
+decoders, with fresh randomness on demand. No additional
+stored variable is needed. The average profile need not
+belong to $\Theta$. Its first parameter has all four entries
+positive, so the individual lower bound of~\cite{W} is 186.
+Every zero of $S,P,F$ at the average is a zero at all four
+points. We will not apply this inference to signed differences.
+
+\subsection{The four rows that couple the parameters}\label{four}
+Use state numbers from zero and set
+\[
+ \begin{gathered}
+  (K_1,K_2,K_3,K_4)=(44,33,26,20),\qquad
+  (t_1,t_2,t_3,t_4)=(153,113,110,108),\\
+  h_i=(K_i+1,\star),\qquad Q_i=(K_i+1,i),\qquad
+  R_{ij}=(K_i+1,j)\quad(i\ne j),\\
+  H_{ij}=P_{[ij]}(h_i),\qquad Q_{ij}=P_{[ij]}(Q_i),
+  \qquad A_i=S_{0U_i}(Q_i)+P_{U_i}(Q_i).
+ \end{gathered}
+\]
+The following finite identities hold at \emph{every} optimal
+profile. They are checked by elimination on the support and
+history equations of~\cite{W} in \textit{blind189/verify.py}.
+\begin{align}
+  \sum_{j\ne i} H_{ij}&=k_{K_i+1}-280/23+A_i,
+                 &\sum_i k_{K_i+1}&=1792/23,\label{row}\\
+  \sum_{i\ne j}(H_{ij}+Q_{ij})&=168/23+(224/69)(1-p_j).
+                 &&\label{column}
+\end{align}
+
+For $i\ne j$ put
+$Y_{ij}(s)=\sum_{x\in I\setminus\{i,j\}}P_{0jjx}(s,j)$.
+Another identity from those equations is
+\begin{equation}\label{slack}
+ \begin{split}
+ P_{U_i}(Q_i)={}&112/69+S_{jU_i}(R_{ij})+P_{U_i}(R_{ij})\\
+                &+(5/46)Y_{ij}(t_i)-(15/46)Y_{ij}(K_i+2).
+ \end{split}
+\end{equation}
+
+\begin{lemma}\label{positive}
+Suppose for each $i$ there is one of the four points, denoted
+by $\nu_i$, minimizing all three entries of row $H_{i\cdot}$
+on those points. Then
+\[
+             \sum_i A_i(\nu_i)\le(224/69)\tau .
+\]
+In the average solution, $Y_{ij}(K_i+2)>0$ for every $j\ne i$
+with at most one exceptional choice of $i$. For $\tau<1/2$
+there is no exception.
+\end{lemma}
+\begin{proof}
+Sum~\eqref{row} with row $i$ evaluated at $\nu_i$. Bound
+each $H_{ij}(\nu_i)$ by its value at the point indexed by
+$j$. Summing~\eqref{column} at those points and dropping
+the nonnegative $Q_{ij}$ gives
+\[
+             672/23+\sum_i A_i(\nu_i)
+                 \le672/23+(224/69)\tau .
+\]
+By~\eqref{slack}, $Y_{ij}(K_i+2)$ at $\nu_i$ is at least
+$(46/15)(112/69-A_i(\nu_i))$. Strict positivity survives
+averaging. At most one $i$ can have $A_i(\nu_i)\ge112/69$
+if $\tau<1$, and none if $\tau<1/2$.
+\end{proof}
+
+\begin{lemma}\label{fixedpure}
+If $\theta<1/2$ and the price is $12+8\epsilon$, every
+$H_{ij}$ is constant on $\Theta$.
+\end{lemma}
+\begin{proof}
+The proof of the price lower bound in~\cite[Sections 2--5]{V}
+counts labels with varying $F$. For these parameters the
+first projection has price twelve~\cite[Section 2]{F}.
+It requires twelve such witnesses. Variation of $q$ requires
+eight more, if present, with old parts $000t$. The latter
+parts are forbidden on the branches used in the first
+count, independently of the profiles used for either count.
+This works even if $q$ varies only outside the four chosen
+points. Every changing label is therefore needed for some
+change of $F$. The branches $h_i$ have identically zero $F$.
+Their labels have zero $F$ at every point by~\eqref{mix}.
+All these labels must therefore have fixed output, and their
+preparations are fixed by recovery. Apply~\eqref{mix} again.
+\end{proof}
+
+For the price assertion we may now work at the mixture with
+all twelve strict inequalities of Lemma~\ref{positive}.
+For the width assertion we must allow either one exceptional
+index, or a row with no common minimum. In the latter case
+at least two entries of this row vary on the four points.
+
+\section{Two projections at the average}\label{base}
+The proof uses the branch selection and finite support facts
+in Sections 3--5 of~\cite{W}. We give the notation and the
+specific facts used here. References to a star concern the
+three edges incident with a vertex of a four-vertex graph.
+A physical contact means a positive entry with a nonzero
+coefficient in a form, before any cancellations. For a branch
+support we allow all permitted entries.
+
+\subsection{Disjoint charges}
+Call a label pure if $X=(F,S_u)=0$.
+Let $\PP$ consist of all labels used on the 854 structurally
+pure branches chosen in Section 4 of~\cite{W}. This includes
+$h_i$ and both branches of every $C_{ij}$ below.
+Other labels will be called external, even if they are pure.
+There are 20 labels charged on exceptional branches at the
+average profile, by the exceptional graph argument of~\cite{W}.
+They have $f>0$ and are unavailable on ordinary branches.
+Four more are needed on the four ordinary branches with
+independent diagonals. They have positive residual diagonal
+entries and cannot contribute on the following 59 branches,
+whose residual reads use only $U_j$ at $c\ne j$.
+
+List 54 ordinary branches in four groups.
+\[
+ \begin{array}{c|l}
+ 2 & J=(22,4),\quad J'=(75,\star)\\
+ 8 & E_i=(75,i),\quad D_i=(132+2i,\star)\\
+ 12& L_{ij}=(132+2i,j),\quad i,j\in I,\ i\ne j\\
+ 32& \text{the two constituents of each } Z_{iv}\text{ defined below}.
+ \end{array}
+\]
+The remaining five are $H=(75,0)$ and $B_i=(K_i,i)$.
+These names denote branches, distinct from the scalar
+entries $H_{ij}$ and the rows in~\eqref{mix}.
+There are $6+a$ external labels used on the 54 and $s$
+additional external labels used on $H,B_i$. Indeed, the six
+$X$ projections of $J,J'$ and $3E_i/4+9D_i/8$ are independent.
+Let $X_0$ denote their span.
+
+\subsection{The 30 coordinates}
+For old parts $v$ with exactly one double and two singletons
+put
+\[
+           \Dt_v=3P_v-\sum_{c\in\A}(1+v_c)S_{v+c}.
+\]
+The six parts $[ij]$ with doubled zero give the shared vector
+$\delta_0$ on the edges of $I$. Only $H,B_i$ among the 59
+can have shared contacts. For doubled $i\in I$ the six
+coordinates form the local block at $i$, indexed by pairs
+$pt$ of the other four letters. The old part is the letter
+$i$ adjoined to the complement of the pair in $\A$.
+Write $n_j$ for edge $0j$, and $a_x$ for edge $jl$ with
+$\{i,j,l,x\}=I$. In this block put $\sigma_p=S_{iU_p}$.
+Call the six preparations and these four skips the \emph{local
+answers} at $i$. They contribute $3P_{pt}-\sigma_p-\sigma_t$
+at $pt$, using the local convention for $P$. This is the entire
+block on $E_i,D_i$ and the constituents of $Z_{ip}$.
+On $L_{ip},L_{pi}$ additional skips with two doubled letters
+can contribute away from the star of $p$. For example, on
+$L_{12}$ in block 1 the local contribution at edge 34 is 2,
+but $-2S_{01122}=-4$ gives $\Dt_{0112}=-2$.
+All contacts and ranks below use the full forms.
+
+On the coefficient space of $\PP$ there are 130 independent
+directions in the kernel of all these coordinates. Use the
+251 aggregate histogram rows of~\cite[Section 5]{W}, called
+graph rows below. They have skip rank 125 and zero $\Dt$
+by the identity counting each four-subset with every possible
+fifth position. Add the five pure preparations at $U_j$.
+These 130 directions will remain in the kernel after adding
+the copies of coordinates used in the proof. Only this
+restricted collection of graph rows is used.
+
+\subsection{Local witnesses}
+At a fixed $i$ write $j$ for a member of $I\setminus\{i\}$.
+On coefficient rows of $\PP$ put
+\[
+ C_{ij}=-\{41(K_j,i)+15(K_j+2,i)\}/336,\qquad
+ \widehat F_j=-\sum_{b=3}^5(K_j+b,i).
+\]
+The notation $(s,a)$ in a linear combination means the row
+of weights on that branch. These combinations meet no other
+local block. Their $(n,a,\delta_0)$ images are
+\[
+      (e_j,w_j,G_{ij}),\qquad (t'_j e_j,f_j,0),
+\]
+respectively. The matrix of rows $w_j$ has zero diagonal
+and column sums one. $G_{ij}$ is on shared star $j$.
+
+We have $t'_j\ge0$, $f_{jj}=0$, and $f_{jx}\le t'_j$
+for $x\ne j$, strictly negative there if $t'_j=0$.
+The three $\widehat F$ images are independent by these signs.
+
+For each local vertex $p$ take a pair $l,l'$.
+At zero use, in order of $i$,
+\[
+  (133,170),\quad (135,174),\quad (137,176),\quad (139,177).
+\] For $p\ne0$ take $l'=l+1$ and read $l$
+in row $i$, column $p$ of
+\[
+             \begin{pmatrix}
+              -&65&62&60\\88&-&71&69\\
+              92&79&-&73\\94&81&76&-
+             \end{pmatrix}.
+\]
+Write $M_p$ for the local image of $56(l,\star)+41(l',\star)$
+and put
+\[
+          Z_{ip}=56(l,p)+41(l',p),\qquad \tau_p=\sigma_p(Z_{ip}).
+\]
+The two read branches are the constituents of $Z_{ip}$.
+The vector $M_p$ lies on local star $p$. At distinct
+local vertices $p,t,v$,
+\begin{align}
+ X(Z_{ip})&=(224/3)X(J'),\quad
+ \Dt(Z_{ip})=-M_p,\quad \sigma_t(Z_{ip})=336,\notag\\
+ 3P_{pt}(Z_{ip})&=336+\tau_p-M_p[pt],\notag\\
+ M_p[pt]+M_p[pv]&\ge168+5\tau_p .\label{pairbound}
+\end{align}
+In particular two entries of each $M_p$ are strictly positive.
+The block image on $E_i$ is $3\one$.
+On a constituent or $E_i$, a contributing label of $\PP$
+has all its local contacts on one star. If it has $\sigma_t>0$
+the star must be $t$. No other block can contribute.
+
+For $l\in I\setminus\{i\}$ each of $L_{il},L_{li}$
+permits local answers only at the two endpoint indices.
+For $j$ outside $\{i,l\}$ we have $\sigma_j=2$ on both.
+A label in $\PP$ supplying $\sigma_j=s'>0$ there is restricted
+to that skip and preparations at $U_j,n_j,a_l$.
+Its block vector lies on star $j$, equals $-s'$ at $jl$
+and is at least $-s'$ everywhere.
+These statements use the same local block $i$ for both
+orientations. In particular these suppliers cannot give
+any of the additional skips above. For distinct $x,l\ne i$
+the common support of $L_{xi},L_{li}$ excludes them too.
+See \textit{read190/support.py} for the full check.
+
+\subsection{Shared witnesses}\label{shared}
+Let $q_j^*=0U_j$ denote a skip histogram. Put
+\[
+  \xi_0=41/336,\qquad s_{ij}=\xi_0 S_{q_j^*}(B_i),\quad
+  p_{ij}=\xi_0 P_{00ij}(B_i),\qquad g_{ij}=G_{ij}[ij].
+\]
+The word $00ij$ uses $i,j$ themselves, whereas $[ij]$
+uses their complement in $I$. By~\cite[Section 4]{W},
+\begin{align}
+ 0\le g_{ij}&=\xi_0 S_{q_j^*}(K_j,i)=1-s_{ij}\le1,
+       & \sum_{j\ne i}(s_{ij}+p_{ij})&=2,\label{g}\\
+ \delta_0(H)&=3\one,
+       & \sum_{j\ne i}G_{ij}&=\one+\xi_0\delta_0(B_i).
+       \label{hb}
+\end{align}
+These identities use the seventh-stop requirements, including
+$k_{K_i}=896/41$. At $H$ the only skip and preparation
+possibilities are $q_j^*$ and $[ij]$, each of mass three.
+At $B_i$ only $u$, $q_j^*$ and $00ij$ occur for $j\ne i$.
+In particular $\xi_0\delta_0(B_i)$ has entry $-s_{ij}$
+on $[ij]$. Its coordinate sum is $6-6\sum_{j\ne i}s_{ij}$,
+and the vector is nonzero.
+
+Every row of three $G_{ij}$ at fixed $i$ has rank at least
+two. Indeed $\sum_{j\ne i}g_{ij}=1+\sum_{j\ne i}p_{ij}$.
+At rank one choose $j$ with $g_{ij}>0$. All vectors would
+lie on star $j$, making the other two $g$ zero.
+Thus $g_{ij}=1$ and all $p_{iv}=0$. On the edge opposite
+$[ij]$ the sum in~\eqref{hb} is then $1-1-1=-1$, outside
+that star. This proof also shows that with only one positive
+$g_{ij}$ the two other entries of the sum on star $j$ are zero.
+
+\section{The local count}\label{local}
+Consider the individual labels in $\PP$ whose physical contacts
+among the 30 coordinates are confined to local block $i$.
+Let $\mathcal H_i$ be the span of their local $\Dt$ vectors,
+and $d_i$ its dimension. This enlarged space contains all
+the $\widehat F,M$ images of that block, as well as the
+individual contributions from $\PP$ specified above on
+$E_i,Z_{ip},L_{il}$. Thus $d_i\ge3$.
+Every individual label in $\PP$ can touch a given block on
+only one star. A single contact may admit either endpoint.
+
+\subsection{Separating the stars}
+Let $\Lambda_i$ consist of edges that form the entire
+nonzero support in this block of a single one of the
+confined labels. Call these the local axes. We keep the
+original coordinates and make copies outside $\Lambda_i$,
+separated by star centres. For a label with at least two
+nonzero entries in the block assign its entries to their
+unique common centre, determined \emph{before} removing the
+axes. For a singleton outside $\Lambda_i$ on other labels
+of $\PP$, assign an $n$ entry to centre zero and omit an
+$a$ entry from the copy. Extend by linearity in coefficients.
+
+The 130 kernel directions still vanish. On a graph row with
+one physical contact in the block the same rule applies to
+every term. For several contacts centred at zero only $n$
+entries occur. With several contacts centred elsewhere the
+whole graph row is physically confined to the block, by
+the support check on the 251 rows. Singletons are then on
+the axes and the remaining contributions have one centre.
+In each case the copies vanish.
+
+Let $k_i'$ be the rank of the original and copied coordinates
+together on the confined labels, and $\lambda_p'$ the
+dimension in centre $p$ outside the axes. Then
+\begin{equation}\label{loc}
+             k_i'=|\Lambda_i|+\sum_p\lambda_p'\ge4 .
+\end{equation}
+The axes are independently realized. After subtracting them
+each remaining generator goes to at most one centre. A vertex
+with at least two incident edges outside the axes has
+$\lambda_p'\ge1$ by $M_p$ and~\eqref{pairbound}, since its
+constituent pure rows are supported on its star. This gives
+the inequality on the six edges. At equality the graph of
+edges outside the axes is either the complete graph, one full
+star, or a perfect matching. The 64 subsets give respectively
+one, four and three possibilities for these shapes.
+
+If $k_i'=d_i$, the copy is determined by the ordinary block
+coordinates on $\mathcal H_i$. Thus any dependence in
+$\mathcal H_i$ holds separately at each centre outside the
+axes. Group the contributions on $Z_{ip}$ from $\PP$ by their
+permitted stars, writing $X_t'$ for the sum at star $t$.
+If there is no external contribution of a local answer, then
+\[
+          M_p+\sum_t X_t'=0,\qquad X_p'[pt]\ge-\tau_p .
+\]
+On each edge $pt$ outside the axes we get
+$M_p[pt]+X_p'[pt]=0$. Two such edges at $p$ contradict
+\eqref{pairbound}. Therefore a vertex of this kind requires
+an external local contribution on its $Z_{ip}$. If all such
+degrees are at most one and $E_i$ has no external local
+contribution, then $\one\in\mathcal H_i$. Each edge outside
+the axes requires its own separate dimension, giving $k_i'=6$.
+
+\subsection{External contributions}
+For $d_i=3$, $E_i$ must have an external local contribution.
+Otherwise $\one$ is spanned by the three $\widehat F$.
+All their $n$ pivots are then positive. After dividing by
+these pivots the off-diagonal entries in each $a$ column
+are at most one and sum to one, so both are nonnegative.
+The vector $M_0$ has at least two strictly positive $n$
+entries and no $a$ entry. In the column on the same pair
+this is impossible.
+For $d_i=4$ and no external local answer on $E_i$ or
+any $Z_{ip}$ we use the local lemma of~\cite[Section 5]{W}.
+There must be two distinct nonzero vertices $j,l$ of the
+block for which $\sigma_j$ on $L_{il}$ and $\sigma_l$ on
+$L_{ij}$ require external suppliers. The same holds in the
+opposite orientations. To recall why the lemma applies,
+the star dependence on $Z_{ip}$ gives a triangle of rank
+at most two. The vector $\one$ belongs to the space.
+Equality of adjacent coordinates is excluded by the pair
+bound on their star and the other skip of mass 336.
+The triangle relation therefore expresses one edge as a
+strict convex combination of the other two. The $\widehat F$
+bounds exclude zero as an endpoint of that edge. The value
+$-s'$ at $jl$ of a pure supplier as above cannot be such
+a combination of an entry at least $-s'$ and a zero.
+All these arguments apply to the enlarged $\mathcal H_i$
+since it too is generated by star vectors.
+
+Consider the following classification. Each letter in the
+first column also denotes the corresponding count.
+The last column gives the number of dimensions to be used
+in the baseline count.
+\[
+ \begin{array}{c|c|l|c}
+  \text{type}&\text{ranks}&\text{outside the axes}&
+        \text{dimensions}\\
+  \hline
+  d& d_i=3&\text{any}&6\\
+  e& k_i'=d_i=4&\text{complete}&4\\
+  f& k_i'\ge6,\ d_i\ge4&\text{any}&6\\
+  m& k_i'=d_i=4&\text{matching}&4\\
+  o& k_i'=d_i=4&\text{star of zero}&7\\
+  r& k_i'=d_i=4&\text{star of a nonzero vertex}&4\\
+  u& k_i'=5,\ d_i\ge4&\text{any}&5
+ \end{array}
+\]
+
+\subsection{Accounting for the block dimensions}
+Let $N$ be the actual width. Define $b$ by the equality
+\begin{equation}\label{basecount}
+ N=160+4(e+m+r)+5u+6(d+f)+7o+a+b .
+\end{equation}
+The 160 are the 130 kernel directions, 20 exceptional and
+four diagonal labels, and six external dimensions.
+We justify the table entries and two different uses of $b$.
+
+The $k_i'$ directions on confined labels are independent
+across blocks and have no shared contacts. For type $d$,
+the projection of the whole coefficient space onto the
+ordinary block, with other local blocks zero, has rank at
+least five. Indeed, the $\widehat F,M$ span only three,
+so the block lemma of~\cite[Section 4]{W} excludes rank four
+or less. First charge those five dimensions. In the kernel
+there is at least one more dimension on confined labels
+through the copy, since $k_i'\ge4>d_i$.
+
+For type $o$ the three $n$ entries in $\mathcal H_i$ lie
+on the line of $M_0$, with at least two strictly positive
+entries. The combination $C_{ij}$ gives $n=e_j$.
+On both constituent branches each label has $n$ entries
+only at $j$, with value $-\sigma_j$. On $(K_j+2,i)$
+there are no shared contacts, so no such nonzero entry
+is possible. Thus $(K_j,i)$ needs a label with $\sigma_j>0$
+and a physical shared contact. Retain the coefficient of
+one such label for each $j$. These three labels are distinct
+and confined to block $i$ among local blocks. Their
+coefficients vanish on the 130 kernel directions by the
+support check of~\textit{blind189/verify.py} and on confined
+generators since each has a shared contact. Different blocks
+give distinct coefficients. They supply three dimensions
+in addition to the four of that block.
+
+For a type $r$ whose star has centre $p$, call the block
+strict if
+\begin{equation}\label{strict}
+                        Y_{pi}(K_p+2)>0 .
+\end{equation}
+The three entries on this star in $\mathcal H_i$ form a
+single line generated by the restriction of $M_p$.
+On $(K_p+2,i)$ the two differences $a_x-n_p$ there are
+$3P_{0iix}$ for $x$ outside $\{i,p\}$. Thus in a strict
+block the line cannot have all three components equal.
+
+Summing the $C_{ij}$ over $j$ gives the all-ones vector in
+the block by the column sums of $w$. Hence a strict $r$
+supplies one additional local dimension.
+For type $m$ the missing matching is $n_j,a_j$ for some
+$j$, both zero throughout $\mathcal H_i$ since the four
+axes exhaust it. The row $C_{ij}$ gives $(1,0)$ there
+and the sum gives $(1,1)$. This supplies two dimensions.
+All these rows have zero in other local blocks and in the
+three coefficients chosen at any $o$.
+
+Let $r_+$ count strict $r$ blocks. Write $z$ for the number
+among the $s$ additional external labels with nonzero
+$\delta_0$. Let $D_H$ be the physical shared rank on the
+labels of $\PP$ used at $H,B_i$. These branches have no
+local answers. The projection just described therefore gives
+\begin{equation}\label{prerank}
+             b\ge r_++2m+D_H+s .
+\end{equation}
+We will use
+\begin{equation}\label{lowb}
+            b\ge r_++2m+3+(s-z),\qquad
+            b\ge6-d+(s-z)\quad\text{if }o=0 .
+\end{equation}
+These are alternative bounds on the same remainder.
+
+\begin{lemma}\label{HB}
+We have $D_H+z\ge3$.
+\end{lemma}
+\begin{proof}
+The vector $\delta_0(H)$ is strictly positive on all six edges.
+A label in $\PP$ has its shared contacts in a single star.
+At $z=0$, two independent such generators cannot cover the
+edge joining the two remaining vertices.
+Each scaled row $w_i'=\xi_0\delta_0(B_i)$ is nonzero and
+nonpositive on star $i$ by~\eqref{g}--\eqref{hb}.
+This sign holds for every contributing label on that star.
+Also no label with a shared contact is available on all four
+$B_i$, by their support intersection.
+
+At $D_H=0$ a single external direction cannot give the two
+signs. With two external labels normalize each nonzero pair
+of weights to sum one. No $w_i'$ can be at the point of $H$
+on this interval. If two were on opposite sides, $H$ would
+be nonpositive on their common edge. Thus all four are on
+the same side and use one common external label, impossible.
+
+Suppose $z=D_H=1$, and write $v$ for a generator on one star.
+If the external direction is used on $B_i$, it is nonpositive
+on star $i$. To make $H$, $v$ must have one strict sign on
+the whole star $i$. Orient it positively. The external
+direction must be positive elsewhere, so no $B_j$ for
+$j\ne i$ can use it. Hence $w_j'$ is a nonzero multiple
+of $v$, necessarily negative by the edge $[ij]$. Only
+$s_{ji}$ among its three scaled skips can be nonzero.
+But the coordinate sum $6-6s_{ji}$ is nonnegative.
+
+If the external direction occurs on no $B_i$, take $v$
+supported on star $x$. To make $w_x'$ we need a positive
+skip $q_j^*$ on $B_x$, since all preparations there are
+off star $x$. A pure-set label carrying it has all shared
+contacts on star $j$ and nonzero entry on $[xj]$. Hence
+$v$ is confined to this one edge. The sum of $w_x'$ is then
+$-s_{xj}<0$, again impossible.
+\end{proof}
+
+This proves the first inequality of~\eqref{lowb}.
+For the second we describe precisely the use of the shared-edge
+bound in~\cite[Section 5]{W}.
+
+\subsection{The shared rank with deleted blocks}\label{deletions}
+Choose a set of inactive blocks, always including types $d,o$.
+Call the remaining indices active. Let $\mathcal Q$ consist
+of individual labels in $\PP$ with zero ordinary local
+coordinates on all inactive blocks. This includes all $\PP$
+labels used on $H,B_i$ and all those on $C_{ij}$ for active
+$i$. For this paragraph only, an axis is a singleton support of
+$\delta_0$ of a label of $\mathcal Q$.
+Use the linear map $\psi$ of~\cite[Section 5]{W}
+on the coefficient space of $\PP$ as follows.
+
+\begin{enumerate}
+\item Keep $\delta_0$ and its entries on the axes. Outside
+the axes keep a separate copy by centre. A label with at
+least two nonzero entries of $\delta_0$ uses their centre
+before removing the axes. A singleton off the axes uses
+centre $j$ if carrying $q_j^*$ and otherwise contributes
+zero to the copy.
+\item Retain the individual coefficient $\kappa_l$ for
+each label $l$ with at least two physical shared contacts
+and some skip $00iix$ with $i,x$ distinct nonzero symbols.
+Count contacts as distinct edges.
+\end{enumerate}
+
+Let $Y$ be the span of $\psi$ on $\mathcal Q$ and $D$
+its dimension. Its physical projection is spanned by stars.
+Its dimension before counting $\kappa$ but including copies
+is the number of axes plus the sum of the dimensions in
+the separate centres. This follows by removing the axes
+independently. The 130 kernel directions vanish as before.
+For graph rows with a single physical shared edge there
+is no $q_j^*$ and the same rule applies to all contributions.
+With several edges, all labels have zero local contacts,
+all contacts are on one shared star and no retained skip
+occurs. All terms belong to $\mathcal Q$, so non-axis
+entries vanish in the copy as in the physical projection.
+
+Take just $d,o$ inactive. First project onto the ordinary
+coordinates of the $d$ blocks, with rank $d'\ge5d$, and
+the three retained coefficients per $o$. They are independent
+since the latter labels touch no $d$ block. Next project
+their joint kernel under $\psi$, with rank $D'\ge D$.
+In the remaining kernel count the copies for $d$, the four
+confined dimensions for each $o$, the other confined
+dimensions in the table and the 130 directions. Consequently
+\begin{equation}\label{old}
+               b\ge (d'-5d)+(D'-D)+D+s .
+\end{equation}
+
+When $o=0$ the shared-edge argument of~\cite[Section 5]{W}
+applies with these $d$ inactive vertices replacing the former
+$b$ in the counts of present centres and the two matchings.
+Its exact intermediate
+conclusion is that if $d+D+z\le5$, at least
+$6-d-D-z$ units are required from $d'-5d$, $D'-D$ and
+additional external labels beyond those counted on ordinary
+and exceptional branches. In the two final matching cases
+the additional label has a skip forbidden on all 59 branches.
+For clarity, that argument needs only the independent
+five-dimensional projections at inactive vertices, the
+inclusion of the active $C$ suppliers in $\mathcal Q$,
+the support facts defining $\psi$ and~\eqref{g}--\eqref{hb}.
+The membership of active labels in an enlarged local span
+is immaterial. The extra dimensions of the local copies
+counted here are in the kernel of both projections.
+In particular no one of the $s-z$ extra labels with zero
+shared vector pays for a matching case. This gives
+the second bound in~\eqref{lowb}.
+
+For later use put $U_*=\one$ on the six shared edges.
+If $i$ is active, then the three $G_{ij}$ belong to the
+physical projection of $Y$. Hence $D\ge2$.
+If $z\le1$, that projection contains $U_*$, since otherwise
+$H/3$ and $\xi_0 B_i$ project modulo it to opposite nonzero
+vectors by~\eqref{hb}, impossible with a single external ray.
+Covering all edges with stars now requires $D\ge3$.
+
+At $z=0$, every edge $[ij]$ off the axes with active
+source $i$ requires a nonzero component at $j$.
+Indeed a positive $g_{ij}$ or a positive $s_{ij}$ forces
+a label carrying $q_j^*$ on $(K_j,i)$ or $B_i$ respectively.
+A contributing label there has a strictly negative entry
+on $[ij]$ and is assigned to $j$ even in the singleton case.
+An external label of zero $\delta_0$ cannot furnish this skip
+on $B_i$. With at least three active sources,
+\[
+                              D+z\ge4 .
+\]
+For $z>0$ this follows from the preceding paragraph. For $z=0$
+and no axes all four centres are needed. With one or two
+axes each absent centre would require axes to at least two
+sources, and two absent centres require at least three axes.
+With three axes at least one off-axis edge has an active
+endpoint. This proves the inequality, in particular $b\ge4$
+when $d+o=1$.
+
+When all $r$ blocks are strict we can instead inactivate
+$d,o,m,r$ and use the extra one or two local dimensions
+for each $r,m$ respectively. Define
+\[
+           K=e+f+u,\qquad t=b-r-2m .
+\]
+There are $K$ active sources. The same projection argument
+gives
+\begin{equation}\label{act}
+          D+s\le t,\qquad
+          \dim\Span\{\psi(C_{ij})+Y:j\ne i\}
+                     \le1+t-D-s\quad(i\text{ of type }r).
+\end{equation}
+For the second inequality omit the initial projection on
+block $i$ alone, keeping the definition of $Y$ unchanged.
+The rows $C_{ij}$ now survive in the first kernel.
+The four confined dimensions of $i$ are already in the
+kernel of $\psi$. Only one previously charged dimension
+is released. This proves the quotient bound.
+In particular, $K\ge1$ and $t=3$ imply $z=s=0$ and $D=3$,
+and $K\ge3$ implies $t\ge4$.
+
+\section{Oriented rank bounds}\label{oriented}
+Consider the matrix $M$ on the $6+a$ external columns of the
+54 branches. Use all 16 rows $Z_{ip}-(224/3)J'$ and the 12
+\emph{ordered} rows
+\begin{equation}\label{M}
+      L_{ij}+D_i+\tfrac23 E_j-\tfrac5{42}J-\tfrac29 J'
+                  \quad(i\ne j).
+\end{equation}
+All have zero $X$, by the branch identities checked in
+\textit{blind189/verify.py}. Restriction to external columns
+does not affect $X$, since all columns in $\PP$ have $X=0$.
+Consequently $\rank M\le a$.
+
+For an index $i$ let $V_i$ be the span of columns of $M$
+with a positive local answer of block $i$. Use $M_*$ for
+the submatrix on the union of these columns. These are
+nonnegative columns, since $J,J'$ permit no local answers.
+Their support is confined to the four private $Z_{ip}$
+and the two orientations of the three edges at $i$.
+On the columns defining $V_i$ the incoming row at $ti$ is
+$L_{ti}+(2/3)E_i$. A column with a local answer can
+be shared, so the dimensions of the $V_i$ cannot simply
+be added.
+
+\begin{lemma}\label{columnfacts}
+The following lower bounds hold on $M_*$.
+\begin{enumerate}
+\item Each $e$ block has rank at least two on its private
+$Z$ rows. Each $r$ has at least one such dimension.
+For a strict $r$, $\dim V_i\ge2$.
+\item For $m$, $\dim V_i\ge2$ and some column at $E_i$
+has positive entries on the entire incoming star.
+\item Each $d,o,u$ has either a private $Z$ contribution,
+a column with positive $E_i$ weight, or at least two
+independent incoming positions. In the last alternative
+with neither of the first two, call it an $L$ index.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $d,o,u$ this follows from the external alternatives
+in Section~\ref{local}. For the last alternative use the
+two external suppliers on $L_{li},L_{ji}$ for $\sigma_j,
+\sigma_l$, respectively. Each skip is forbidden on the
+other branch and there is no local $E_i$ contribution.
+This gives a positive diagonal minor. For $m$ the missing
+matching includes an edge $jl$ with $j,l\ne0$. At this
+coordinate the pure contributions on either incoming
+branch must vanish. Hence the same two skips require
+external suppliers. Even with $E_i$ present, the two
+incoming coordinates on the first column are strictly
+ordered and on the second column have the reverse order.
+Also the zero on this edge in $\mathcal H_i$ forces an
+external local contribution on $E_i$.
+
+Each type $e$ or $r$ requires a private $Z$ contribution
+at a vertex with at least two edges outside the axes, by
+\eqref{pairbound}. For $e$ this applies at all four vertices.
+If their external local coefficient rows had rank one they
+would give multiples $\alpha_p Y$, $\alpha_p>0$, of the
+same external local response. Its block image belongs to
+$\mathcal H_i$, since each total image is $-M_p$ and the
+pure-set contributions are in $\mathcal H_i$. Decompose the
+image into star components $v_p$ by~\eqref{loc}. Then
+\[
+ b_{pt}=-v_p[pt]-\sigma_p(Y),\qquad
+ b_{pt}+b_{tp}=-3P_{pt}(Y)\le0 .
+\]
+On $Z_{ip}$ the pure-set contribution in centre $p$ at
+$pt$ is at least $-\tau_p+\alpha_p\sigma_p(Y)$.
+Consequently $\alpha_p b_{pt}\ge M_p[pt]-\tau_p$.
+Any two outgoing $b$ entries sum to a strictly positive
+number by~\eqref{pairbound}. On a triangle sum the six
+entries first by source and then by edge for a contradiction.
+
+For a strict $r$ write $\{i,p,x,l\}=I$ with $p$ its
+centre. On the three non-axis positions $(n_p,a_x,a_l)$
+the line has generator $M_p=(m_0,u_0,v_0)$.
+On $L_{pi}$ the skips $\sigma_x,\sigma_l$ are entirely
+external. A supplier from $\PP$ would give just one
+nonzero entry on these positions, impossible on the line.
+The same is true on $L_{ip}$. Write $Y$ for the row of
+$Z_{ip}$ on external local columns of $i$.
+
+We isolate a fact also needed later. It is impossible that
+$Y$ is positive on every nonzero column for this block
+and each such column occurs on $L_{pi}$ or $L_{ip}$.
+Otherwise the columns cannot carry $\sigma_p$ or any
+preparation on the three positions. Applying the local
+forms to $Y$ on these positions gives
+\[
+                        (-\sigma_0,-\sigma_l,-\sigma_x).
+\]
+Here both last skips are strictly positive. The vector is
+proportional to $M_p$ as in the preceding paragraph. By
+the pair bound $u_0,v_0>0$ and $m_0\ge0$. Both $\sigma_p$
+requirements on $L_{ix},L_{il}$ must be supplied from $\PP$.
+In the two comparisons one of the $a$ entries in turn is
+$-s'$ while the other and $n_p$ are at least $-s'$.
+The line therefore has $u_0=v_0\ge m_0$. At $m_0=0$ the
+positive $n_p$ on $E_i$ could come from neither part.
+For $m_0>0$, $\widehat F_p$ must have $t'_p>0$, since
+otherwise the two $a$ entries would be negative with
+zero pivot. Thus $u_0\le m_0$. Equality of all three
+entries contradicts strictness.
+
+If $\dim V_i=1$, all nonzero columns of the block are
+positively proportional and $Y$ is positive on them.
+Sum the two orientations on each edge. On a column
+supplying $\sigma_x$ on $L_{pi}$ the value on $ip$
+exceeds that on $ix$, since $\sigma_x$ is forbidden on
+both orientations of $ix$. The $D_i,E_i$ terms in the
+sums are the same on all edges. Proportionality forces
+each nonzero column to be used on $L_{pi}$ or $L_{ip}$,
+the impossibility just proved.
+\end{proof}
+
+Set $g=d+o+u$. We always have
+\begin{equation}\label{ordinarycost}
+                     a\ge2e+r+g+m=4+e-f .
+\end{equation}
+First take two private positions for each $e$, one for each
+$r$, and one wherever possible for $d,o,u$. The remaining
+indices outside $f$ have full incoming stars or are $L$
+indices. For each of the latter choose a sum of two
+nonnegative columns meeting two distinct edges. Up to
+three of these star vectors, including full stars, are
+independent. In a dependence each supported edge must
+join two participating vertices, forcing a triangle with
+opposite signs at each pair. With four vectors and a full
+star, a dependence would require all its neighbours with
+opposite sign to the centre and no cancellation on any edge
+between neighbours. With four $L$ indices, choose coordinates
+on which the sum of spaces projects injectively. At least
+eight incidences are needed and each coordinate occurs
+at most twice. This proves~\eqref{ordinarycost} already
+on $M_*$.
+
+\begin{lemma}\label{rough}
+If $\tau<1$ and $N\le186$, some row $H_{i\cdot}$ has no
+common minimum on the four points. In particular at least
+two of its entries vary.
+\end{lemma}
+\begin{proof}
+Suppose every row has a common minimum.
+Use~\eqref{ordinarycost} in~\eqref{basecount} to obtain
+\[
+             N\ge180+e+u+2d+f+3o+b .
+\]
+By~\eqref{lowb}, $b\ge3+2m$. With $o>0$ the only
+possibility is $o=1$, $d=e=u=f=m=0$ and $b=3$, excluded
+by $d+o=1$ in Section~\ref{deletions}. With $o=0$ use
+$b\ge6-d$. Then $d=e=u=f=0$, $a=4$ and $b=6$.
+We have only $r,m$ and $m\le1$. With one $m$ its
+two-dimensional space and the three private $Z$ entries
+of the $r$ blocks require $a\ge5$.
+With four $r$ at least one is strict by Lemma~\ref{positive}.
+Indeed, at most one centre is exceptional and the block
+of that index cannot have itself as centre.
+After eliminating one private $Z$ at each index, the strict
+block still has a nonzero direction by Lemma~\ref{columnfacts}.
+Again $a\ge5$, a contradiction.
+\end{proof}
+
+\subsection{The strict case}\label{strictcount}
+Now suppose every $r$ is strict. This includes the case in
+which all twelve inequalities of Lemma~\ref{positive} hold.
+Define $c$ by $a=2e+r+g+c$, and recall $t=b-r-2m$.
+Substitution gives
+\begin{equation}\label{simple}
+        N=184+d+2o+c+t,\qquad
+        t\ge3,\qquad t+d+r+2m\ge6\quad(o=0).
+\end{equation}
+The two inequalities are strengthened by $s-z$ on their
+right sides. We next bound $c$ using only $M_*$.
+
+\begin{lemma}\label{lowerc}
+In the strict case
+\[
+  \rank M_*\ge 2e+r+g+\ell,\qquad
+  \ell=\begin{cases}
+           2&m\ge1\text{ or }r\ge3,\\
+           1&m=0,\ 1\le r\le2,\\
+           0&m=r=0 .
+        \end{cases}
+\]
+In particular $c\ge\ell$. If $m+r=4$ and $m>0$ then $c\ge3$.
+\end{lemma}
+\begin{proof}
+After taking the $2e+r$ private positions, each $r$ still
+has a nonzero residual subspace on its remaining coordinates.
+From the $g$ indices take private $Z$ coordinates whenever
+possible. Of the rest, let $v$ contribute a column from
+$E_i$ with full star and let $h$ be $L$ indices. These
+columns and spaces are on stars of their own indices,
+with both orientations allowed on each edge. We have
+already proved the assertion for $m=r=0$.
+
+First let $r>0,m=0$. Keep one nonzero residual vector of
+an $r$ at vertex $A$. With $h=0$ the full columns remain
+independent off its star by signs on the opposite triangle.
+With $h=1$ the $L$ space gives two dimensions and the
+full columns are independent off the $L$ star by the same
+argument. With $h=2$ the two spaces together have rank
+at least three. They cannot coincide on the only common
+edge, since each touches two different incoming edges.
+A possible full column adds the edge to $A$. With $h=3$
+the three spaces need at least three dimensions by counting
+incidences on coordinates preserving rank. At rank three
+every such coordinate must occur twice. Any nonzero
+coordinate can be chosen first, then extended to a basis.
+Hence all edges to $A$ are zero in these spaces at rank
+three. The residual at $A$ gives the extra dimension.
+This proves the bound for $r=1,2$.
+
+For $r=3$ or 4 take one nonzero residual from each of three
+indices. They span at least two dimensions, since the three
+stars have no common coordinate. At rank two at most one
+of the vectors can lie outside the span of the other two.
+Only that vector can then use its edge to the fourth vertex.
+A required star vector with at least two edges at the fourth
+vertex adds another dimension.
+
+Now let $m>0$ and take $A$ of type $m$. Its space $V_A$
+has dimension at least two and contains a full column.
+For $h=0$ use the opposite triangle. For $h=1$ the $L$
+space and $V_A$ have combined dimension at least three.
+If $v\le1$ a full column adds an edge outside their stars
+when needed. If $v=2$ the two full columns have a common
+edge outside those stars. This suffices at combined rank
+at least four. At rank three the two spaces have dimension
+two each and intersect in a line on their common edge.
+Indeed, each has some support elsewhere. The projection of
+the $L$ space away from that edge is a nonnegative line,
+meaning a line generated by a nonnegative vector.
+A dependence of the two full columns modulo the spaces
+would require opposite coefficients on their own common
+edge. This would give opposite nonzero signs on their two
+edges to the $L$ vertex, impossible on that line.
+
+For $h=2$ let the $L$ indices be 1 and 2, the fourth vertex
+$B$. Their two spaces have combined rank at least three.
+The full column in $V_A$ adds the edge $AB$. If one more
+full column at $B$ is required and the rank so far is only
+four, the pair has rank three and $V_A$ meets their sum
+nontrivially. Each $L$ space projects to a line away from
+$[12]$. These projections have disjoint support. To give
+an element of $V_A$, at least one of the lines must use an
+edge to $A$ and none to $B$. The full column at $B$ adds
+that missing edge.
+
+For $h=3$ the four spaces have at least eight dimensions
+before taking their sum. At combined rank at most four,
+take four coordinates preserving rank. Each space needs
+two, and each coordinate occurs twice. Each space projects
+onto the full plane of its two selected positions. Any
+nonzero coordinate on edge $ij$, written in the selected
+coordinates, can use only positions on that same edge.
+Indeed on a third space its value is zero and the two
+selected positions there are independent. But the full
+star at $A$ would then require three positions at $A$,
+a contradiction. This proves the claimed bound for $m>0$.
+
+For the last assertion two $m$ spaces already span at least
+three dimensions, by their full stars. With one $m$ and
+three $r$, at total residual rank two all three nonzero
+residuals would be in the $m$ space on three different
+single edges, which is impossible.
+\end{proof}
+
+\subsection{Saturation at 189}
+We prove that strict blocks require at least 190 labels.
+Assume $N\le189$. In~\eqref{simple} one always has
+\[
+                        d+2o+\ell+t\ge5+(s-z).
+\]
+For $o>0$ use $t\ge3+(s-z)$. At $o=0$ this same bound
+suffices for $\ell=2$. For the other cases use
+$t+d\ge6-r-2m+(s-z)$ and the definition of $\ell$.
+Thus necessarily
+\begin{equation}\label{sat}
+ N=189,\qquad c=\ell,\qquad s=z,\qquad
+                  \rank M_*=\rank M=a.
+\end{equation}
+The $X$ rank on the $6+a$ external columns is now exactly
+six. The rank on $M_*$ is essential in what follows.
+
+\subsection{Adjoining four rows to the matrix}\label{extra}
+Use $E$ for the matrix of the four $E_i$ rows restricted
+to the columns of $M_*$. Define the space of evaluations
+on dependencies
+\[
+             \mathcal V=\{Ev:M_*v=0\}.
+\]
+\begin{lemma}\label{add}
+Under~\eqref{sat}, $\dim\mathcal V\le s$.
+For $s=1$ the space is zero or is spanned by a nonnegative
+vector.
+\end{lemma}
+\begin{proof}
+On the enlarged set of $6+a+s$ external columns write the
+$X$ rank as $6+h$. Its nullity on coefficient rows is
+$a+s-h$. Set $V^i=E_i+(41/112)B_i$ before restriction.
+All $X(V^i)$ agree by~\cite[Section 3]{W}.
+If $h\ge1$, the three differences $V^i-V^4$ are in the
+kernel along with $M$ extended by zeros. On local columns
+they give the corresponding differences of $E$. Hence
+\[
+               \rank\begin{pmatrix}M_*\\E\end{pmatrix}
+                         \le a+s-h+1\le a+s.
+\]
+If also $s=1$, the kernel is already spanned by the
+extended $M$. Hence each member of $\mathcal V$ is constant
+in its four entries.
+
+For $h=0$ we claim the stronger row identities
+\begin{equation}\label{kernelV}
+ X\Bigl(V^i+H-\tfrac5{112}J-\tfrac13 J'\Bigr)=0
+                   \qquad(i\in I).
+\end{equation}
+The restriction to $X_0$ is needed here.
+For a row $R$ write $G_R(c,j)=F_c(R,U_j)$.
+Let $U$ be the off-diagonal matrix of ones, with zero
+diagonal. In the $G$ projection, $X_0$ is spanned by $U$
+and $W_i=U-G_{3E_i/4+9D_i/8}$. At input $c\ne i$ the
+row of $W_i$ is the unit vector at $i$. Write $y_{ij}$
+for its entry at $(i,j)$.
+
+Consequently at distinct $c,j\in I$ the difference
+$G_R(c,j)-G_R(0,j)$ is $b_c y_{cj}$ for coefficients
+depending on $R$. On $V^i$ the two values are $5/6$
+and $5/6+2\rho_j/3$, where
+$\rho_j=F_0(R_{jk},U_j)/(112/69)$ for any $k\ne j$
+and $\sum_j\rho_j=1$. On $H$ the values are $2/3$
+and $h_j'$, with $\sum h_j'=2$. For any two columns $j,l$
+choose $c$ distinct from both. The common factors $y$
+give
+\[
+           (2/3-h_j')\rho_l=(2/3-h_l')\rho_j .
+\]
+Summing over $l$ yields $h_j'=(2/3)(1-\rho_j)$.
+Thus $G_{V^i+H}=(3/2)U$ also on input zero. The nonzero
+rows, including column zero, are direct branch identities.
+The $S_u$ mass is $9/2$. With the projections
+$(56U/5,56/5)$ and $(3U,12)$ on $J,J'$ this
+proves~\eqref{kernelV}.
+
+After restriction to the local columns these four kernel
+rows give precisely $E$. Hence the enlarged rank is at most
+$a+s$. Subtracting $\rank M_*=a$ gives $\dim\mathcal V\le s$.
+For $s=1$ the kernel modulo the rows of $M$ has dimension
+one and is detected by the new coefficient, since the
+kernel on the original columns has dimension $a$.
+The new coefficients in~\eqref{kernelV} are nonnegative.
+Evaluating the four rows on any dependence of local columns
+therefore gives a multiple of that nonnegative vector.
+\end{proof}
+
+At $s=0$ we may adjoin $E$ without increasing rank.
+For every $r$ the local contributions on its private $Z$
+and on its $E_i$ are independent. Indeed the external
+contribution on $Z$ after the local projection is in
+$\mathcal H_i$, since the total and the pure-set part are
+there. On $E_i$ it is outside $\mathcal H_i$ since
+$3\one$ is outside. For each $m$ take the $E_i$ position
+and retain at least one further dimension on its kernel,
+since $\dim V_i\ge2$.
+For each of the $g$ indices with a private $Z$ or $E_i$
+take one such position. The $h$ remaining $L$ indices
+and the residual $m$ spaces require at least $2h+m$
+incidences on coordinates preserving their total rank,
+each available at most twice. All the private positions
+used here vanish on the spaces of the other indices. Thus
+\begin{equation}\label{lift}
+          s=0\quad\Longrightarrow\quad
+          a\ge2e+2r+m+g+\lceil m/2\rceil .
+\end{equation}
+
+\begin{lemma}\label{twoleft}
+Under~\eqref{sat} only the following two cases remain.
+\[
+ \begin{array}{c|rrrrrrrr}
+       &r&m&d&o&K&c&t&a\\ \hline
+   \mathrm B&2&0&0&0&2&1&4&2e+u+3\\
+   \mathrm C&4&0&0&0&0&2&3&6
+ \end{array}
+\]
+\end{lemma}
+\begin{proof}
+Suppose $t=3$ and $K\ge1$. Then $K\le2$ and $s=0$
+by~\eqref{act} and the count following it.
+Thus $d+o+m+r\ge2$ while $d+2o+c=2$.
+By~\eqref{lift}, $c\ge r+m+\lceil m/2\rceil$.
+This forces $o=m=0$ and $d+r=2$, contradicting
+$t+d+r\ge6$.
+
+At $t=3$ and $K=0$, $d+o+m+r=4$ and $d+2o+\ell=2$.
+If $d+o\ge1$ then $m+r\ge2$ and $\ell\ge1$. This forces
+$d=1,o=0$, giving $m+r=3$ and $\ell=2$, impossible.
+Thus $m+r=4$. Lemma~\ref{lowerc} forces $r=4$.
+At $t\ge4$ necessarily $o=0$, $c\le1$, $m=0$ and $r\le2$.
+The condition $t+d+r\ge6$ gives $r\ge c+1$.
+Thus $r=2$, $c=1$, $d=0$ and $t=4$.
+\end{proof}
+
+\subsection{One remaining edge}\label{singleton}
+A residual space at $r$ means the subspace of $V_i$ after
+making one chosen private $Z$ coordinate zero.
+
+\begin{lemma}\label{oneedge}
+For a strict $r$ at $i$, suppose $\dim V_i=2$, the private
+$Z$ rank is one and the residual line is supported on just
+one unordered edge $ik$, allowing either orientation.
+Then $\mathcal V$ contains the coordinate axis at $i$.
+\end{lemma}
+\begin{proof}
+Use the notation $p,x,l,m_0,u_0,v_0,Y$ of the strict
+case in Lemma~\ref{columnfacts}.
+On the external local columns of $i$ let $E'$ be the
+coefficient row of $E_i$. The rows $E',Y$ are independent
+by the local projection argument for~\eqref{lift}.
+If $E'$ is outside the row span of the matrix on these
+columns, some dependence is detected by $E'$ alone among
+the four $E$ rows. This proves the assertion. Suppose
+instead that it is in the span. Then all rows there are
+in $\Span(Y,E')$. In particular the incoming rows satisfy
+\begin{equation}\label{incoming}
+              L_{ti}+\tfrac23 E'=\lambda_t Y
+                           \quad(t\ne i,k).
+\end{equation}
+This holds since the left side vanishes on the kernel of
+$Y$ in the two-dimensional column image.
+
+Every nonzero column now has positive $Y$ entry, since
+a zero forces zero in $E'$ by~\eqref{incoming} and hence
+everywhere. In particular both $\sigma_x,\sigma_l$
+are present in the external contribution on $Y$, since
+they must be supplied externally on $L_{pi}$.
+By the impossibility in Lemma~\ref{columnfacts},
+$L_{pi}$ must omit some nonzero column.
+
+If $k\ne p$ take $b$ outside $\{i,k,p\}$. The external
+$\sigma_b$ has mass two on $L_{pi}$ and is forbidden
+on $L_{bi}$. Thus $\lambda_p>\lambda_b$, and subtraction
+in~\eqref{incoming} gives positive $L_{pi}$ on the entire
+support of $Y$, impossible.
+
+We have $k=p$. On $Y$ both $\sigma_x,\sigma_l$ are
+positive and forbidden on $L_{xi},L_{li}$ respectively.
+The two inequalities from~\eqref{incoming} give
+$\lambda_x=\lambda_l>0$. The common external local row
+$R=L_{xi}=L_{li}$ has neither skip and neither preparation
+at $a_x,a_l$ by intersection of the supports.
+Write $L_{pi}=a_0 E'+b_0 R$. Since both skips have mass
+two there, $a_0>0$ and their masses on $E'$ are equal
+and positive. Both preparations are prohibited on $L_{pi}$,
+so vanish on $E'$ as well as $R$ and thus also on $Y$.
+In particular the two $a$ coordinates on $Y$ after the
+local projection are equal and strictly negative.
+This gives $u_0=v_0>0$. Put $h=m_0/u_0$. As in
+Lemma~\ref{columnfacts}, if $m_0>0$ the $\widehat F_p$
+comparison forces $h\ge1$, with equality excluded by
+strictness. Hence $h>1$ or $h\le0$.
+
+Apply the functional $n_p-h a_x$ to the external responses
+after local projection. On $Y$ it vanishes. On $E'$ it
+is $3(1-h)$, since the $\PP$ contribution is on the line.
+On $R$ it is therefore $-2(1-h)$ by~\eqref{incoming}.
+On $L_{pi}$ it is $2h-s'$ where $s'$ is its external
+$\sigma_0$ mass. Here $0\le s'\le2$, by the finite identity
+\[
+           S_{iU_0}(L_{pi})+\tfrac13 S_{iU_0}(131+2p,i)=2 .
+\]
+Thus $2h-s'=(3a_0-2b_0)(1-h)$. The left side is positive
+for $h>1$ and nonpositive for $h\le0$. In both cases
+$b_0>0$. This forces positive $L_{pi}$ on the entire
+support of $Y$, the final contradiction.
+\end{proof}
+
+\subsection{Excluding the two cases}
+In case C the four residual spaces together have rank at most
+two after taking one private $Z$ position for each $r$.
+To cover four nonzero spaces by two coordinates preserving
+rank, each coordinate must occur twice. The coordinates
+are on edges of a perfect matching. The two residuals at
+the ends of a selected edge coincide as lines by injectivity
+of projection onto the selected positions. Their common
+support is confined to that edge. In particular every
+private $Z$ rank is one and each $V_i$ has dimension two.
+Lemma~\ref{oneedge} gives four axes in $\mathcal V$.
+This contradicts Lemma~\ref{add} since $s\le t=3$.
+
+In case B call the active indices 1 and 2, the two $r$
+indices 3 and 4. Suppose first $s\le1$.
+By Lemma~\ref{add}, after adjoining $E$ the rank is at
+most $a+1=2e+u+4$. Take the $2e$ private positions and
+two positions $Z,E_i$ per $r$ as for~\eqref{lift}.
+
+At most $u$ dimensions remain. Every $u$ must have a private
+$Z$ or $E_i$ contribution, since one $L$ needs two dimensions
+and two $L$ spaces need at least three. In $M_*$ without
+the added rows, take the private positions $2e+2$ on $e,r$
+and the available private $Z$ positions on $u$. If the two
+residual spaces of the $r$ blocks together have rank at least
+two, choose two independent vectors there. Together with one
+full column for each remaining $u$, these exceed $a$ unless
+there is a dependence. A single full column cannot participate,
+by edge $[12]$. Two full columns would require coefficients
+of opposite sign by that same edge. Their evaluations on
+$E_1,E_2$ would have opposite nonzero signs since contributions
+of either residual to these rows are zero. This contradicts
+the sign conclusion of Lemma~\ref{add}. Hence the residuals
+coincide on a line confined to $[34]$. Lemma~\ref{oneedge}
+now gives two axes, impossible for $s\le1$.
+
+It remains that $s=z\ge2$. Since $t=4$ and an active source
+gives rank two, $D=z=2$. For either active $i$, the three
+$\psi(C_{ij})$ span $Y$ by their physical rank.
+They have no off-axis component in centre $i$. Thus centres
+1 and 2 are both absent.
+Edge $[12]$ must be an axis. Otherwise there is no pure-set
+contribution there. The rows $B_1,B_2$ require distinct
+negative external suppliers with skips $q_2^*,q_1^*$
+respectively, since $g_{12}=g_{21}=0$. A third positive
+supplier is needed for $H$.
+
+After taking the axis $[12]$ at most one axis or centre
+remains. Thus some inactive index, say 4, has both $[14]$
+and $[24]$ zero in $Y$. At $[14]$ one of the two external
+suppliers is positive for $H$ and the other supplies
+$q_4^*$ for $B_1$. Neither can contribute on $B_4$,
+the first by sign and the second by the skip prohibition.
+The missing centres exclude $q_1^*,q_2^*$ there from
+$\mathcal Q$. Thus $s_{41}=s_{42}=0$.
+Now $\psi(C_{41}),\psi(C_{42})$ have independent entries
+of one in these two missing centres, by the singleton rule
+as well as for larger supports. This contradicts~\eqref{act},
+whose right side is one.
+
+We have proved the following implication, without any
+restriction on the number of changes.
+\begin{proposition}\label{strict190}
+At an average profile with all first coordinates positive,
+if $Y_{ij}(K_i+2)>0$ for every $i\ne j$, at least 190
+labels are necessary.
+\end{proposition}
+For $\theta<1/2$ and price $12+8\epsilon$,
+Lemmas~\ref{fixedpure} and~\ref{positive} give this hypothesis.
+Thus the second width assertion of Theorem~\ref{main} follows.
+At $N\le189$ under the same threshold some row of $H_{ij}$
+must lack a common minimum on the four chosen profiles,
+even without a price constraint.
+
+\section{Retaining changes in a common factorization}\label{differences}
+Return to $\tau<1$, dropping all price restrictions.
+Assume $N\le186$. Lemma~\ref{rough} gives a row $h_j$
+with at least two varying preparations on its shared star.
+We now use a different projection. All superscripts in this
+section index the four points chosen in Section~\ref{rows}.
+For a shared edge $e$ retain
+\[
+  d_e=(\ol{\delta_0[e]},b_e),\qquad
+  b_e=(P_e^{(v)}-\ol P_e)_{v\in I},\qquad
+  u_*=(1,0,0,0,0),\qquad U=(u_*)_e .
+\]
+Bars denote averages. The letter $d$ with a subscript
+$e$ refers to this vector only. The physical contacts are
+still determined by the positive answers at the average.
+In particular absent preparations vanish at all four points.
+Because the coefficient row of any branch is fixed across
+points, its $d$ vector is the same linear combination of
+the corresponding label vectors.
+
+\subsection{The new dimension bound}
+For each $e$, let $A_e$ be the span of $d_e$ on labels
+of $\PP$ with $e$ as their only physical shared contact.
+An axis now means $A_e\ne0$, and a unit axis means
+$A_e=\RR u_*$. For labels with at least two physical
+contacts keep copies of $d_e$ modulo $A_e$ separated
+by their unique physical centre. Retain the individual
+coefficients $\kappa_l$ of the same multiple-contact
+labels carrying a skip $00iix$ as before, now within
+the component of that centre. We keep $d$ itself as well.
+Write $Y$ for this new image of coefficient space on $\PP$,
+$W$ for its projection onto $d$ alone, $D=\dim Y$
+and $\lambda_i$ for the dimension at centre $i$, including
+its retained coefficients. A centre is present when
+$\lambda_i>0$ and is a line when $\lambda_i=1$.
+Finally $z$ now counts external labels on $H,B_i$ with
+\emph{any} physical shared contact, even if $d=0$.
+
+\begin{lemma}\label{space}
+For these new definitions,
+\[
+                 D=\sum_e\dim A_e+\sum_i\lambda_i,
+                 \qquad D+z\le6.
+\]
+At equality an extra label disjoint from all existing
+charges is impossible.
+\end{lemma}
+\begin{proof}
+The individual axes are in the image independently.
+Modulo them each generator goes to at most one centre.
+If all centre components vanish, the physical coordinates
+are in the axes, proving the dimension formula.
+
+The 130 kernel directions vanish in the new projection.
+The aggregate preparations on graph rows are fixed on all
+four profiles, since all the participating branches are
+structurally pure and the terminal read laws at the history
+are fixed. The same applies to the five independent $U_j$
+directions, since their supports have no
+physical shared contacts. The average shared
+coordinates vanish. For a single physical contact the
+copies vanish by definition of the axes. With several
+contacts the graph row lies on one star, singleton
+contributions vanish modulo the axes and retained skips
+are forbidden. Thus the copy also vanishes.
+The confined local generators have no physical shared
+contacts. Keeping the separate local copies as in
+Section~\ref{local} gives
+\[
+           |\PP|\ge130+\sum_i k_i'+D .
+\]
+By~\eqref{ordinarycost} we have $\sum_i k_i'+a\ge20$.
+Indeed each rank-four block has at least one ordinary
+contribution counted there, and every other rank is at
+least five. The $z$ labels are unavailable on the 54
+ordinary branches. Hence
+\[
+         N\ge130+20+6+4+20+D+z=180+D+z .
+\]
+\end{proof}
+
+We will refer to particular lifts in $Y$. A physical
+vector in $W$ need not determine all its components in
+$Y$. A line is called fixed on an edge off the axes when
+its $b$ entries there vanish. The same definition applies
+on a unit axis, since the quotient does not change $b$.
+
+\subsection{The lifted equations}\label{rules}
+Now let $G_{ij}$ denote $-\xi_0 d(K_j,i)$ with its
+actual lift. This agrees on first coordinates with the
+previous definition, since $(K_j+2,i)$ has no shared
+contact. Write $E_i'$ for the external contribution to
+$\xi_0 d(B_i)$, and $E_0'$ for that to $d(H)/3$.
+The branch equations, including differences of preparations,
+are
+\begin{align}
+  G_{ij}[ij]&=g_{ij}u_*,
+      & \sum_{j\ne i}G_{ij}&=U+\xi_0 d(B_i),\label{extG}\\
+  d(H)/3&=U,
+      & L_i'&=U+E_i',\qquad H'=U-E_0' .\label{extL}
+\end{align}
+Here the lift of $L_i'$ is the sum of those of the three
+$G_{ij}$ minus the $\PP$ contribution to $\xi_0 d(B_i)$.
+For $H'$ use the $\PP$ contribution to $d(H)/3$.
+The additional linear identities on preparations are checked
+in \textit{static186/check.py}. Each $G_{ij}$ can use only
+centre $j$ and axes of that star.
+The lift of $L_i'$ has no component at $i$. Indeed any
+skip $q_j^*$ on $B_i$ points to $j\ne i$, and the allowed
+preparations there are all outside star $i$.
+The row $h_i$ can use only centre $i$ and its incident axes.
+Both $h_i$ and $H'$ have no $\kappa$.
+
+The $G$ rows at fixed $i$ already have rank two or more
+on first coordinates. Thus $D-\lambda_i\ge2$.
+If just one $g_{ij}$ can be positive, it is one, and on
+$B_i$ the contact preparations are zero at all points.
+For $\{i,j,k,l\}=I$ the sum in~\eqref{extG} then has
+zero on $jk,jl$ and $-u_*$ on $kl$.
+
+At an edge $ij$ off the axes,
+\begin{equation}\label{Lvalue}
+ L_i'[ij]=(1-\xi_0 S_{q_j^*}(B_i\text{ from external labels}))u_*
+\end{equation}
+comes entirely from centre $j$. Say there is an arrow
+$i\to j$ if the external term is zero.
+More generally, if centre $j$ is absent and $u_*\notin A_{ij}$,
+then $g_{ij}=0$ and the full unit of skip must be external. A line at $j$ with varying
+$b$ on an off-axis edge $ij$ cannot be used by $G_{ij}$
+or $L_i'$ because their entries there are multiples of
+$u_*$. The exclusion of the component also holds on a
+unit axis, where the multiple can come from the axis.
+When the target component is excluded, $G_{ij}$ needs an
+axis incident with $j$ to be nonzero, and needs $u_*\in A_{ij}$
+to have positive $g_{ij}$.
+
+At $z\le2$, $U\in W$. Indeed, modulo $W$ the external
+contributions must give $U$ on $H/3$ and $-U$ on each
+scaled $B_i$. If this class were nonzero, two available
+rays would have to be opposite. One supplier would then
+be needed on all four $B_i$, whose intersection allows
+no shared contact. Thus every edge between absent centres
+has $u_*$ on its axis. A line facing an absent centre
+on an off-axis edge is fixed and nonzero there by $U$.
+
+If just one $g_{ij}$ can be positive, $u_*\notin A_{ij}$
+and $j$ is a line, then for $z\le2$ no absent $d\notin
+\{i,j\}$ can have $jd$ off the axes.
+Indeed $G_{ij}$ uses the line but must vanish on $jd$.
+The sum vanishes there by the single positive entry, and
+$G_{id}$ contributes nothing there. This contradicts $U$.
+
+\subsection{Three comparisons}
+
+\emph{Equal values.}
+Suppose $i,k$ are lines and $it,kt,ik$ are off the axes.
+Choose a lift of $U$ with component $t$ zero. If another
+lift without $t$ has $xu_*$ on both $it,kt$, it has
+$xu_*$ on $ik$. Indeed the first two edges determine the
+multiples of the two lines.
+
+In particular, suppose $B_i,B_k$ both need a full unit of
+external skip $q_t^*$ and we have lifts of $E_i',E_k'$
+without $t$. If all external contact suppliers on $B_i$
+are shared with $B_k$, they allow only skips $q_t^*,q_l^*$
+and the preparation on $[tl]$, where $\{i,k,t,l\}=I$.
+Thus $E_i'$ has values $-u_*,-u_*,0$ on $it,kt,ik$,
+a contradiction. The same applies with the roles exchanged.
+With two available suppliers the two branches must therefore
+use distinct single suppliers.
+
+\emph{Triangle.}
+Let $ij,ik,jk$ be off the axes, $L_i'=U$, and suppose
+$i\to j,i\to k,j\to k,k\to j$. Then the $j$ components of
+$L_i',L_k'$ and the $k$ components of $L_i',L_j'$ cannot
+both be collinear pairs. In fact each is nonzero and
+collinearity eliminates all $\kappa$ entries, since a
+retained skip on $(K_j,i)$ determines its source $i$ and
+is forbidden on $B$. Each first coordinate on an off-axis
+edge of such a component is at most one. The two possible
+$q^*$ skip contributions sum to one by~\eqref{g}.
+A skip $00iix$ on $(K_j,i)$ could contribute to this
+upper bound only with a retained $\kappa$, since a single
+physical contact disappears off the axes. Preparations
+enter with nonpositive sign.
+
+At $jk$ the two first coordinates of $L_i'$ sum to one.
+Neither is zero by the reverse arrows and proportionality.
+Both are therefore positive. Normalizing the $j$ component
+by its value on $ij$ and then by its value on $jk$ shows
+that the reciprocal of its value on $jk$ is also at most
+one, by $L_k'$. The $k$ component has the same property
+by $L_j'$. Both would be one, contradicting their sum.
+
+\emph{Two pairs.}
+Partition $I$ into $ab$ and $xy$, with all four crossing
+edges off the axes. Suppose the crossing entries of $G_{rs}$
+are zero for $r\in\{a,b\}$ and $s\in\{x,y\}$.
+If $D+z=6$, a single label with a nonzero $\kappa$ and
+a nonzero crossing entry is necessary in centre $a$ or $b$.
+
+Here is the application of the matching identity
+in~\cite[Section 5]{W}. Sum over both orders of $a,b$
+and both orders $v,t$ of $x,y$. The corrections involving
+seventh skips vanish because $k_{K_i}=896/41$, and the
+two shared-coordinate corrections vanish by the assumption
+on $G$. The remaining equality is
+\[
+ \begin{split}
+  0=\sum\Bigl(&123P_{00ab}(B_b)+92D_{abv}
+                 +138S_{q_b^*}(R_{ba})\\
+              &+138P_{00vt}(Q_b)+138P_{U_b}(Q_b)+336\Bigr),\\
+ D_{abv}&=\delta_0[at](R_{ab})+S_{q_a^*}(R_{ab})
+              =3P_{00bv}(R_{ab})-2S_{00bbv}(R_{ab}).
+ \end{split}
+\]
+Consequently some label has negative $D_{abv}$. The
+formula holds on its own support as well.
+
+The required skip is forbidden on all 59 ordinary branches
+and on every $(K_i,\star),(K_i,0),(K_i+1,0),Q_i$.
+For the exceptional count choose a different second index
+on $R_{a\cdot}$, which leaves its residual read unchanged
+and forbids this skip. A positive residual read on the
+chosen supplier has diagonal $a$ and cannot use $U_0$ at zero,
+excluding the other exceptional choices and the ordinary
+diagonals. With zero residual mass it is disjoint from these
+charges as well. Thus an external supplier would add an
+extra label beyond Lemma~\ref{space}. Within $\PP$ the
+negative crossing entry rules out a single physical contact,
+as it would give an axis. The label is therefore retained
+with its $\kappa$ in centre $a$, proving the assertion.
+
+\subsection{External contacts}
+First suppose the physical shared contacts of each external
+supplier on $H,B_i$ fit in one star. Temporarily include
+these $z$ columns in the projection. The enlarged image
+has dimension at most six by the same kernel proof, using
+the enlarged axes. A pure-set label carrying $q_j^*$ has
+its contacts on star $j$. For an added column this also
+follows because $q_j^*$ itself touches the whole star.
+Thus all arrows are available off the axes and $L_i'=U$.
+Every vertex of the graph of off-axis edges must be present
+by~\eqref{Lvalue}, and each triangle needs at least two
+centres of dimension at least two by the triangle comparison.
+
+With $r'$ off-axis edges and $v'$ endpoints the budget
+leaves $r'-v'$ extra dimensions. For three endpoints even
+a triangle has none. For four endpoints and four edges
+only a cycle survives, since a triangle is impossible and
+a tree has fewer edges. Five edges leave one extra dimension
+and six edges need at least three. The only possible graphs
+are the empty graph and the four-cycle.
+
+With six axes they are all unit axes by $U$. In the cycle
+all centres are lines, fixed on both incident off-axis edges
+by the arrows from the other ends. This leaves at most one
+changing entry on any $h_j$, a contradiction in both cases.
+Thus $z\ge1$. With $z=1$ the sole external contact supplier
+$\xi$ cannot fit in a star. It occurs on at most two of the
+$B_i$, since three have only one possible common contact
+skip and no common preparation. If shared by $B_i,B_k$
+it permits only the two remaining contact skips and the
+preparation on the complementary edge.
+
+Here are two further restrictions at $z=1$.
+If $it,kt,ik$ are off the axes and $t$ is absent, $i$
+cannot be a line. Indeed $B_i,B_k$ both need $\xi$ for
+the full $q_t^*$ skip. The $i$ component in $L_k'$ must
+give $u_*$ on $ik$ and zero on $it$. The latter value
+follows since the shared supplier has the full skip and
+no preparation on $it$. But that line must give $u_*$
+on $it$ in a lift of $U$.
+
+Suppose all present centres are lines and $h_j$ varies
+on an off-axis edge $ji$. Then $B_i$ needs $\xi$ with full
+$q_j^*$, which excludes its use on $B_j$. Thus $L_j'=U$,
+and centre $i$ is present and fixed on $ji$. Any lift of
+$U$ has zero $j$ component there and hence throughout the
+line, since $j$ varies there. The supplier $\xi$ cannot
+have a preparation on $ji$ when used on $B_i$. Thus the
+same vanishing of the $j$ component holds for every $L_k'$
+and for $H'$. All off-axis neighbours of $j$ must be present
+and need the same $\xi$ with full $q_j^*$. At most two are
+possible. If two, their mutual edge must be an axis by
+the equal-values comparison using $t=j$.
+
+\subsection{The finite list}\label{list}
+We give the enumeration in detail since the dimension
+bound alone leaves many more possibilities. Fix the two
+changing edges of $h_j$ by renaming vertices. For
+$1\le z\le4$ and $2\le D\le6-z$ form all multisets
+of size $D$ of the following sixteen symbols.
+Use one per centre for its dimension with repetitions,
+one per edge at most once to indicate $u_*\in A_e$,
+and one per edge with repetitions for the remaining
+dimension of $A_e$. This encodes dimensions and incidences
+only. We do not enumerate probabilities or select a
+coordinate grid.
+
+The following tests state the enumeration in
+\textit{cold187/audit.py}. An independently written count
+in \textit{reviewstatic/static-budget.py} uses the same
+necessary conditions.
+\begin{enumerate}
+\item Require $D-\lambda_i\ge2$ for every $i$. For $z\ge3$
+each present centre $i$ has rank one and $D=3$. The
+$G$ rows out of $i$ span the kernel of that component,
+since they already have physical rank two. Their $b$
+entries on edges at $i$ vanish. Thus the two neighbours
+of $j$ on the selected changing edges must be absent,
+and all axes at a present centre are unit axes.
+For $z\le2$ require $u_*$ on every edge between absent
+centres.
+\item On either changing edge with zero or unit axis,
+require centre $j$. If it is a line, exclude its use as
+target of $G$ or $L'$ from that neighbour by~\eqref{Lvalue}
+and the line test following it. For $z\le2$, if $j$ is a line, reject an off-axis
+change towards an absent neighbour by $U$.
+Absent target centres are always excluded.
+\item Each source needs at least two possible nonzero $G$
+rows and at least one possible positive $g$, with the axis
+exceptions in Section~\ref{rules}. For a unique possible
+positive $g$, require that the opposite edge can supply
+$-u_*$ by a centre or axis, and apply the single-positive
+test there.
+\item At $z=1$ the sources with an excluded target and
+$u_*$ absent on the corresponding axis need a full
+external skip on their $B$ rows. They number at most two,
+and none can require the skip of another such source,
+by the support intersection. Apply also the two restrictions
+for $z=1$ proved above.
+\end{enumerate}
+
+There are respectively $14773,3925,850,130$ dimension
+assignments at $z=1,2,3,4$ before the tests. Of these
+$20,6,4,0$ survive. Every survivor has $D+z=6$ and
+one-dimensional axes. Here are all shapes up to permutations.
+An exponent two means a centre of dimension two.
+All other displayed centres are lines. In rows 1--10,
+$j$ is the source of the two changes. In row 11 it could be
+any vertex.
+\[
+ \begin{array}{c|c|c|l|c}
+ \text{case}&z&\text{centres}&\text{axes}&\text{count}\\ \hline
+ 1&3&j&\text{matching}&3\\
+ 2&3&j,k&de&1\\
+ 3&2&j^2,i,k&\text{none}&3\\
+ 4&2&j,a,c&ad&2\\
+ 5&2&j,i,k,l&\text{none}&1\\
+ 6&1&j^2,k^2&de&3\\
+ 7&1&j^2,k&de,jk&3\\
+ 8&1&j,k&de,jd,je&3\\
+ 9&1&j,k&de,jk,jd&4\\
+ 10&1&j,i,k&jd,ik&3\\
+ 11&1&1^2,2,3,4&\text{none}&4
+ \end{array}
+\]
+In case 4 both changing neighbours are present.
+In cases 8 and 9 both changing edges are axes.
+The letters $d,e$ in the table name absent vertices,
+unrelated to the type counts.
+
+\subsection{Excluding the eleven shapes}\label{eleven}
+
+\emph{Cases 1 and 2.}
+Use the two-pairs comparison, taking as first pair the
+matched pair containing $j$ in case 1, and $jk$ in case 2.
+In each case the other two centres are absent, so the $G$
+rows towards them have zero crossing entries. The line
+at $j$ has a nonzero representative $h_j$ without $\kappa$,
+since the incident axes are unit axes and the row varies.
+In case 1 the other centre of its pair is absent.
+In case 2 only $g_{jk}$ can be positive from $j$.
+Thus $G_{jk}$ has unit entry on $jk$ and zeros on $kd,ke$,
+since the other two $G$ rows out of $j$ are confined to $de$.
+The line at $k$ has no crossing entry. Neither pair can
+provide the required $\kappa$ together with a crossing entry.
+
+\emph{Case 3.}
+Let $d$ be the absent centre. For every present source
+both $G$ rows to other present centres must be nonzero,
+since $G$ towards $d$ is zero and rank two is necessary.
+Thus the lines $i,k$ are fixed on their edges to other
+present centres. They are fixed towards $d$ by $U$.
+All three present sources need full external $q_d^*$.
+By equal values at $t=d$, $B_i,B_k$ must use distinct
+single suppliers. Now $B_j$ shares one of them, say
+the supplier on $B_i$. Thus $L_i'$ has entries $0,u_*$
+on $jd,ij$ from centre $j$. Indeed the supplier shared
+with $B_j$ supplies a full $q_d^*$ and no $q_j^*$ on $B_i$.
+A lift of $U$ gives $u_*$ from $j$ on $jd$, and a fixed
+entry from $j$ on $ij$ by the fixed line at $i$.
+The two independent directions at $j$ are fixed on both
+edges. Only one position remains for variation.
+
+\emph{Case 4.}
+The two changes are on $jc,ja$. The first forces $G_{cj}=0$,
+since the line at $j$ is excluded and there is no axis there.
+We have $g_{cd}=0$, so $g_{ca}=1$. Then $G_{ca}$ is zero
+on $aj$, since the sum has that zero and $G_{cd}$ is confined
+to $ad$. The line at $a$ is therefore zero on $aj$. This
+forces $j$ to be fixed there by $U$, a contradiction.
+
+\emph{Case 5.}
+Take changes on $ji,jk$. At least one of the opposite
+lines $i,k$ is fixed on the corresponding edge. Otherwise
+$G_{ji}=G_{jk}=0$, contradicting rank two. Consequently
+any lift of $U$ has zero component $j$. So do $L_i',L_k'$
+by variation at $j$. The comparison of equal values at
+$t=j$ forces distinct sole suppliers on $B_i,B_k$.
+Neither can be used on $B_l$. Indeed if $B_i$ shares
+its sole supplier with $B_l$, $E_i'$ has entries
+$-u_*,-u_*,0$ on $ij,lj,il$, though the lifts of $E_i'$
+and $U$ have no $j$ component. The same applies to $B_k$.
+Now $L_l'=U$ without either $l$ or $j$, impossible at $jl$.
+
+\emph{Case 6.}
+From $k$ only $g_{kj}$ can be positive.
+The $G_{kj}$ direction at $j$ gives $u_*$ on $jk$
+and zeros on $jd,je$ since the other $G$ rows out of $k$
+are confined to $de$. A lift of $U$ uses $j$ to supply
+both $jd,je$. The two independent directions at $j$ are
+therefore fixed at both positions, again leaving only one.
+
+\emph{Case 7.}
+The rows $B_j,B_k$ both need full external $q_d^*,q_e^*$.
+These exhaust the contact budget two in~\eqref{g}, so the
+shared supplier $\xi$ has no contact preparations.
+All four crossing entries on $H'$ are positive multiples
+of $u_*$. Both its centre components are nonzero and
+without $\kappa$. Compare the pairs $jk$ and $de$.
+The $G$ rows to absent centres are confined to $de$.
+A $\kappa$ must occur at $j$, since the line at $k$
+cannot have one. The subspace at $j$ without $\kappa$
+is now a line spanned by the $H'$ component there.
+This contains the component of $h_j$ and is fixed on
+both crossing edges at $j$.
+
+\emph{Case 8.}
+The full external skips $q_d^*,q_e^*$ on $B_k$ leave
+$\xi$ no other contact. Their contributions on $B_j$
+are equal. If both were full there too, only $g_{jk}$
+could be positive. The resulting zeros of $G_{jk}$ on
+$kd,ke$ would contradict $U$, since the line at $k$
+is used on $jk$. Thus $L_j'$ is a positive multiple
+of $u_*$ on each of $jd,je$, necessarily through the axes.
+Both axes are unit axes. On $jk$ the line at $j$ occurs
+in $L_k'$, whose $b$ entries are all zero by the support
+of $\xi$. With the other centres absent at $jd,je$,
+the line at $j$ is fixed there.
+
+\emph{Case 9.}
+Again $\xi$ has just the two contact skips $q_d^*,q_e^*$.
+The line at $j$ is nonzero and fixed on $je$ by $U$.
+The only positive $g$ from $k$ is $g_{kj}=1$.
+Thus $G_{kj}$ gives $u_*$ on $jk$ and zero on $je$.
+The axis $jk$ must be a unit axis. In $H'$ both lines
+are nonzero by $je,kd,ke$. We must rule out cancellation
+of their $b$ entries on $jk$.
+
+On $H$ a label in $\PP$ with a single contact is a unit
+preparation by normalization and the list in
+Section~\ref{shared}. Group the multiple-contact labels
+from centre $k$ on $H$. Their total weight is constant.
+They have only $q_k^*$ and preparations on $kj,kd,ke$.
+The skip mass on this group is fixed at three, since $\xi$
+cannot carry $q_k^*$. The $kd,ke$ preparations are fixed
+by the line at $k$, which supplies the corresponding entries
+in $U$. Thus the $jk$ preparation on the group is fixed.
+This makes the nonzero component of $H'$ at $k$ fixed
+on $jk$. The same follows at $j$ by subtraction and the
+unit axis. Only $jd$ can vary.
+
+\emph{Case 10.}
+The changing row at $j$ has an off-axis change. The last
+restriction for $z=1$ gives no $j$ component in
+$L_i',L_k',H'$ and requires full external $q_j^*$ on
+$B_i,B_k$. Both also require full $q_d^*$.
+These two skips exhaust~\eqref{g} on each branch, so its
+$\PP$ contribution has no physical shared contact.
+For $r\in\{i,k\}$ the $j$ component of the chosen lift
+of $L_r'$ is therefore exactly that of $G_{rj}$, hence zero.
+Thus $G_{ij},G_{kj}$ have no crossing entries for the pairs
+$ik,jd$.
+The same is true of $G_{id},G_{kd}$ by absence of $d$.
+The $ij,kj$ entries of $H'$ are positive multiples of
+$u_*$ from $i,k$ respectively. Both lines have no
+$\kappa$, violating the two-pairs comparison.
+
+\emph{Case 11.}
+If $\xi$ is used on at most one $B$ row, among the other
+three vertices take two lines as targets. Their mutual
+arrows and the two arrows from the third source contradict
+the triangle comparison. Thus let $\xi$ be shared by
+$B_1,B_2$, renaming vertices for now. It cannot carry
+$q_1^*,q_2^*$ and its only possible contact preparation
+is $[34]$. We have $L_3'=L_4'=U$. The triangle comparison
+with source 3 and targets 1 and 2 forces one of them to
+have dimension two, say 1. In fact the components at 1
+in $L_2',L_3'$ are independent by the same comparison,
+since 2 is a line.
+
+Line 2 is fixed on all edges by $L_1',L_3',L_4'$.
+Lines 3 and 4 are fixed on $34$ by the opposite source,
+and also on $23,24$ respectively by $L_4',L_3'$ and
+the fixed line at 2. At 1, the two generating components
+are fixed on $12$, since the external preparation can
+affect only $34$. Two changes can therefore occur only
+at 1 on $13,14$. For this to happen lines 3 and 4 must
+vary back on both edges. Otherwise the generating components
+at 1 are fixed on the corresponding edge as well. This
+forces $G_{13}=G_{14}=0$, violating rank two.
+
+All cases are excluded. This proves $N\ge187$ when $\theta<1$.
+For varying $q$ and $\theta<1/2$, the price at widths
+187 through 189 must exceed 20 by Proposition~\ref{strict190}
+and Lemmas~\ref{positive} and~\ref{fixedpure}. The upper
+bounds in Section~\ref{intro} complete the proof of
+Theorem~\ref{main}.
+
+\section{Holding the second parameter fixed}\label{slice}
+
+For a fixed $q$ we have proved a lower bound of 13 at
+caps 187 through 189 when $\theta<1/2$. A cancellation
+between observations of six different histories improves
+this by one.
+
+\begin{theorem}\label{fourteen}
+If $\theta<1/2$ and $q$ is constant, the minimum price is
+14 at width caps from 187 to 189 and 12 at every cap from
+190 onwards. The first minimum is attained by one table of
+width 187 simultaneously for every fixed $q$ on the entire
+first simplex. On the full product the same table has price 21.
+\end{theorem}
+
+\subsection{Twelve changes with a specified type of read}
+Call a label a $V$ supplier if at some point and some input
+its residual read gives positive mass to a part $[ij]$.
+This requires residual mass, even if a preparation of that
+same part is available.
+Use
+\[
+  \mt M_i=(K_i,\star),\quad \mt N_i=(K_i,0),\quad
+  \mt P_i^*=(K_i+1,0),\qquad \alpha=123/112,\quad\beta=69/56.
+\]
+We write $R_i$ for one $R_{ij}$ with $j\ne i$.
+The residual entries on $R_i$ do not depend on this choice.
+
+\begin{lemma}\label{twelve}
+At $\theta<1/2$ at least twelve changing labels are $V$
+suppliers on $\mt M,R,Q$.
+\end{lemma}
+\begin{proof}
+We make explicit the part of the proof in~\cite{V}
+that identifies the counted labels. The edge weights
+$x_{ij}=\alpha F_i(\mt M_i,[ij])/2$ lie in $[0,1]$,
+are symmetric and have degrees $1+2p_i$.
+For any $k$ distinct from $i,j$,
+\[
+       2p_i-1\le x_{ij}\le 2(1-p_k),
+\]
+the upper bound being the total on the triangle missing $k$.
+Thus every edge varies, since its oscillation is at least
+$1-2(1-\sup p_i)-2(1-\sup p_k)>0$.
+Following~\cite[Section 2]{V}, put
+$y^c_{ij}=\beta F_c(R_i,[ij])/2$ for $c\in I$.
+These nonnegative numbers satisfy
+\begin{gather}
+  y^c_{ij}+y^c_{ji}=x_{ij},\quad
+  \sum_{j\ne i}y^c_{ij}=\ind{i\ne c},\qquad y^j_{ij}=x_{ij},
+      \label{directed}\\
+  \alpha F_c(\mt M_i,[ij])=2y^c_{ji},\qquad
+  \alpha F_c(\mt N_i,[ij])=\beta F_c(Q_i,[ij])=2y^c_{ij}.
+      \label{edges}
+\end{gather}
+An index $i$ is good if for every $c\ne i$ in $I$ the sum
+of the infima over $\Theta$ of $y^c_{ij}$ for $j\ne i$
+is at least $1/4$. There is no good index by~\cite[Section 2]{F}.
+
+Take any perfect matching. For each $i$, if at least two labels
+used on $R_i$ have nonconstant $F$, count two of them.
+Each has positive residual mass at some profile. At that profile,
+for any $c\in I\setminus\{i\}$, all this mass goes to the
+$[ij]$, so both labels are $V$ suppliers. Otherwise a single label accounts for
+all variation of $F$ on this branch. Its contribution $d$ to
+the residual mass in units scaled by $\beta/2$ is constant,
+as the scaled total is one. The other contributions give a
+common part of mass $1-d$ for every such $c$. Hence $d>3/4$.
+At input $i$, the only possible residual part on $R_i$ is
+$U_i$, with scaled allowance on $Q_i$ of only $3/4$.
+The ratio of the label's weight on $Q_i$ to its weight on
+$R_i$ is strictly less than one.
+For the matched partner $j$, the entry at $(j,[ij])$ is
+$x_{ij}$ on both $R_i,Q_i$ in those units. Its variation
+on $Q_i$ therefore needs another witness, outside $R_i$.
+
+On each $\mt M_j$ choose a changing supplier at $(j,[jk])$
+where $k$ is distinct from $j$ and its partner. These four
+choices and the eight just made are distinct. Indeed the
+$\mt M,R$ branches are pairwise separated by residual supports
+at some input for each pair. A witness on $Q_i$ as above
+cannot serve another $Q$, or any $R_t$ with $t\ne i$ by the
+restriction at input $t$. Of the $\mt M$ branches only
+$\mt M_j$ could use it, and its selected coordinate is
+forbidden on $Q_i$. These support exclusions from~\cite{V}
+use the same table even if the witnesses change on different
+pairs of points.
+\end{proof}
+
+\subsection{Six histories}
+\begin{proof}[Proof of Theorem~\ref{fourteen}]
+Use the signed combination
+\begin{equation}\label{signed}
+\begin{split}
+ \lambda=672(&\mu_{002234}+\mu_{001134}
+                +\mu_{001124}+\mu_{001123}\\
+             &+\mu_{012341}-\mu_{012340}).
+\end{split}
+\end{equation}
+It is nonnegative. Scaled by 672 the first four terms have
+entries $(82,92,60)$ on their respective triples
+$(K_i,K_i+1,K_i+2)$ and vanish on the other triples.
+The last two measures both have 224 at state 75.
+The only other entries in the subtracted term are
+$(82,0,30)$ on each triple. Thus $\lambda(K_i)=0$
+and $\lambda(K_i+1)=92$.
+Let $O_l(c)$ be the conditional output law on label $l$.
+Exactness for seventh input zero and last input $c$ makes
+the vector $\sum_l a_l O_l(c)$ constant, where
+\begin{equation}\label{weighted}
+  a_l=\sum_s\lambda(s)(T_{s,\star,l}+T_{s,0,l})\ge0.
+\end{equation}
+A $V$ supplier can be reached with seventh input zero
+only from one of the four $K_i$. The $h_i$ have no residual
+mass, and $\mt P_i^*$ permits only $U_i$ and $000j$ in
+the residual part. All other states outside the four $K_i$
+exclude residual $[ij]$ on their available branches.
+These are support exclusions on the optimal face.
+Thus all twelve changing labels of Lemma~\ref{twelve}
+have zero coefficient.
+
+At width at most 189 some $H_{ij}$ must change, since
+otherwise the strict case of the width bound applies.
+By observability some changing label occurs on $h_i$, with
+positive coefficient. Constancy of the weighted sum forces
+at least one more changing label with positive coefficient.
+This proves the lower bound fourteen. At equality the two
+additional labels have opposite increments in a fixed ratio
+for every $c$ and every pair of profiles.
+
+For attainment use \emph{smooth14}, given by
+\textit{smooth14-187.json} and \textit{smooth14-axes.json}
+in \textit{slicebuild}. The first file gives the table at
+the two barycentres. In the second, a row
+$(1,l,c,j,u_1,\ldots,u_4,v_1,\ldots,v_4)$ adds
+$u\cdot p+v\cdot q$ to the joint probability of returning
+histogram $j$ at label $l$ by reading $c$, or by skipping
+when $c=-1$. Histograms are indexed lexicographically
+from zero. Only final responses change.
+The integer check of the table verifies the full preceding
+memory distribution, reachability, all stopping laws, exact
+read masses and the 3150 representative deficits at the
+sixteen corners. For every label and old part one last symbol
+simultaneously minimizes its read entry across the corners.
+Thus actual preparation interpolates affinely. The sets of labels
+varying with $p$ and with $q$ respectively are
+\[
+\begin{aligned}
+ \mathcal L_p&=\{166+5k+j:0\le k\le3,\ j\in\{0,3,4\}\}\cup\{168,186\},\\
+ \mathcal L_q&=\{166+5k+j:0\le k\le3,\ j\in\{1,2\}\}.
+\end{aligned}
+\]
+In particular they have sizes 14 and eight, with one common
+label. The two positive coefficients among the fourteen are on
+168 and 186 in ratio nine to one. The width 190 assertion was
+proved in Theorem~\ref{main}.
+\end{proof}
+
+\section{Sensitivity to the second parameter}\label{tv}
+
+Give the two simplices total variation distance and take the
+maximum of the two distances on the product. Give responses
+the maximum total variation distance over reachable labels and
+last inputs, using the observed histogram laws $O_l(c)$.
+Write $L$ for the Lipschitz constant of the whole response,
+and $L_q$ for the supremum of the constants in $q$ at fixed
+$p$. They may be infinite. A slice below means all $p$ at
+one fixed $q$.
+\begin{theorem}\label{qsharp}
+On the full product with a common table, $L_q\ge1/50$
+at every width. At widths from 187 to 189, if $L_q<3/142$,
+the price on every slice is at least eighteen.
+One table of width 187 attains $L_q=1/50$ and price
+eighteen on every slice.
+\end{theorem}
+\begin{proof}
+Fix $p$. Let $\Delta_{uv}$ mean the value at $q=e_u$ less
+the value at $q=e_v$. Write $O(c,B)$ for the output mass
+of the set of histograms $B$ at input $c$. Define $D_i(O)$
+to be the average, over all six permutations $(j,k,l)$ of
+$I\setminus\{i\}$, of
+\begin{equation}\label{dual}
+\begin{split}
+ &\Delta_{jk}O(i,\{000ij,000kl\})\\
+ {}+{}&\Delta_{ij}O(k,\{000jk,000kl\})\\
+ {}+{}&2\Delta_{ji}O(k,\{000kk,000jl\}).
+\end{split}
+\end{equation}
+For a single normalized label $D_i(O)\le4L_q$, since the
+variation of a single event never exceeds total variation.
+
+Apply this functional to $\mt N_i$, scaling the whole branch
+by $\alpha$. Its mass is $\alpha(56-896/41)=75/2$ by
+the forced seventh skip. In these units the residual entries
+on $000j$ at inputs $i,k,j$ are respectively
+$0,1-q_j,1-q_j-q_i$ by~\cite{S,V}. The skips $000ij$
+and $000kk$ are impossible. Indeed $K_i$ is reachable with
+three zeros and three distinct nonzero symbols missing $i$,
+followed here by a zero.
+Let $X_j$ be the preparation on $000j$ and $S_{jk}$ the
+skip on $000jk$. Write $A,B,C,E$ for the averages of
+$\Delta_{ji}X_j,\Delta_{ki}X_j,\Delta_{ji}S_{jk}$ and
+$\Delta_{li}S_{jk}$, respectively. Before weighting the last
+line by two the averages of the three lines are
+\[
+               A-B+E-C,\qquad 1-A-B-C-E,\qquad 1+B+C.
+\]
+Thus $D_i(\alpha\mt N_i)=3$. All terms from preparations
+and skips cancel identically, even for an individual label.
+In particular a label used there with residual entries on
+all $000j$ fixed across the four $q$ vertices contributes zero.
+Let $m_i$ denote the total scaled weight on $\mt N_i$ of
+the other labels. Then
+\begin{equation}\label{cap}
+       3\le4m_iL_q,\qquad m_i\le75/2.
+\end{equation}
+This proves the universal bound, using only the four vertices
+at one $p$.
+
+Now suppose $L_q<3/142$, so $m_i>71/2$. Keep the sets defining $m_i$ from this one fixed $p$.
+Now fix any $q$ and vary $p$. For $k\in I\setminus\{i,j\}$,
+the entry $\alpha F_j(\mt N_i,[ij])=2x_{ij}$ equals two at
+$p=e_j$ and zero at $p=e_k$. The labels outside the chosen set
+have total scaled weight less than two. Each normalized residual
+coordinate lies in $[0,1]$, so a label in the set must change
+on this slice, even if $q$ is not a vertex.
+These four additional labels are distinct and unavailable on
+$\mt M,R,Q$. At some parameter each has residual mass on a
+part $000j$, which confines it to the eight $\mt N,\mt P^*$
+branches. Each pair of these has disjoint residual supports at
+some input, so it can be used only on its own $\mt N_i$.
+It has zero coefficient in~\eqref{weighted}. The same
+argument as for Theorem~\ref{fourteen} gives $12+4+2=18$.
+
+For attainment combine the entire response on each $\mt N_i$
+of \emph{smooth14} into its dedicated label, retaining all other
+labels wherever needed. This is \emph{smooth18}. All branch
+laws are preserved. The check of actual preparations gives the
+same profiles. There are eighteen labels varying with $p$ and
+eight with $q$, twenty-one in total. The maximum over all
+labels and inputs of the distance between responses at two
+$q$ vertices for the same $p$ is $1/50$. This is $L_q$,
+since the responses are affine and a zero-sum increment is a
+sum of elementary transfers with total weight equal to its
+total variation.
+\end{proof}
+
+\subsection{Sensitivity at minimum slice price}
+
+The next result places no limit on how many labels change on
+the full product. This qualification matters for the attaining
+example.
+
+\begin{theorem}\label{qtriangle}
+On the full product with width at most 189, if the price on
+one slice is fourteen, then $L_q\ge3/134$. Equality is possible
+at width 189 with price fourteen on every slice and twenty-two
+on the full product.
+\end{theorem}
+\begin{proof}
+Fix the slice and restrict it to the four $p$ vertices.
+By Theorem~\ref{fourteen} exactly fourteen responses change.
+Twelve are the $V$ suppliers from Lemma~\ref{twelve}.
+Two have positive coefficients in~\eqref{weighted},
+including a label used on some $h_a$.
+Let $B=I\setminus\{a\}$. For any edge $jk$ of this triangle
+write $v=[jk]$. The two labels have constant read mass
+at $v$ on last input $j$. Indeed the first cannot give
+$v+j$ at inputs $j$ or $k$, since the past reaching
+$h_a$ may lack $a$ and this histogram contains $a$.
+Both probabilities for the second are then fixed by
+proportionality of the increments. Their difference gives
+exactly its joint read mass at $v$ on input $j$,
+since $v+j$ lacks $k$.
+
+Put $\gamma=45/112$. We use the finite identity
+\begin{equation}\label{aux}
+ \begin{split}
+ \alpha(P_v(\mt N_j)+P_v(\mt N_k))+2x_{jk}
+   +\gamma\Bigl(P_v(K_j+2,0)+P_v(K_k+2,0)\Bigr)=9.
+ \end{split}
+\end{equation}
+The last two branches are pure. None of the twelve labels can
+occur there, and for the remaining two any read there is
+prepared. Hence those two terms are constant. All these finite
+premises are checked by \textit{common/triangle.py}.
+
+Let $w_j$ be the total weight of the fourteen labels on
+$\mt N_j$ in units scaled by $\alpha$, and $n_{jk}$ their
+part of $\alpha P_{[jk]}(\mt N_j)$. By~\eqref{aux},
+$n_{jk}+n_{kj}+2x_{jk}$ is constant. At $p=e_a$ the edge
+weight is zero, while at $p=e_j$ it is one. Consequently at
+$e_a$ the sum of the two preparations is at least two on
+each triangle edge. Moreover at input $a$ on $\mt N_j$,
+the residual entry for $[ja]$ is two at $e_a$ and zero at
+$e_k$, so the changing labels provide all two units.
+Adding at this one input gives
+\[
+           \sum_{j\in B}w_j\ge3\cdot2+3\cdot2=12 .
+\]
+No changing label here belongs to any set defining $m_i$
+in~\eqref{cap}. The first twelve are used on $\mt M,R,Q$,
+and the other two have positive coefficients
+in~\eqref{weighted}. Some $w_j\ge4$, so $m_j\le67/2$.
+The bound follows.
+
+For equality, \emph{pure189} in \textit{slicelower}
+uses two oppositely varying pure responses, on labels
+186 and 188, both supported on $[12],[13],[14]$.
+Each $\mt N_i$ has a dedicated label with scaled weight
+$67/2$ available for changes in $q$. The affine certificate
+has maximum $q$ distance $3/134$ between vertices.
+\end{proof}
+
+\subsection{Fixing the price on the full product}\label{both}
+At the preceding optimum the two pure responses agree at
+the barycentre. They are distinct as functions of the
+parameters. The twenty-second changing label cannot be
+removed while retaining both optima at width 189.
+
+\begin{proposition}\label{qtwentyone}
+With width at most 189 and price 21 on the full product,
+price fourteen on one slice forces $L_q\ge3/130$.
+Equality is possible at width 188.
+The same lower bound holds at any width with
+price twelve on one slice, regardless of the full price.
+In that case equality is possible at width 190.
+\end{proposition}
+\begin{proof}
+Use just the four first-parameter vertices on the slice.
+Call a label moving if its response changes there.
+We first show that, for seventh input zero, all states
+outside the four $K_i$ have constant output laws on these
+vertices. We also need that the individual branches
+$(K_i+2,0)$ use no moving label.
+Both statements follow at once at price twelve,
+since all twelve movers are $V$ suppliers.
+
+At price fourteen choose $a$ so that row $H_{a\cdot}$ has
+no common minimum, as at the end of Section~\ref{oriented}.
+At least two of its entries vary. Denote the two movers
+with positive coefficients in~\eqref{weighted} by
+$\xi,\eta$, with $\xi$ used on $h_a$.
+As $q$ varies on the full product, each of the eight branches
+$\mt N_i,\mt P_i^*$ requires a changing label supplying
+residual $000j$ for some $j$, by the argument of~\cite[Section 2]{V}.
+Each such label is confined to its own branch by the
+support exclusions in the proof of Theorem~\ref{qsharp}.
+None is among the twelve or is $\xi$. The limit of 21 forces
+$\eta$ to be one of the eight. Its positive coefficient
+excludes the $\mt N$ branches, so it is used only on
+some $\mt P_t^*$.
+
+Thus $\xi$ alone changes on $h_a$. On input zero it changes
+the probabilities of at least two histograms $0[aj]$, since
+$h_a$ has no residual read and its sole possible skip is
+$0U_a$. By~\eqref{weighted} the same probabilities change
+on $\eta$. For $t\ne a$ at least one of the two histograms
+contains $t$, impossible on $\mt P_t^*$ after a past missing
+$t$ and two zeros. Hence $t=a$. The same argument excludes
+$\xi$ from $h_i,\mt P_i^*$ for $i\ne a$.
+
+The 561 representative histories avoiding every $K_i$
+reach precisely the 171 states outside the $K_i,K_i+1$.
+At seventh input zero only $\xi$ could vary on any such
+history. Exactness precludes its use there.
+This proves the assertion about $(K_i+2,0)$. In the signed
+sum~\eqref{weighted} the only remaining state with any
+change is $K_a+1$, with weight 92. Its total output law
+for seventh input zero must therefore be constant.
+
+Use $w_i,n_{ij}$ as in Theorem~\ref{qtriangle}, counting
+the movers on the four vertices. Set
+$D_{ij}=\alpha P_{[ij]}(\mt M_i)$ and use $\Delta$ for
+a difference across these vertices.
+For the past with three initial zeros and the other symbols
+in increasing order missing $i$, only $K_i$ among the four
+$K$ states is reached, with positive probability.
+Thus the combined output from $\mt M_i,\mt N_i$ is fixed.
+Subtracting the probability of $[ij]+i$ on input $j$
+from its probability on input $i$ recovers its joint read
+mass there. Consequently
+\[
+  \Delta(D_{ij}+n_{ij}+2x_{ij})=0,\qquad
+  \Delta(n_{ij}+n_{ji}+2x_{ij})=0,
+\]
+where the second equality uses~\eqref{aux} on all six edges.
+So $\Delta n_{ji}=\Delta D_{ij}$.
+The finite row identity $\sum_{j\ne i}D_{ij}=13-4p_i$
+gives a drop of four in column $i$ of $n$ on going to
+$e_i$ from any other vertex. At any vertex the other three
+columns thus total at least twelve. At that same vertex
+each $\mt N_i$ needs two further units of residual mass
+from movers. Indeed choose an incident edge of weight one,
+whose weight is zero at another vertex, and use~\eqref{edges}
+at the opposite endpoint. This gives
+$\sum_i w_i\ge12+8=20$.
+For some $i$, $m_i\le75/2-w_i\le65/2$.
+Apply~\eqref{cap}.
+
+The tables \emph{middle-188} and \emph{wide-190} in
+\textit{qslope} attain the two bounds respectively.
+The first has full price 21 and the second full price 20. The
+checks of the joint laws, simultaneous minima and vertex
+distances are as in Theorem~\ref{qsharp}.
+\end{proof}
+
+\begin{corollary}\label{qs187}
+At width 187 and full price 21 the minimum $L_q$ with
+price fourteen on one slice is $3/122$.
+\end{corollary}
+\begin{proof}
+Keep the notation of Proposition~\ref{qtwentyone}.
+We can omit the column of $\xi$ when counting dimensions
+through Lemma~\ref{rough}. We give the details, as this
+would fail for a general moving pure label.
+
+The same 561 histories exclude $\xi$ on every seventh
+input outside the eight states, since residual $[ij]$
+is possible only at those states. At nonzero seventh
+input $b$, no branch $(K_j,b)$ can use any of the twelve
+$V$ suppliers, and $\eta$ is confined to $\mt P_a^*$.
+For each shared part $v$ the sum
+\[
+        \sum_j P_v(K_j,b)=(336/41)\ind{b\in v}
+\]
+is fixed. Choosing a changing preparation of $\xi$
+excludes its use on any of these four branches.
+
+At the average of the four vertices omit $\xi$ from
+$\PP$, leaving all branch laws unchanged in the identities.
+The 251 graph rows and the five $U$ directions are unaffected.
+In fact no purely supported history can include $K_i+1$,
+since reaching any such state also reaches some $K_j$ and
+$\mt M_j$ has positive residual mass. A $U$-only branch
+cannot use $\xi$, which has positive shared preparations.
+The 59 ordinary rows, the $\widehat F,M_p$ witnesses and
+the $C_{ij}$ constituents have no $\xi$ coefficient.
+The 20 exceptional and four diagonal charges have positive
+residual mass. The possible additional supplier in the
+two matching cases of~\cite[Section 5]{W} has a skip
+$00iix$ forbidden on $h_a$.
+Thus the counts~\eqref{basecount}, \eqref{lowb} and
+\eqref{ordinarycost} apply on the remaining 186 columns,
+with the spaces and types formed anew. This is a dimension
+count only, with no assertion of a smaller sampler.
+
+The arithmetic of Lemma~\ref{rough} up to the use of
+Lemma~\ref{positive} forces four blocks of type $r$,
+exactly four external dimensions beyond the six basic
+ones, and no strict block. Indeed even one strict block
+would require a fifth such dimension by
+Lemma~\ref{columnfacts}. In block $a$ the centre
+$i\ne a$ therefore satisfies $Y_{ia}(K_i+2)=0$
+at the average, hence at all four vertices.
+By~\eqref{slack} this gives $\beta A_i\ge2$.
+
+Put $d_{jk}=n_{jk}-\min n_{jk}$ on the vertices.
+Subtracting constants leaves the column drops unchanged,
+so $\sum_{j}\sum_{k\ne j} d_{jk}\ge12$ at every vertex.
+The finite identities
+\[
+       D_{kj}=\beta(H_{jk}+Q_{jk}),\qquad
+       \beta\sum_{k\ne j}Q_{jk}=3-\beta A_j
+\]
+show that $d_{jk}\le\beta Q_{jk}$ for $j\ne a$, since
+those $H$ rows are fixed. The three rows outside $a$
+therefore total at most seven. Row $a$ needs at least
+five units of preparation, hence $w_a\ge7$ and
+$m_a\le61/2$. Apply~\eqref{cap}. The table
+\emph{short-187} in \textit{qslope} attains equality.
+\end{proof}
+
+
+Here are the resulting minima with both prices specified.
+The slice condition applies to at least one full slice.
+All the examples attain it on every slice.
+\[
+ \begin{array}{c|c|c|c|l}
+ \text{width cap}&\text{full price}&\text{slice price}
+          &\min L_q&\text{example}\\ \hline
+ 187&21&14&3/122&\text{short-187}\\
+ 188,189&21&14&3/130&\text{middle-188}\\
+ 189&22&14&3/134&\text{pure189}\\
+ \ge190&20&12&3/130&\text{wide-190}
+ \end{array}
+\]
+For the last row the proof even allows arbitrary full price.
+The bound at width cap 188 with full price 22 from the
+triangle argument is $3/134$. A table \emph{pure188}
+achieves $1/44$. These two numbers differ.
+
+\section{Verification and scope}\label{verify}
+
+The data for all the finite supports come from the single
+first layer in \textit{exact/data/machine179.json}, with
+SHA-256 prefix \textit{954bc17039052985}. We use the support
+relaxation and exposing multiplier of~\cite{P} and the exact
+row elimination described in~\cite{W}. A zero obtained in the
+relaxation is necessary. A surviving coordinate is used only
+as a possible support. The lower bounds do not assume that
+every collection of surviving entries is jointly realizable.
+
+\subsection{How to check the argument}
+Use the archive root for the commands in the accompanying
+guide. The following file names within \textit{unrestricted}
+locate the individual checks.
+\begin{itemize}
+\item
+\textit{blind189/verify.py} and \textit{read190/support.py}
+check branch identities and full supports, including the
+extra contributions on $L$ in Section~\ref{base}.
+The latter reproduces the discrepancy in all 24 orientations
+and verifies the restrictions on the stars actually used.
+\item
+\textit{common/budget.py} enumerates the dimension budgets
+of Section~\ref{strictcount}. The independent calculation
+in \textit{read190/budget.py} starts with unordered block
+types. This arithmetic does not establish feasibility over
+the reals.
+\item
+\textit{reviewstatic/static-facts.py} checks the premises on
+the changes of preparations. The discrete assignments can be
+checked independently with \textit{cold187/audit.py} and
+\textit{read187/blind.py}. They leave the same eleven forms.
+The contradictions for those forms are analytic.
+\item
+\textit{read14/face.py} and \textit{read14/witness.py}
+reconstruct the support facts, the six-history identity,
+the signed functional and the two tables in
+Sections~\ref{slice}--\ref{tv}. The additional certificate
+for Theorem~\ref{qtriangle} is checked by
+\textit{slicelower/verify-pure.py}. For
+Section~\ref{both} use \textit{width187.py} and
+\textit{tables.py} in \textit{read14/extra}. These also
+recheck the auxiliary identities and the four column drops.
+\end{itemize}
+The proofs are mathematical arguments with exact finite
+checks. The Lean files accompanying the paper formalize
+selected implications, with their hypotheses explicit.
+They do not yet derive the whole theorem from the sampler
+definition or validate the JSON parser in the kernel.
+
+\subsection{Which memory is minimized}
+Each width is for \emph{terminal} labels with the complete
+prescribed law after six symbols. The read-optimal 179-state
+construction in~\cite{D} has a different objective. The present
+results do not prove a global minimum for exact sampling
+without the preparation constraint. Nor do they compare
+implementations in storage bytes or processor time.
+
+Even with minimum mean preparation, fixing the outputs
+of each branch would change the question. For the prescribed
+conditional laws studied in~\cite{F}, width 190 is already
+necessary at a single point. With free branches even a
+single table for the entire product needs only 187.
+The gain comes with a cost. On that product changing twenty
+responses requires three more labels. If variation in the
+second parameter is removed from the family, the difference
+in response counts at the same two caps is two.
+
+The sensitivity minima use distinct constraints.
+The minimum $1/50$ allows the response price on a slice
+to increase. The minimum $3/134$ fixes the slice price at
+fourteen and leaves the full price free. Requiring the minimum
+full price as well increases that minimum, as shown in
+Section~\ref{both}. Optimality for the joint Lipschitz
+constant $L$ remains a separate question.
+
+
+\begin{thebibliography}{9}
+\bibitem{B}
+\emph{The state cost of optimal reads in online
+histogram sampling}, preprint B, version 1.0, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25738437}{doi:10.5281/zenodo.25738437}.
+\bibitem{D}
+\emph{The price of a state limit in exact online
+sampling}, preprint D, version 1.0, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25758249}{doi:10.5281/zenodo.25758249}.
+\bibitem{P}
+\emph{Preparing a read in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{0140b46265578f25}.
+\bibitem{T}
+\emph{Terminal memory for optimal preparation in
+exact online sampling}, earlier local draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{e4eb603ce3d60c50}.
+\bibitem{S}
+\emph{Switching costs in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{23781a8c7c76dab5}.
+\bibitem{V}
+\emph{How many output laws must change?
+Exact witnesses for an online sampler}, local research draft,
+30 December 2026. Bundled PDF, SHA-256 prefix
+\textit{ce47559a3bbce258}.
+\bibitem{W}
+\emph{Exact terminal memory for optimal preparation
+in online sampling}, local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{54214a6c45f097e5}.
+\bibitem{F}
+\emph{Changing the terminal law of an exact sampler},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{472a9523b68b68a3}.
+\end{thebibliography}
+\end{document}

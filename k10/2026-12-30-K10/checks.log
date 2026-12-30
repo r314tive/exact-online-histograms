@@ -1,0 +1,10 @@
+PASS synthetic V3 transport frame, one slot and 710001 references, K10 refuses it
+PASS restricted-growth prefixes 5296 valid single steps 10590 invalid 27134
+PASS both V3 signs allow a stale distance. K10 transformation refuses it.
+PASS varint, size, range, flag and 710000-token limits including the sharp 1419998
+PASS distinct XZ prefixes with the same decoded data. File identity needs a separate check.
+PASS 14 negative checks including alternative valid XZ for five modified frames
+PASS 0..9 lengths 409114 distance strings 26443 label words 3736 unique
+PASS rank and unrank for arbitrary targets and for the shortest total length in base 3
+PASS distances straddling both width thresholds
+PASS three-digit guard including a fourth digit outside the model

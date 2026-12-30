@@ -1,0 +1,173 @@
+Python 3.11.14
+RUN paper-review/law-audit.py
+All support unions and the two post-cut mixture identities checked.
+x=0  25 full and 400 partial triples  min common slack=18
+x=1  25 full and 400 partial triples  min common slack=18
+x=1/1000003  25 full and 400 partial triples  min common slack=18
+x=7/13  25 full and 400 partial triples  min common slack=18
+x=1000002/1000003  25 full and 400 partial triples  min common slack=18
+000234 (44, 46) other weights 123/2 15
+000134 (33, 35) other weights 123/2 15
+000124 (26, 28) other weights 123/2 15
+000123 (20, 22) other weights 123/2 15
+Five state laws checked, marked mass 224/336, lower bound 17/252.
+K6 1 0 need 18 common 24
+K6 1 2 need 18 common 23
+K6 1 3 need 18 common 23
+K6 1 4 need 18 common 23
+K6 1 5 need 18 common 23
+K=6, m=5/7 on A, all local deficits zero.
+RUN paper-review/mix-audit.py
+954bc17039052985f1840719c2d4ab504edf5452ff3ef08cd479f83c19e433e0 exact/data/machine179.json
+ebe648d3b8aff5e0507584c55f8431e4176d20f6e898e835619d9420fcb9dde0 constrained/tiny4.json
+PASS complete six-letter laws, earlier losses and tiny4 center
+ef07ba4bc03d3fbb427443e6be58d99930e485b954bab182e58d47889d128e16 constrained/vsol1-same.json
+ed71ac35d404bf6077cb3fbcf3950d8a98a8da22525f48e914c0326df376ed5e constrained/vsol1-different.json
+Distinct terminal tables under the 48 relabelings: 48
+PASS 48 tables for 16 vertices, 3150 cases each, all labels reached, exact profiles, peak 17/252, mean 48/15625, changed labels 185..216
+PASS common minimizing letters, size histogram [(1, 104), (2, 16), (3, 16), (4, 4), (5, 2100)] nonempty 216 sometimes preparable 168
+Uniform average over 16 differs from tiny4 at labels [185, 186, 187, 188, 193, 194, 195, 196, 201, 202, 203, 204, 209, 210, 211, 212]
+Uniform average over 48 differs from tiny4 at labels []
+Orbit separately, same = True , differences []
+Orbit separately, same = False , differences []
+PASS 209 labels, all reached, varying rows 24 varying transitions []
+PASS 205 labels, all reached, varying rows 20 varying transitions [(21, -1), (27, -1), (34, -1), (45, -1)]
+New residual edge probabilities ['2/69']
+PASS affine parameterization: 16 new vertices, exact preparation and center
+PASS 209 labels, all reached, varying rows 24 varying transitions []
+PASS 205 labels, all reached, varying rows 20 varying transitions [(21, -1), (27, -1), (34, -1), (45, -1)]
+New residual edge probabilities ['2/69']
+All checks passed.
+RUN constrained/section.py
+PASS width 197 varying middle branches [(21, -1), (27, -1), (34, -1), (45, -1)] destinations [126, 127, 128, 129, 130, 131] varying terminal labels 20 entries 396
+PASS width 197 peak 17/252 mean 48/15625 d8f09ea4d15cd7ab8a5b87ee4b2ffa0b427715be34daed8912c2af237703944d
+PASS width 197 peak 17/252 mean 48/15625 caa439af6a185150916f5aea328f2d9b423d7c5d218cbcaf693dce451b37422e
+PASS width 197 peak 17/252 mean 48/15625 f1d9286fd20b3dfa63205ba1aa92641026db4e5b718e1d0fddb7f561e08f1f6b
+PASS width 197 peak 17/252 mean 48/15625 d49bfc99631677747d8378ba4a2a926b3bbca981516eed1cbddf7a6528373a57
+PASS width 197 peak 17/252 mean 48/15625 5350efad0fc82343c5292aa1f25124aceaf906ba409676b5623435fbd9b4be06
+PASS width 197 peak 17/252 mean 48/15625 beafedd90a84f7fb6c35a7156323ff02d54b1bea62676863e365ad37ae3e100f
+PASS width 197 peak 17/252 mean 48/15625 a09221a6d89951923bdac76b5cf5e7363923fc5ffb64fb014629ad107fbd9ca3
+PASS width 197 peak 17/252 mean 48/15625 4ae72ae07842ec5e28f259c0c936dd8507edca07b30bb1669b5c6b2aa95d19c6
+PASS width 197 peak 17/252 mean 48/15625 f0365ffc352cc390ecc01fbd1fee1fcbfee44c879afd80148dda859f551a0bdb
+PASS width 197 peak 17/252 mean 48/15625 4cfd1922a09cfe449114b4b4674e6169a962511a109a864cc5af56b76c894cbb
+PASS width 197 peak 17/252 mean 48/15625 fb44856e286571c9e0a8acf5b9290b578d7494c04438f8d1cb1a4be00d3710d9
+PASS width 197 peak 17/252 mean 48/15625 545e1be6c5365253fe1d5a38c5bdde5fa1da3fc84f93c6da32b284953e281264
+PASS width 197 peak 17/252 mean 48/15625 344e8826d21b40f95e1a4a1926c01d20abe272090860548b969fe8c170c7bcf5
+PASS width 197 peak 17/252 mean 48/15625 14ea65e479fb12eecd793aaf7fb93cb990563d8d29ee0833070e4b43e8f17336
+PASS width 197 peak 17/252 mean 48/15625 8835dd56c446524277c5b7d310c91e0bb0f1adf939ddceed4179bec3a3cb18e9
+PASS width 197 peak 17/252 mean 48/15625 a9cbcc7801a55bc554dbd2b4fbf58a163559096f9cc3aaac30610af78dad95fa
+PASS simultaneous minima on 1400 changing label / old-part pairs
+PASS width 197 peak 17/252 mean 48/15625 8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d
+PASS width 197 peak 17/252 mean 48/15625 84140ab36e5443c20f391bd3b5ff17ab24c68e078a4b2d77d79cd658a5d3cd50
+PASS width 197 peak 17/252 mean 48/15625 626146994f42ad5fd5d64afa010bd9dd120f21a22f5c42d8ed90a07a10156621
+PASS width 197 16 extreme points and three rational examples
+RUN constrained/section.py --width 201
+PASS width 201 varying middle branches [] destinations [] varying terminal labels 24 entries 444
+PASS width 201 peak 17/252 mean 48/15625 261ad572ffb501c507b379bf95291f3dcffff8e3256dc47ce71a8a8448f8bff9
+PASS width 201 peak 17/252 mean 48/15625 417e54b15101a1216e8f5af29e0e9f09aae07a6e43fbf0c857c327b78507f77b
+PASS width 201 peak 17/252 mean 48/15625 25da994cb7023b77f3e4232d7e64d5047f1a2a2eaa30faa365dc3b781375536b
+PASS width 201 peak 17/252 mean 48/15625 2109428cc21f917ffc93c3bc539be112acefd4d92670ec9f8b97dec43be26919
+PASS width 201 peak 17/252 mean 48/15625 743ae260b08270d015307738ad85e25c2b1b287655cb0f3115368e94a9878e00
+PASS width 201 peak 17/252 mean 48/15625 55649cd19610164b4687be87d7313d73d32e83e132fd48b6126b8941a0045313
+PASS width 201 peak 17/252 mean 48/15625 2d688b3018e5ab8fab2168c5fea2b820a2fdcea7a2a03fa4e995542b7e5b05bf
+PASS width 201 peak 17/252 mean 48/15625 7cf0d91fee8d951e6fbe7b7da92c0dd131f32d74700a36b893670f72c0aa1eb2
+PASS width 201 peak 17/252 mean 48/15625 b9878a189e7d20860b06e4fb6ee738f9db4b090ca34fa29fd76cc9fb901a6bdc
+PASS width 201 peak 17/252 mean 48/15625 1309265620677383e03d3ca1f9cd68407921a287c6a4688222e5a681c900d65a
+PASS width 201 peak 17/252 mean 48/15625 3a7d3e8fded8813d8eb8c997f1cd06c5481ddfdaec8a44d71e2ea70f972dee92
+PASS width 201 peak 17/252 mean 48/15625 b5cc950a03aea005eaee0e9c28e6d233f8c87db069395bf722364082b5f5bd18
+PASS width 201 peak 17/252 mean 48/15625 f6007a9f70597ea13d54dfb82e5abfbda914f60c7c0cd6deee0b88317f7a3872
+PASS width 201 peak 17/252 mean 48/15625 56b5c829ad178b5a3177cbf0d8d20c4d2e0b5fa3c027feec664939340ba4bd0c
+PASS width 201 peak 17/252 mean 48/15625 104d7c55350b5ce3f2cf82038db822aa11b2e74be24956c883d27785924baf61
+PASS width 201 peak 17/252 mean 48/15625 fc1336a78bc5685cced1fd1e1d8c00f989da9084936390c4afb6692fc68e9ff8
+PASS simultaneous minima on 1680 changing label / old-part pairs
+PASS width 201 peak 17/252 mean 48/15625 16437640aba4ee23e084f60be2f74480ece27301edfaee4b35ece4afbba9e05e
+PASS width 201 peak 17/252 mean 48/15625 54534db215015e23efa7bc7c357d1dac90b9d023b841ebf17bd79de93170e305
+PASS width 201 peak 17/252 mean 48/15625 73aca9b4f49a1ced86b56472001c3827b2174b312dd056afeb4341701a80c61d
+PASS width 201 16 extreme points and three rational examples
+Python 3.14.4
+RUN paper-review/law-audit.py
+All support unions and the two post-cut mixture identities checked.
+x=0  25 full and 400 partial triples  min common slack=18
+x=1  25 full and 400 partial triples  min common slack=18
+x=1/1000003  25 full and 400 partial triples  min common slack=18
+x=7/13  25 full and 400 partial triples  min common slack=18
+x=1000002/1000003  25 full and 400 partial triples  min common slack=18
+000234 (44, 46) other weights 123/2 15
+000134 (33, 35) other weights 123/2 15
+000124 (26, 28) other weights 123/2 15
+000123 (20, 22) other weights 123/2 15
+Five state laws checked, marked mass 224/336, lower bound 17/252.
+K6 1 0 need 18 common 24
+K6 1 2 need 18 common 23
+K6 1 3 need 18 common 23
+K6 1 4 need 18 common 23
+K6 1 5 need 18 common 23
+K=6, m=5/7 on A, all local deficits zero.
+RUN paper-review/mix-audit.py
+954bc17039052985f1840719c2d4ab504edf5452ff3ef08cd479f83c19e433e0 exact/data/machine179.json
+ebe648d3b8aff5e0507584c55f8431e4176d20f6e898e835619d9420fcb9dde0 constrained/tiny4.json
+PASS complete six-letter laws, earlier losses and tiny4 center
+ef07ba4bc03d3fbb427443e6be58d99930e485b954bab182e58d47889d128e16 constrained/vsol1-same.json
+ed71ac35d404bf6077cb3fbcf3950d8a98a8da22525f48e914c0326df376ed5e constrained/vsol1-different.json
+Distinct terminal tables under the 48 relabelings: 48
+PASS 48 tables for 16 vertices, 3150 cases each, all labels reached, exact profiles, peak 17/252, mean 48/15625, changed labels 185..216
+PASS common minimizing letters, size histogram [(1, 104), (2, 16), (3, 16), (4, 4), (5, 2100)] nonempty 216 sometimes preparable 168
+Uniform average over 16 differs from tiny4 at labels [185, 186, 187, 188, 193, 194, 195, 196, 201, 202, 203, 204, 209, 210, 211, 212]
+Uniform average over 48 differs from tiny4 at labels []
+Orbit separately, same = True , differences []
+Orbit separately, same = False , differences []
+PASS 209 labels, all reached, varying rows 24 varying transitions []
+PASS 205 labels, all reached, varying rows 20 varying transitions [(21, -1), (27, -1), (34, -1), (45, -1)]
+New residual edge probabilities ['2/69']
+PASS affine parameterization: 16 new vertices, exact preparation and center
+PASS 209 labels, all reached, varying rows 24 varying transitions []
+PASS 205 labels, all reached, varying rows 20 varying transitions [(21, -1), (27, -1), (34, -1), (45, -1)]
+New residual edge probabilities ['2/69']
+All checks passed.
+RUN constrained/section.py
+PASS width 197 varying middle branches [(21, -1), (27, -1), (34, -1), (45, -1)] destinations [126, 127, 128, 129, 130, 131] varying terminal labels 20 entries 396
+PASS width 197 peak 17/252 mean 48/15625 d8f09ea4d15cd7ab8a5b87ee4b2ffa0b427715be34daed8912c2af237703944d
+PASS width 197 peak 17/252 mean 48/15625 caa439af6a185150916f5aea328f2d9b423d7c5d218cbcaf693dce451b37422e
+PASS width 197 peak 17/252 mean 48/15625 f1d9286fd20b3dfa63205ba1aa92641026db4e5b718e1d0fddb7f561e08f1f6b
+PASS width 197 peak 17/252 mean 48/15625 d49bfc99631677747d8378ba4a2a926b3bbca981516eed1cbddf7a6528373a57
+PASS width 197 peak 17/252 mean 48/15625 5350efad0fc82343c5292aa1f25124aceaf906ba409676b5623435fbd9b4be06
+PASS width 197 peak 17/252 mean 48/15625 beafedd90a84f7fb6c35a7156323ff02d54b1bea62676863e365ad37ae3e100f
+PASS width 197 peak 17/252 mean 48/15625 a09221a6d89951923bdac76b5cf5e7363923fc5ffb64fb014629ad107fbd9ca3
+PASS width 197 peak 17/252 mean 48/15625 4ae72ae07842ec5e28f259c0c936dd8507edca07b30bb1669b5c6b2aa95d19c6
+PASS width 197 peak 17/252 mean 48/15625 f0365ffc352cc390ecc01fbd1fee1fcbfee44c879afd80148dda859f551a0bdb
+PASS width 197 peak 17/252 mean 48/15625 4cfd1922a09cfe449114b4b4674e6169a962511a109a864cc5af56b76c894cbb
+PASS width 197 peak 17/252 mean 48/15625 fb44856e286571c9e0a8acf5b9290b578d7494c04438f8d1cb1a4be00d3710d9
+PASS width 197 peak 17/252 mean 48/15625 545e1be6c5365253fe1d5a38c5bdde5fa1da3fc84f93c6da32b284953e281264
+PASS width 197 peak 17/252 mean 48/15625 344e8826d21b40f95e1a4a1926c01d20abe272090860548b969fe8c170c7bcf5
+PASS width 197 peak 17/252 mean 48/15625 14ea65e479fb12eecd793aaf7fb93cb990563d8d29ee0833070e4b43e8f17336
+PASS width 197 peak 17/252 mean 48/15625 8835dd56c446524277c5b7d310c91e0bb0f1adf939ddceed4179bec3a3cb18e9
+PASS width 197 peak 17/252 mean 48/15625 a9cbcc7801a55bc554dbd2b4fbf58a163559096f9cc3aaac30610af78dad95fa
+PASS simultaneous minima on 1400 changing label / old-part pairs
+PASS width 197 peak 17/252 mean 48/15625 8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d
+PASS width 197 peak 17/252 mean 48/15625 84140ab36e5443c20f391bd3b5ff17ab24c68e078a4b2d77d79cd658a5d3cd50
+PASS width 197 peak 17/252 mean 48/15625 626146994f42ad5fd5d64afa010bd9dd120f21a22f5c42d8ed90a07a10156621
+PASS width 197 16 extreme points and three rational examples
+RUN constrained/section.py --width 201
+PASS width 201 varying middle branches [] destinations [] varying terminal labels 24 entries 444
+PASS width 201 peak 17/252 mean 48/15625 261ad572ffb501c507b379bf95291f3dcffff8e3256dc47ce71a8a8448f8bff9
+PASS width 201 peak 17/252 mean 48/15625 417e54b15101a1216e8f5af29e0e9f09aae07a6e43fbf0c857c327b78507f77b
+PASS width 201 peak 17/252 mean 48/15625 25da994cb7023b77f3e4232d7e64d5047f1a2a2eaa30faa365dc3b781375536b
+PASS width 201 peak 17/252 mean 48/15625 2109428cc21f917ffc93c3bc539be112acefd4d92670ec9f8b97dec43be26919
+PASS width 201 peak 17/252 mean 48/15625 743ae260b08270d015307738ad85e25c2b1b287655cb0f3115368e94a9878e00
+PASS width 201 peak 17/252 mean 48/15625 55649cd19610164b4687be87d7313d73d32e83e132fd48b6126b8941a0045313
+PASS width 201 peak 17/252 mean 48/15625 2d688b3018e5ab8fab2168c5fea2b820a2fdcea7a2a03fa4e995542b7e5b05bf
+PASS width 201 peak 17/252 mean 48/15625 7cf0d91fee8d951e6fbe7b7da92c0dd131f32d74700a36b893670f72c0aa1eb2
+PASS width 201 peak 17/252 mean 48/15625 b9878a189e7d20860b06e4fb6ee738f9db4b090ca34fa29fd76cc9fb901a6bdc
+PASS width 201 peak 17/252 mean 48/15625 1309265620677383e03d3ca1f9cd68407921a287c6a4688222e5a681c900d65a
+PASS width 201 peak 17/252 mean 48/15625 3a7d3e8fded8813d8eb8c997f1cd06c5481ddfdaec8a44d71e2ea70f972dee92
+PASS width 201 peak 17/252 mean 48/15625 b5cc950a03aea005eaee0e9c28e6d233f8c87db069395bf722364082b5f5bd18
+PASS width 201 peak 17/252 mean 48/15625 f6007a9f70597ea13d54dfb82e5abfbda914f60c7c0cd6deee0b88317f7a3872
+PASS width 201 peak 17/252 mean 48/15625 56b5c829ad178b5a3177cbf0d8d20c4d2e0b5fa3c027feec664939340ba4bd0c
+PASS width 201 peak 17/252 mean 48/15625 104d7c55350b5ce3f2cf82038db822aa11b2e74be24956c883d27785924baf61
+PASS width 201 peak 17/252 mean 48/15625 fc1336a78bc5685cced1fd1e1d8c00f989da9084936390c4afb6692fc68e9ff8
+PASS simultaneous minima on 1680 changing label / old-part pairs
+PASS width 201 peak 17/252 mean 48/15625 16437640aba4ee23e084f60be2f74480ece27301edfaee4b35ece4afbba9e05e
+PASS width 201 peak 17/252 mean 48/15625 54534db215015e23efa7bc7c357d1dac90b9d023b841ebf17bd79de93170e305
+PASS width 201 peak 17/252 mean 48/15625 73aca9b4f49a1ced86b56472001c3827b2174b312dd056afeb4341701a80c61d
+PASS width 201 16 extreme points and three rational examples
+PASS bundle

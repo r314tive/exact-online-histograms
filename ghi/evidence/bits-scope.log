@@ -1,0 +1,3 @@
+REJECT fractional window 3/2 at Q=4 with high support 0,2
+PASS 50000 four-letter product for 171 forced rows incl 132 zero contributions
+PASS 960 direct contributions to read zero without the reusable-group action bit

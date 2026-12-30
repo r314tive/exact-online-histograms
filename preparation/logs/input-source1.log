@@ -1,0 +1,11 @@
+identical preprints/read-costs/state-limit/clock/machine179.json
+identical preprints/read-costs/state-limit/clock/single181.json
+identical preprints/read-costs/state-limit/clock/weighted181.json
+identical preprints/read-costs/state-limit/clock/small3.json
+identical preprints/read-costs/state-limit/clock/small4.json
+identical preprints/read-costs/state-limit/clock/backward.py
+identical preprints/read-costs/state-limit/clock/challenge.py
+export 3 afe9ca31f9617c178866669fa7828db331f523b3f111917d4eb2f89e36bc8acd True
+export 4 5976641a1c8de371da6ef458ad8242da85b2c0422e7034998c99a3e1a1d3f19d True
+export 5 5814113745e46be5a5f65c04a104a2d2b05b5170a689d93412fd3b19bb889d22 True
+PASS

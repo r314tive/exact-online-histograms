@@ -1,0 +1,2535 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{navy}{HTML}{143B58}
+\definecolor{teal}{HTML}{05655F}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+ pdfauthor={},
+ pdftitle={The last plateau in exact online sampling at width 188},
+ pdfsubject={Completing a sensitivity curve with free answers at the penultimate stop},
+ pdfkeywords={Exact sampling, finite memory, total variation, sharp tradeoff}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ssu}{\mathrm s}
+\newcommand{\ph}{\varphi}
+\newcommand{\Dt}{\mathcal D}
+\newcommand{\mt}[1]{\mathrm{#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\prf}{\textup{[P]}}
+\setlength{\emergencystretch}{1.2em}
+\addtolength{\textwidth}{2em}
+\addtolength{\oddsidemargin}{-1em}
+\addtolength{\evensidemargin}{-1em}
+\addtolength{\textheight}{33pt}
+\addtolength{\topmargin}{-16.5pt}
+\raggedbottom
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Cen}{\mathcal C}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\eij}[2]{[#1#2]}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ax}{\operatorname{ax}}
+\newcommand{\ol}{\overline}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\del}{\mathop{\rm d}\nolimits}
+\newcommand{\price}{\operatorname{pr}}
+\newcommand{\code}[1]{\textit{#1}}
+\newcommand{\sm}{\smallskip\noindent}
+\newcommand{\row}[1]{\boldsymbol{#1}}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\Js}{\mathcal J}
+\newcommand{\Bcap}{B}
+\newcommand{\PL}{P_{\times}}
+\title[The last plateau at width 188]{The last plateau in exact online sampling at width 188}
+\date{30 December 2026. Research draft}
+\keywords{Exact sampling, finite memory, total variation, sharp tradeoff}
+\thanks{The memory law after six symbols is prescribed. This local supplement
+continues the reduction and uses the finite certificates of~\cite{H}.}
+\begin{abstract}
+We complete a tradeoff between two Lipschitz constants
+of the output laws of an exact sampler. A constant
+segment begins strictly after the endpoint of an earlier
+interpolation. Its value is $(37-\sqrt{901})/36$.
+The next segment is reciprocal, followed by the
+absolute minimum $1/7$. A second construction at the
+penultimate stop extends the earlier arc without any
+preparation deficit at the earlier stops. The lower
+bound uses a count of the possible supports, a local
+rank identity and a quantitative inequality for the
+losses in three observed comparisons. We give equality
+conditions and exact checks at irrational junctions.
+\end{abstract}
+\maketitle
+
+\section{Completion of the curve}\label{intro}
+When can a family of exact sampling algorithms reduce
+its sensitivity to one parameter by accepting increased
+sensitivity to another? At width 188 the answer in~\cite{H}
+was known along three successive pieces beyond the first
+reciprocal segment. Its last construction ended when
+several probabilities vanished at once. We show that
+this constraint can be passed by changing the answers
+used if the stream ends one step earlier.
+
+\subsection{Model}
+The model is exactly that of~\cite[Section 1]{L}. An input
+and its stopping time are fixed independently of the coins.
+On a five-letter alphabet $\{0,1,2,3,4\}$, the sampler must
+return at every stop $n\le8$ the histogram law of a uniform
+sample of $\min(n,5)$ positions without replacement.
+It decides whether to read each symbol before seeing it,
+without knowing the stop signal. The clock is free. We
+require minimum reads at each prefix~\cite{B} and fix the
+law $\mu_w$ of the entire memory after each ordered
+six-letter history $w$ to that of \emph{machine179}
+in~\cite{D}.
+
+On a final read the old part of size four may be prepared
+before seeing the last input. We require the least mean
+deficit of preparation relative to knowing the past, namely
+$48/15625$ on uniform seven-letter histories~\cite{P}.
+The optimal profiles are indexed by two probability vectors
+$p,q$ on $I=\{1,2,3,4\}$. With $\Delta$ their simplex,
+we require the complete preparation vector of
+\cite[Section 1]{W} at each $(p,q)\in\Delta^2$.
+
+The table $T$ of joint probabilities of a seventh branch
+and a terminal label, in units of $1/56$, is common to
+all profiles. Its width is at most 188, counting reachable
+terminal labels. The answer law at stop seven is free subject to the
+same sampling and read constraints.
+For each terminal label $l$ and last input $c$ consider
+the entire observed output law $O_{lc}(p,q)$. We require
+that exactly fourteen labels change on some full slice
+$\Delta\times\{q_0\}$, meaning that $O_{lc}$ is nonconstant
+on the slice for at least one $c$. The number of changing
+labels across the whole product is unrestricted.
+
+Use total variation $\TV(x,y)=\frac12\sum_j|x_j-y_j|$.
+Write $L_p,L_q,L$ for the largest Lipschitz constants
+over $l,c$ when varying $p$ alone, $q$ alone, or the
+pair with the maximum of the two input distances.
+Partial constants are uniform in the other parameter.
+We impose $L_q\le B$ and write $f(d)$ for the infimum
+of $L_p$, with
+\[
+  d=\frac{75}{2}-\frac3{4B},\qquad B=\frac3{150-4d}.
+\]
+Here $d<75/2$ and $B>0$. Each optimization allows
+a new choice of the whole table $T$. In particular no
+earlier law at stop seven is imposed in the lower bound.
+
+\subsection{Result}
+The old endpoint and the new junctions are given by
+\begin{align*}
+ d_\star&=\frac{8531-2\sqrt{916369}}{520},
+ & D_3(d)&=\frac{d+64+\sqrt{d^2+16d+4096}}{14},\\
+ D_c&=\frac{74+2\sqrt{901}}{13},
+ & d_c&=\frac{1108-8\sqrt{901}}{65},\\
+ d_p&=\frac{17D_c}{12},&d_e&=\frac{119}{6},\\
+ \ell_c&=2/D_c=\frac{37-\sqrt{901}}{36},
+ & B_z&=\frac3{150-4d_z}\quad (z=\star,c,p,e).
+\end{align*}
+
+\begin{theorem}\label{main}
+From the endpoint $d_\star$ of the earlier construction
+onwards, the exact minimum is
+\begin{equation}\label{formula}
+ f(d)=
+ \begin{cases}
+  2/D_3(d) & d_\star\le d\le d_c,\\
+  \ell_c & d_c\le d\le d_p,\\
+  17/(6d)& d_p\le d\le d_e,\\
+  1/7 & d_e\le d<75/2.
+ \end{cases}
+\end{equation}
+For $L_q\le B$ the minimum of $L$ is the same.
+For $L_q=B$ the minimum of $L_p$ remains $f(d)$ and
+that of $L$ is $\max\{B,f(d)\}$. In each version the
+two minima are attained together. The constructions
+can have price fourteen at every $q$ and zero deficit
+at both earlier nontrivial stops.
+\end{theorem}
+
+The product price is unrestricted in this theorem.
+The construction on the first two pieces uses 22
+moving laws on the full product. On the last two,
+21 suffice. If the bound 21 is imposed throughout,
+the different optimum is the one in~\cite{O}.
+Both sets of assumptions allow free choice of the answer
+at the seventh stop. In particular fixing the answer
+law of an earlier construction could invalidate an
+upper bound.
+
+For completeness Table~\ref{corners} gives the junctions.
+Together with~\cite{L,H}, equation~\eqref{formula} covers
+the full feasible range $B\ge1/44$. For $9/2\le d\le5$
+use the minimum of $15/(2d)-1$ and $17/d-3$ from~\cite{L}.
+For $5\le d\le d_\star$ use~\cite[Theorem 1.1]{H}.
+The latter proof already bounds the new arc up to
+$d_c$. Its lower bound there is
+$\min\{2/D_3(d),21/(8d)\}=2/D_3(d)$ since
+$d_c<705/52$. We need new constructions and a bound
+valid farther to the right.
+
+\begin{table}[htbp]
+\caption{Junctions, rounded only for display.}\label{corners}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+  & $d$ & $B$ & $f(d)$\\
+\midrule
+Previous construction &12.723955&0.0302712&0.1950971\\
+Start of the plateau   &13.351795&0.0310582&0.1939816\\
+First reciprocal point &14.606196&0.0327600&0.1939816\\
+Absolute minimum       &19.833333&0.0424528&0.1428571\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The lower bound to be proved}
+The absolute minimum $1/7$ follows from the centre
+inequality~\cite[Lemma 3.1]{L}. It therefore suffices,
+for $d\ge d_c$, to prove
+\begin{equation}\label{later}
+           L_p\ge\min\{\ell_c,17/(6d)\}.
+\end{equation}
+Assume $L_p<\infty$ and put
+\[
+  D=2/L_p,\qquad \epsilon=dL_p-2,\qquad
+  d=D(1+\epsilon/2).
+\]
+Here $D\le d$ by~\cite[Section 7]{L} and $D\le14$.
+A counterexample has $D>D_c$ and $\epsilon<5/6$.
+To include equality we make the reduction under
+\begin{equation}\label{box}
+           D\ge1031/100,\qquad 0\le\epsilon\le5/6.
+\end{equation}
+At $\epsilon=5/6$ the alternative in which the second
+moving label is confined will be left open. It already
+satisfies~\eqref{later}. This endpoint distinction is
+needed for the equality conditions.
+
+The incidence analysis in~\cite{H} was carried out for a
+smaller range, in particular with $\epsilon<5/8$ on the
+third arc. We record the modifications in detail. They
+are needed even though the last scalar comparison no
+longer uses the upper bound on $\epsilon$. In the surviving
+case we obtain nonnegative losses $E,\tau,A,R$ with
+\begin{equation}\label{stab}
+   13D^2-148D+144+6(E+\tau)+120A+25R\le0 .
+\end{equation}
+The larger root of the first polynomial is exactly $D_c$.
+
+\section{Four corners and two moving labels}\label{four}
+We specify the facts taken from the earlier papers. All
+branch identities below are in the units of
+\cite[Section 2]{L}. The finite linear tests use the
+same face of optimal laws as in~\cite{C}. Their inputs
+are the original equations for histories and supports.
+In particular, none is inferred by fitting the endpoint
+constructions.
+
+\subsection{Rows}
+For a terminal label let $S_y$ be its skip probability
+on histogram $y$. At final input $c$ the probability
+of reading and returning $v+c$ is written as $P_v+F_c(v)$.
+Here $P_v$ is the minimum over $c$ and $F$ is the
+remaining nonnegative part. We use the recovery and
+mixture results of~\cite[Section 2]{C}. With $T$ fixed,
+these quantities are recovered from the observed laws
+at reachable labels. In particular a label constant
+in its observations on the four corners is constant
+in all its parts there. For the rank calculation we
+use their admissible equal-weight mixture.
+
+Put $U_i=01234-i$, $W_i=0U_i$, $[ij]=00xy$
+when $\{i,j,x,y\}=I$. A star at $i$ consists of
+the three edges $ij$. In particular $[ij]$ denotes
+an old part indexed by its two missing nonzero letters.
+Use zero-based memory indices
+\[
+ K=(44,33,26,20),\qquad t^0=(153,113,110,108).
+\]
+We list the seventh branches, with $\star$ denoting a skip
+and integers denoting the input on a read.
+\[
+ \begin{array}{ccl}
+ \toprule
+ \text{state }s&\text{multiplier}&\text{branches}\\
+ \midrule
+ K_i&\alpha=123/112&
+ M_i=(s,\star),\ N_i=(s,0),\ B_i=(s,i)\\
+ K_i+1&\beta=69/56&
+ h_i=(s,\star),\ P_i^*=(s,0),\ Q_i=(s,i),\ R_{ij}=(s,j),\ j\ne i\\
+ K_i+2&\gamma=45/112& Z_i=(s,0)\\
+ t_i^0&\omega=15/112& E_i^0=(s,0)\\
+ \bottomrule
+ \end{array}
+\]
+On a branch, $S,P,F$ denote the sums over labels
+with weights $T$ times the indicated multiplier.
+On $R_{ij}$ the indices are distinct members of $I$.
+
+Evaluate at $p=e_a$ on the selected slice. Write
+$x_{ij}=p_i+p_j$ only at these four points.
+By~\cite[Section 2]{L}, we have
+\begin{align*}
+ H_{ij}&=P_{[ij]}(h_i),&
+ u_{ij}&=P_{[ij]}(Q_i)=P_{[ij]}(R_{ij}),\\
+ T_i'&=P_{U_i}(Q_i),&
+ A_i&=T_i'+S_{W_i}(Q_i).
+\end{align*}
+Introduce $G^0_{ij}=H_{ij}+u_{ij}$. Then
+\begin{align}
+ G^0_{ij}+G^0_{ji}&=9-2x_{ij},&
+ A_i+\sum_{j\ne i}u_{ij}&=3,\label{edge}\\
+ \sum_{i\ne j}G^0_{ij}&=9+4(1-p_j),&
+ \sum_{j\ne i}G^0_{ij}&=|h_i|-12=12.\label{in}
+\end{align}
+For the last equality sum the three edge equations
+and subtract the incoming column at $i$. In particular
+$|h_i|=24$, $|P_i^*|=45$ in these units. Two further
+identities used throughout are
+\begin{equation}\label{hbalance}
+ S_{W_i}(h_i)+S_{W_i}(Q_i)=9,\qquad P_{U_i}(h_i)+T_i'=6.
+\end{equation}
+They are verified in \code{read-root8/premises.py}.
+The row totals also follow directly by fixing the
+seventh skip from the history $012340$ as
+in~\cite[Section 4]{T}.
+
+\subsection{Labels and centres}
+Invoke the four-point classification in~\cite[Sections 2--3]{R}
+and~\cite[Section 2]{L}. The fourteen movers include twelve
+residual suppliers. In particular $D_i$ is the only residual
+supplier on the three $R_{is}$, with the same positive weight
+$d_i\le d$ there and on $N_i$. Its scaled residual mass is
+two and
+\[
+              d_i F_j(D_i,[ij])=2x_{ij}\qquad(j\ne i).
+\]
+There are two more movers $\lambda,\rho$ with proportional
+increments of opposite signs. One row of $H$, denoted by $r$,
+has changes in at least two positions. Write $J=I\setminus\{r\}$.
+The first mover occurs on $h_r$. In the confined alternative
+the second is restricted to $P_r^*$. Otherwise both are pure,
+meaning zero residual mass, with zero skip mass on $01234$
+at the four points. In this case their preparations and
+skips have the same negative ratio of increments across
+the four vertices. There is no assumption of price 21 on
+the full product to force confinement.
+
+Following~\cite[Section 2]{L}, call $i\ne a$ a centre for
+block $a$ if the total preparation of $0aax$ with
+$x\in I\setminus\{i,a\}$ vanishes on $(K_i+2,a)$ at
+the four-point mixture. This is equivalent to vanishing
+at all four vertices. At least one centre exists by
+\cite[Proposition 5.7]{C}. A centre for $a$ satisfies
+\begin{equation}\label{centre}
+       T_i'\ge2+P_{U_i}(R_{ia}),\qquad
+       5D/6\le d_i\le12
+\end{equation}
+by the slack identity and~\cite[Lemma 3.1]{L}.
+
+\subsection{Two drops}
+Define $m_{is},M_i^0$ for every $i\in I$, $s\ne i$.
+Use $C_i,E_{ij}$ for $i,j\in J$, $i\ne j$. Thus
+\begin{align*}
+ m_{is}&=\min_a u_{is}(e_a),\qquad M_i^0=\sum_{s\ne i}m_{is},
+                 & C_i&=A_i+M_i^0 \quad (i\in J),\\
+ A&=\sum_{i\in J}\left(A_i+\sum_{s\ne i}u_{is}(e_s)\right),
+                 & E_{ij}&=2+u_{ir}(e_i)-u_{ir}(e_j).
+\end{align*}
+Here $A_i$ is constant outside $r$ by~\eqref{edge} and
+\eqref{in}. We measure changes of $u_{is}$ for $i\ne r$ on
+$R_{is}$, since the pair may occur on $Q_i$.
+Our $A$ includes the diagonal evaluations,
+as in~\cite{H}. It corresponds to $A+\Gamma$ in~\cite{O}.
+For $\{i,j,k\}=J$, subtract the values at
+$e_i,e_j$ on edge $ri$. Since $H_{ir}$ is fixed,
+\[
+ G^0_{ri}(e_j)-G^0_{ri}(e_i)=E_{ij}.
+\]
+By the row and column sums in~\eqref{in},
+\[
+ \sum_s\sum_{a\ne s}(G^0_{sa}(e_j)-G^0_{sa}(e_a))
+   =48-36=12.
+\]
+Rows $s\in J$ contribute $9-A$ by~\eqref{edge} and
+constancy of $H_{s\cdot}$. Thus the remaining row gives
+$E_{ij}+E_{kj}=3+A$. Each drop satisfies
+$E_{ij}\le d_iL_p$ by~\cite[Lemma 2.1]{L}. It follows that
+\begin{equation}\label{missingcost}
+       \sum_{i\in J} C_i\le A\le 1+2\epsilon\le8/3,
+       \qquad d_i+d_k\ge D(3+A)/2 .
+\end{equation}
+These calculations precede the choice of a fixed position
+in the varying row and work in both alternatives.
+
+
+\subsection{Two mass estimates}
+Write $b_v=d_vP_{U_v}(D_v)$ at a corner, and use the indicated
+branch multipliers. For $v\ne s$, put $z=(t_v^0,s)$ and
+$\sigma=S_{sU_v}$. A face identity is
+\[
+ P_{U_v}(R_{vs})-T'_v=\frac{47}8-\frac14\left(
+  \sum_{\ell=3}^5\gamma P^{\rm raw}_{U_v}(K_v+\ell,s)
+        +\sigma(z)+\sum_{x\in I\setminus\{s,v\}}P_{0ssx}(z)\right).
+\]
+Here the superscript denotes the value before multiplication
+and $z$ uses $\omega$. In particular $b_v-T'_v\le47/8$.
+If $v$ is a centre we instead have $b_v\le T'_v-2$.
+The three shared preparations on $D_v$ sum in its scale to
+at most $3-A_v$ by the three rows $R_{vs}$.
+Its residual mass is two. Thus on the original rows
+\begin{equation}\label{awayS}
+  S_{W_v}(B_s)=S_{W_v}(R_{vs})-S_{W_v}(Q_v)
+  \ge d_v-5+T'_v-b_v .
+\end{equation}
+Let $L_v^N$ be the sum of the skip $W_v$ and preparations $U_v$
+and $[v\ell]$ on $N_v$ in scale $\alpha$.
+By the identities of~\cite[Section 5]{L}, valid on this face,
+\begin{equation}\label{awayN}
+ \sum_v L_v^N=50,\quad P_{U_v}(N_v)\ge13/2-T'_v,\quad
+ L_v^N\ge d_v-2+13/2-T'_v-b_v .
+\end{equation}
+The last estimate counts all $U_v$ preparation but only the
+skip and shared preparations of $D_v$.
+These checks are reproduced in \code{away-three/face.py}
+and its imports. They are statements on the face, so we
+may apply them before any combination of the moving labels.
+
+\begin{lemma}\label{offtwo}
+Under~\eqref{box}, if some $i\in J$ is a centre then
+$i$ is the only centre and the pair is pure. Moreover
+\begin{equation}\label{offsmall}
+ 0\le A-2\le 24/D+\epsilon-3<1/6,\qquad
+ \sum_{v\in J}d_v\ge D(3+A)-12.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $J=\{i,j,k\}$. By~\eqref{centre}, $A\ge2$.
+Since $d_i\le12$ and $d_j,d_k\le d$, both claims in
+\eqref{offsmall} follow from~\eqref{missingcost}.
+A second centre in $J$ would require $A\ge4$.
+
+Work at $e_r$. By~\eqref{awayN} we have
+$L_v^N+2\ge d_v+13/2-T'_v-b_v$.
+At $i$ the last three terms sum to at least
+$9/2-2(T'_i-2)$. At $j,k$ their sum is at least
+$5/8-2T'_v$ in each case. Thus
+\[
+  \sum_{v\in J}(L_v^N+2)
+  \ge D(3+A)-12+23/4-2(A-2)\ge181/4,
+\]
+even using only $D\ge103/10$. The total is 58,
+so $L_r^N+2\le51/4$. If $r$ is a centre, the
+three repeated-output comparisons of
+\cite[Lemma 3.1]{L} give $6d_r\ge D(6-Z)$,
+where $Z$ is the total scaled shared preparation
+on $D_r$ at $e_r$. Since $Z\le3-T'_r$,
+\[
+ L_r^N+2\ge D(3+T'_r)/6+17/2-2T'_r
+ \ge 64/5>51/4 .
+\]
+In the second inequality replace $D$ by $103/10$,
+then use $T'_r\le3$.
+
+If the pair is confined, write $n$ for the scaled
+weight of $\lambda$ on $N_r$. By the combined
+inequality of~\cite[Section 4]{L},
+\begin{equation}\label{confin}
+ 6dL_p\ge6(d_r+n)L_p\ge 12+3(3+A)-4Z .
+\end{equation}
+Here a nonnegative term has been omitted. Since $Z\le3$,
+the last expression is at least 15. All parts of
+$\lambda$ on $N_r$ contribute to $L_r^N$, and the
+nonresidual mass of $D_r$ is $d_r-2$. Therefore
+$L_r^N+2\ge d_r+n\ge5D/4>51/4$, again impossible.
+\end{proof}
+
+If no centre lies in $J$, then $r$ is a centre
+and $Z\le1$. In the confined alternative~\eqref{confin}
+gives $6dL_p\ge17$, as required in~\eqref{later}.
+We may henceforth assume the pure alternative with
+a unique centre. We prove that it forces $D\le D_c$.
+
+\section{An incidence calculation for both possible centres}\label{where}
+In the next two sections the word \emph{centre} may also
+refer to the vertex of a star of shared contacts. We
+specify when we mean the condition~\eqref{centre}.
+A stationary label is one fixed on the four corners.
+Throughout the rank argument a pure column has
+$F=0$ and $S_{01234}=0$.
+If exactly two positions of $H_{r\cdot}$ vary, denote
+them by $rj,rk$ and write $rt$ for the remaining one.
+The only rows of the form $(K_i,s)$, $s\in I$, that
+can then use the pair are
+\[
+                 X=(K_r,t),\qquad Y=B_t=(K_t,t).
+\]
+With all three positions varying no such row can use
+either member. We distinguish the original rows from
+their projection below.
+
+\subsection{Deletion and first projection}
+We recall the dimension argument of~\cite[Section 3]{H}
+and check which parts depend on the location of the
+unique centre. A shared physical contact refers to a
+positive part entering one of the six shared forms
+of~\cite[Section 3]{C}, even if its net value is zero.
+
+Delete the two pure columns temporarily. On the 250 graphs
+remaining after removal of the graph for $0000(I\setminus\{r\})$
+the skip rank is at least 124. The five pure $U$ rows
+give a total of 129 kernel directions. Both columns
+are absent from the $U$ witnesses, the 54 ordinary
+rows and the confined local witnesses of the dimension count.
+They have no local contacts or double skips. In the
+shared $G$ rows the only possible changes are at $X,Y$
+by intersection of the supports for $[rj]$ and $[rk]$.
+In particular the local part of the mixed witness using
+$X$ is unchanged. These support tests, including the
+ranks after the deletion, are checked for every ordering
+in \code{read-root8/premises.py}.
+
+Here and in the incidence calculation only, shared forms
+on branches use the original units of $1/56$, before
+multiplication by $\alpha,\beta,\gamma,\omega$. Write
+\[
+ \delta_{\rm ph}[ij]=3P_{[ij]}-
+       \sum_{c=0}^4(1+[ij]_c)S_{[ij]+c}.
+\]
+Use the 854 selected pure rows of~\cite[Section 4]{W}
+to define external labels by absence from these rows.
+The 54 rows with no shared contacts use $6+a_{\rm ext}$
+external labels. The four local ranks $k'_i$ are counted
+on columns whose contacts are confined to the corresponding
+blocks. The local argument for~\cite[Lemma 5.1]{R} gives
+\begin{equation}\label{ordinary}
+                a_{\rm ext}+\sum_i k'_i\ge21 .
+\end{equation}
+Here the local argument uses the unique centre $i_0$. Every incoming pair of block $i_0$ is
+strictly positive. In the definition before~\eqref{centre}
+the relevant sum is positive for each $p\ne i_0$,
+since such a $p$ is not a centre. To see the transfer when $i_0\ne r$,
+repeat the column selection in~\cite[Section 3]{H}
+with $i_0$ as the distinguished block. Equal cost twenty
+would require four local ranks of four and four extra
+external dimensions. Choose a private witness at each of
+the other blocks of type $\mt o,\mt r$ and a positive
+star column at each of type $\mt d,\mt m$. The first
+ones are independent by their private rows. The others
+are independent modulo block $i_0$ by looking at the
+triangle outside $i_0$. One or two stars have an edge
+to an unused vertex. With three nonzero coefficients two
+have the same sign on their common edge. This leaves only
+one external dimension at $i_0$. The exclusions of
+$\mt m$, strict $\mt r$ and $\mt d$ apply directly.
+
+In case $\mt o$ at $i_0$, the three selected
+mixed skips and two more coefficients on the associated
+$R$ rows cannot use either mover, which has no local
+contact. Even if $i_0=t$ the retained skip $S_{tU_r}$
+on $X$ and the required preparation at the local part
+of $R_{rt}$ are unchanged. Only two dimensions remain
+since $188-(2+129+24+10+16+3+2)=2$. Use a source
+outside $\{i_0,r,t\}$, omitting $t$ if all positions
+vary. The five selected coefficients vanish there, and
+its unmodified shared rows have rank at least two.
+There is no room for an external contact on its $B$
+row. The all-ones vector would have to belong to the
+span of two stars, which miss an edge. This proves
+\eqref{ordinary} in either location.
+
+\subsection{The list and its projections}
+Start with the selected pure labels after deletion. Enlarge
+the list by including every stationary pure label whose
+nonempty shared contacts fit on a single star. Zero shared contacts
+need no enlargement. This convention in particular includes
+the relevant suppliers on the $R_{is}$, on $(75,0),B_s$
+and on the auxiliary pure rows used later. They are
+disjoint from the 24 positive residual charges and the
+external labels of the 54. Call the list $\calJ$.
+Among the labels left after deletion of the pair, call the
+suppliers of shared contacts on $(75,0),B_s$ outside $\calJ$
+wide. Let $z$ count them. Record the set of
+users of each among the four $B_s$, including the empty
+set. Such a set has size at most two by intersection
+of supports.
+
+Use the separated projection of~\cite[Section 5]{R}.
+An edge is an axis when some member of $\calJ$ has that
+single physical contact and a nonzero value there.
+Let $\A$ now denote the set of axes. A column with
+several contacts has a unique centre determined before
+axes are removed. Copy its non-axis coordinates into
+the component for that centre. Retain the physical
+axis coordinates, and in each component the coefficient
+of every multiple-contact column with a double skip
+$00ssx$, $s\ne x$ in $I$. In this first count also
+retain $\chi=S_{W_r}$ in the root component.
+
+Eliminate axes using the single-contact witnesses.
+The remaining components form a direct sum. The 129
+kernel directions vanish on this projection, since the
+only graph that could contribute to $\chi$ was removed.
+The local confined directions also vanish. The same
+support argument still applies after enlargement, since
+it can only add axes and remove copied coordinates and
+does not change the retained coefficients of the graphs.
+For projected rank $R'$ we therefore have
+\begin{equation}\label{budget}
+         R'+z\le188-(2+129+24+6+21)=6 .
+\end{equation}
+
+\subsection{Zeros on a star}
+We say that \emph{rule R} holds if, for every $i\in J$,
+its component is nonzero on each incident non-axis
+edge. Here are the volume tests we use. They require
+only the original rows at $i\in J$.
+\begin{lemma}\label{volume}
+Under~\eqref{missingcost}, an absent component in $J$
+has at most one incident non-axis edge. Two such
+components with one each must have that same edge.
+If the component at $i\in J$ vanishes on an incident
+non-axis edge $ib$ then, with $k,\ell$ the two other
+vertices,
+\begin{equation}\label{voloff}
+ S_{W_i}(Z_i)\le3m_{ib},\quad
+ 3\le A_i+4m_{ib}+\tfrac12(m_{ik}+m_{i\ell})\le4C_i.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the volume identities of~\cite[Section 10]{H},
+before the final substitutions there. The zero on $ib$
+excludes a negative contribution of $-S_{W_i}$ there
+without a balancing preparation, giving the first
+inequality of~\eqref{voloff}. Adding the two partial
+volume inequalities at $k,\ell$ gives the rest.
+The proof of these identities never uses a centre at $r$.
+For two missing edges at the same vertex the contradiction
+becomes $8\le5C_i/2\le20/3$. For two separate edges
+at distinct absent components $i,k$ it becomes
+$7\ge18-4(C_i+C_k)\ge22/3$. These are the only
+places where the larger bound on $A$ matters.
+\end{proof}
+
+\begin{lemma}\label{forced}
+If rule R holds, exactly two positions vary.
+At least one of $X,Y$ uses the pair. In their sum both
+labels occur and all changes due to them cancel. On
+the four corners they allow only the skip $W_r$ and
+preparations $U_r,[rj],[rk]$. Any member used on $Y$
+also excludes $U_r$.
+\end{lemma}
+\begin{proof}
+If all three positions vary, or if both rows avoid the
+pair, none of the shared $G,B$ rows changes on deletion.
+Use the proof of~\cite[Lemma 6.2]{R}. Its incidence
+argument uses the unaltered $G,B$ rows, the projection
+with $\chi$, rule R, the wide user restrictions and
+$R'+z\le6$. Each of these conditions holds here even
+when only two positions vary, since in that case both
+$X$ and $Y$ avoid the pair. They are incompatible.
+The sum of each changing preparation over $(K_i,t)$
+is fixed, and the other two summands do not use either
+mover. The ratio of their changes now forces both labels
+to occur in $X+Y$ in the cancelling proportion. Intersect
+their allowed supports with the two rows, as in the
+proof of~\cite[Lemma 4.1]{R}. This gives exactly the
+stated restrictions.
+\end{proof}
+
+\subsection{Projection after combination}\label{comb}
+Orient the pair so that the changes of $\lambda$ on
+the two varying preparations are positive multiples
+of the changes on $h_r$. Write $a,b$ for the two
+positive numbers such that the respective multipliers
+for $\lambda,\rho$ are $1/a,-1/b$. Thus $a:b$ is
+the cancelling proportion, independent of the row.
+Combine the two columns at the mixture as in the
+proof of~\cite[Lemma 4.1]{R}. Write $\mathcal C$ for the
+single law $(a\lambda+b\rho)/(a+b)$. The cancellation
+used in Lemma~\ref{forced} makes it stationary. Restore
+the deleted graph using this law. Indeed only the second
+group of two movers can change there, and the total of
+each moving preparation is fixed on the graph. The same
+holds at $(75,0)$. On $X,Y$ we need less. Preserve
+the sum over these rows of the two active preparations
+and the skip, coordinate by coordinate. Also preserve the
+total of these three parts on each individual row.
+If their total is $c>0$ on $\mathcal C$ and their
+weighted contributions from the pair are $b_X,b_Y$ on
+the two rows, use weights $b_X/c,b_Y/c$. The sum
+is the original weight of the pair on $X+Y$. On these
+rows this represents only a projection. The $U_r$ part
+of $\mathcal C$ need not be allowed on $Y$.
+
+Now omit $\chi$ but retain every other coordinate.
+The restored graph supplies one more kernel direction,
+paid for by the one new column. The latter has both
+active preparations positive and no double skip. Thus it
+adds no axis or retained coefficient. In this projection
+write $h_i'$ for the component ranks and
+\begin{equation}\label{rank}
+ R'=|\A|+\sum_i h_i',\qquad R'+z\le6.
+\end{equation}
+This time the arithmetic is $187-130-24-6-21=6$.
+In particular the wide labels and their users remain
+unchanged.
+
+Put $\xi=41/336=\alpha/9$. At each source $s$ and
+target $i\ne s$, use
+\[
+ G_{si}=-\xi\delta_{\rm ph}(K_i,s),\quad g_{si}=G_{si}[si],
+ \quad s_{si}=\xi S_{W_i}(B_s),\quad p_{si}=\xi P_{00si}(B_s).
+\]
+Here $00si$ uses $s,i$ themselves. The row equations of
+\cite[Section 3]{C} still read
+\begin{align}
+  g_{si}+s_{si}&=1,\quad 0\le g_{si}\le1,&
+  \sum_{i\ne s}g_{si}&=1+\sum_{i\ne s}p_{si},\label{sumg}\\
+  \sum_{i\ne s}G_{si}&=\one+\xi\delta_{\rm ph}(B_s).
+       \label{sumb}
+\end{align}
+Indeed only $G_{tr}$ and the data at $B_t$ may have
+changed. The sum of the two skip contributions at $rt$,
+the total contact mass on $Y$ and the entire shared
+vector on $X+Y$ were preserved. The three $G$ at a source
+have rank at least two by these equations. They use no
+component at the source, so $R'\ge2+\max h_i'$.
+
+Lift the negative multiples defining the $G$ to the
+separated coordinates, using the same coefficients.
+Subtract from their sum the lift of the narrow
+contributions to $\xi\delta_{\rm ph}(B_s)$, calling
+the result $\mathcal L_s$. Thus its physical vector
+is $\one$ plus the wide contribution. Its component at
+$s$ is zero, since there is no multiple-contact supplier
+centred at $s$ on $B_s$. Write $e_{si}$ for the wide
+part of $s_{si}$. We draw $s\to i$ if $e_{si}<1$.
+On a non-axis edge $si$ only centre $i$ supplies
+$\mathcal L_s[si]=1-e_{si}$. Positive $g_{si}$ forces
+this arrow. A source with no wide user is called free,
+and a component of dimension one a line.
+
+These definitions also apply without combination if
+the pair is absent from every $(K_i,s)$ with $s\in I$.
+In that case use the first projection, keeping $\chi$.
+
+\subsection{Losses and arrow tests}
+
+For each centre $i$ mark a source $s$ if a retained
+double-skip coefficient occurs on $(K_i,s)$ or $R_{is}$.
+The set $K_i'$ of marks has size at most $h_i'$.
+At source $s$ the available dimension at $i$ is at
+most $h_i'-|K_i'\setminus\{s\}|$. Indeed a double
+skip on either row repeats $s$, so distinct marks give
+independent coordinates and marks of other sources are
+zero on both $G_{si}$ and $\mathcal L_s$.
+
+On unmodified rows make a directed comparison on $ib$
+if $ib$ is off the axes, $s\notin\{i,b\}$ and
+$s\notin K_i'$. In the combined count also omit
+$(s,i)=(t,r)$ unless \emph{both} $rj,rk$ are off
+the axes. When the shared entries of the original
+$(K_i,s)$ are fixed on the four corners, we have
+\begin{equation}\label{loss}
+        0\le 3(g_{si}-G_{si}[ib])\le m_{ib}.
+\end{equation}
+To see this, write $[ib]=00sx$ and
+$F'=3P_{[ib]}-2S_{00ssx}$.
+By the transverse identities of~\cite[Section 7]{R},
+the sum of $F'$ on $(K_i,s)$ and $R_{is}$ in the
+respective scales $\alpha,\beta$ is $3u_{ib}$, and
+its first term is $9(g_{si}-G_{si}[ib])$.
+Both terms are nonnegative even before averaging.
+A negative supplier would need the double skip, excluded
+on $D_i$ and on the pair. A multiple-contact supplier
+would be marked. A single contact has physical value
+zero off the axes and such a double-skip supplier is
+stationary. The first term is constant under the
+stated hypothesis, so we can take the minimum of
+$u_{ib}$ on the right. This applies to every ordinary
+comparison and all combined comparisons with $s\ne t$.
+On the original $X$ we use only the pointwise bound
+at the specified corner unless the pair cancels on
+$X$ itself.
+
+Call an edge tested at $s$ if both its directions are
+compared there. Let $n_s$ count such edges and let
+$M^{(s)}$ be the sum of the actual scaled losses
+$m_{ib}^{(s)}=3(g_{si}-G_{si}[ib])$ over the directed comparisons. For comparisons with the fixed entries above,
+$M^{(s)}\le\sum_i M_i^0$. For a tested edge $ib$ and
+the remaining vertex $x$, equations~\eqref{sumg}
+and~\eqref{sumb} give
+\[
+             3p_{sx}=1-(g_{si}-G_{si}[ib])-(g_{sb}-G_{sb}[ib]).
+\]
+In particular
+\begin{equation}\label{large}
+           9\sum_{i\ne s}g_{si}\ge9+3n_s-M^{(s)} .
+\end{equation}
+The formula also holds when some $p_{sx}$ are zero.
+
+\paragraph{Two targets at the modified source.}
+In the combined counts below we will have $\sum_i M_i^0\le\epsilon$.
+For a source $s\ne t$ use the comparisons above with
+$M^{(s)}\le\epsilon$.
+At $s=t$ the combined incidence count uses only the
+following implication. If a test occurs, at least two
+targets are required, so if just two remain both arrows
+must hold. Indeed, if the new coefficient on $Y$ is
+positive, the combined law contributes a strictly positive
+shared preparation there. Thus $\sum_{i\ne t}g_{ti}>1$
+by~\eqref{sumg}, even without a test. Otherwise the pair
+was absent from $Y$, since each member has positive active
+preparation mass at the mixture and can use only contact
+parts on $Y$. The cancelling proportion on $X+Y$ then
+holds on $X$ alone. The replacement preserves its shared
+entries and the unmodified comparisons apply to all tested
+edges. In either case we obtain the stated implication.
+No individual positivity test or estimate of the sum
+of losses at $t$ is used in the combined count.
+
+\subsection{Combined count}\label{sieve}
+Here is the finite test of~\cite[Section 4]{H}
+with the modified justification at $t$. It applies
+under rule R when $\sum_i M_i^0\le\epsilon$.
+\begin{enumerate}
+\item Keep all vertex names, in order $r,t,j,k$.
+Choose axes, component ranks and a multiset of $z$
+wide user sets, each of size at most two. Require
+$2+\max h_i'\le R'\le6-z$. If $i\ne r$ has rank zero,
+all incident edges are axes by rule R.
+\item An arrow $s\to i$ is mandatory when every wide
+supplier at $s$ is also used at $i$, since these suppliers
+forbid $W_i$. In a triangle without axes, two lines
+with arrows both ways and a free third vertex are
+impossible by~\cite[Lemma 6.1]{R}. Remove a target
+if its arrow, with the reverse mandatory, creates
+this pattern.
+\item Enumerate the marks $K_i'$ up to size $h_i'$.
+At source $s$ remove a target $i$ when $si$ is off
+the axes and the available dimension there vanishes.
+Reject removal of any mandatory arrow.
+\item In a triangle $sik$ off the axes, suppose $i$
+has zero available dimension at $s$, $k\ne r$ is
+a line and $s$ has a sole wide supplier shared with $k$.
+Then that supplier carries all of $W_i$, and permits
+neither $W_k$ nor preparation on $ik$. This requires
+one on $sk$ and zero on $ik$ from the line at $k$
+in $\mathcal L_s$, impossible by rule R.
+Notice that absence is required only at this source.
+\item Require some target by~\eqref{sumg}. If $n_s>0$,
+require at least two and, when just two remain,
+record both arrows. For $s\ne t$ this follows
+from~\eqref{large}. At $t$ use the preceding argument.
+Repeat the triangle test with the recorded arrows.
+\end{enumerate}
+
+For later use recall the positive-line tests
+of~\cite[Section 7]{R}. A positive representative has
+all non-axis coordinates positive and no retained
+double skip. In a triangle $sib$ off the axes,
+if $i,b$ are positive lines with arrows both ways and
+$p_{sx}>0$ for the remaining vertex $x$, a wide
+supplier at $s$ used at neither $i$ nor $b$ is necessary.
+If all three are positive lines, two vertices cannot have
+the same sole wide supplier. The proofs use only signs,
+directions on lines and the skip and preparation supports
+on $B_s$. The projected use at $Y$ respects these supports
+because its possible $U_r$ part enters none of the shared
+coordinates.
+
+The first count is before choosing marks or testing arrows.
+The second includes marks. These are counts of necessary
+conditions on labelled data.
+\[
+ \begin{array}{c rr}
+ \toprule
+ z&\text{rank and user patterns}&\text{assignments left}\\
+ \midrule
+ 0&245&4\\
+ 1&693&3\\
+ 2&726&3\\
+ 3&286&0\\
+ 4&0&0\\
+ \bottomrule
+ \end{array}
+\]
+None of the survivors has a mark.
+All have at least two tests at $r$ except for the
+case of six axes. That case has no wide label and is
+impossible. The stationary single-contact witnesses
+already use all six available dimensions. Hence $\chi$
+on their span and the other stationary columns is
+determined by the physical vector. But $\mathcal L_r$
+and $\mathcal L_j$ both have physical vector $\one$
+and $\chi$ values zero and minus one respectively.
+Neither source is affected by the compression.
+\code{stop-seven/high.py} reproduces the ten assignments,
+also running the cases with and without a positive new
+weight on $Y$ separately.
+
+\section{Finding the four-cycle}\label{cycle}
+\subsection{Excluding a centre away from the changing row}
+Suppose some $i\in J$ is a centre. In this paragraph set
+$E'=A-2$. Rule R holds. Indeed, by~\eqref{offsmall}
+and $A_i\ge2$,
+\[
+   \sum_{v\in J}(A_v+4M_v^0)\le 2+4E'<3 ,
+\]
+whereas a zero on a non-axis edge requires at least
+three by~\eqref{voloff}. Lemma~\ref{forced} makes
+the compression available. For $a\in J\setminus\{t\}$
+the fixed edge and the two drops give
+\[
+ u_{rt}(e_a)-u_{rt}(e_t)=E_{ta}
+       \ge3+A-(2+\epsilon)=3+E'-\epsilon .
+\]
+Since $\sum_{b\in J}u_{rb}(e_a)\le3$, we get
+$M_r^0\le\epsilon-E'$. The other minima sum to at
+most $E'$. The count of Section~\ref{sieve} thus applies.
+Every survivor has at least two tests at $r$.
+This is an unmodified source, so
+$9\sum_{v\in J}g_{rv}\ge15-\epsilon$. Yet
+\[
+  \sum_{v\in J} S_{W_v}(B_r)\ge
+  \sum_{v\in J}d_v-3-2\cdot87/8\ge59/4
+\]
+in scale $\alpha$, by~\eqref{awayS} and~\eqref{offsmall}
+using $D\ge103/10$. Consequently
+$9\sum_{v\in J}g_{rv}\le49/4$, a contradiction.
+Hence $r$ is the only centre.
+
+\subsection{Excluding variation in all three positions}\label{missing}
+Suppose all three positions vary. The pair is absent
+from the shared rows under consideration. We can
+use the first projection with $\chi$ and the volume
+restrictions in Lemma~\ref{volume}. At $r$ we have
+$M_r^0\le1$ by~\eqref{edge} and~\eqref{centre}.
+We show why the ordinary enumeration with $\chi$
+of~\cite[Section 10]{H} suffices on the present range.
+
+If $A<2$, then $M^{(s)}\le1+A<3$ and every double
+comparison forces $p_{sx}>0$. When $n_s=3$ with just
+two remaining targets, each has $3g_{si}>2>M_i^0$
+by~\eqref{large}. At an off-axis edge to a line
+this makes the line positive, since all its comparisons
+are unmarked. These implications include all the sign
+tests in the ordinary enumeration, even when some
+$M_i^0\ge7/4$.
+
+If $A\ge2$, by~\eqref{awayS} on the original rows
+\begin{align*}
+ 9g_{si}&\le159/8-d_i
+       \le g_*:=159/8-D(1+A-\epsilon)/2<9 &&(i\in J),\\
+ 9g_{sr}&\le12-5D/6<7/2 .
+\end{align*}
+The first estimate uses~\eqref{missingcost} and $d_k\le d$.
+At least two targets are needed at every source. If
+$n_s=3$, all three are needed. Indeed
+$18-M^{(s)}\ge18-1-8/3>14$, while any two bounds
+on $9g$ sum to less than fourteen. For two targets
+in $J$ use their sum bound $159/4-D(3+A)/2$.
+This also covers the case where the root is unavailable.
+Thus no positive-line marking based on three tests
+and only two remaining targets is needed in this range.
+
+For clarity, the first projection uses the same rank,
+user, mark and arrow definitions as Section~\ref{sieve},
+with the volume test replacing rule R. At a source
+$s\ne r$ the identities $\chi(G_{sr})=-g_{sr}$,
+$\chi(\mathcal L_s)=e_{sr}-1$ remove $r$ as a target
+when its available dimension is zero, including on an
+axis. Use the triangle with a free third vertex,
+and in the low range the two positive-line tests.
+The high range can omit both positive-line tests
+during the enumeration. The ordered counts are
+\[
+ \begin{array}{c rr}
+ \toprule
+ z&\text{rank and user patterns}&\text{assignments left}\\
+ \midrule
+ 0&2\,767&3\\
+ 1&14\,157&0\\
+ 2&32\,670&3\\
+ 3&38\,610&0\\
+ 4&15\,015&0\\
+ \bottomrule
+ \end{array}
+\]
+The programs \code{shorter-q/refined.py} and
+\code{stop-seven/high.py} reproduce the two counts.
+Weakening just the high test for an unavailable root
+when $n_s=3$ admits 27 more assignments. This is a
+check on the role of the two-target estimate.
+
+Every survivor has four lines and no marks.
+With no wide labels the axes are a matching, excluded
+by comparing the root components in the lifts,
+as in~\cite[Section 7]{R}. In detail, at a neighbour $j$
+of $r$, the root contribution in $\mathcal L_j$
+has value one on $rj$ and $\chi=-1$. At the vertex
+opposite $r$ the root contribution is identical by
+$\chi$. This would force the contribution of the line
+at $j$ to be zero on $rj$ in that row. Yet this line
+is nonzero on $rj$ by $\mathcal L_r$, and the row at
+the opposite vertex uses it on the edge to $j$.
+
+With two wide labels their users form a matching.
+There are no axes and all lines are unmarked.
+For $A<2$ the final exclusion of~\cite[Section 10]{H}
+applies, since every loss sum omitting the root is at
+most $A<9/4$. For $A\ge2$ all arrows are present.
+The root line has nonzero $\chi$ from its partner and
+each coordinate equals $-\chi$. It is positive.
+At least two further lines are positive from the
+comparison at $r$. Otherwise~\eqref{large} gives
+$18\le g_*+4M^{(r)}\le g_*+4A<17$, using that
+$g_*+4A$ decreases in $A$. Among three positive
+lines two share their only wide label, impossible.
+
+\subsection{The excess above two}\label{excess}
+There is now a fixed position $rt$. Write
+$u_i^a=u_{ri}(e_a)$ for $i\in J$ and set
+\begin{equation}\label{aex}
+  \eta_a=1-u_t^a+u_t^t\quad(a=j,k).
+\end{equation}
+For distinct $i,s$ in $J$ set
+$E_{is}=2+u_{ir}(e_i)-u_{ir}(e_s)$. The two drops of
+\cite[Lemma 2.1]{L} satisfy, when $\{a,b\}=\{j,k\}$,
+\begin{align}
+ E_{ta}&=1-\eta_a,& E_{ba}&=2+A+\eta_a\le2+\epsilon,\label{drops}\\
+ \eta_a&=u_t^t+u_j^a+u_k^a+A_r(e_a)-2.\label{eta}
+\end{align}
+Indeed $E_{ta}=u_t^a-u_t^t$ by the fixed edge $rt$,
+and $E_{ta}+E_{ba}=3+A$ by the calculation before
+\eqref{missingcost}, valid even before $t$ is chosen.
+Equation~\eqref{eta} follows from~\eqref{edge}. It gives
+\begin{equation}\label{min}
+ 0\le A,\eta_a,\quad A+\eta_a\le\epsilon,\quad
+ \sum_{i\in J}M_i^0\le A,\qquad M_r^0\le\epsilon-A .
+\end{equation}
+In particular the sum of all twelve minima is small.
+
+Use $\Delta$ for the change from $e_j$ to $e_k$ and put
+$\Delta_j=\Delta H_{rj}$, $\Delta_k=-\Delta H_{rk}$.
+From the two edges and~\eqref{drops},
+\begin{align}
+ \Delta_j &= 2+A+\eta_k-u_j^k+u_j^j,\label{dj}\\
+ \Delta_k &= 2+A+\eta_j-u_k^j+u_k^k.\label{dk}
+\end{align}
+Both are in $[2,2+2\epsilon]$. Thus
+\begin{equation}\label{tau}
+ \tau=\tfrac12\max(\Delta_j,\Delta_k)-1\in[0,\epsilon],
+ \qquad A+u_j^j+u_k^k\le2\tau .
+\end{equation}
+The latter follows by substituting~\eqref{eta}
+into either change.
+
+\subsection{Observable events}
+Put $N=N_r$, $Z=Z_r$, $W=E_r^0$, $P^*=P_r^*$.
+Use $S_L$ for the weighted skip of $W_r$ on branch $L$,
+and $S_Q$ for that on $Q_r$. Use $L_U$ for the corresponding $U_r$ preparation.
+
+At vertex $e_a$ denote by $z_i^a,U^a,S^a$ the preparations
+of $[ri],U_r$ and skip of $W_r$ on $D_r$, multiplied by $d_r$.
+The support and slack conditions in~\cite[Section 3]{L}
+give
+\begin{equation}\label{space}
+ z_i^a\le u_i^a,\quad
+ S^a=d_r-2-U^a-\sum_{i\in J}z_i^a
+           \ge d_r-3+S_Q(e_a),\qquad S^a\le9 .
+\end{equation}
+Indeed $U^a\le T_r'(e_a)-2$ and $S_N+S_Z=9$.
+In particular $d_r\le12$.
+At input $i\in J$ the event $W_r$ on $D_r$ has
+weighted probability
+\begin{equation}\label{event}
+                   S^a+z_i^a+2x_{ri}.
+\end{equation}
+Compare $e_j$ to $e_k$ at input $j$, and $e_k$ to
+$e_j$ at input $k$. The sum of the two observed drops
+is at least $4-u_j^k-u_k^j$. Consequently,
+\begin{equation}\label{delta}
+  \delta=2-d_rL_p,\qquad
+  -\epsilon\le\delta\le\epsilon-A,\qquad
+  d_r=D(1-\delta/2).
+\end{equation}
+The lower bound uses $d_r\le d$. The upper one follows
+from $u_j^k,u_k^j\le\epsilon-A$ by~\eqref{eta}. We shall also use the sharper bounds of
+\cite[Lemma 3.1]{L} for a centre. Since
+$d_rL_p\ge5/3$ and $L_p\ge1/7$,
+\begin{equation}\label{sharper}
+ \delta\le1/3,\qquad d_r\ge5D/6,\qquad D\le14 .
+\end{equation}
+
+\paragraph{Rule R after fixing $t$.}
+We now use~\eqref{drops}--\eqref{min}. The actual sums
+$u_j^a+u_k^a$ are at most $\epsilon-A$ for $a=j,k$, so
+the proof of~\eqref{delta} gives $\delta\le\epsilon-A$.
+Suppose component $m\in J$ is zero on an incident non-axis
+edge $mb$. By the volume estimate $C_m\ge3/4$, hence $A\ge3/4$.
+Take $h\in\{j,k\}\setminus\{m\}$ and let $\ell$ be the third
+non-root index. At $e_j$, $T'_r\le2+\epsilon-A$.
+We have
+\[
+ d_r\ge D(1-(\epsilon-A)/2),\qquad d_h\ge D(1+A/2)
+\]
+by the preceding comparison and the drop with first index $h$.
+Apply~\eqref{awayN} at $r,h$. On $N_m,N_\ell$ the shared
+preparations have mass at least $3-C_m,3-C_\ell$, respectively.
+By~\eqref{voloff} the skip on $N_m$ has mass at least
+$9-3m_{mb}$. We obtain
+\[
+ \begin{aligned}
+ L_r^N&\ge d_r+5/2-2(\epsilon-A),&
+ L_h^N&\ge d_h-11/8-2T'_h,\\
+ L_m^N&\ge37/2-T'_m-C_m-3m_{mb},&
+ L_\ell^N&\ge19/2-T'_\ell-C_\ell .
+ \end{aligned}
+\]
+Since $T'_m+m_{mb}\le C_m$ and $\sum_{i\in J}C_i\le A$,
+the sum gives
+\[
+ 50\ge233/8+D(2+A-\epsilon/2)-2\epsilon-2A
+   \ge233/8+7D/3-19/6>50 .
+\]
+The last step only needs $D>577/56$. Thus rule R holds.
+This proof uses no presence information on $X,Y$.
+
+We can now use Lemma~\ref{forced} and the count of
+Section~\ref{sieve}. To use the local ranks we shall
+need the following structure.
+
+\begin{proposition}\label{square}
+The axes are $rt,jk$. The two centres $j,k$ are lines
+with equal coordinates on their two non-axis edges. A stationary
+pure supplier with shared contacts confined to star $r$
+satisfies
+\begin{equation}\label{station}
+ \delta_{\rm ph}[rj]=\delta_{\rm ph}[rk]=-S_{W_r}.
+\end{equation}
+Both members of the pair occur on $Y$. Thus their only
+parts on the four corners are $S_{W_r},P_{[rj]},P_{[rk]}$.
+\end{proposition}
+We prove the proposition in several steps.
+
+\subsection{The survivors}
+With two wide labels, their user sets form a matching.
+There are four lines and no axes. At each source all
+three possible edges are tested. For $s\ne t$, at least
+two of the other lines have positive representatives.
+Indeed if $3g_{si}>\sum_b m_{ib}^{(s)}$, then $G_{si}$
+is such a representative. Otherwise for two of the targets
+we would have $18-M^{(s)}\le9+3M^{(s)}$ by~\eqref{large},
+impossible since $M^{(s)}\le\epsilon$.
+Thus there are at least three positive lines. If only
+two existed, one of them would be a source distinct
+from $t$ requiring two others.
+These contain both users of one wide label, impossible
+by the last triangle test.
+
+With one wide label, the root is absent and the two
+axes form a matching. All off-axis entries of
+$\mathcal C$ at $r$ must vanish. If $rt$ were off the
+axes this would force its skip to be zero, leaving a
+strictly positive preparation on the other non-axis
+edge at $r$. Thus the axes are $rt,jk$.
+The users of the wide label are $j,k$. The lines at
+$j,k$ are nonzero on both non-axis edges by rule R.
+Since $t$ is free and the root is absent, in
+$\mathcal L_t$ the line at $j$ contributes one on
+each of $rj,tj$. This holds likewise at $k$.
+All three non-root lines have stationary representatives
+by rule R. With the two axes they already exhaust
+the five dimensions available in~\eqref{budget}.
+Thus on the stationary list $\chi$ is determined by the
+remaining separated projection. On a column confined
+to the root star the only possible projection, after
+omitting $\chi$, is on axis $rt$. A single-contact
+witness on $rt$ has $\chi=0$, since the skip $W_r$
+would have three physical contacts. It follows that
+every such stationary column satisfies~\eqref{station}
+with both sides zero.
+
+With no wide label we already excluded the six axes.
+The remaining pattern has a matching of axes and four
+lines. We include the rigidity argument since we will
+use it again.
+
+\subsection{Rigidity of the square}
+The non-axis edges now form a four-cycle. For each
+source $s$ the shared vector of $\mathcal L_s$ is
+$\one$. Each adjacent line gives one on its edge to $s$.
+Every contribution to a non-axis edge from any one line
+is at most one. Indeed its coefficients in the lifted
+row are nonpositive and there are no marks. The only
+source of a positive contribution is therefore the
+skip at that centre, of available mass $g_{si}+s_{si}=1$.
+On the edge joining a neighbour to the opposite vertex
+the neighbour's contribution is nonnegative, since the
+other contribution is at most one. It is also nonzero
+by the representation from the opposite source. Thus
+the ratio of the two coordinates on a line and its
+reciprocal both lie in $(0,1]$. They equal one.
+
+Each line has a stationary representative, since for
+either neighbour we can use the other if its index is
+$t$. Hence axes and stationary lines already exhaust
+the six dimensions of~\eqref{budget} without $\chi$.
+This coordinate is therefore determined by that
+separated projection. For opposite vertices the two
+lifted rows have identical separated projections.
+Indeed each adjacent component contributes one on
+both its edges and the opposite component vanishes.
+If $t$ were not opposite $r$ the two rows from $r$
+and its opposite would be unmodified, with $\chi$
+zero and minus one. This proves that the axes are
+$rt,jk$.
+
+On the root line the representation from $j$ has
+both coordinates one and $\chi=-1$. This gives
+\eqref{station} on multiple-contact suppliers.
+With a single contact off the axes both sides vanish,
+and a contact on the axis alone contributes to neither
+side. 
+
+\section{Motion at the two exceptional rows}\label{motion}
+\subsection{Five normalized weights}\label{weights}
+Orient the labels so that $\lambda$ increases on $[rj]$.
+For some $a,b>0$ the two change vectors, restricted to
+$[rj],[rk]$, are
+\[
+           (\Delta_j,-\Delta_k)/a,\qquad
+           (-\Delta_j,\Delta_k)/b .
+\]
+Indeed on $h_r$ only this pair can give the changes.
+At final input $r$ the two preparations produce distinct
+observed outputs, both different from the skip. Therefore
+\begin{equation}\label{ab}
+                a,b\ge m=D(1+\tau).
+\end{equation}
+For a branch $L$ write $A_L,B_L$ for the scaled weights
+of $\lambda,\rho$ divided respectively by $a,b$, and
+$w_L=A_L-B_L$. In particular $w_{h_r}=1$ and $a\le24$.
+Set $n=w_N$, $\zeta=w_Z$ and $w=w_W$.
+
+\begin{lemma}\label{rates}
+The normalized weights satisfy
+\begin{align}
+ 2(1+\tau)|n|&\le\epsilon+\delta,&
+ m|w_{P^*}|&\le d+15/2,&m|w|&\le15/2,\label{weights1}\\
+ v&=w_{R_{rj}}=w_{R_{rk}},&
+ \zeta&=1+v-n,&w_{P^*}&=w-1-\zeta,\label{weights2}\\
+ -\tau&\le2v\le\epsilon,&
+ |\zeta-1|&\le3\epsilon/2.&\label{weights3}
+\end{align}
+Moreover, with $U_0=u_j^j+u_k^k$, $\beta_0=1+\tau$
+and $h=\tau+\beta_0 v$, we have
+\begin{equation}\label{weightsharp}
+  v\ge-\tau/(2\beta_0),\qquad h\ge\tau/2,\qquad
+  w_{P^*}<0,\qquad b<33.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $p$ and apply the functional of~\cite[Theorem 8.1]{C}
+to the four $q$ vertices. It has absolute value at most
+$4L_q$ on each label. Its value on the weighted row $N$
+is three. It annihilates each skip and preparation on
+the union of the supports of $N,P^*$. The only remaining
+entries are residuals at $000i$, $i\ne r$. For each of
+them $F_c(N,000i)+F_c(P^*,000i)$ is independent of $c$,
+including $c=0$. Thus the sum acts like a preparation
+and the value on $P^*$ is minus three. The two support
+and cancellation checks are in \code{read-root8/premises.py}.
+
+Neither member of the pair can supply the needed residual
+entries anywhere on the product, since they are forbidden
+on $X,Y$. Also $D_r$ cannot give them, by intersection
+of its $R$ supports. Both branches therefore need other
+mass at least $3/(4B)=75/2-d$. Their total masses are
+$75/2$ and $45$, respectively. On $N$ subtract also
+$d_r$. The pair thus has mass at most $d-d_r$ on $N$
+and $d+15/2$ on $P^*$. The entire mass of $W$ is $15/2$.
+Use~\eqref{ab} and~\eqref{delta} to get~\eqref{weights1}.
+
+For $i\in J$ we have two identities
+\begin{align}
+  N_i^{[r]}+Z_i^{[r]}+P_{[ri]}(N)+P_{[ri]}(Z)&=9-2x_{ri},
+                 \label{twoNZ}\\
+  P_{[ri]}(P^*)+P_{[ri]}(N)
+       &=12+u_{ri}-2P_{[ri]}(Z)+P_{[ri]}(W),\label{sumNP}
+\end{align}
+where the superscripts on $N_i,Z_i$ here denote the
+same $[ri]$ preparation on branches with index $i$.
+For $i=j,k$ take changes between $e_j,e_k$. In
+\eqref{twoNZ} the first two changes sum to $\Delta u_{ir}$.
+Indeed $Z_i$ is stationary, and the change on $N_i$ is
+that of $D_i$ on $R_{ir}$. Compare with~\eqref{edge}.
+The $D_r$ contributions to the changes on $N$ and
+$R_{ri}$ cancel, leaving
+\[
+  (n+\zeta)\Delta H_{ri}=(1+w_{R_{ri}})\Delta H_{ri}.
+\]
+Both multipliers $\Delta H_{ri}$ are nonzero.
+Similarly~\eqref{sumNP} gives $w_{P^*}=v-n-2\zeta+w$.
+This proves~\eqref{weights2}.
+
+If $v<0$, the normalized second weights on $R_{rj},R_{rk}$
+are at least $-v$. Hence $u_j^j\ge-v\Delta_j$ and
+$u_k^k\ge-v\Delta_k$. Use~\eqref{tau}. If $v>0$ the
+first weights give $u_j^k\ge v\Delta_j$ and
+$u_k^j\ge v\Delta_k$. Use~\eqref{min} and~\eqref{eta}.
+This proves the first part of~\eqref{weights3}, and the
+second follows by $|n|\le\epsilon$.
+
+By~\eqref{dj}, \eqref{dk} and~\eqref{eta} both changes
+are at least $2+U_0$. Thus when $v<0$,
+\[
+           2\tau\ge U_0\ge-v(\Delta_j+\Delta_k)\ge-2v(2+U_0).
+\]
+Since $U_0/(2+U_0)$ increases in $U_0$, the first
+two sharper estimates follow. Using $\epsilon+\delta\le7/6$
+gives
+\[
+ q'=1+\zeta-w\ge2-\frac{\tau/2+7/12+15/(2D)}{\beta_0}
+ \ge17/12-15/(2D)>0 .
+\]
+In particular $\rho$ occurs on $P^*$. Hence
+$b q'\le d+15/2\le17D/12+15/2$. This gives $b<33$,
+since the concave quadratic
+$33(17D/12-15/2)-D(17D/12+15/2)$ is positive at
+$103/10$ and 14.
+\end{proof}
+
+\subsection{The support of the two movers}
+In either surviving case the component at $r$ in
+$\mathcal L_t$ is zero. In the case with one wide label
+this is by absence of the root. Otherwise it follows
+from the preceding calculation at opposite vertices.
+In that component the original total skip on $X+Y$
+in scale $\alpha$ is nine. The stationary part of the
+component contributes minus its skip on either edge
+by~\eqref{station}. Thus the pair must supply three
+units of each active preparation on $X+Y$, since
+the sum of contacts is preserved there.
+At $e_s$ write $p_i^s$ for the sum of the two active
+preparations on member $i$ multiplied by $a,b$ for
+$i=1,2$ respectively. Both sums are at least two
+for $s=j,k$ by the opposite changes. Also
+$p_1^s\le\sum_{\ell\in J}H_{r\ell}(e_s)\le12$ and
+$p_2^s\le b<33$. The skip of the first label, in
+scale $a$, is at most $(12-d_r)\beta_0$. Indeed,
+writing this weighted skip as $\sigma_1$, the pair
+on $N,Z$ contributes at least $(n+\zeta)\sigma_1$.
+Include the skip from $D_r$ and use~\eqref{space}.
+This gives $(1+v)\sigma_1+S_Q\le12-d_r$,
+with $(1+v)\beta_0=1+h\ge1$.
+
+Suppose member $i$ were absent from $Y$. Write
+$\theta$ for its normalized weight on $X$ in scale
+$\alpha$, which equals the common normalized weight
+on $X+Y$. The opposite lifts just considered give
+$6=\theta(p_1^k+p_2^k)$. Use the original transverse
+comparisons on $X,R_{rt}$ at $e_j,e_k$, retaining
+the contribution of $D_r$, which has no double skip.
+As in~\cite[Section 4]{H},
+\begin{equation}\label{absent}
+      \theta p_i^s+z_j^s+z_k^s\le u_j^s+u_k^s\le\epsilon,
+                     \qquad s=j,k .
+\end{equation}
+If member two is absent then $6\le\epsilon(1+12/2)<6$,
+a contradiction. If member one is absent then
+$\theta>(6-5/6)/33>5/32$. At most four units of $U_r$
+can come from the first member on $h_r$ by~\eqref{hbalance}.
+At either corner, subtract this and the skip to get
+\[
+ p_1^s\ge(D+d_r-12)\beta_0-4>(34/5)\beta_0-4 .
+\]
+Use the transverse comparisons on $[rj]$ at $e_j$ and
+$[rk]$ at $e_k$. They bound the contribution of the
+absent member on those two coordinates by $U_0$,
+giving
+\[
+   2\tau\ge U_0\ge\theta(p_1^j-\Delta_k)
+        >\tfrac5{32}((24/5)\beta_0-4) .
+\]
+Thus $\tau>1/10$. Put $\delta_+=\max(\delta,0)$.
+Retaining both directions in~\eqref{event} gives
+$2\delta\le z_j^k-z_j^j+z_k^j-z_k^k$.
+Add~\eqref{absent} at the two corners to obtain
+$\epsilon\ge\delta_+ +\theta(p_1^j+p_1^k)/2$.
+It follows that
+\[
+ \epsilon>\delta_++\tfrac5{32}
+ (\tfrac{11}{10}(\tfrac{103}{10}(2-\delta_+/2)-12)-4)
+ =\tfrac{273}{320}+\tfrac{147}{1280}\delta_+>5/6 .
+\]
+This last contradiction and Lemma~\ref{forced} prove
+Proposition~\ref{square}.
+
+\section{Incoming costs and local ranks}\label{incomingb}
+There are two distinct sources of constraints. The
+first is the cost of the $D_r$ comparisons. The
+second is a bound on the row sums in the other three
+blocks. We retain the losses in both.
+
+\subsection{The skip and the two preparations}
+For the rest of the lower bound write
+\[
+ x=aS_{W_r}(\lambda),\qquad y=bS_{W_r}(\rho),\qquad
+ c_\lambda=a-x,\quad c_\rho=b-y,\quad C=c_\lambda+c_\rho.
+\]
+Thus $x,y$ depend on the corner, but $x+y$ and $C$ are
+constant by compensation, and $C>0$. At any branch $L$
+the two contributions from the pair to the skip and to
+the sum of preparations $[rj],[rk]$ are, respectively,
+\begin{equation}\label{mass}
+             x w_L+(x+y)B_L,\qquad c_\lambda w_L+C B_L.
+\end{equation}
+In particular $T_r'$ is constant. Indeed
+$P_{U_r}(h_r)=6-T_r'$ and neither mover can now supply
+$U_r$ on $h_r$. Also $\Delta x=-\Delta S_Q$, since
+$S_{h_r}=9-S_Q$ and $w_{h_r}=1$. In this paragraph these
+changes may be taken between any two corners.
+
+We claim that $U^a$ on $D_r$ is constant as well.
+Use the finite identity $S_N+S_Z=9$ by taking
+a difference between two corners. Only $D_r$ and the
+pair can change these quantities. Hence
+\[
+       \Delta S=(n+\zeta)\Delta S_Q=(1+v)\Delta S_Q.
+\]
+Here $\Delta S$ denotes the difference of the two $S^a$.
+The sum of the three $u_{ri}$ changes by $-\Delta S_Q$.
+Subtract the pair contributions on $R_{rj},R_{rk}$, whose
+sum changes by $v\Delta(H_{rj}+H_{rk})=v\Delta S_Q$.
+This leaves the change of $\sum_i z_i^a$, precisely
+$-(1+v)\Delta S_Q$. Now use~\eqref{space}.
+
+On $R_{rt}$ neither mover can prepare $[rt]$. Hence
+$u_t^a-z_t^a$ is constant over the four corners, with
+value in $[0,u_t^t]$. In particular $z_t^a\ge1-\eta_a$
+for $a=j,k$.
+
+\subsection{Two directions and a third input}
+Write $B_0=z_j^r+z_k^r$, use a bar for the average over
+$e_j,e_k$. All the following comparisons involve the
+same label $D_r$.
+At input $i\in J$ the event~\eqref{event} has mass
+\[
+             d_r-2-U-\sum_{b\in J\setminus\{i\}} z_b^a
+                                     +2x_{ri}(e_a)
+\]
+where $U$ is the constant just proved. Compare $e_r$
+to $e_j$ at input $k$ and to $e_k$ at input $j$.
+The bound on each drop is $2-\delta$. Adding gives
+\begin{equation}\label{first2}
+ 2\delta\le2-B_0-z_t^j-z_t^k
+              \le2\bar\eta-B_0 .
+\end{equation}
+We used $z_t^r+B_0\le1$ and $z_t^a\ge1-\eta_a$ for
+$a=j,k$. At input $t$ compare the same two pairs.
+Their average gives
+\begin{equation}\label{last1}
+ \delta\le B_0-\tfrac12(z_j^j+z_k^j+z_j^k+z_k^k).
+\end{equation}
+The subtracted term is at least
+\begin{equation}\label{sumdrop}
+ \tfrac12(z_j^k-z_j^j+z_k^j-z_k^k)
+             =2+A+\bar\eta-(1+v)\sigma,\qquad
+ \sigma=\tfrac12(\Delta_j+\Delta_k).
+\end{equation}
+Indeed take the changes of $u_{rj},u_{rk}$ in
+\eqref{dj}--\eqref{dk} and subtract $v$ times those
+of $H_{rj},H_{rk}$ on the corresponding rows.
+Taken together the three comparisons give
+\[
+  \delta+A+\bar\eta-2\tau-2v(1+\tau)\le B_0
+                                      \le2\bar\eta-2\delta.
+\]
+Eliminating $\bar\eta$ gives
+\begin{equation}\label{incoming}
+              B_0\ge4\delta+2A-4\tau-4v(1+\tau).
+\end{equation}
+They also imply $3\delta+A\le\bar\eta+2h$.
+
+\subsection{The remaining skip on the central row}
+At a corner put $E_Z=S_Z-x\zeta\ge0$. This includes
+any compensated part of the skip contributed by the
+second label. By~\eqref{mass} the pair on $N$ contributes
+at least $xn$. Combining $S_N+S_Z=9$ and~\eqref{space}
+with $n+\zeta=1+v$ gives
+\begin{equation}\label{xl}
+               x(1+v)+E_Z\le12-d_r-S_Q.
+\end{equation}
+Since $d_r\ge5D/6$ and $(1+v)\beta_0\ge1$, it follows
+that $x\le7\beta_0/2$ and $c_\lambda\ge34\beta_0/5$.
+
+\subsection{The cost of filling the incoming column}
+Work at $e_j$, except where indicated.
+By Proposition~\ref{square} we have $H_{ir}=H_{it}$
+for $i=j,k$. Indeed neither $h_i$ uses the pair.
+On this row the only skip is $W_i$. It contributes
+equally on the two non-axis edges $ir,it$, whose
+physical forms are equal by the line condition. Now compare
+the two incoming columns at their
+own vertices in~\eqref{in}. Since the four entries
+with target $r$ or $t$ in rows $j,k$ are constant,
+\[
+  H_{rt}-H_{tr}=\sum_{i\ne r}u_{ir}(e_r)-
+                                      \sum_{i\ne t}u_{it}(e_t).
+\]
+Also $H_{rt}+H_{tr}=7-u_t^r-u_{tr}(e_r)$. Using
+$u_t^r\le1-B_0+u_t^t$ and~the definition of $A$ yield
+\begin{equation}\label{hrt}
+            H_{rt}\ge3+B_0/2-u_t^t-A/2 .
+\end{equation}
+By~\eqref{dk} and~\eqref{eta},
+$u_t^t+T_r'-2+S_Q+U_0\le2\tau-A$. Thus the row of preparations
+on $h_r$ has to satisfy
+\begin{align*}
+ D(1+\tau)-x&\le H_{rj}+H_{rk}
+                 =11-H_{rt}+(T_r'-2)+S_Q\\
+             &\le8-2\delta+4\tau+2v(1+\tau)-3A/2-U_0,
+\end{align*}
+where the last line uses~\eqref{incoming} and~\eqref{hrt}.
+Set $V=H_{rj}+H_{rk}$ at $e_j$. Without substituting
+\eqref{incoming} we obtain the simpler $V\le8+2\tau$.
+
+\paragraph{No wide label.}
+With one wide label the root
+component is absent. On the combined law $\mathcal C$ the two
+non-axis coordinates vanish, hence $3C=2(x+y)$. Every
+stationary supplier on $h_r$ has zero skip. By~\eqref{mass},
+\[
+ 9-S_Q=x+(x+y)B_{h_r},\qquad
+ H_{rj}+H_{rk}\ge a-x+CB_{h_r}
+              =a+6-\tfrac53x-\tfrac23 S_Q.
+\]
+By~\eqref{xl} and $(1+v)(1+\tau)\ge1$ this gives
+\[
+ H_{rj}+H_{rk}\ge6+(1+\tau)
+           (D-\tfrac53(12-d_r))
+       >6+\tfrac{35}{9}(1+\tau)>8+2\tau .
+\]
+This contradicts the preceding bound, so the four-cycle
+has no wide label.
+
+\subsection{A nonnegative remainder}
+For later use put
+\[
+  R_H=V-D\beta_0+x,\quad
+  G=U_0-v((D-2)\beta_0-x),\quad
+  R=(D-4)(\delta-2h)-4(D-10).
+\]
+Here $R_H\ge0$. If $v\le0$, then $G\ge0$ by the
+upper bound on $x$. Otherwise the normalized first
+weights on $R_{rj},R_{rk}$ are at least $v$. Thus
+\[
+ U_0\ge va(P_{[rj]}(\lambda,e_j)+
+                          P_{[rk]}(\lambda,e_k))
+      =v(a-x-\Delta_k)
+      \ge v((D-2)\beta_0-x).
+\]
+We have proved $G\ge0$ in both cases. Add~\eqref{xl}
+to the bound on $V$, keeping $R_H$ in the calculation.
+Using $d_r=D(1-\delta/2)$ and $h=\tau+\beta_0 v$
+we obtain
+\begin{equation}\label{positiveR}
+   R\ge 2(S_Q+E_Z+R_H+G)+3A\ge0 .
+\end{equation}
+
+\subsection{Local blocks in the four-cycle}
+The next argument uses the full dimension budget,
+including the axes. We work with the local copies of
+the three shared forms for each block as in~\cite{C}.
+Here \emph{confined} refers only to the physical
+contacts of a local column.
+
+\begin{lemma}\label{blocks}
+All three local blocks away from $r$ have type $\mt r$ in
+\cite[Section 4]{C}, with centre $r$. In each such block
+the three off-axis coordinates agree on every confined label.
+\end{lemma}
+\begin{proof}
+Use the second separated projection $\Pi$ of~\eqref{rank}
+on the list after compression, omitting $\chi$. We have
+\[
+ 187\ge 130+24+6+a_{\rm ext}+\sum_i k_i'+6\ge187
+\]
+by~\eqref{ordinary}. Thus the kernel on the coefficient
+space of this list is spanned by the 130 graph and pure
+preparation directions together with the confined directions
+of the four blocks. Indeed the graph and pure preparation
+directions vanish also on the local copies of
+\cite[Section 4]{C}, which witness independence of the
+$\sum_i k_i'$ additional directions.
+
+Fix a block $s\in I$ and write $s'$ for its opposite vertex.
+Let $l_s$ be the coefficient row lifting $\mathcal L_s$,
+so $\Pi l_s=\Pi l_{s'}$ by the opposite-source calculation
+in Section~\ref{cycle}. Every coefficient of $l_s$ is
+nonpositive. The only possible local contacts at $s$ come
+from the three rows $(K_p,s)$, $p\ne s$, with a common
+factor $-\xi$. The row $l_{s'}$ has no such contact.
+The replacement on $X,Y$ changes no local contribution.
+
+Use the notation $\mathcal H_s,\Lambda_s,n_p,a_x,\sigma_p$
+of~\cite[Sections 3--4]{C}. Here confinement refers to
+physical contacts among all thirty coordinates, before
+cancellation. Work on the selected pure labels and extend
+the functionals below by zero elsewhere. In original units put
+\[
+ C_{sp}=-\{41(K_p,s)+15(K_p+2,s)\}/336 .
+\]
+Its $n$ vector is $e_p$, and the sum over $p\ne s$ has
+all six local entries one.
+
+First, a label on $(K_p,s)$ with $\sigma_p>0$ must be
+confined to $s$. Otherwise it also has a shared contact.
+Its individual coefficient kills the kernel of $\Pi$,
+since none of the 251 graph rows allows both that skip
+and a shared contact. But this coefficient is negative
+on $l_s$ and zero on $l_{s'}$. This is impossible.
+The $n$ entries of both constituents of $C_{sp}$ can only
+come from $\sigma_p$, and the second constituent is confined.
+Thus the $n$ projection of $\mathcal H_s$ has rank three.
+
+Next take $a_x\notin\Lambda_s$. On the labels not confined
+to $s$ use the full signed $a_x$ coordinate, and on
+confined labels use zero. This functional also kills the
+kernel. Indeed, a graph with $a_x$ and another local
+contact at $s$ is entirely confined there. If $a_x$ is
+its only local contact at $s$, every confined term has
+zero signed value there by the definition of $\Lambda_s$,
+and the entire graph has zero signed value. The pure
+preparation directions at $U_i$ contribute zero.
+Comparing $l_s$ and $l_{s'}$ now shows that the sum of
+the nonconfined contributions to $a_x$ over the three
+$(K_p,s)$ vanishes. No separate vanishing on each row
+is needed. Hence the confined part of $\sum_p C_{sp}$
+gives all ones outside the local axes. We can correct
+the axes independently, proving $\one\in\mathcal H_s$.
+
+This excludes dimension three by the $\widehat F,M_0$
+argument of~\cite[Section 4]{C}. Indeed the three
+$\widehat F$ would form a basis with positive $n$ pivots.
+Normalizing by these pivots, each $a$ column has two
+off-diagonal entries at most one with sum one. Both
+are nonnegative. The vector $M_0$ has two positive $n$
+entries and zero in their common $a$ column, a contradiction.
+A matching off the axes is impossible in rank four
+since the four axes already exhaust the rank.
+A star at zero in rank four is impossible by the rank of the $n$ projection.
+For a star at $p\ne0$ in rank four, the line on that star
+must be the constant line since it contains the ones vector.
+On $(K_p+2,s)$ the two differences from $n_p$ there are
+$3P_{0ssx}$, $x\notin\{p,s\}$. They both vanish. By
+the slack identity of~\cite[Section 2]{R} this forces
+$T'_p\ge2$, so $p=r$ by~\eqref{min}.
+
+In particular the root block has type $\mt e,\mt u$ or $\mt f$.
+Use $e,u,f$ for their counts. The ordinary estimate
+$a_{\rm ext}\ge4+e-f$ of~\cite[Section 5]{C} gives
+\[
+ 21=a_{\rm ext}+\sum_i k_i'
+    \ge (4+e-f)+(16+u+2f)=20+e+u+f .
+\]
+Thus all three remaining blocks have the asserted type.
+\end{proof}
+
+\subsection{The cost at the fixed source}
+
+Work at $e_j$ unless indicated. For $\{i,\ell\}=\{j,k\}$
+put $k_i^0=(K_i,t)$, $c_i^0=(K_i+2,t)$ and $w_i^0=(t_i^0,t)$.
+Restore the multipliers $\alpha,\gamma,\omega$ on these
+three rows. Write
+\[
+ a_q=0ttq,\qquad \sigma_i=S_{tU_i},\qquad
+ Y_i=P_{a_r}+P_{a_\ell}.
+\]
+Among the three off-axis positions $n_r,a_j,a_k$ in block
+$t$, the row $c_i^0$ can touch only $a_\ell$. By the lemma,
+\[
+                     3P_{a_\ell}(c_i^0)=\sigma_i(c_i^0).
+\]
+The following identities use only the exposed face, with the
+first being the slack identity of~\cite[Section 2]{R},
+\begin{align*}
+ P_{U_i}(R_{it})-T'_i+2+\sigma_i(R_{it})
+    &=Y_i(c_i^0)-Y_i(w_i^0),\\
+ \sigma_i(c_i^0)+\sigma_i(k_i^0)&=9,\\
+ \sigma_i(R_{it})&=\sigma_i(k_i^0)+\sigma_i(w_i^0),\\
+ \sum_{i=j,k}(P_{a_r}(c_i^0)+P_{a_r}(k_i^0))&=9 .
+\end{align*}
+After substitution the exact identity is
+\begin{align*}
+ \sum_{i=j,k}(P_{U_i}(R_{it})-T'_i+\mathcal E_i)&=11,\\
+ \mathcal E_i&=P_{a_r}(k_i^0)+\tfrac43\sigma_i(k_i^0)
+                         +\sigma_i(w_i^0)+Y_i(w_i^0)\ge0 .
+\end{align*}
+
+For $i=j,k$ the supplier $D_i$ has residual mass two.
+Its other parts are the skip $W_i$, the preparation $U_i$
+and the three preparations on star $i$. The last three
+contribute at most $\sum_{s\ne i}u_{is}=3-A_i$, by using
+the same supplier on the three $R_{is}$. Hence
+\[
+ S_{W_i}(R_{it})+P_{U_i}(R_{it})\ge d_i-5+A_i .
+\]
+Subtract $S_{W_i}(Q_i)$, using
+$S_{W_i}(R_{it})=S_{W_i}(Y)+S_{W_i}(Q_i)$.
+For $i=r$ use~\eqref{space} instead. The resulting bound is
+\[
+ \sum_{i\ne t}S_{W_i}(Y)
+     \ge d_r+d_j+d_k-24+\mathcal E_j+\mathcal E_k .
+\]
+The three skips and three shared preparations on $Y$ sum to
+eighteen by~\eqref{sumg} in the original rows. The pair supplies
+six active preparations on $X+Y$. Denote its part on $X$ by
+$\mathcal P_X=A_X c_\lambda+B_X c_\rho$. It follows that
+\[
+ d_r+d_j+d_k+\mathcal E_j+\mathcal E_k\le36+\mathcal P_X .
+\]
+By the two original transverse comparisons at $X,R_{rt}$,
+taken at $e_j$ for $[rj]$ and $e_k$ for $[rk]$, we have
+\[
+ U_0\ge A_X(c_\lambda-\Delta_k)+B_X(c_\rho+\Delta_k).
+\]
+Since $\Delta_k\le2(1+\tau)$ and $c_\lambda\ge34(1+\tau)/5$,
+this gives $\mathcal P_X\le17U_0/12\le17\tau/6$.
+
+\section{The plateau and stability}\label{plateausec}
+Put $\Sigma=d_r+d_j+d_k$, $E=\mathcal E_j+\mathcal E_k$
+and $\Pi_D=13D^2-148D+144$. We collect the two bounds.
+\begin{proposition}\label{strong}
+After the reduction to the pure four-cycle in~\eqref{box},
+\begin{equation}\label{sharp}
+ \Pi_D+(D-4)(E+3Dh+2DA-\mathcal P_X)+5DR/2\le0 .
+\end{equation}
+In particular~\eqref{stab} holds.
+\end{proposition}
+\begin{proof}
+The two large drops of~\eqref{drops} and
+$3\delta+A\le\bar\eta+2h$ give
+\begin{align*}
+ \Sigma&\ge D(3-\delta/2+A+\bar\eta)\\
+       &\ge D(3+5\delta/2+2A-2h).
+\end{align*}
+Use $\Sigma+E\le36+\mathcal P_X$, multiply by
+$D-4>0$ and substitute $\delta=2h+(R+4(D-10))/(D-4)$.
+This gives~\eqref{sharp} since
+$(D-4)(3D-36)+10D(D-10)=\Pi_D$.
+By~\eqref{weightsharp} and the last bound of
+Section~\ref{incomingb},
+$3Dh-\mathcal P_X\ge(3D/2-17/6)\tau$.
+Even $h\ge\tau/8$ suffices for~\eqref{stab}
+when $D\ge103/10$, since
+$(D-4)(3D/8-17/6)\ge6$,
+$2D(D-4)\ge120$ and $5D/2\ge25$.
+\end{proof}
+
+Since $D_c$ is the larger root of $\Pi_D$, the
+proposition proves $D\le D_c$ for the pure alternative.
+Together with~\eqref{confin} this proves~\eqref{later}.
+No value of an earlier preparation deficit and no
+continuity or affinity of the answer at stop seven
+enters the argument.
+
+\subsection{Equality}
+Suppose $d_c\le d\le d_p$ and $L_p=\ell_c$.
+When $d<d_p$, $\epsilon<5/6$ and the reduction to
+the pure alternative is mandatory. At $d_p$ we state
+the conclusions only for the pure alternative with
+the above reduction.
+
+Then $D=D_c$. In~\eqref{stab} we have
+$E=\tau=A=R=0$. Hence $U_0=0$,
+$\mathcal P_X=0$, $S_Q=E_Z=R_H=G=0$
+and by~\eqref{sharp} also $h=0$. Thus $v=0$ and
+\begin{equation}\label{equality}
+ \delta=\frac{4(D_c-10)}{D_c-4},\qquad
+ \bar\eta=3\delta,\qquad B_0=4\delta .
+\end{equation}
+Indeed, equality is forced in both lower bounds
+on $\Sigma$ and in $3\delta+A\le\bar\eta+2h$.
+The two bounds on $B_0$ then agree. Moreover
+$\Delta_j=\Delta_k=2$, so~\eqref{dj}--\eqref{dk}
+give $u_k^j=\eta_j$, $u_j^k=\eta_k$.
+The other two entries $u_j^j,u_k^k$ vanish.
+The differences on the two $R$ rows are entirely
+due to $D_r$ since $v=0$. Hence $z_k^j=\eta_j$
+and $z_j^k=\eta_k$. The individual comparisons
+at input $t$ used in~\eqref{last1} now give
+$\delta+\eta_a\le B_0$ for both $a=j,k$.
+They must both be equalities. Consequently
+\begin{equation}\label{pinned}
+ \eta_j=\eta_k=3\delta,\qquad
+ d_j=d_k=D_c(1+3\delta/2)=d_c .
+\end{equation}
+This holds even with slack in the specified bound on
+$L_q$. The pair is absent from $X$ by $\mathcal P_X=0$
+and positivity of both preparation sums. It occurs
+in full on $Y$.
+
+\section{The sharp threshold for local rank six}\label{localrank}
+
+Assume the slice and table hypotheses of Section~\ref{four}, with
+$0\le\epsilon\le5/6$.  We assume the pure four-cycle
+reduction in which $r$ is a centre, only $H_{rj},H_{rk}$ vary, both movers
+occur on $Y$, and there are no wide labels or marks.  We use the
+saturated second projection with axes $rt,jk$, its opposite-source
+kernel comparison and the three local blocks of type $\mt r$ at
+centre $r$ from the local-block argument.  The assumptions in this section are conditional on that
+structure. In particular we do not assert the reduction
+at every $D$ down to the new threshold. The proof uses
+no numerical upper bound on $\epsilon$ after reduction. Put
+\[
+ D_{\rm loc}=\frac{1175+\sqrt{916369}}{208},\qquad
+ F(D)=D\left(3+\frac{10(D-10)}{D-4}\right).
+\]
+For $D>D_{\rm loc}$ we shall prove $k'_r=6$, $a_{\rm ext}=3$.
+Thus the 54 ordinary rows use nine external labels.  This strict
+threshold cannot be lowered, even on the third arc.  We also describe
+the possible exception at equality.
+
+\subsection{Preparation bounds}
+Take $D\ge D_{\rm loc}>41/4$. Work at $e_j$ unless specified otherwise.
+Write $\beta_i=b_i-T'_i$, $b_i=d_i P_{U_i}(D_i)$,
+$z_{iv}=d_i P_{[iv]}(D_i)\le u_{iv}$, and $\Sigma=d_r+d_j+d_k$.
+The local identities at $t$ give
+\[
+  \Sigma\le25+\beta_j+\beta_k+\mathcal P_X,\qquad
+  \beta_j+\beta_k\le11.
+\]
+Indeed $S_{W_i}(Y)\ge d_i-5-\beta_i$ for $i=j,k$ by using
+the actual contribution $b_i$ on $D_i$.  The other skip is at
+least $d_r-3$.  The pair supplies $6-\mathcal P_X$ of the eighteen
+units on $Y$ in preparations.  The second inequality follows by
+$b_i\le P_{U_i}(R_{it})$ in the two-row identity. In fact
+$\beta_p+\beta_q\le11$ for every distinct $p,q\in J$, by applying
+that same local identity at the third source in $J$. This step
+uses only the local star and the face identities there.
+For $i\in J$, $\beta_i$ is constant over the four corners.
+Indeed $h_i$ is stationary, the skip on $D_i$ is constant and each
+$u_{iv}-z_{iv}$ is constant. Use the fixed row sum and the two
+units of residual mass on $D_i$.
+
+Here are bounds valid over this whole range. Put $B_1=1+\tau$,
+$U_0=u_j^j+u_k^k$, $h=\tau+B_1v$ and $m=DB_1$.
+Both changes are at least $2+U_0$ by~\eqref{eta}--\eqref{dk}.
+For $v<0$ the two second weights on $R_{rj},R_{rk}$ give
+$U_0\ge-2v(2+U_0)$. Thus for either sign of $v$,
+\[
+  v\ge-\frac{\tau}{2B_1},\qquad h\ge\tau/2,\qquad
+  x\le (12-5D/6)B_1<7B_1/2
+\]
+by $U_0\le2\tau$ and~\eqref{xl}. In particular
+$c_\lambda\ge m-x>6B_1$. The original transverse tests give
+$\mathcal P_X\le3U_0/2\le3\tau$ since $\Delta_k\le2B_1$.
+Let $G=U_0-((D-2)B_1-x)v\ge0$, by the incoming comparison
+(the case $v\le0$ is immediate). The derivation of~\eqref{positiveR} uses only
+\eqref{xl}, $m-x>6(1+\tau)$ and the incoming
+comparison, all valid here. Thus
+\[
+ (D-4)(\delta/2-h)\ge
+  2D-20+S_Q+E_Z+3A/2+G .
+\]
+The two-sided bounds on $B_0$ give
+$\bar\eta\ge3\delta+A-2h$. By~\eqref{drops},
+\begin{align*}
+ \Sigma&\ge D(3-\delta/2+A+\bar\eta)
+       \ge F(D)+3Dh+2DA,\\
+ \beta_j+\beta_k&\ge F(D)-25+(3D/2-3)\tau+2DA .
+\end{align*}
+
+For the remaining weight, keep $z_t^r$ in the two event comparisons
+leading to~\eqref{first2}. Since $z_t^a\ge1-\eta_a$ for $a=j,k$,
+\[
+ z_t^r\ge 1+\delta-\bar\eta-B_0/2\ge1+2\delta-2\bar\eta .
+\]
+The fixed edge $rt$ yields
+$u_{tr}(e_t)=u_t^r+u_{tr}(e_r)-u_t^t\ge z_t^r-u_t^t$.
+For $\{a,b\}=\{j,k\}$ observe $W_t$ on $D_t$ at input $b$.
+Its scaled drop from $e_t$ to $e_a$ is
+$2+u_{tb}(e_t)-u_{tb}(e_a)$ by the constant skip and single
+moving supplier of~\cite[Lemma 2.1]{L}. Average the two drops.
+Using $u_{tr}(e_a)=u_{tr}(e_t)+1+\eta_a$ and the row sums gives
+\[
+ \frac{2d_t}{D}\ge\frac32+\bar\eta+
+ \frac{A_t+u_{tr}(e_t)+u_{tj}(e_j)+u_{tk}(e_k)}2
+ \ge 2+\delta-\tau ,
+\]
+where $u_t^t\le2\tau$ by~\eqref{eta} and~\eqref{dk}.
+
+Put $\xi_t=d_t-D(2+\delta-\tau)/2\ge0$.
+
+\subsection{A weighted comparison}
+We claim that
+\begin{equation}\label{loc-rank-price}
+          2\beta_t+\beta_j+\beta_k\ge F(D)+8D-97+2\xi_t .
+\end{equation}
+Use $N_{iv},Z_{iv}$ for the $[iv]$ preparations on $N_i,Z_i$,
+$W_i^+=S_{W_i}(E_i^0)+\sum_{v\ne i}P_{[iv]}(E_i^0)$,
+and $V_L=P_{[rj]}(L)+P_{[rk]}(L)$, with $V=V_{h_r}$.
+Use a tilde on $S_L,V_L$ for the part from the pair alone. Put
+$c_r=c_t=2$, $c_j=c_k=1$, and take symmetric edge weights
+$\lambda_{rt}=\lambda_{tj}=\lambda_{tk}=2$,
+$\lambda_{jk}=1$, $\lambda_{rj}=\lambda_{rk}=0$.  Consider
+\[
+ \mathcal T=\sum_i c_i\left(S_{W_i}(N_i)+P_{U_i}(P_i^*)+W_i^+
+               +\sum_{v\ne i}u_{iv}\right)
+       +\sum_{i\ne v}\lambda_{iv}(N_{iv}-u_{iv}).
+\]
+The face identities are
+\begin{align*}
+ S_{W_i}(N_i)+P_{U_i}(P_i^*)+W_i^+
+     &=\sum_{v\ne i}Z_{iv}-6+T_i',\\
+ N_{iv}+N_{vi}+Z_{iv}+Z_{vi}&=9-2x_{iv}.
+\end{align*}
+The edge sum is 57.  Hence
+\begin{align*}
+ \mathcal T&=57-36+\sum_i c_iT_i'
+       +\sum_{i\ne v}(c_i-\lambda_{iv})(Z_{iv}+u_{iv})\\
+           &=36+\sum_i c_iT_i'+2V_Z-2V .
+\end{align*}
+Indeed $Z_{ir}=Z_{it}$ for $i=j,k$ by stationarity and the common
+value on their two non-axis edges. The $u$ part is
+$2(u_{rj}+u_{rk})+G^0_{rt}-G^0_{tr}=15-2V$ by subtracting
+columns $r,t$ in~\eqref{in} and using $H_{ir}=H_{it}$ for $i=j,k$.
+
+Write $\ell=\sum_{i=j,k}(u_{ri}-z_{ri})\ge0$. Use $N_{iv}\ge z_{iv}$
+and $S_{W_i}(N_i)\ge d_i-2-b_i-\sum_v z_{iv}$, adding
+$\widetilde S_N$ at the root. Among the terms
+$(c_i-\lambda_{iv})(u_{iv}-z_{iv})$ retain $2\ell$ at the root.
+The only negative coefficients are at $(j,t),(k,t)$ and their
+loss is at most $A$, since $u_{it}-z_{it}$ is constant and at most
+$u_{it}(e_t)$ there. Using $W_r^+\ge S_W+V_W$,
+$b_r\le T'_r-2\le2\tau$ and $\sum_{i\ne r}c_iT'_i\le2A$ yields
+\begin{align*}
+ 2\beta_t+\beta_j+\beta_k\ge{}&
+  2d_r+2d_t+d_j+d_k-52-8\tau-5A\\
+ &+2\widetilde S_N+2S_W+2V_W+2\ell-2V_Z+2V .
+\end{align*}
+By~\eqref{sumNP},
+$2V_Z=24+u_{rj}+u_{rk}-V_{P^*}-V_N+V_W$.
+Here $V_N\ge z_{rj}+z_{rk}+\widetilde V_N$, so
+\[
+ 2\ell-u_{rj}-u_{rk}+V_N\ge\ell+\widetilde V_N\ge\widetilde V_N .
+\]
+This saves one unit over discarding the root differences.
+
+On every row $L$, $\widetilde S_L+\widetilde V_L
+=aA_L+bB_L\ge m|w_L|$ and $\widetilde S_L\ge xw_L$.
+Use the identity of~\cite[Section 7]{H},
+\begin{equation}\label{special}
+                     S_W=S_{P^*}-9+S_Z-S_Q.
+\end{equation}
+Keep one $S_W$ and replace the other using~\eqref{special}. Thus
+\begin{align*}
+ &2\widetilde S_N+2S_W+V_W+V_{P^*}+\widetilde V_N+2V\\
+ &\qquad\ge m(n+w-w_{P^*})+x(n+\zeta)+2(m-x)-9-S_Q\\
+ &\qquad\ge d_r+4m-21+(m+2x)v .
+\end{align*}
+Here $n+\zeta=1+v$, $n+w-w_{P^*}=2+v$ and we used~\eqref{xl}.
+No sign conditions on $n,w,w_{P^*}$ are required. Now
+$2d_r+2d_t+4m\ge D(8+3\tau)+2\xi_t$,
+$\Sigma\ge F(D)+2DA$ and
+$(m+2x)v\ge-(D+7)\tau/2$.  Since
+$3D-8>(D+7)/2$ this proves~\eqref{loc-rank-price}.
+
+\subsection{Counting local dimensions}
+For $i\ne r$ put $k_i^0=(K_i,r)$, $c_i^0=(K_i+2,r)$,
+$w_i^0=(t_i^0,r)$, $a_x=0rrx$ and $\sigma_i=S_{rU_i}$.
+Write $Y_i=\sum_{x\in J\setminus\{i\}}P_{a_x}$.
+The local identities with the usual multipliers give
+\begin{align*}
+ P_{U_i}(R_{ir})-T_i'
+  +\frac{\sum_{\nu=3}^5P_{U_i}(K_i+\nu,r)
+               +\sigma_i(w_i^0)+Y_i(w_i^0)}4&=47/8,\\
+  2 P_{a_x}(c_i^0)+P_{a_x}(k_i^0)
+          +P_{a_x}(R_{ir})-P_{a_x}(w_i^0)&=12
+                \quad(x\in J\setminus\{i\}).
+\end{align*}
+Use $\gamma$ also on the rows $K_i+\nu$. Hence $\beta_i\le47/8$.
+The function $F$ increases on $D>4$ and $F(D_{\rm loc})=279/8$.
+By~\eqref{loc-rank-price} and $\beta_j+\beta_k\le11$,
+$\beta_t>(279/8+82-108)/2=71/16>4$.
+Moreover
+\[
+  \min(\beta_j,\beta_k)\ge F(D)-25-47/8\ge4 ,
+\]
+strictly for $D>D_{\rm loc}$.
+At most one of $j,k$ can attain four.
+
+Each difference $P_{a_x}(c_i^0)-P_{a_x}(w_i^0)$ is at most six.
+The slack identity gives $Y_i(c_i^0)-Y_i(w_i^0)\ge\beta_i+2$.
+Thus $A_{ix}^0=P_{a_x}(c_i^0)>0$ for both $x$ when $\beta_i>4$.
+The $c_i^0$ rows are stationary, so we may now work at the mixture.
+
+If $a_x$ is off the local axes, let $w^c_{ix}$ be its contribution
+from confined labels in $C_{ri}$. The kernel comparison gives
+$\sum_{i\in J\setminus\{x\}}w^c_{ix}=1$. Every contribution to
+$\sigma_i$ on $k_i^0,c_i^0$ is confined.  No confined label
+supplies the skip $00rrx$ on $k_i^0$, since it has a shared contact.
+As $\sigma_i(k_i^0)+\sigma_i(c_i^0)=9$,
+\[
+ w^c_{ix}=1-(A_{ix}^0+P_{a_x}^{\rm conf}(k_i^0))/3\le1 .
+\]
+Both summands therefore lie in $[0,1]$. In particular $A_{ix}^0\le3$,
+strictly if the other index has $\beta>4$.
+Two off-axis $a$ coordinates are impossible. The remaining index
+would have $Y_i(c_i^0)\le6$, hence $\beta_i=4$. Then both other
+indices have $\beta>4$ and both bounds are strict.
+
+Let $N'$ index the off-axis $n_i$. Each $i\in N'$ gives one
+dimension on star $i$ by the confined part of $C_{ri}$, whose
+$n_i$ entry is one. If $|N'|\ge2$, star zero gives another by $M_0$.
+With no off-axis $a$ this already gives $k'_r\ge6$.
+If $a_x$ is off-axis, let $P'$ index the positive $w^c_{ix}$.
+Each gives a dimension on star $i$, since a confined singleton
+would be an axis. Hence
+\[
+ k'_r\ge5-|N'|+|N'\cup P'|+\ind{|N'|\ge2}.
+\]
+If all $\beta_i>4$ for $i\in J$, then $|P'|=2$ and this is at least
+six. The saturated count and $a_{\rm ext}\ge3$ from the three
+non-root blocks force $k'_r=6$, $a_{\rm ext}=3$.
+
+If $k'_r\le5$ at $D=D_{\rm loc}$, necessarily $N'=P'=\{p\}$,
+$w^c_{px}=1$ and $A_{px}^0=0$. Thus $\beta_p=4$, $p\in\{j,k\}$,
+and the other changing index has $\beta=47/8$. The four axes and
+the single line on $(n_p,a_x)$ have rank five, so $a_{\rm ext}=4$.
+The line is constant by the confined part of $C_{rp}$.
+The bound for $\beta_j+\beta_k$ also forces $A=\tau=0$.
+
+\subsection{An additional restriction above the rank threshold}
+All three $a$ coordinates are then local axes. To see this,
+use the external matrix of~\cite[Section 5]{C}. Its rank is at most
+$a_{\rm ext}=3$ and the three type-$\mt r$ blocks already supply
+three independent private positions. A column with a local answer
+in block $r$ vanishes on those positions. Such a column must vanish
+throughout the matrix. In particular no external label can supply
+$\sigma_p$ on $L_{rq}$ for distinct $p,q\in J$, since this would
+give a positive entry in the oriented row.
+
+Suppose $a_x$ were off-axis with endpoints $p,q$. For either endpoint
+$p$ belonging to $N'$, the confined part of $C_{rp}$ gives
+$(1,w^c_{px})$ on $(n_p,a_x)$, with $0<w^c_{px}<1$.
+On $L_{rq}$ a selected supplier of $\sigma_p=s>0$ is required.
+By the local support in~\cite[Section 3]{C} it is confined to this
+block, with entries $(u,-s)$ on that pair and $u\ge-s$.
+These vectors are independent, since $u w^c_{px}>-s$. Thus each
+index in $N'\cap P'$ provides a second dimension. The resulting
+bound $k'_r\ge5-|N'|+|N'\cup P'|+|N'\cap P'|=7$ is impossible.
+With all three $a$ axes one has $|N'|\le1$ by $M_0$.
+
+\subsection{A consequence at the plateau}
+At $D=D_c=(74+2\sqrt{901})/13$ one has $F(D_c)=36$.
+Hence $\beta_j+\beta_k=11$, $A=\tau=0$, $v=0$ and
+$\delta=4(D_c-10)/(D_c-4)$ by equality in the preparation bounds.
+Set $d_c=D_c(1+3\delta/2)$, so that
+$\xi_t=d_t-(2D_c+d_c)/3$. Using~\eqref{loc-rank-price} and
+the two other local pair bounds gives
+\[
+ 4D_c-36+\xi_t\le\beta_t\le
+ \min(\beta_j,\beta_k)\le 11/2,\qquad
+ 0\le\xi_t\le(83-8D_c)/2 .
+\]
+In particular $\max(\beta_j,\beta_k)\le47-4D_c-\xi_t$.
+These are necessary bounds. No claim is made that the upper bound
+on $\xi_t$ is attainable.
+
+\subsection{Sharpness}
+At $D=D_{\rm loc}$ take the old third-arc endpoint, with
+$d=(8531-2\sqrt{916369})/520$ and $(r,t,j,k)=(1,4,2,3)$.
+The table in \code{beyond-t/wide-endpoint.json.gz} has
+$(\beta_2,\beta_3)=(4,47/8)$ and ten external labels on the 54.
+Its root axes are $0112,0113,1123,1124$. On the remaining
+$(1134,0114)$ the only nonzero confined labels are 43 and 149
+in zero-based numbering, with values $(-1,-1)$ and $(3/2,3/2)$.
+Thus the exceptional rank five actually occurs.
+
+\section{An exact family through the contact}\label{construct}
+The old endpoint $d_\star$ is a contact in a particular
+interpolation. The new family has a different common
+answer at stop seven. The incoming law after six symbols
+is unchanged. We describe all its coefficients by
+interpolation of rational data and give the finite checks
+which prove attainment on the full real interval.
+
+\subsection{Parameter and scales}
+Write $s$ for $D$, now a construction parameter. Use
+\[
+  \frac{41}4\le s\le D_c,\qquad
+  d=\frac{s(7s-64)}{s-4},\qquad q_*=\frac{135+d-4s}6 .
+\]
+The derivative of $d$ is $7+144/(s-4)^2>0$. This
+is the larger-root branch $s=D_3(d)$ and its image
+is $[1271/100,d_c]$, overlapping the last interval
+of~\cite{H}. In this section the scale symbols
+are local. Put
+\[
+ G_*=s-4,\qquad H_*=sG_*^2 q_*,
+ \qquad C_*=G_*H_*,\qquad Z_*=G_*C_* .
+\]
+The degrees of the last three polynomials are four,
+five and six. Use the auxiliary masses
+\begin{align*}
+ m_{170}&=(4s-d)/3,& m_{175}&=(2s+d)/3,\\
+ m_{167}&=45-s-m_{170},& m_{168}&=75/2-s,\\
+ m_{180}&=m_{185}=d,& m_{172}&=75/2-m_{175},\\
+ m_{177}&=m_{182}=75/2-d .
+\end{align*}
+Set every other mass to one. Define
+\[
+ E_l=\begin{cases}
+  1 &0\le l<166,\\
+  C_* m_l&166\le l<186,\\
+  H_*&186\le l<188.
+ \end{cases}
+\]
+All denominators are positive, including at the
+right endpoint. A zero of an incoming entry there
+does not remove a whole label.
+
+\subsection{The data determine the family}
+Use the nine equally spaced nodes from $41/4$ to
+$10310255/10^6$, inclusive. In order they are the
+files \code{six-0} through \code{six-8} in \code{beyond-t},
+with extension \code{.json.gz}. The first layer is
+the prescribed one. All nine tables have identical
+answer laws at stop seven. On each last input the
+terminal law is stored as a skip and a read part.
+Each entry uses the constant term and its four centred
+coefficients in each of $p,q$, as in~\cite{H}.
+Absent entries are zero.
+
+Interpolate the following quantities separately by
+the unique polynomial of degree at most eight on
+the nodes.
+\begin{enumerate}
+\item Every incoming entry multiplied by $Z_*$.
+\item Each of the nine coefficients of an answer entry
+at terminal label $l$, multiplied by $E_l$.
+\end{enumerate}
+Divide by the respective scale at $s$. This is a
+definition of the table, so it requires no extrapolation
+hypothesis about the solver used to find the rational
+data. In particular the last node is strictly short
+of $D_c$. All sign checks below include the remaining
+interval up to the exact algebraic endpoint.
+
+\subsection{Nonnegativity and observability}
+Here we detail the tests implemented in
+\code{stop-seven/newton6.py}. It imports no project
+module. The interpolation uses divided differences over
+the rationals. A polynomial is tested for nonnegativity
+on $[41/4,D_c]$ by evaluating the endpoints, removing
+boundary factors positive in the interior, and checking
+the Sturm count of the remainder. The program accepts
+the zero polynomial separately and refuses an unresolved
+interior root, even a double one. The sign of a value
+at $D_c$ is computed in the ordered quadratic field
+with $\sqrt{901}>0$. The right boundary factor is
+$-13s^2+148s-144$. A test with two roots beyond
+the last node and a negative interval of length
+$10^{-12}$ is rejected despite positive values
+on all nine nodes and both endpoints.
+
+For incoming entries we test nonnegativity and strictly
+positive total incoming mass at every label. For the laws
+we test all sixteen corners, including the sum conditions
+on centred coefficients. For each of the $188\cdot70$
+label and old-part pairs we exhibit one last input
+minimizing its read contribution for the entire parameter
+range. This is checked by signs of all differences,
+including at the sixteen corners. Thus the minimum
+actually equals the preparation term used in the
+calculation on every input profile.
+
+At labels below 166 the laws are constant. The labels
+\[
+                   167,168,172,173,177,178,182,183
+\]
+vary only in $q$, and the remaining fourteen only
+in $p$. Add skip and read for each actual output
+before measuring variation. For each changing label
+the five last inputs and six unordered pairs of vertices
+give thirty transfers. For each transfer check that
+the sum of absolute differences is at most twice
+the proposed bound, after clearing denominators.
+Signs are constant in the open interval for all the
+differences used here. Every listed mover has a
+nonzero observed change throughout. The bounds are
+attained as follows, with the two vertex indices
+in the varying simplex.
+\[
+ \begin{array}{c rrcc}
+ \toprule
+  & l & c & \text{vertices} &\text{variation}\\
+ \midrule
+ p&170&0&1,3 &2/s\\
+ q&177&0&1,3 &3/(150-4d)\\
+ \bottomrule
+ \end{array}
+\]
+By decomposing a difference of probability vectors
+into transfers between vertices with total weight
+its variation norm, these give the exact constants
+on the entire simplex. The two sets of movers are
+disjoint and $3/(150-4d)\le2/s$. Thus $L=2/s$.
+
+As a second sign test, for a polynomial $P$ of degree
+at most eight we inspect the coefficients in $y$ of
+\[
+        (1+y)^8 P\left(\frac{41/4+yD_c}{1+y}\right).
+\]
+Nonnegativity of the coefficients suffices. For each
+observed transfer the triangle inequality is checked
+on all nine coefficients, using a polynomial majorant
+after scaling. For a $p$ mover use $2E_l/s$.
+For a $q$ mover use $E_l/60$ at $173,178,183$ and
+$3 C_*/4$ at the others. In each case verify the
+majorant is at most $E_l$ times the claimed bound.
+This gives 5,940 coefficient inequalities alongside
+the 660 direct ones. Positive denominators, raw
+entries and common minimizers are checked separately.
+
+\subsection{All histories}
+Let $t$ be an incoming numerator and $p_l$ a law
+numerator. Multiplying their product of probabilities
+by $Z_*H_*$ gives $(tH_*/E_l)p_l$. We require exact
+polynomial division for each nonzero incoming entry.
+The maximum degrees of the resulting summands for the
+three classes of labels are respectively $12,11,12$.
+There is no need to test whether evaluation at particular
+nodes would distinguish polynomials of these degrees.
+We compute the full coefficient arrays.
+
+For each of the 126 five-letter multisets take each
+sixth letter and then each seventh letter, making
+630 and 3,150 representatives. Compare the induced
+skip, read and answer laws to the direct hypergeometric
+counts for every possible next letter. At each step
+the largest possible skip is the common part over
+the next letter. We check that part exactly.
+At the final step we also check the full preparation
+profile at all sixteen corners, after computing the
+true minima. All these comparisons are polynomial
+identities after multiplication by the displayed
+positive scales. Multiplicities $5!/\prod_i n_i!$
+for letter counts $n_i$ account for all $5^6,5^7,5^8$
+words at the respective stops. The order of the first
+five letters does not affect the initial histogram.
+The mean final deficit is $48/15625$, the peak is
+$17/252$ and the earlier deficits vanish. In particular
+the new answer at stop seven is admissible at every
+ordered history.
+
+The independently reconstructed right endpoint
+agrees byte for byte after canonical serialization
+with \code{six-endpoint.json.gz} after decompression.
+It has 4,447 positive incoming entries, 2,168 raw law
+entries and 324 coefficient vectors for dependence
+on the parameters. At $D_c$ exactly forty previously
+positive incoming entries vanish. Each is a positive
+rational multiple of
+\[
+ \frac{-13s^2+148s-144}{s-4}=\frac{108-4s-5d}3 .
+\]
+Each zero is simple. The stopping point of this particular
+formula is thus independently visible in the probabilities.
+The lower bound ruling out an improvement on the plateau
+uses the reduction and~\eqref{sharp}.
+
+\subsection{A check beyond the old endpoint}
+For example, set
+\[
+ s=\frac{10253}{1000},\qquad
+ d=\frac{79676063}{6253000},\qquad
+ \epsilon=\frac{3036}{6253}.
+\]
+Then $8(4s+5d)>837$, the boundary condition of the
+older interpolation. At these same parameters there
+is a table reaching the final profile with a peak
+deficit of $1/3$ at stop seven, and another with
+zero preceding deficit. They are \code{km4-table}
+and \code{k6-x4}, respectively. The final optimum
+and minimum reads alone do not force the earlier
+deficit to vanish. Conversely, imposing zero earlier
+deficits does not make the old endpoint necessary.
+At the latter table the stop-seven answer differs
+from that of \code{static187} at 34 rows, all with
+changed skip probabilities. The comparison is by
+the original fixed labels, without minimizing edits.
+
+\subsection{The rest of the curve}
+For $d_c\le d\le d_p$ freeze the right endpoint table.
+If equality $L_q=B$ is required, use $M=75/2-d_c$ and,
+in order at $177,178,182,183$,
+\[
+   \xi=(1,-M/45,-1,M/45),\qquad
+   h(q)=\min\{1/100,(B-B_c)q_3\}.
+\]
+Add $\xi_l h(q)$ to the read entry for old part $0001$
+and subtract it from that for $0002$ at each last input.
+Every affected probability was at least $1/18$.
+The two changes cancel in the total preparation and
+translate the corresponding minima by opposite amounts.
+
+Propagate $\xi$ back through the two incoming transitions.
+For a nonzero seventh letter every coefficient is zero
+after the first multiplication. For zero, four
+coefficients survive, at states $20,21,26,27$.
+The second multiplication gives zero on every six-letter
+history. Both statements are checked by
+\code{stop-seven/six.py} and \code{stop-seven/balance.py}.
+All laws at the required stops are therefore preserved.
+The new $q$ sensitivity is at most $B$. At label 177
+on last input 2, along the segment from $e_1$ to $e_3$,
+the original distance from $e_1$ grows at rate $B_c$.
+The coordinate $00012$ is nondecreasing and $00022$
+nonincreasing there. The added changes have the same
+signs and raise the rate to $B$ on a sufficiently short
+segment. No $p$ mover is affected. Thus $L_q=B$ and
+$L=\max\{B,\ell_c\}$.
+
+For $d_p\le d\le119/6$ take the short interpolation
+of~\cite{O}, valid from $21/2$ onwards. It gives
+$L_p=L=17/(6d)$, $L_q=B$, with product price 21.
+For larger $d$ keep the last table at $119/6$.
+If equality is prescribed, use the same four labels
+with $M=27$ and $h(q)=\min\{1/100,(B-1/36)q_3\}$
+as in~\cite{O}. Here the original rate at the
+witness label is $1/36$, while the global rate is
+$9/212$. This distinction is needed for the exact
+value. All these tables have zero prior deficits.
+This proves the upper bounds of Theorem~\ref{main}.
+
+\section{An additional state or an additional moving law}\label{compare}
+Let $f_N$ denote the minimum of $L_p$ at width $N$
+without the product price bound and $g_N$ its minimum
+with product price at most 21. In particular $f_{188}=f$.
+Price fourteen on at least one full slice is required
+throughout. The constructions for both $f_N$ use at
+most 22 changing laws on the full product, including
+the earlier pieces in~\cite{L,H}. For $f_{189}$ the
+earlier formula is~\cite[Theorem 1.1]{L}
+\[
+ f_{189}(d)=\max\{9/d-3/2,5/(3d),1/7\},\qquad d\ge4 .
+\]
+Both $g_N$ start at $d=5$ by~\cite{O}.
+
+\begin{corollary}\label{benefit}
+For the same cap on $L_q$, at all $5\le d<75/2$,
+\begin{equation}\label{order}
+             f_{189}\le f_{188}\le g_{189}\le g_{188}.
+\end{equation}
+From left to right the three inequalities are strict
+precisely on the following respective sets within this domain,
+\[
+ [5,d_e),\qquad [5,d_p),\qquad
+ \left(\frac{9+\sqrt{9105}}8,\frac{1037}{72}\right).
+\]
+Thus throughout $[5,d_p)$, even at width 189 one cannot
+match the width-188 unrestricted optimum using only
+21 changing laws. At width 188, 22 are necessary and
+sufficient to attain that optimum there. For $d\ge d_p$
+the least product price at the optimum is 21.
+\end{corollary}
+\begin{proof}
+The first inequality is by enlargement. For $5\le d\le35/3$
+we have $f_{188}\ge2/d>5/(3d)$. From $35/3$ onwards
+$f_{189}=1/7$, first attained at width 188 at $d_e$.
+The last inequality and its strict range are proved
+in~\cite{O}. We give the middle comparison separately.
+
+Up to $25/3$ the formulas in~\cite{O} and then up
+to 12 their next piece give $g_{189}\ge5/(2d)$.
+Through $H=(161+\sqrt{65521})/44$,
+$f_{188}=2/d$. From $H$ to 11 we use
+$f_{188}\le2/H<5/22$ by monotonicity.
+From 11 to $25/2$, use $f_{188}\le2/D_3(11)<1/5$,
+whereas $g_{189}\ge1/5$ by its formula.
+At $25/2$ we have $D_3(25/2)>61/6$, and for
+$25/2\le d<d_p$,
+\[
+ f_{188}(d)<\min\{12/61,17/(6d)\}\le g_{189}(d).
+\]
+Indeed $f_{188}$ is nonincreasing and $17/(6d_c)>1/5$.
+On $[d_c,d_p)$ use~\eqref{formula} directly.
+From $d_p$ onwards the two formulas agree. The
+absolute lower bound of 21 on product price follows
+from~\cite{C}.
+\end{proof}
+
+\begin{corollary}\label{maxdiff}
+On their common feasible domain $9/2\le d<75/2$,
+both the difference $f_{188}-f_{189}$ and the ratio
+$f_{188}/f_{189}$ are largest uniquely at $d=19/4$,
+or $B=3/131$. Their maxima are $7/38$ and $22/15$.
+At fixed width on $5\le d<75/2$ the maxima of
+$g_N-f_N$ and $g_N/f_N$ are all attained uniquely at $d=5$. The values are
+\[
+ \begin{array}{c rr}
+ \toprule
+ N&\max(g_N-f_N)&\max(g_N/f_N)\\
+ \midrule
+ 188&19/90&55/36\\
+ 189&5/18&11/6\\
+ \bottomrule
+ \end{array}
+\]
+\end{corollary}
+\begin{proof}
+Up to $19/4$ the first difference is $1/2-3/(2d)$,
+strictly increasing. The first ratio there is
+$(15-2d)/(18-3d)$, also strictly increasing.
+At $19/4$ the two values being compared are $11/19$
+and $15/38$. To $44/9$ the difference is $8/d-3/2$
+and the ratio is $(34-6d)/(18-3d)$, both strictly
+decreasing. To 5 the ratio becomes $(51-9d)/5$,
+and then stays at $6/5$ through $H$. The difference
+decreases as well. From $H$ through 11 use the
+ratio bound $66/(5H)<22/15$ and the difference
+bound $2/H-5/33<7/38$. From 11 onwards use
+$f_{188}<1/5$ and $f_{189}\ge1/7$.
+
+At fixed width, for $5\le d\le17/3$ the numerator
+of the ratio is $11/(6(d-2))$ and the denominator
+is a positive constant times $1/d$. The ratio
+decreases strictly and exceeds one. Thus the
+difference also decreases strictly. For
+$17/3\le d\le d_e$ the short or whole construction
+of~\cite{O} gives $g_N\le17/(6d)$.
+Use $f_{188}\ge2/d$ and $f_{189}\ge5/(3d)$.
+The resulting ratio bounds are $17/12$ and $17/10$,
+and the difference bounds are $5/34$ and $7/34$.
+Each is strictly below the corresponding value at 5.
+For $d\ge d_e$ the two prices give the same optimum.
+\end{proof}
+
+For comparison, the largest ratio $g_{188}/g_{189}$
+is $61/(6Z)$ with $Z=3+3\sqrt{22}/2$ by~\cite{O}.
+This is about $1.0131$, while $22/15$ is about $1.4667$.
+These are ratios of exact worst sensitivities at fixed
+caps. All the strict comparisons
+also hold for the optimum of $L$ when $L_q=B$ is
+required, since $B<1/7$ wherever the compared
+minima differ.
+
+\section{Verification and scope}
+The earlier finite face and rank tests are listed
+in~\cite{C,R,L,H}. The present proof uses their
+identities with the same branch multipliers and the
+same prescribed law after six letters. In addition
+\code{away-three/face.py} checks the mass identities,
+\code{stop-seven/high.py} the two incidence enumerations
+(with an independent enumeration in
+\code{ref-plateau-full/enumerate.py}) and \code{ref-rank-near/finite.py} the identities used
+for the local threshold. The two endpoint ranks can
+also be recomputed from the raw tables by
+\code{ref-rank-near/rank.py}. The upper bound has
+the interval certificate in Section~\ref{construct}
+and direct evaluations with the separate checker
+of~\cite{H}. Earlier deficits require the additional
+test \code{stop-seven/sentries.py}.
+The selector \code{stop-seven/products.py} accepts
+rational parameters and named algebraic junctions.
+The formulas are assertions for real parameters.
+They do not require representing every real profile
+by the command-line interface.
+
+The Lean files in \code{stop-seven/lean} check specified
+ordered-field inequalities and finite implications.
+They take the model-specific identities as hypotheses.
+The support reductions, interpretation of the ranks,
+interpolation proof and the complete theorem remain
+mathematical and executable arguments. The threshold
+in Section~\ref{localrank} concerns the stated
+four-cycle after reduction. Even at $D_c$ the precise
+range of $d_t$ beyond its attained lower endpoint
+remains open. None of these results determines the
+minimum width when the distribution of memory after
+six letters may be redesigned.
+\begin{thebibliography}{99}
+\bibitem{B}
+\emph{The state cost of optimal reads in online
+histogram sampling}, preprint B, version 1.0, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25738437}{doi:10.5281/zenodo.25738437}.
+\bibitem{D}
+\emph{The price of a state limit in exact online
+sampling}, preprint D, version 1.0, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25758249}{doi:10.5281/zenodo.25758249}.
+\bibitem{P}
+\emph{Preparing a read in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{0140b46265578f25}.
+\bibitem{T}
+\emph{Terminal memory for optimal preparation in
+exact online sampling}, earlier local draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{e4eb603ce3d60c50}.
+\bibitem{S}
+\emph{Switching costs in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{23781a8c7c76dab5}.
+\bibitem{V}
+\emph{How many output laws must change?
+Exact witnesses for an online sampler}, local research draft,
+30 December 2026. Bundled PDF, SHA-256 prefix
+\textit{ce47559a3bbce258}.
+\bibitem{W}
+\emph{Exact terminal memory for optimal preparation
+in online sampling}, local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{54214a6c45f097e5}.
+\bibitem{F}
+\emph{Changing the terminal law of an exact sampler},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{472a9523b68b68a3}.
+\bibitem{C}
+\emph{Common transitions in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{a6c6ff20c0255f08}.
+\bibitem{E}
+\emph{Editing a transition table for exact online
+sampling}, local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{8ceaa71ac21e9608}.
+\bibitem{R}
+\emph{Two moving states in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{e89cc1be37886987}.
+\bibitem{L}
+\emph{Sharp sensitivity bounds for exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{52c733bec4a2e68a}.
+\bibitem{H}
+\emph{An algebraic threshold for exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{a4a8ba55efafb7ed}.
+\bibitem{O}
+\emph{The value of one more state in exact
+online sampling}, local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{518de9f92f0094fe}.
+\end{thebibliography}
+\end{document}

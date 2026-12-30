@@ -1,0 +1,9 @@
+Tectonic 0.17.0 ReportLab 4.4.10 SOURCE_DATE_EPOCH 1798588800
+ReportLab 4.4.10
+FIGURE reading-order 44402 57ca22f5c5c2af0844a45f5eda44bce35e09b80353b07a1e97dac6524abf55d0
+FIGURE tail-comparison 265906 961b89deaf110a54d1e49cc0d88aeaba52c7a61edd6825755ece4f9b00d65b9b
+FIGURE single-prefix 42418 63adac15fd9de9c0beeab203b054fdb95a98ca25a815c54cd705103e86a065a9
+FIGURE allocation 42613 9ad0f03419d5d73e288637c8de0a0c508fa205e9c919da4d0aa5548bf6fc4bc2
+PDF occupancy-paths 411781 32233527d0cc6f0acfee5758dcaface553035f373cb59324d25e05294365eb02
+PDF single-cost 254191 513ffa0c26daadb5ae11ca7b06ec9ab02f9173464ad1f9eaa1a11f513a1b00e1
+PASS byte-identical working papers G and H

@@ -1,0 +1,985 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\ifdefined\XeTeXpdffile
+\newcommand{\vectorFig}[1]{\leavevmode\XeTeXpdffile "#1" width \linewidth\relax}
+\else
+\usepackage{graphicx}
+\newcommand{\vectorFig}[1]{\includegraphics[width=\linewidth]{#1}}
+\fi
+\definecolor{ink}{HTML}{143B58}
+\definecolor{water}{HTML}{04645D}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=water,urlcolor=water,
+ pdftitle={Occupancy paths and read savings in exact online sampling},
+ pdfsubject={Path comparisons for multinomial counts with and without conditioning},pdfkeywords={Online sampling, majorization, positive association, occupancy, Lean 4},pdfauthor={}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sk}{\mathcal S}
+\newcommand{\rd}{\mathcal R}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\fl}[1]{\emph{#1}}
+\newcommand{\dd}[1]{\textcolor{water}{\textbf{#1}}}
+\addtolength{\textwidth}{2em}
+\addtolength{\oddsidemargin}{-1em}
+\addtolength{\evensidemargin}{-1em}
+\addtolength{\textheight}{47pt}
+\addtolength{\topmargin}{-15pt}
+\setlength{\emergencystretch}{1.2em}
+\setcounter{topnumber}{2}
+\renewcommand{\topfraction}{.86}
+\renewcommand{\bottomfraction}{.80}
+\renewcommand{\textfraction}{.12}
+\raggedbottom
+\begin{document}
+\title[Occupancy paths and read savings]{Occupancy paths and read savings\\in exact online sampling}
+\date{30 December 2026}
+\keywords{Online sampling, majorization, positive association, occupancy, Lean 4}
+\thanks{Working paper. No external peer review.}
+\thanks{\copyright\ 2026. Text and data under CC BY 4.0. Code under MIT}
+
+\newcommand{\fall}[2]{#1^{\underline{#2}}}
+\newcommand{\prodP}{\prod_{i=1}^m p_i}
+\newcommand{\Cvr}{\mathcal C}
+\newcommand{\distp}{V(p)}
+\begin{abstract}
+An exact sample histogram can sometimes be obtained with fewer
+reads than a standard reservoir uses.
+How does the saving depend on the input? We compare the entire path
+of sorted prefix counts under independent identically distributed
+letters, including after conditioning on the number of distinct letters
+seen. Under the uniform law, the conditioned path is positively
+associated in the majorization order. A symmetric likelihood tilt yields
+strict comparison for every increasing path statistic nonconstant on
+the conditional support when there are at least two distinct letters,
+two repeats and two unequal positive source weights.
+For equal alphabet and sample sizes, the product of the normalized
+letter probabilities bounds the relative mean saving. The same factor
+fails for tails. We find the least correction, attained in the limit
+at the smallest positive threshold. For five letters, five draws and
+fifteen arrivals, one exact finite machine attains the complete
+8\,035-point distribution of the upper bound. We separate the path
+argument on paper from the claims checked in Lean.
+\end{abstract}
+\maketitle
+\markboth{OCCUPANCY PATHS AND READ SAVINGS}{OCCUPANCY PATHS AND READ SAVINGS}
+
+\section{The cost depends on the order}
+
+Imagine drawing five positions from a stream of fifteen letters without
+replacement. The user asks for the counts of the five letters in the
+sample. A sampler may toss private coins before reading each letter.
+It must answer exactly if stopped at any time, even on a word with
+probability zero under a proposed source. We count letters inspected
+and average over the coins for each fixed word.
+
+Consider two orders of the same multiset,
+\[
+   \text{ABCDEABCDEABCDE}
+   \qquad\text{and}\qquad
+   \text{AAABBBCCCDDDEEE}.
+\]
+Relative to a reservoir that reads each incoming replacement, the
+largest possible savings are respectively
+$15241/36036$ and $9/286$ expected reads. The ratio exceeds thirteen.
+The first word opens the possibility of a saving at arrival six.
+The second word first does so at arrival fourteen.
+The difference persists even though the required answer at time
+fifteen has exactly the same distribution in the two experiments.
+
+This paper asks which independent source makes such savings large,
+how informative its mean is about its tails, and what remains true
+once we require all letters to have appeared. The distinction between
+a bound for a single step and a policy consistent across steps will
+matter throughout. We use the finite-horizon attainment theorem
+of~\cite{fifteen} exactly where that distinction arises.
+
+\begin{figure}[tb]
+\centering
+\vectorFig{reading-order.pdf}
+\caption{Cumulative expected reads saved on two fixed words. The
+horizontal position of each point is the arrival being priced. Its
+cost depends only on the letters strictly to its left.}
+\label{fig:order}
+\end{figure}
+
+\subsection{Results at a glance}
+Write $m\ge2$ for both the alphabet size and the sample size, $d$ for
+the horizon, $n=d-1$, $p$ for the letter probabilities and $u$ for the
+uniform vector. Let $S$ be the sum of the largest allowed one-step
+savings, $F(p)=\E_p S$, and $R(p)=m^m\prodP$. For $n\ge m$ let
+$\Cvr$ denote coverage of all letters by time $n$.
+\begin{itemize}
+\item Every exact machine saves at most $S$ on each word.
+For every $d$, $F(p)\le R(p)F(u)$. At $m=5$ and $d=15$ one machine
+attains the bound $S$ on every word. Under $u$ it saves
+$3035774897/47607421875$ expected reads, about $0.627\%$ of the
+reservoir cost.
+\item For every $t>0$ the best source for the upper tail is uniform.
+More precisely, for $n\ge m$,
+\begin{equation}\label{eq:intro}
+ \Prb_p(S\ge t)
+ \le \frac{\Prb_p(\Cvr)}{\Prb_u(\Cvr)}\Prb_u(S\ge t)
+ \le C_{m,n} R(p)\Prb_u(S\ge t).
+\end{equation}
+The first coefficient is exact for each $p$ at the first positive
+threshold. The least common constant is
+$C_{m,n}=\fall{n}{m}/((n-m+1)m^m\Prb_u(\Cvr))$.
+For $(m,n)=(5,14)$ it is $78125/8007$.
+\item Conditioning on \emph{exactly} $k$ distinct letters, even when
+$k<m$, permits a comparison of the entire sorted trajectory.
+Theorem~\ref{thm:conditional} supplies a direct monotone construction,
+its strictness criterion, and the exceptional cases.
+\end{itemize}
+All inequalities for a machine use a saving measured after averaging
+over its coins. They do not describe the probability of avoiding a
+particular physical read.
+
+\subsection{Relation to previous work}
+Reservoir methods maintain a uniform sample of positions in a single
+pass~\cite{vitter}. In our problem, permutations of the selected
+positions that leave the answer histogram unchanged are invisible.
+The stopped law and the finite optimal policy used here come
+from~\cite{collection,fifteen}. We study their consequences under
+laws on the input.
+
+At one fixed time the multinomial comparison is classical. See
+Rinott~\cite{rinott} and Marshall, Olkin and Arnold~\cite[11.E.11]{moa}.
+For the coupon collector, the probability of coverage is
+Schur-concave in the source weights~\cite[Theorem 1]{nakata}.
+A monotone coupling of uniform deletion is explicit in the work of
+Cooper et al.~\cite[Lemma 7.9 of the preprint]{cooper}. Iterating it
+backwards from ordered terminal counts compares whole paths. Indeed,
+given the terminal counts, the ordering of the letters is uniform.
+Thus a fixed-time stochastic comparison already contains much of the
+weak path comparison.
+
+There is also a route to the fixed-time comparison under coverage
+through unbiased tests of homogeneity~\cite{cohen,moa}. On a fixed
+support of size $k$, use independent positive counts with weights
+$e^{\theta_i j}/j!$, $j\ge1$. Conditional on their sum being $n$,
+$\theta_i=\log p_i$ gives the multinomial law restricted to positive
+counts. For an upper set of sorted counts take its indicator on this
+layer and its conditional null probability on all other layers.
+This is a similar Schur-convex test. The base sequence
+$\ind_{\{j\ge1\}}/j!$ is log-concave with interval support, as required
+in the order-two positivity argument of~\cite[13.A.5]{moa}. The power
+comparison is with equal parameters. A comparison between two
+arbitrary unequal alternatives would be stronger and can fail.
+
+Our proofs use a forward representation of repeats, an explicit
+strictness argument and a marking identity for the sampling costs.
+The claims concern those arguments and the resulting quantitative
+bounds. We make no priority claim for the underlying stochastic orders.
+
+\section{The observable constraint}\label{sec:local}
+
+The alphabet is $[m]=\{1,\ldots,m\}$. For a word $w$, let $x(w)$
+be its vector of counts, $X_j=x(w_1\cdots w_j)$, and
+$|x|=\sum_i x_i$. Write $e_i$ for a coordinate vector. On a stop at
+counts $x$, the required probability of the histogram $y$ is
+\begin{equation}\label{eq:law}
+ P_x(y)=\ind_{\{|y|=k\}}\frac{\prod_i\binom{x_i}{y_i}}{\binom{|x|}{k}},
+ \qquad k=\min(m,|x|),\qquad y\in\{0,\ldots,m\}^m.
+\end{equation}
+We use the convention $\binom{j}{r}=0$ for $r>j$.
+
+A policy is a finite stochastic machine with a rational initial law.
+In each state the decision to read precedes the incoming letter and
+the stop signal. The read probability is the same for every incoming
+letter. Conditional on the decision, there is an answer law for a
+stop and a next-state law for continuation. Only the read branch can
+depend on the new letter. All probabilities in the machine are
+rational. Its state may include a clock. The same policy must work
+for every fixed word, independently of its private coins.
+Throughout, exactness means that~\eqref{eq:law} holds separately at
+each nonempty word of length at most $d$. No joint law of hypothetical
+answers at different stops is imposed.
+
+Let $c_q(w)$ be the probability that policy $q$ reads the letter
+\emph{after} $w$, with all previous steps continued. Let $\sk_w(y)$
+be the joint mass of skipping and answering $y$ on a stop there.
+For $x=x(w)$ we have
+\[
+  \sk_w(y)\le C_x(y):=\min_a P_{x+e_a}(y),\qquad
+  c_q(w)\ge b(x):=1-\sum_y C_x(y).
+\]
+The bound $b$ is attainable if the past is fully known and only this
+one step is priced. Use the common mass $C_x$ on a skip and the
+nonnegative residual $P_{x+e_a}-C_x$ on a read of $a$. Equality fixes
+both stopped masses coordinatewise.
+
+\begin{proposition}[One-step gain]\label{prop:gain}
+Put $G(x)=\min_i\prod_{j\ne i}x_j$, and let $r_j$ be $1$ for $j<m$
+and $m/(j+1)$ otherwise. At $|x|=j$,
+\begin{equation}\label{eq:gain}
+ r_j-b(x)=g_j(x):=
+ \begin{cases}
+ 0& j<m,\\
+ G(x)/\binom{j+1}{m}&j\ge m .
+ \end{cases}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Before the first $m$ arrivals have been processed, two different
+incoming letters require different point masses, so their common mass
+vanishes. Thereafter consider a histogram of size $m$. If any letter
+is absent from it, choosing that incoming letter minimizes its numerator
+at $\prod_i\binom{x_i}{y_i}$. The only remaining histogram is
+$\mathbf 1$. Its minimum numerator is $\prod_i x_i+G(x)$. The
+unmodified numerators sum to $\binom{j}{m}$ by counting subsets of the
+past. Subtract the resulting skip probability from one.
+\end{proof}
+
+Define the word envelope $S$, actual expected saving $S_q$, and excess
+$E_q$ on words of length $d$ by
+\begin{align}
+ S(w)&=\sum_{j=0}^{d-1}g_j(X_j),&
+ S_q(w)&=\sum_{j=0}^{d-1}(r_j-c_q(w_1\cdots w_j)), \label{eq:sum}\\
+ E_q(w)&=S(w)-S_q(w)\ge0,&
+ W_q&=\max_{|w|=d} E_q(w).\notag
+\end{align}
+All three word functions ignore the last letter. A policy with $W_q=0$
+will be called optimal. This convention requires simultaneous equality
+at every prefix. Existence for one horizon need not imply existence for
+the next. Equations~\eqref{eq:gain}--\eqref{eq:sum} make sense without
+such a policy. The theorem of~\cite{fifteen} supplies one when $m=5$
+and $d=15$.
+
+A useful contrast is the minimax expected \emph{number of reads}.
+It equals $\sum_{j<d}r_j$ at every horizon. A reservoir attains it and
+a constant word forces it by~\eqref{eq:gain}. A worst-case comparison
+with each word's own lower bound asks a different question.
+
+\section{An unconditional comparison by two letters}
+
+Write $x^\downarrow$ for the decreasing rearrangement of $x$ and
+$B_i(x)=\sum_{j\le i}x^\downarrow_j$. For equal totals, write
+$x\succeq y$ if $B_i(x)\ge B_i(y)$ for every $i$. Thus the larger vector
+is the more concentrated one. We order trajectories by this relation
+at every time. A transfer of one unit from a larger count to a smaller
+one with a gap of at least two decreases concentration. The product
+of the smallest $m-1$ counts cannot decrease. To see this, for an
+omitted index outside the pair use the increase of the product of the
+pair. Inside the pair use the increase of its smaller count. Taking
+the minimum over omissions proves that $G$ is Schur-concave on integer
+counts. For completeness, if $x\succeq y$ are decreasing and different,
+let $i$ be the first index where they differ. Then $x_i>y_i$.
+Take the first $j>i$ with $x_j<y_j$. The gap $x_i-x_j$ is at
+least two, and transferring one unit from $i$ to $j$ preserves all
+partial-sum inequalities against $y$, also after sorting. Iterating
+terminates since the sum of squares strictly decreases.
+
+\begin{theorem}[Uniform source]\label{thm:unconditional}
+For independent letters of law $p$, every increasing function of
+$(G(X_j))_{0\le j\le n}$ has expectation at most its expectation under
+$u$. If the function takes on some word a value strictly larger than its
+value on the zero path, the inequality is strict for $p\ne u$. In
+particular, writing $S_*=\max_{|w|=d} S(w)$,
+\[
+  \Prb_p(S_q\ge t)\le\Prb_p(S\ge t)\le\Prb_u(S\ge t).
+\]
+The second inequality is strict for $p\ne u$ and $0<t\le S_*$.
+\end{theorem}
+\begin{proof}
+Move mass from one probability above $1/m$ to another below it
+until one becomes $1/m$. A finite sequence of these operations
+reaches $u$. In one operation let the two weights change from
+$(a,b)$ to $(c,f)$, where $a>c\ge f>b\ge0$ and $a+b=c+f=s$.
+
+Keep the counts of all other letters and the ordered pair of the two
+chosen counts, forgetting their labels. At gap $k>0$ the mass of a
+transition increasing the gap is
+\begin{equation}\label{eq:fold}
+  \rho_{a,b}(k)=\frac{a^{k+1}+b^{k+1}}{a^k+b^k}.
+\end{equation}
+Indeed, among paths with the same folded history, interchange the pair
+of letters. The two orientations have likelihood ratio $a^k:b^k$.
+If $b=0$ only the possible orientation is needed. At gap zero assign
+$s/2$ to each of two identical branches. We call them outward and
+inward, with either giving gap one at a tie. Formula~\eqref{eq:fold}
+holds there as well, taking zeroth powers to be one.
+
+For $k>0$ write
+\[
+ \rho_{a,b}(k)=\frac{s}{2}
+   +\frac{a-b}{2}\frac{a^k-b^k}{a^k+b^k}.
+\]
+It increases weakly with $k$ and with the imbalance at fixed $s$,
+strictly with the imbalance at positive $k$. Couple all outside letters
+identically. For current gaps $k\ge l$, put mass
+$\rho_{c,f}(l)$ on two outward moves,
+$\rho_{a,b}(k)-\rho_{c,f}(l)$ on outward versus inward, and
+$s-\rho_{a,b}(k)$ on two inward moves. The gaps have the same parity.
+Their order is preserved even if the smaller gap is zero. At each time
+the first count vector therefore majorizes the second. This proves
+the weak comparison.
+
+For the last operation every outside weight is positive and the
+second law is uniform. Prescribe on its side the folded path of a word
+witnessing strict improvement. Whenever the chosen pair occurs, let
+the first side move outward. At a tie choose the outward representation
+on the second side. When the second side must move inward at positive
+gap, the first gap is positive and the strict inequality of outward
+weights gives this joint move positive mass. Every other required
+move also has positive mass. The first side has one count of the pair
+permanently zero, hence zero gain at all times. This positive event
+proves strictness. The tail assertion uses~\eqref{eq:sum}.
+\end{proof}
+
+There is an exact equality criterion on a finite alphabet. If every
+$p_i>0$, then
+\[
+   \E_p S_q=F(p)\quad\Longleftrightarrow\quad W_q=0 .
+\]
+This follows from the sign of each $E_q(w)$ and the positive mass of
+every word. For $n\ge m$, simultaneous equality
+$\Prb_p(S_q\ge t)=\Prb_u(S\ge t)$ at all $0\le t\le S_*$
+is equivalent to $p=u$ and $W_q=0$. First use a positive threshold
+to force $p=u$. If there is a gap on a word $w$, choose $t=S(w)$.
+The contribution of that word then drops out, with no possible
+compensation. The zero threshold covers gaps on words with $S(w)=0$.
+
+\section{Mean savings and quantitative loss}\label{sec:mean}
+
+Marking one occurrence of each letter removes the apparent difficulty
+of the minimum in $G$. Set $M(x)=\max_i x_i$. Write $\fall{j}{m}$
+for the product of $m$ consecutive integers starting at $j$ and
+decreasing. All expectations below concern independent letters.
+
+\begin{lemma}[Marking]\label{lem:mark}
+For $j\ge m$, let $Y$ have the counts of $j-m$ letters of law $p$.
+Then
+\begin{align}
+  \E_p G(X_j)
+   &= \fall{j}{m}\Big(\prodP\Big)
+      \E_p\frac{1}{1+M(Y)},                                      \label{eq:mark}\\
+  \Prb_p(\min_i X_{j,i}>0)
+   &= \fall{j}{m}\Big(\prodP\Big)
+      \E_p\frac{1}{\prod_i(1+Y_i)} .                              \label{eq:markcover}
+\end{align}
+\end{lemma}
+\begin{proof}
+A word with positive counts $x$ admits $\prod_i x_i$ ways to mark
+one occurrence of each letter. Conversely choose $m$ marked positions
+in letter order, place the prescribed letters and fill the remaining
+positions independently. Divide by the multiplicity to count a word
+once. This proves~\eqref{eq:markcover}. For~\eqref{eq:mark} weight it
+by $G(x)=\prod_i x_i/M(x)$ and use $x=Y+\mathbf1$.
+Words missing a letter contribute zero in both formulas.
+\end{proof}
+
+\begin{theorem}[Product and quadratic bounds]\label{thm:product}
+Define $\distp=\sum_i(p_i-1/m)^2$. Then
+\begin{equation}\label{eq:prod}
+ \E_p S_q\le F(p)\le R(p)F(u)
+       \le \left(1-\frac{m}{m-1}\distp\right)F(u).
+\end{equation}
+For $n\ge m$ the coefficient $m/(m-1)$ is the largest possible
+uniform coefficient for $F$. For $m=5$ and $d=15$ this holds also
+with the actual saving on the left, over all exact policies.
+\end{theorem}
+\begin{proof}
+Use the two-letter comparison of Theorem~\ref{thm:unconditional} on
+the residual path in~\eqref{eq:mark}. In that coupling the more
+imbalanced source produces a weakly larger maximum occupancy.
+The reciprocal expectation is therefore maximized at $u$.
+Divide by $\binom{j+1}{m}$ and sum. Next, the arithmetic mean of
+the $\binom m2$ products $p_i p_j$, $i<j$, dominates their geometric
+mean. Multiplying by $m^2$ gives
+\[
+ R(p)^{2/m} \le \frac{m}{m-1}\big(1-\sum_i p_i^2\big)
+              = 1-\frac{m}{m-1}\distp .
+\]
+Since $0\le R(p)\le1$, this implies~\eqref{eq:prod}. A point mass
+has $F(p)=0$ and $\distp=(m-1)/m$. Since $F(u)>0$ when $n\ge m$,
+any larger coefficient fails there. A reservoir has zero saving on
+this same source.
+\end{proof}
+
+\subsection{Two different reasons for lost savings}
+The first strict correction to the product bound is elementary.
+At $j=m+2$, the two residual letters in~\eqref{eq:mark} agree with
+probability $\sum_i p_i^2$. The reciprocal is then $1/3$ instead of
+$1/2$. Relative to its value under $u$ the expectation loses
+$\distp/6$. Retaining this correction only, at $(m,d)=(5,15)$, gives
+\[
+   R(p)F(u)-F(p)\ \ge\
+   \frac{\fall{7}{5}}{6\binom85}\Big(\prod_{i=1}^5p_i\Big)\distp
+   =\frac{15}{2}\Big(\prod_{i=1}^5p_i\Big)\distp .
+\]
+A second source of loss is the machine. On an input with worst
+excess $W_q$, the first $d-1$ letters alone determine the excess.
+Consequently $F(p)-\E_p S_q\ge a^{d-1}W_q$ for any
+$0\le a\le\min_i p_i$. Together these inequalities give
+\begin{equation}\label{eq:combined}
+ F(u)-\E_p S_q
+ \ge (1-R(p))F(u)+\frac{15}{2}\Big(\prod_{i=1}^5p_i\Big)\distp+a^{14}W_q .
+\end{equation}
+The factor $a^{14}$ has a concrete interpretation. Under $u$, taking
+$a=1/5$ gives exactly the probability of one specified ordered prefix of length
+fourteen. The companion study~\cite{single} investigates when the
+whole cost of suboptimality can be confined to that prefix.
+
+\subsection{Global and local quadratic constants}
+The best global coefficient $5/4$ comes from the boundary of the
+simplex. The quadratic term near $u$ is much larger. For a tangent
+vector $v$ with $\sum_i v_i=0$, symmetry makes the quadratic form a
+multiple of $\sum_i v_i^2$ and kills the first-order term. For fixed
+$d=15$ the expectation is a polynomial. Direct expansion gives
+\begin{equation}\label{eq:local}
+ F(u+v)=F(u)-\frac{19243825422}{22216796875}\sum_i v_i^2
+                      +O(\|v\|^3).
+\end{equation}
+To verify the coefficient use $v=(h,-h,0,0,0)$. A term with counts
+$x$ at time $j$ changes by the factor
+$(1+5h)^{x_1}(1-5h)^{x_2}$. Its contribution to the coefficient of
+the loss per $2h^2$ is
+\[
+ \frac{j!}{5^j\prod_i x_i!}\frac{G(x)}{\binom{j+1}{5}}\,
+       \frac{25}{4}\big(x_1+x_2-(x_1-x_2)^2\big).
+\]
+There are $\sum_{j=5}^{14}\binom{j-1}{4}=2002$ positive compositions.
+The script \fl{examples.py} sums these terms using integer fractions.
+Dividing by $F(u)$ gives a relative coefficient of about $13.58$,
+compared with the global coefficient $1.25$.
+
+\section{Conditioned occupancy paths}\label{sec:condition}
+
+The gain vanishes until all letters have appeared. To understand
+positive tails it is therefore natural to remove the probability of
+coverage first. The following comparison also allows an arbitrary
+terminal support size.
+
+For $1\le k\le\min(n,m)$ let $K_n$ be the number of positive
+coordinates of $X_n$. Let
+$\Lambda=(X_0^\downarrow,\ldots,X_n^\downarrow)$.
+A function of $\Lambda$ is increasing if it is increasing in the
+path order of Section~3. Association means that the covariance of any
+two increasing real functions of the path is nonnegative.
+
+\begin{theorem}[Conditional path order]\label{thm:conditional}
+Suppose at least $k$ letters have positive probability. Conditional
+on $K_n=k$, the following statements hold.
+\begin{enumerate}
+\item Under $u$, the sorted trajectory is associated.
+\item For every increasing function $f$ of the trajectory,
+\[
+   \E_p[f(\Lambda)\mid K_n=k]\ \ge\
+   \E_u[f(\Lambda)\mid K_n=k].
+\]
+\item If $k\ge2$, $n-k\ge2$ and two positive weights of $p$ differ,
+the inequality is strict for every increasing $f$ nonconstant on the
+conditional support. In all remaining parameter cases the two
+conditional path laws coincide.
+\end{enumerate}
+\end{theorem}
+
+The proof separates the placement of first occurrences from the
+choice of letters at repeats. This will give a common set of
+independent coordinates for every prefix simultaneously.
+
+\subsection{A uniform word using exactly \texorpdfstring{$k$}{k} letters}
+Given its support and discovery order, such a word is a sequence of
+$k$ discoveries and $L=n-k$ repeats. Record the number $r_t$ of
+letters already discovered at repeat $t$. Then
+\[
+  1\le r_1\le\cdots\le r_L\le k,\qquad
+  \text{time of repeat }t=t+r_t.
+\]
+Every such schedule occurs. It admits exactly $\prod_t r_t$ words
+for the fixed discovery order. Given the schedule, choose among the
+open letters uniformly at each repeat. A deterministic tie rule lets
+us choose by decreasing rank of their counts.
+
+Here is a monotone construction of the schedule. Define
+\[
+ Z(0,b)=1,\qquad Z(h,b)=\sum_{j=b}^k j Z(h-1,j)\quad(h\ge1).
+\]
+Set $r_0=1$. At step $t$ draw $r_t$ with probabilities proportional to
+$jZ(L-t,j)$ on $r_{t-1}\le j\le k$. Multiplying these probabilities
+telescopes to the required schedule weight. Use independent uniform
+variables $U_t$ in $(0,1)$ for the inverse distribution functions.
+Increasing the previous lower endpoint simply truncates the same
+positive distribution from below. Each $r_t$ is therefore nondecreasing
+in every $U_s$. A second family of independent uniforms $V_t$ selects
+rank $i_t=\lceil r_t V_t\rceil$.
+
+\subsection{Monotone rank updates}
+Temporarily put one copy of every eventual letter into a sorted
+$k$-vector $Y_0=\mathbf1$. For a decreasing vector $y$, let
+$T_i(y)$ be the decreasing rearrangement of $y+e_i$.
+Set $Y_t=T_{i_t}(Y_{t-1})$. All letters of count greater than one
+are already open. Among ties at one, place the open letters first.
+Thus ranks $1,\ldots,r_t$ give exactly the correct possibilities.
+
+\begin{lemma}\label{lem:rank}
+For decreasing nonnegative integer vectors $x\succeq y$ and ranks
+$i\le i'$, one has $T_i(x)\succeq T_{i'}(y)$.
+\end{lemma}
+\begin{proof}
+For each $j$,
+\[
+ B_j(T_i y)=B_j(y)+\ind_{\{y_i\ge y_j\}} .
+\]
+A positive difference $B_j(x)-B_j(y)$ is at least one.
+At equality the only case to check has $j<i\le i'$ and
+$y_j=\cdots=y_{i'}$. The inequality for $j-1$, with $B_0=0$,
+implies $x_j\le y_j$. The inequality at $i'$ then forces
+$x_{j+1},\ldots,x_{i'}$ to equal $y_j$. Hence $x_i=x_j$ and
+the increment is also present on the $x$ side.
+\end{proof}
+
+Let $h(a)$ be the number of repeats through chronological time $a$.
+The key identity is
+\begin{equation}\label{eq:chrono}
+   B_j(X_a)=\min\{a,B_j(Y_{h(a)})\}\qquad(1\le j\le k).
+\end{equation}
+The $k$-vector on the right includes one phantom copy of every
+unopened letter. If at least $j$ letters are open, those extra ones
+do not change the top $j$ sum. Otherwise the top $j$ include all
+open counts, whose sum is $a$. For $j>k$ the actual sum is $a$.
+
+Increasing any $U_t$ or $V_t$ weakly increases the affected ranks,
+so by Lemma~\ref{lem:rank} every $B_j(Y_l)$ weakly decreases at a
+fixed repeat index $l$. The times of repeats can only move later,
+so $h(a)$ weakly decreases too. Since $B_j(Y_l)$ is nondecreasing
+in $l$, \eqref{eq:chrono} proves that all chronological top sums
+are nonincreasing functions of the same independent coordinates.
+This last step is needed for path functionals that change even
+before coverage.
+
+\subsection{Association and change of law}
+Two coordinatewise nonincreasing functions of independent variables
+have nonnegative covariance. This product inequality can be proved
+by conditioning on one variable at a time~\cite{harris}. In one
+dimension it follows from
+\[
+  2\Cov(f(Z),g(Z))=
+       \E[(f(Z)-f(Z'))(g(Z)-g(Z'))]
+\]
+for an independent copy $Z'$. Conditional expectations retain the
+same direction of monotonicity in the remaining variables. Applying
+this to the construction above proves part~1 of
+Theorem~\ref{thm:conditional}, since the sorted path law no longer
+depends on the support set or its discovery order.
+
+For a positive decreasing terminal shape $\lambda$ of length $k$,
+define
+\begin{equation}\label{eq:tilt}
+ H_p(\lambda)=\frac{m^n}{m!}
+       \sum_{\sigma\in\mathrm{Sym}(m)}
+               \prod_{i=1}^{k} p_{\sigma(i)}^{\lambda_i}.
+\end{equation}
+For any function of the sorted path we may average the input
+likelihood over all relabellings. The function and the conditioning
+event are unchanged. Dividing by the normalizer gives
+\begin{equation}\label{eq:change}
+ \E_p[f\mid K_n=k]-\E_u[f\mid K_n=k]
+   =\frac{\Cov_u(f,H_p\mid K_n=k)}{\E_u[H_p\mid K_n=k]} .
+\end{equation}
+The denominator is positive by the support assumption.
+
+Only injections into the positive support contribute in
+\eqref{eq:tilt}. On positive exponents the resulting sum extends
+to a symmetric convex function, a sum of exponentials of linear
+forms. Equivalently, on transferring one unit between exponents
+$r\ge s+2$ and $s$, pair each assignment of weights $a,b$ with its
+transpose. The decrease of the two terms, omitting the common positive
+weight of the other letters, is
+\[
+    (ab)^s(a-b)(a^{r-s-1}-b^{r-s-1})\ge0.
+\]
+It is positive when $a\ne b$. Hence $H_p$ increases with concentration.
+If two positive weights differ and $k\ge2$, it increases strictly
+between distinct comparable sorted endpoints. Indeed one can put
+the unequal weights at the two affected positions and fill the other
+$k-2$ positions from the remaining positive support. Association
+in~\eqref{eq:change} proves part~2.
+
+\subsection{Why the comparison is strict}
+If $k=1$ the sorted path is deterministic. If $L\le1$ the terminal
+shape is fixed, even when the path is random. If $p$ is uniform on
+its positive support, $H_p$ is constant for all possible endpoints.
+Equation~\eqref{eq:change} gives equality in these cases.
+
+Now suppose $k\ge2$, $L\ge2$ and two positive weights differ.
+We show that every independent coordinate capable of changing the
+sorted trajectory can also influence the terminal likelihood.
+The relevant changes below take place on intervals of positive
+length for that coordinate, while all other coordinates lie in
+suitable products of positive-length intervals.
+\begin{itemize}
+\item $V_1$ is irrelevant. Every count is one before the first
+repeat in the temporary construction.
+\item For $V_t$ with $t\ge2$, arrange that all discoveries precede
+the repeats, with rank one at all other repeats. Change the chosen
+rank at $t$ from one to two.
+\item For $U_t$ with $t\ge2$, keep all earlier $r$'s at one.
+Choose $r_t$ equal to one or $k$, and choose $V_t$ to select rank
+two at $k$. Use rank one on later repeats in either case.
+\item For $U_1$, take $r_1$ equal to one or $k$ and $U_2$ small
+enough that $r_2=r_1$ on both branches. Use the same change of rank
+at the second repeat and rank one thereafter.
+\end{itemize}
+In each effective case the terminal shapes are
+$(L+1,1,\ldots,1)$ and $(L,2,1,\ldots,1)$. Their likelihoods differ
+strictly. All the specified choices have positive probability since
+every allowed schedule transition does.
+
+A nonconstant increasing $f$ on the finite path support must change
+when one effective coordinate alone varies on a positive box.
+Indeed all selection rules are constant on the cells of a common
+finite product partition, up to null boundaries. Connect two cells
+with different values one coordinate at a time. For the selected
+coordinate, the conditional means of $f$ and $H_p$ are both
+nonconstant and nonincreasing. They may change on different boxes.
+The one-dimensional covariance is still strictly positive, by taking
+one argument sufficiently low and the other sufficiently high.
+The remaining conditional covariance is nonnegative by the product
+inequality. This proves part~3 and completes the proof of
+Theorem~\ref{thm:conditional}.
+
+\subsection{Two tests of the direction}
+For $n=5$, $k=m=3$ and weights $(3,2,1)/6$, the conditional probability
+that the first two letters agree is $15/61$. For uniform weights it
+is $6/25$. This event is increasing in the path order and already
+depends on the history before coverage.
+
+The reference to uniform weights cannot simply be replaced by a
+pairwise balancing comparison between arbitrary sources. Take $n=6$,
+$k=m=3$ and compare $(90,9,1)/100$ with $(90,5,5)/100$. Given
+coverage, the probability of the most concentrated endpoint
+$(4,1,1)$ is, respectively,
+\[
+     \frac{72973}{90910}<\frac{2917}{3630}.
+\]
+The first source is more concentrated. To check the reversal, sum
+$6!\prod_i p_i^{x_i}/x_i!$ over the permutations of $(4,1,1)$
+and divide by its sum over all positive compositions of six.
+In particular, applying the two-letter coupling after conditioning
+would require a new justification.
+
+\section{Positive tails and the best transfer factor}\label{sec:tails}
+
+Assume $n=d-1\ge m$. The first positive value of $S$ is
+$t_0=1/\binom{d}{m}$. Indeed $G$ is at least one on coverage, and
+$S>0$ if and only if $K_n=m$. The minimum positive value occurs
+when the last missing letter arrives at $n$ and the terminal counts
+at that time are $(n-m+1,1,\ldots,1)$ up to permutation.
+The maximum is obtained by repeating a permutation of all $m$ letters
+and stopping at the required length. This gives balanced counts at
+each time, majorized by all alternatives.
+
+\begin{theorem}[Tails conditional on coverage]\label{thm:coverage}
+For every $p$ of full support and $t>0$,
+\begin{equation}\label{eq:cond}
+  \Prb_p(S\ge t\mid \Cvr)\le\Prb_u(S\ge t\mid \Cvr).
+\end{equation}
+If $p\ne u$ and $n\ge m+2$, the inequality is strict exactly when
+$t_0<t\le S_*$. The unconditioned comparison~\eqref{eq:intro} holds
+for every $p$, with the stated least constant.
+\end{theorem}
+\begin{proof}
+The indicator in~\eqref{eq:cond} is nonincreasing in the path order
+by~\eqref{eq:gain}. Its restriction to covering paths is nonconstant
+precisely on the stated range of thresholds. Apply
+Theorem~\ref{thm:conditional} and multiply by the coverage probability.
+For a source missing a letter, all positive tails vanish.
+
+To compare the coverage probabilities themselves, set $L=n-m$. For
+independent uniform variables $Z_1,\ldots,Z_m$ on $[0,1]$,
+\begin{equation}\label{eq:integral}
+ \Prb_p(\Cvr)=\fall{n}{m}\Big(\prodP\Big)
+       \E\left(\sum_i p_i Z_i\right)^L .
+\end{equation}
+Expand the power and integrate the resulting monomials. Each exponent
+$y_i$ contributes $1/(1+y_i)$, which proves the identity
+by~\eqref{eq:markcover}. The expectation is convex and symmetric
+in $p$, hence smallest at $u$ by averaging permutations. Jensen's
+inequality bounds it above by $\sum_i p_i\E Z_i^L=1/(L+1)$.
+At a vertex the latter is exact. Approach a vertex through positive
+laws and take $t=t_0$. Equation~\eqref{eq:cond} is then an equality,
+and the upper constant in~\eqref{eq:intro} is approached. Thus no
+smaller constant works, even for rational sources and thresholds.
+\end{proof}
+
+A feature of the calculation is that the product comparison reverses
+at the first positive threshold. If $L\ge2$ and $p$ is positive and
+nonuniform, averaging the permutations in~\eqref{eq:integral} is
+strict on a set of positive measure. Hence
+\begin{equation}\label{eq:reverse}
+  \frac{\Prb_p(S\ge t_0)}{\Prb_u(S\ge t_0)}>R(p)
+    \ \ge\ \frac{F(p)}{F(u)} .
+\end{equation}
+For $L=0,1$ the integral is constant and the conditional laws coincide,
+so the positive tails are exactly proportional to $R(p)$.
+A short numerical witness to failure when $(m,n)=(5,14)$ is
+$p=(4/5,1/20,1/20,1/20,1/20)$. Just the event that the first
+letter type occurs ten times and the other four once each has
+probability $98402304/6103515625>1/64=R(p)$.
+
+\begin{proposition}[The top atom]\label{prop:top}
+Write $n=bm+h$ with $0\le h<m$, and let $e_h(p)$ be the elementary
+symmetric polynomial of degree $h$, with $e_0=1$. Then
+\begin{equation}\label{eq:top}
+ \Prb_p(S=S_*)=\left(m!\prodP\right)^b h!\,e_h(p).
+\end{equation}
+\end{proposition}
+\begin{proof}
+At any time $j\ge m$ an unbalanced positive vector with largest
+and smallest counts differing by at least two strictly increases $G$
+when a unit is moved from a largest to a smallest count. For an
+omission inside the pair its best product increases by the rise of
+the smaller count. For an omission outside the pair the product of the
+two counts increases strictly. A zero coordinate already gives a
+strict loss against a balanced vector. Thus attaining the sum of
+the individual maxima requires balance at every $j=m,\ldots,n$.
+The first block is a permutation and each later block must exhaust
+the currently least frequent letters before using any of them twice.
+Independence gives~\eqref{eq:top}, including the incomplete final
+block. The letter at time $d$ is free.
+\end{proof}
+
+\section{Five letters and fifteen arrivals}\label{sec:five}
+We now use the existence of an optimal machine at $(m,d)=(5,15)$.
+The same machine realizes $S_q(w)=S(w)$ on every word $w$. It is
+fixed before the input law or the threshold is chosen.
+The horizon result determines neither the smallest state space for
+this machine nor what happens at horizon sixteen.
+
+\subsection{Integer coding of the distribution}
+All ten potentially positive terms of $S$ have denominators dividing
+$L_0=72072$. Put $B=2^{35}$, $N=5^{15}$ and $Z=\sum_{|w|=15}B^{L_0 S(w)}$.
+Each coefficient is at most $N<B-1$. There is no carry. For any
+real $t$ set $k(t)=\max(0,\lceil L_0 t\rceil)$. Then
+\begin{equation}\label{eq:code}
+ \Prb_u(S\ge t)=
+ \frac{\left\lfloor Z/B^{k(t)}\right\rfloor\bmod(B-1)}{N}.
+\end{equation}
+Dividing discards the low digits and reduction modulo $B-1$ sums
+the remaining ones. Their sum is already less than the modulus.
+This also gives the correct boundary values for $t\le0$ and $t>S_*$.
+
+The integer is computed without listing all the words. If $|x|=j$,
+the suffix polynomial evaluated at $B$ satisfies
+\[
+  Z(15,x)=1,\qquad
+  Z(j,x)=B^{L_0 g_j(x)}\sum_{a=1}^5 Z(j+1,x+e_a),\qquad Z=Z(0,0).
+\]
+Permuting coordinates does not change $Z(j,x)$. It suffices to check
+324 nonterminal rows, one for each decreasing count vector of the
+relevant length. Multiplicities in the five-way sum are retained.
+The same recursion with addition of expected gains in place of
+shifts gives
+\[
+ \sum_{j=0}^{14}r_j=\frac{733295}{72072},\quad
+ F(u)=\frac{3035774897}{47607421875},\quad
+ \sum_{j=0}^{14}r_j-F(u)=\frac{889525386037219}{87978515625000}.
+\]
+In particular $F(u)\simeq0.063767$ reads over the full word. This is
+a reduction of the expected number of observations. It gives no
+runtime estimate for a software implementation.
+
+\begin{table}[tb]
+\centering
+\caption{Uniform upper tail on $N=30\,517\,578\,125$ words. The
+threshold uses a weak inequality. Consecutive integer thresholds near
+the median pin down its location.}\label{tab:dist}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Threshold $t$ & Words with $S\ge t$ & Probability (\%)\\
+\midrule
+$0$                 & $30\,517\,578\,125$ & $100.0000$ \\
+$1/3003$            & $24\,045\,021\,000$ & $78.7907$ \\
+$2624/72072$        & $15\,266\,280\,000$ & $50.0245$ \\
+$2625/72072$        & $15\,239\,016\,000$ & $49.9352$ \\
+$1/10$              & $6\,872\,685\,000$  & $22.5204$ \\
+$1/5$               & $1\,784\,667\,000$  & $5.8480$ \\
+$1/4$               & $1\,215\,048\,000$  & $3.9815$ \\
+$1/3$               & $695\,808\,000$     & $2.2800$ \\
+$15241/36036$       & $8\,640\,000$       & $0.0283$ \\
+$30483/72072$       & $0$                 & $0.0000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The nonzero digits occur at 8\,035 distinct scores, including score
+zero. There are $6\,472\,557\,125$ zero-saving words. The smallest
+positive digit index is 24. The greatest is 30\,482.
+The median is $328/9009$, considerably below the mean.
+As a check on the upper endpoint, coverage through time fourteen
+admits two complete permutation blocks and four different letters
+in the last incomplete block of a maximizing word. There are
+$(5!)^2(5\cdot4\cdot3\cdot2)5=8\,640\,000$ such words.
+
+\subsection{The shape of a tail ratio}
+Consider $p=(8,3,3,3,3)/20$, with $R(p)=81/128$.
+For $0<t\le S_*$ write $Q(t)=\Prb_p(S\ge t)/\Prb_u(S\ge t)$.
+The coverage ratio bounds $Q$ globally, but $Q$ need not decrease
+with the threshold. In this example
+\begin{align*}
+ Q(1/3003)&=\frac{17844191433}{22389194752},&
+ Q(1/10)&=\frac{66357839871}{120108875776},\\
+ Q(1/4)&=\frac{2112236408943}{3397520457728},&
+ Q(S_*)&=\frac{1240029}{4194304}.
+\end{align*}
+In particular $Q(1/10)<Q(1/4)<R(p)<Q(1/3003)$.
+The two survival probabilities themselves are nonincreasing.
+
+\begin{figure}[tb]
+\centering
+\vectorFig{tail-comparison.pdf}
+\caption{All 8\,034 positive savings levels for $p=(8,3,3,3,3)/20$
+and $u$. Panel A starts at the first positive level. At zero both
+probabilities equal one. In panel B the upper horizontal line is the
+coverage ratio. The lower line is the product bound for the mean.
+The three marked ratios correspond to $1/10$, $1/4$ and $S_*$.}
+\label{fig:tails}
+\end{figure}
+
+Here is a second way to reproduce the four fractions and the figure.
+Maintain integer counts of prefixes classified by sorted counts and
+cumulative score. Start from the zero vector and score zero.
+At each step add the score increment before choosing the new
+letter, then increment a coordinate and sort. A coordinate of
+multiplicity $h$ in the sorted vector contributes $h$ ways to the
+same successor. Process the first fourteen letters and add the last
+score increment. For an endpoint $x$ with this score and $w$ words,
+the contribution to the probability under $p$ is
+\[
+   \frac{w}{5\cdot20^{14}}\sum_{i=1}^{5}8^{x_i}3^{14-x_i}.
+\]
+Indeed, symmetry makes the distinguished label equally likely to
+occupy any of the five slots, including multiplicities. This computation
+is in \fl{series.py}. It does not use rounded probabilities.
+
+\section{Scope, counterexamples and verification}
+
+\subsection{What the comparison needs}
+The expectation over private randomness in~\eqref{eq:sum} comes
+before the threshold. A physical saving in one execution is random
+even for a fixed word. Its distribution is outside the statements here.
+The independence hypotheses are essential too. Draw one uniform
+permutation and repeat it three times. Each marginal is uniform but
+$S=S_*$ almost surely. Even independence alone is insufficient if
+different positions may have different laws. The deterministic cyclic
+word is an example.
+
+The theorem compares an envelope across sources. It does not assert
+that every fixed policy has its best mean at $u$.
+For $m=5$ and $d=7$, read the first five letters as required. On the
+ordered prefix AABCD use the conditional continuation of an optimal
+policy. On every other prefix use a reservoir. The first five letters
+are fully known, so this is a valid exact policy. Its only possible gain
+comes at step seven on AABCDE, giving
+\[
+        \E_p S_q=\frac{p_A^2p_Bp_Cp_Dp_E}{21}.
+\]
+The maximizing weights are proportional to $(2,1,1,1,1)$, as follows
+by the arithmetic--geometric mean inequality applied to the two
+halves of $p_A$ and the remaining four weights.
+A second caveat is that equality in mean at a source supported on
+one letter says nothing about excess on unobserved words.
+
+\subsection{What is checked}
+The local supplement is organized by mathematical dependency.
+The proof of attainability at horizon fifteen is a separate input,
+with its own complete certificate~\cite{fifteen}. In the files below
+the term \fl{delta15} refers to the minimum statement in that proof.
+The formal results on policy costs, stability and conditional tails
+use rational source weights. The path comparisons on paper allow
+real source weights.
+\begin{itemize}
+\item The \fl{iid} modules identify the pointwise gain, prove the
+mean comparison and check the rational value at fifteen.
+The quantifiers for a policy include legality and exactness at
+all required stops, even if a source has zeros.
+\item The \fl{tails} modules prove the reflected comparison, the
+integer extraction identity, the simultaneous equality criterion for
+$(m,d)=(5,15)$ and the bound for all rational thresholds. A generated integer in blocks of
+bits is proved equal to the evaluation of the recurrence. The theorem
+\fl{landmarks} evaluates ten thresholds, using $1/72072$ for the
+positive mass. This is equivalent to the first positive threshold
+in Table~\ref{tab:dist}. The table of counts as a text file and its
+parser are separate from the integer identity.
+\item The \fl{stability} modules prove the marked mean identity, its
+product and quadratic bounds, the extra term in~\eqref{eq:combined},
+the coverage and top-atom results, and a counterexample to using the
+mean factor at every threshold.
+\item The \fl{surjections} modules prove the weak conditional
+inequality for the positive tails and the least multiplier, using
+a finite recursion for the gain statistic. Theorem~\ref{thm:conditional}
+for arbitrary path functionals, its strictness and the real integral
+argument are proofs on paper. The local curvature in~\eqref{eq:local}
+and the biased ratios are rational computations outside Lean.
+\item The \fl{joint} files give the explicit implication from
+\fl{delta15} to the simultaneous conclusions for one policy. The
+entry point \fl{tests.Joint} supplies that theorem from the original
+sampling proof. The two claims to check are the dependency of each
+conclusion and the use of the same existential witness.
+\end{itemize}
+
+Independent checks include enumeration by the first time of coverage,
+a separate computation of two moments by $92\,378$ pairs of labelled
+compositions and a comparison of the full frequency table.
+The small conditional-path test in \fl{examples.py} enumerates all
+$21$ choices $1\le k\le n\le6$. It checks the association inequality
+on $219\,466$ ordered pairs of upper sets and compares a nonuniform
+tilt on every upper set. At $(n,k)=(6,3)$ there are 31 distinct paths
+and 449 upper sets. These finite checks are useful for detecting
+direction and time-index errors. The proof of the general assertion
+is the independent-coordinate construction of Section~\ref{sec:condition}.
+
+\medskip
+\noindent\textit{Development note.} AI assistance was used in proof
+development, software, counterexample searches, checks and writing.
+The supplement distinguishes formal proofs, exact arithmetic checks
+and statements proved only in this paper.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{cohen} A. Cohen and H. B. Sackrowitz,
+\href{https://doi.org/10.1214/aos/1176350376}{Unbiasedness of tests
+for homogeneity}, Ann. Statist. \textbf{15} (1987), 805--816.
+\bibitem{cooper} C. Cooper, F. Mallmann-Trenn, T. Radzik, N. Shimizu
+and T. Shiraga,
+\href{https://doi.org/10.1137/1.9781611978322.140}{Asynchronous
+3-majority dynamics with many opinions}, Proc. SODA (2025),
+4095--4131. \href{https://arxiv.org/abs/2410.11172}{Preprint}.
+\bibitem{harris} T. E. Harris,
+\href{https://doi.org/10.1017/S0305004100034241}{A lower bound for
+the critical probability in a certain percolation process}, Proc.
+Cambridge Philos. Soc. \textbf{56} (1960), 13--20.
+\bibitem{moa} A. W. Marshall, I. Olkin and B. C. Arnold,
+\href{https://doi.org/10.1007/978-0-387-68276-1}{Inequalities:
+Theory of Majorization and Its Applications}, 2nd ed., Springer, 2011.
+\bibitem{nakata} T. Nakata,
+\href{https://doi.org/10.7153/jca-2019-14-13}{Coupon collector's problem
+with unlike probabilities}, J. Classical Anal. \textbf{14} (2019), 177--180.
+\bibitem{rinott} Y. Rinott,
+\href{https://doi.org/10.1007/BF02771774}{Multivariate majorization
+and rearrangement inequalities with some applications to probability
+and statistics}, Israel J. Math. \textbf{15} (1973), 60--77.
+\bibitem{vitter} J. S. Vitter,
+\href{https://doi.org/10.1145/3147.3165}{Random sampling with a reservoir},
+ACM Trans. Math. Software \textbf{11} (1985), 37--57.
+\bibitem{collection}
+\href{https://doi.org/10.5281/zenodo.25738437}{Exact online sample
+histograms under partial observation}, version 1.0, Zenodo, 2026.
+\bibitem{fifteen}
+\href{https://doi.org/10.5281/zenodo.25758249}{Optimal reads and state
+bounds for online sample histograms}, preprint C, Zenodo, 2026.
+\bibitem{single} \emph{A single costly prefix in exact
+online sampling}, private companion manuscript, 2026.
+\end{thebibliography}
+\end{document}

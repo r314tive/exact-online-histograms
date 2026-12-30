@@ -1,0 +1,9 @@
+11111 frames 1 changed 0 references 200266 repeats 44970 saved -2
+21110 frames 8 changed 5 references 2892481 repeats 2259807 saved 631682
+22100 frames 10 changed 6 references 3617888 repeats 2902598 saved 804894
+31100 frames 9 changed 6 references 3131470 repeats 2582324 saved 657218
+32000 frames 6 changed 5 references 1833243 repeats 1533300 saved 380662
+41000 frames 2 changed 0 references 493874 repeats 173217 saved -2
+50000 frames 1 changed 0 references 31957 repeats 4661 saved -2
+TOTAL {'births': 2700302, 'frames': 37, 'items': 12201179, 'larger': 6, 'prefix_after': 10411888, 'prefix_before': 12886352, 'ref_after': 12304032, 'ref_before': 16889418, 'ref_candidate': 12303949, 'repeats': 9500877, 'saved': 2474450, 'tie': 9, 'used': 22}
+PASS seven restored U8 identities, nearest references, XZ choices and seven blind J digests

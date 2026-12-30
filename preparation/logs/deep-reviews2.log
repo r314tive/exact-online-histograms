@@ -1,0 +1,59 @@
+== paper-review/packet.py
+B t=0   S=64   d7=0   d8(off)=4   d8(on)=28/3   common=98,104   other d8=2,10/3
+B t=1/2   S=62   d7=2   d8(off)=2   d8(on)=22/3   common=197/2,209/2   other d8=1,5/3
+B t=1   S=60   d7=4   d8(off)=0   d8(on)=16/3   common=99,105   other d8=0
+A t=0   S=64   d7=0   d8(off)=4   d8(on)=68/3   common=98,104   other d8=2,10/3,20/3
+sharp supports Counter({'other': 400, 'A': 25, 'B': 25}) common [Fraction(99, 1), Fraction(105, 1)]
+A support corner x=0 y=0   d8(off)=4   d8(on)=68/3
+A support corner x=0 y=1   d8(off)=4   d8(on)=44/3
+A support corner x=1 y=0   d8(off)=0   d8(on)=56/3
+A support corner x=1 y=1   d8(off)=0   d8(on)=32/3
+passed paper-review/packet.py
+== paper-review/candidate_check.py
+Darwin arm64 3.14.4
+candidate (126, 181, 171) sha256 d807fa14d78e24ec05e810cb743a9c87e3f005c87f304114abc1176f09274475
+  middle mean 44/4375 max 5/252 counts {'0': 165625, '1/84': 30000, '5/336': 60000, '5/252': 135000}
+  final mean 32/65625 max 2/63 counts {'0': 381625, '1/63': 6000, '2/63': 3000}
+  sum mean 692/65625 max 2/63 counts {'0': 162625, '1/84': 24000, '5/336': 60000, '5/252': 135000, '1/36': 6000, '2/63': 3000}
+flow cycle (126, 181, 171) sha256 620f47d8e26eaf05adc41988146a022fa92e0839e7cf53488003ac50b706c3e1
+  middle mean 44/4375 max 4/189 counts {'0': 165625, '1/84': 42000, '5/336': 12000, '1/63': 63000, '31/1512': 54000, '4/189': 54000}
+  final mean 32/65625 max 2/63 counts {'0': 381625, '1/63': 6000, '2/63': 3000}
+  sum mean 692/65625 max 2/63 counts {'0': 162625, '1/84': 36000, '5/336': 12000, '1/63': 63000, '31/1512': 54000, '4/189': 54000, '1/36': 6000, '2/63': 3000}
+  changed counts {('3111', Fraction(1, 1008)): 36000, ('3111', Fraction(-1, 336)): 12000, ('2211', Fraction(1, 1512)): 54000, ('2211', Fraction(1, 756)): 54000, ('2211', Fraction(-1, 252)): 27000}
+  000234 5/336 -> 1/84
+  000123 5/336 -> 1/63
+  002234 5/252 -> 1/63
+  001123 5/252 -> 31/1512
+one edge (126, 181, 181) sha256 b9c82bc9bfbdb3e1bac4f5a2da9d8c71c656250f0d513ac413b1f4ca401f39ff
+  middle mean 388/39375 max 5/252 counts {'0': 165625, '2/189': 6000, '1/84': 30000, '5/336': 54000, '1/56': 27000, '5/252': 108000}
+  final mean 752/984375 max 2/63 counts {'0': 343825, '1/756': 7800, '1/504': 1200, '1/378': 21600, '1/252': 4800, '1/189': 2400, '1/63': 4800, '4/189': 1200, '2/63': 3000}
+  sum mean 3484/328125 max 2/63 counts {'0': 162625, '1/84': 21600, '1/72': 1200, '5/336': 54000, '1/63': 7200, '29/1512': 5400, '5/252': 108000, '31/1512': 21600, '1/36': 4800, '2/63': 4200}
+new last layer (126, 181, 441) sha256 f87555fc34949ab1240f227afa0317bf2df709017be0f242b10c5fc8eb0461aa
+  middle mean 0 max 0 counts {'0': 390625}
+  final mean 9896/853125 max 40/819 counts {'0': 162625, '1/112': 12000, '1/84': 27000, '5/336': 12000, '11/672': 36000, '1/48': 54000, '11/504': 54000, '3/112': 24000, '2/63': 3000, '40/819': 6000}
+  sum mean 9896/853125 max 40/819 counts {'0': 162625, '1/112': 12000, '1/84': 27000, '5/336': 12000, '11/672': 36000, '1/48': 54000, '11/504': 54000, '3/112': 24000, '2/63': 3000, '40/819': 6000}
+PASS 8 x 19530 stops, exact joint laws, reachable states and first-layer identity
+passed paper-review/candidate_check.py
+== paper-review/face_verify.py
+exact/data/machine179.json 954bc17039052985f1840719c2d4ab504edf5452ff3ef08cd479f83c19e433e0
+constrained/horizon.json 73f9c4c72fd7572761e8d6549120919c4d200d86c9cfa982a3252478de163cc9
+groups 1070 peak 17/252 mean 48/15625
+constrained/mean-face.json 58788c1d0eaf794778c425f4fe949f72b62a6d75733fec72ec5044840be8d166
+full rows 59939 distinct rows 59359 orbits of variables 2506 compressed rows 3508 offset 15524250
+full dual bound -15443610 Counter({'law': 1188, 'norm': 102, 'common': 51, 'skip': 19}) forced zeros 28318 allowed 10859
+support 10859 equation rank 9024 rank with profiles 9030 varying classes 80
+PASS 24 translations of both facet identities in unrestricted equality kernel
+constrained/vsol1-same.json ef07ba4bc03d3fbb427443e6be58d99930e485b954bab182e58d47889d128e16
+constrained/vsol1-different.json ed71ac35d404bf6077cb3fbcf3950d8a98a8da22525f48e914c0326df376ed5e
+PASS 16 full vertex checks; changed (state,branch) pairs 32 shared destination collisions 0 all branches [(20, -1), (20, 0), (21, -1), (21, 0), (21, 1), (21, 2), (21, 3), (21, 4), (26, -1), (26, 0), (27, -1), (27, 0), (27, 1), (27, 2), (27, 3), (27, 4), (33, -1), (33, 0), (34, -1), (34, 0), (34, 1), (34, 2), (34, 3), (34, 4), (44, -1), (44, 0), (45, -1), (45, 0), (45, 1), (45, 2), (45, 3), (45, 4)]
+PASS common missing symbol for all 522 residual old parts
+support 8554 equation rank 8258 rank with profiles 8264 varying classes 80
+directions touch 335 positive masses and 66000 terminal words
+guaranteed closed box radius for x1,x2,x3,y1,y2,y3 1/40 positivity radius 1/40
+guaranteed radius under all eight component bounds and two zero sums 1/24
+directions touch 612 positive masses and 66000 terminal words
+guaranteed closed box radius for x1,x2,x3,y1,y2,y3 1/24 positivity radius 1/24
+guaranteed radius under all eight component bounds and two zero sums 1/8
+PASS full replay of all 16 machines at width 1037, changed terminal indices [120, 121, 126, 127, 128, 129, 130, 131, 150, 151, 156, 157, 158, 159, 160, 161, 185, 186, 191, 192, 193, 194, 195, 196, 244, 245, 250, 251, 252, 253, 254, 255]
+PASS
+passed paper-review/face_verify.py

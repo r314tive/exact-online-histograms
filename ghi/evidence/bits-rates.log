@@ -1,0 +1,9 @@
+RATE 50000 {} e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+RATE 11111 {} e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+RATE 41000 {"b5":504233,"bound":508481,"cost":11456452,"example":1,"gain0":11319,"gain1":1277,"gain2":9,"input":11961980,"mask_meets":8494,"rows":12605,"saved":505528,"variance_meets":1158,"window_meets":2953} 79cdea4fee5c4a87676e7d9794c9d48ba54cdd623bd36ef03c5677243afcb71b
+RATE 32000 {"b5":2623739,"bound":2637818,"cost":62292978,"gain0":58046,"gain1":3438,"gain2":4,"input":64920163,"mask_meets":47623,"rows":61488,"saved":2627185,"variance_meets":3232,"window_meets":10633} 519c220359a08adb7a3c21ee85baa3e8d2df9523cbbd84f93368edb873d47955
+RATE 21110 {"b5":2624343,"bound":2636385,"cost":86622958,"gain0":58292,"gain1":3112,"gain2":34,"input":89250481,"mask_meets":49791,"rows":61438,"saved":2627523,"variance_meets":2785,"window_meets":8862} bde12f0e84e19287d2c54e1a0ca38a529ecbb01734186190bdd182cd99c0ee0f
+RATE 31100 {"b5":3633076,"bound":3653736,"cost":103700025,"gain0":79755,"gain1":5328,"gain2":11,"input":107338451,"mask_meets":64795,"rows":85094,"saved":3638426,"variance_meets":4989,"window_meets":15310} 8c09ca040eff4b99eb27798facedbba79eaaed77005be0c6512f06fefd3c4bc8
+RATE 22100 {"b5":3636155,"bound":3654100,"cost":111555360,"gain0":79968,"gain1":5037,"gain2":31,"input":115196614,"mask_meets":67661,"rows":85036,"saved":3641254,"variance_meets":4529,"window_meets":12846} f6ddb89e07c748771d67fcccc317dea3f1f453cfc372086885ed1a66ebe84474
+RATE TOTAL {"b5":13021546,"bound":13090520,"cost":375627773,"example":1,"gain0":287380,"gain1":18192,"gain2":89,"input":388667689,"mask_meets":238364,"rows":305661,"saved":13039916,"variance_meets":16693,"window_meets":50604}
+PASS 305661 free rows, exact minimum 375627773 fixed tag bits

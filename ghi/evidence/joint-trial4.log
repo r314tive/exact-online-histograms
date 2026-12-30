@@ -1,0 +1,1652 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+JOINT base 85f66e3e25d60d1b2b7026c3778345ad1e42c5daebd85fdaef629ce6b827ff9b
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+PASS 213 input files
+2026-12-30T05:50:34+0500 50000 145473 327252
+2026-12-30T05:50:35+0500 50000 145473 327252
+2026-12-30T05:50:36+0500 50000 145473 327252
+REJECT bad format
+REJECT trailing bytes
+REJECT malformed varint
+REJECT transition used as a residual
+REJECT altered omitted weight
+50000 frame 145473 145473 slots 58660 fresh 53999 size 294424 raw 1145160 cache 2065 hits 285
+50000 bytes 294453 of 327281
+2026-12-30T05:50:38+0500 50000 145473 327252
+REJECT orbit encoder changed residual
+PASS V3 to JSON to V3 and canonical digest
+PASS residual format controls
+environment Darwin 26.6.2 arm64 3.14.4
+234cb48c5a489b190bffdab5debbb59a25b2c1e2fab0014878ed0aeef199d585 codec/mixed.py
+b77f08d014d8778eb53acc25ade2b80a5d3592b1def4a1ca124a706d0dba359b codec/unmix.py
+141616c0f46fb608dea31de55376889910fec72c98f693e629e3f597a5f52bee codec/audit_new.py
+80835ff04d1ff75b92e625325bfa7f8fa7a88a42f0b6a7e8448d9e3085c8fa02 codec/verified.json
+d0f36e48d30c7e0a737054829d63ff0e31313beb7534a847f15cd4abf6011c9e convert/verify_fold.py
+cee2c1bfb555c067acdc10f553d5c5474778016f383a75f3281549a2b356392d convert/reference.json
+5e97be4da59f276d9aa70990c9134c34be040944a8591ef99a5f00e58657da8b convert/stream_json.py
+7149d824ed52522d7c375f55894b8b243073a222db08b5857c5b782d32fc6dce convert/bind.py
+PASS metadata only, records derived raw F1 V3 58170602 4726107 4179673922 90247279 74624644
+PASS independent forward action and minimum {'partitions': 52, 'cells': 18200, 'support_examples': 20710}
+PASS proposed raw context canonicality test vs forward permutations 1456
+PASS 13 rows, 16 frame layouts, mixed singles and seeds, sharing, cross-frame reference, residual, direct JSON
+PASS guard on packed bytes, direct comparison, final raw check. Observed stdout before final raw check.
+PASS rejects orphan ref, wrong partial flag, bad frame-local distance, duplicate seed, nonrepresentative action, trailing data, missing diagonal cell
+BOUNDARY incomplete action cover and repeated context/action are losslessly decoded. Both rejected by the source audit.
+PASS rejected unavailable old response in the support audit
+BOUNDARY literal prefix alone does not ensure JSON validity b'[[[,],"1"]]'
+BOUNDARY two complete tied seed supports in separate runs pass the support audit but the encoder requires identical seeds.
+PASS rejected noncanonical relabeling of a context in the support audit
+BOUNDARY simple_variables counts occupied old-response orbits (2), even for an untied block with 5 diagonal entries.
+PASS simple-only run followed by first seed and two references with empty stored masks
+PASS histogram digit five vs earlier skip, common mass extra term at all-positive y
+PASS orbit format controls
+PASS transport round trip and negative controls
+Building common library
+Wed Dec 30 00:50:39 UTC 2026
+Darwin arm64
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+CF6753/Model
+CF6753/Protocol
+CF6753/Envelope
+CF6753/Law
+CF6753/Relabel
+CF6753/Checker
+CF6753/Complete
+CF6753/Box
+CF6753/Seven
+CF6753/Glue
+CF6753/Minimax
+CF6753/Numeric
+CF6753/Parser
+CF6753/NumericProof
+CF6753/Binding
+Sparse/Decoder
+Sparse/Orbit
+Sparse/Lift
+Sparse/OrbitInput
+Sparse/Bags
+Sparse/Packed
+Sparse/Codec
+Sparse/Table
+Sparse/Goals
+Sparse/Verify
+Sparse/Horizon
+Sparse/FastGoals
+Sparse/FastDAG
+Sparse/Fast
+Sparse/OrbitFrame
+Sparse/OrbitCheck
+Sparse/OrbitRows
+Sparse/OrbitMaskProof
+Sparse/OrbitMasks
+Sparse/OrbitVerify
+Sparse/Wide
+Sparse/WideFit
+Sparse/Merge
+Sparse/Range
+Sparse/Quick
+Sparse/Data
+Sparse/InOrder
+Sparse/Bucket
+Sparse/Hash
+Sparse/Auto
+Sparse/Represent
+Sparse/Half
+extras/Whole
+extras/Storage
+extras/Edges
+Split/Sym
+proofs/Attainment
+'CF6753.Sparse.Horizon.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Sparse.Horizon.Attained.minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tagged
+'CF6753.Sparse.Data.strip_attach' depends on axioms: [propext]
+BatchGroups
+OrbitCost.lean
+TwoRows.lean
+ObservedSplit.lean
+Overlap.lean
+PrivateCoin.lean
+Redirect.lean
+ObservableLaw.lean
+Excess.lean
+Peak.lean
+Shadow.lean
+PairTrace.lean
+Capacity.lean
+Refill.lean
+Try this: ring_nf
+Bridge.lean
+Splice.lean
+ShadowRange.lean
+Rectangle.lean
+EveryClass.lean
+Mixture.lean
+TailBound.lean
+GridGap.lean
+LowerGap.lean
+Digit.lean
+Phase.lean
+PhaseStep.lean
+Tags.lean
+Tail.lean
+Window.lean
+Endpoint.lean
+Spectrum.lean
+FinitePhase.lean
+Truncate.lean
+FullSpectrum.lean
+StateTrade.lean
+Anchors.lean
+Bounds/Separation.lean
+'CF6753.Space.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Space.observe' depends on axioms: [propext, Classical.choice, Quot.sound]
+WitnessLength.lean
+TailCost.lean
+TailEntry.lean
+Barrier.lean
+Levels.lean
+SplitMark.lean
+OrbitCost.dichotomy.{u_1, u_2, u_3} (G : Type u_1) {A : Type u_2} {Z : Type u_3} [Group G] [MulAction G A]
+  [MulAction G Z] : (¬∃ a z, OrbitCost.Corner G a z) ↔ OrbitCost.Columns G A Z ∨ OrbitCost.Rows G A Z
+'OrbitCost.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrbitCost.factor.{u_1, u_2, u_3, u_4} (G : Type u_1) {A : Type u_2} {Z : Type u_3} [Group G] [MulAction G A]
+  [MulAction G Z] {F : Type u_4} [Nonempty A] {p : A → Z → F}
+  (hp : ∀ (g : G) (a : A) (z : Z), p (g • a) (g • z) = p a z) :
+  (∃ h, (∀ (g : G) (z : Z), h (g • z) = h z) ∧ ∀ (a : A) (z : Z), p a z = h z) ↔ OrbitCost.Tied p
+'OrbitCost.factor' does not depend on any axioms
+OrbitCost.pair_maximum.{u_1, u_2, u_3, u_4} (G : Type u_1) {A : Type u_2} {Z : Type u_3} [Group G] [MulAction G A]
+  [MulAction G Z] [Fintype Z] {F : Type u_4} [Field F] [LinearOrder F] [IsStrictOrderedRing F] (a b : A) (z : Z) :
+  IsGreatest {d | ∃ p, OrbitCost.Law G p ∧ p a z - p b z = d} (OrbitCost.price G a b z)
+'OrbitCost.pair_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrbitCost.universal.{u_1, u_2, u_3, u_4} (G : Type u_1) {A : Type u_2} {Z : Type u_3} [Group G] [MulAction G A]
+  [MulAction G Z] [Fintype Z] {F : Type u_4} [Field F] [LinearOrder F] [IsStrictOrderedRing F] :
+  (∀ (p : A → Z → F), OrbitCost.Law G p → OrbitCost.Tied p) ↔ OrbitCost.Columns G A Z ∨ OrbitCost.Rows G A Z
+'OrbitCost.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrbitCost.positive_universal.{u_1, u_2, u_3, u_4} (G : Type u_1) {A : Type u_2} {Z : Type u_3} [Group G] [MulAction G A]
+  [MulAction G Z] [Fintype Z] {F : Type u_4} [Field F] [LinearOrder F] [IsStrictOrderedRing F] :
+  (∀ (p : A → Z → F), OrbitCost.Law G p → (∀ (a : A) (z : Z), 0 < p a z) → OrbitCost.Tied p) ↔
+    OrbitCost.Columns G A Z ∨ OrbitCost.Rows G A Z
+'OrbitCost.positive_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrbitCost.subblock_universal.{u_1, u_2, u_3, u_4} (G : Type u_1) {A : Type u_2} {Z : Type u_3} [Group G] [MulAction G A]
+  [MulAction G Z] [Fintype Z] {F : Type u_4} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {B : Set Z}
+  (hB : ∀ (g : G), ∀ z ∈ B, g • z ∈ B) (ht : ∃ t, t ∉ B) :
+  (∀ (p : A → Z → F), OrbitCost.Law G p → ∀ (a b : A), ∀ z ∈ B, p a z = p b z) ↔
+    ∀ (a b : A), ∀ z ∈ B, OrbitCost.Rel G a z b z
+'OrbitCost.subblock_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrbitCost.global_maximum.{u_1, u_2, u_3, u_4} (G : Type u_1) {A : Type u_2} {Z : Type u_3} [Group G] [MulAction G A]
+  [MulAction G Z] [Fintype Z] {F : Type u_4} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {k : ℕ}
+  (hm : OrbitCost.MinSize G A Z k) : IsGreatest (OrbitCost.Discrepancies G A Z) (1 / ↑k)
+'OrbitCost.global_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrbitCost.nonnegative_exact.{u_1, u_2, u_3, u_4} (G : Type u_1) {A : Type u_2} {Z : Type u_3} [Group G] [MulAction G A]
+  [MulAction G Z] [Fintype Z] {F : Type u_4} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {k : ℕ}
+  (hm : OrbitCost.MinSize G A Z k) : OrbitCost.Discrepancies G A Z = {d | 0 ≤ d ∧ d ≤ 1 / ↑k}
+'OrbitCost.nonnegative_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrbitCost.positive_exact.{u_1, u_2, u_3, u_4} (G : Type u_1) {A : Type u_2} {Z : Type u_3} [Group G] [MulAction G A]
+  [MulAction G Z] [Fintype Z] {F : Type u_4} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {k : ℕ}
+  (hm : OrbitCost.MinSize G A Z k) : OrbitCost.PositiveGaps G A Z = {d | 0 ≤ d ∧ d < 1 / ↑k}
+'OrbitCost.positive_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrbitCost.coordinate_minimum.{u_1, u_2, u_3, u_5} (G : Type u_1) {A : Type u_2} {Z : Type u_3} [Group G] [MulAction G A]
+  [MulAction G Z] [Fintype Z] {V : Type u_5} (score : A → Z → V)
+  (invariant : ∀ (g : G) (a : A) (z : Z), score (g • a) (g • z) = score a z)
+  (varies : ∀ (z : Z), ∃ a b, score a z ≠ score b z)
+  (distinguishes : ∀ (z t : Z), (∀ (a : A), score a z = score a t) → z = t) {z t : Z} (hne : z ≠ t) :
+  ∃ k, OrbitCost.MinSize G A Z k ∧ IsLeast {s | ∃ x u, OrbitCost.spanSize G x u = s} k
+'OrbitCost.coordinate_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrbitCost.maximal_range.{u_1, u_2, u_3, u_4} (G : Type u_1) {A : Type u_2} {Z : Type u_3} [Group G] [MulAction G A]
+  [MulAction G Z] [Fintype Z] {F : Type u_4} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {a b : A} (hne : a ≠ b)
+  (mark : A → Z) (hi : Function.Injective mark) (he : ∀ (g : G) (x : A), mark (g • x) = g • mark x) :
+  OrbitCost.Discrepancies G A Z = {d | 0 ≤ d ∧ d ≤ 1} ∧ OrbitCost.PositiveGaps G A Z = {d | 0 ≤ d ∧ d < 1}
+'OrbitCost.maximal_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoRows.exact_range.{u_1, u_2, u_3} {F : Type u_1} {A : Type u_2} {Y : Type u_3} [Field F] [LinearOrder F]
+  [IsStrictOrderedRing F] [Fintype Y] {r : F} {p : A → Y → F} (hp : TwoRows.Table r p) {a b : A} {y z : Y}
+  (hne : a ≠ b ∨ y ≠ z) :
+  TwoRows.Mixtures p a b y z = TwoRows.Interval r (p a y) (p b z) ∧ TwoRows.Two r p a b y z = TwoRows.Mixtures p a b y z
+'TwoRows.exact_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoRows.positive_range.{u_1, u_2, u_3} {F : Type u_1} {A : Type u_2} {Y : Type u_3} [Field F] [LinearOrder F]
+  [IsStrictOrderedRing F] [Fintype Y] {r : F} {p : A → Y → F} (hp : TwoRows.Table r p) {a b : A} {y z : Y}
+  (hne : a ≠ b ∨ y ≠ z) : TwoRows.Positive p a b y z = {d | d ∈ TwoRows.Interval r (p a y) (p b z) ∧ d < p a y + p b z}
+'TwoRows.positive_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.PrivateCoin.erasure :
+  ∑ i, CF6753.PrivateCoin.old i = 4 ∧
+    2 ≤ CF6753.PrivateCoin.old 1 ∧
+      (∀ (i : Fin 5), ↑(CF6753.PrivateCoin.centre i) = CF6753.PrivateCoin.old i + if i = 0 then 1 else 0) ∧
+        ∀ (i : Fin 5), ↑(CF6753.PrivateCoin.left i) = CF6753.PrivateCoin.old i + if i = 1 then 1 else 0
+'CF6753.PrivateCoin.erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.PrivateCoin.cells :
+  CF6753.PrivateCoin.law (CF6753.PrivateCoin.word ++ [0]) CF6753.PrivateCoin.centre -
+        CF6753.common CF6753.PrivateCoin.law CF6753.PrivateCoin.word CF6753.PrivateCoin.centre =
+      1 / 3 ∧
+    CF6753.PrivateCoin.law (CF6753.PrivateCoin.word ++ [1]) CF6753.PrivateCoin.centre -
+          CF6753.common CF6753.PrivateCoin.law CF6753.PrivateCoin.word CF6753.PrivateCoin.centre =
+        1 / 3 ∧
+      CF6753.PrivateCoin.law (CF6753.PrivateCoin.word ++ [0]) CF6753.PrivateCoin.right -
+            CF6753.common CF6753.PrivateCoin.law CF6753.PrivateCoin.word CF6753.PrivateCoin.right =
+          1 / 3 ∧
+        CF6753.PrivateCoin.law (CF6753.PrivateCoin.word ++ [1]) CF6753.PrivateCoin.left -
+            CF6753.common CF6753.PrivateCoin.law CF6753.PrivateCoin.word CF6753.PrivateCoin.left =
+          1 / 3
+'CF6753.PrivateCoin.cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.PrivateCoin.spread_exact {d : ℕ} (hd : 5 < d) (att : CF6753.Sparse.Horizon.Attained d) :
+  CF6753.PrivateCoin.Spreads d = {v | 0 ≤ v ∧ v ≤ 2 / 3}
+'CF6753.PrivateCoin.spread_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.PrivateCoin.strict_exact {d : ℕ} (hd : 5 < d) (att : CF6753.Sparse.Horizon.Attained d) :
+  CF6753.PrivateCoin.StrictSpreads d = {v | 0 ≤ v ∧ v < 2 / 3}
+'CF6753.PrivateCoin.strict_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.PrivateCoin.fibre_exact {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {d : ℕ} (hd : 5 < d) (hp : p.legal) (hx : p.exactThrough CF6753.PrivateCoin.law d)
+  (hz : CF6753.Minimax.worst CF6753.PrivateCoin.law d p = 0) (strict : Bool) :
+  CF6753.PrivateCoin.Fibre p strict = {v | 0 ≤ v ∧ v ≤ 2 / 3 ∧ (strict = true → v < 2 / 3)}
+'CF6753.PrivateCoin.fibre_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.PrivateCoin.endpoint_iff {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  (hp : p.legal) (hk : CF6753.PrivateCoin.Known p) :
+  CF6753.PrivateCoin.spread p = 2 / 3 ↔
+    ∀ (s : S),
+      0 < p.reach CF6753.PrivateCoin.word s →
+        (p.step s).stopRead 0 CF6753.PrivateCoin.centre = 0 ∨ (p.step s).stopRead 1 CF6753.PrivateCoin.left = 0
+'CF6753.PrivateCoin.endpoint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.PrivateCoin.zero_iff {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  (hp : p.legal) :
+  CF6753.PrivateCoin.spread p = 0 ↔
+    ∀ (s : S),
+      0 < p.reach CF6753.PrivateCoin.word s →
+        (p.step s).stopRead 0 CF6753.PrivateCoin.centre = (p.step s).stopRead 1 CF6753.PrivateCoin.left
+'CF6753.PrivateCoin.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.PrivateCoin.refine_preserves {S : Type} [Fintype S] (e : CF6753.PrivateCoin.Bias)
+  {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S} {d : ℕ} (hd : 5 < d) (hp : p.legal)
+  (hx : p.exactThrough CF6753.PrivateCoin.law d) (hz : CF6753.Minimax.worst CF6753.PrivateCoin.law d p = 0) :
+  Fintype.card (CF6753.ObservedSplit.New CF6753.PrivateCoin.word S) = Fintype.card S + 7 ∧
+    ∃ q,
+      q.legal ∧
+        CF6753.ObservedSplit.Same p q ∧
+          CF6753.PrivateCoin.SplitAt e q ∧
+            CF6753.PrivateCoin.spread q = 2 * e.val ∧ (e.val < 1 / 3 → CF6753.PrivateCoin.PositivePair q)
+'CF6753.PrivateCoin.refine_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.PrivateCoin.facts {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  (hp : p.legal) (he : p.exactAt CF6753.PrivateCoin.law CF6753.PrivateCoin.word) :
+  0 ≤ CF6753.PrivateCoin.overpay p ∧
+    CF6753.PrivateCoin.overpay p ≤ 1 / 6 ∧
+      p.cost CF6753.PrivateCoin.word = 5 / 6 + CF6753.PrivateCoin.overpay p ∧
+        p.read CF6753.PrivateCoin.word 0 CF6753.PrivateCoin.centre = 1 / 3 + CF6753.PrivateCoin.overpay p ∧
+          p.read CF6753.PrivateCoin.word 1 CF6753.PrivateCoin.left = 1 / 3
+'CF6753.PrivateCoin.facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.PrivateCoin.fibre_shift {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {d : ℕ} (hd : 5 < d) (hp : p.legal) (hx : p.exactThrough CF6753.PrivateCoin.law d) (strict : Bool) :
+  CF6753.PrivateCoin.Fibre p strict =
+    {v |
+      CF6753.PrivateCoin.overpay p ≤ v ∧
+        v ≤ 2 / 3 + CF6753.PrivateCoin.overpay p ∧ (strict = true → v < 2 / 3 + CF6753.PrivateCoin.overpay p)}
+'CF6753.PrivateCoin.fibre_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.PrivateCoin.promote_ok {S : Type} [Fintype S] {r : CF6753.Row CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  (hr : r.balanced 1) {t : ℚ} (ht : 0 ≤ t ∧ t ≤ 1) : (CF6753.PrivateCoin.promote r t).balanced 1
+'CF6753.PrivateCoin.promote_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.PrivateCoin.reach_varied {S : Type} [Fintype S] (p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S)
+  (t : S → ℚ) (u : CF6753.Word5) : (CF6753.PrivateCoin.varied p t).reach u = p.reach u
+'CF6753.PrivateCoin.reach_varied' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.PrivateCoin.answers_varied {S : Type} [Fintype S] (p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S)
+  (t : S → ℚ) (u : CF6753.Word5) (a : CF6753.PrivateCoin.A) (y : CF6753.PrivateCoin.Y) :
+  (CF6753.PrivateCoin.varied p t).answer u a y = p.answer u a y
+'CF6753.PrivateCoin.answers_varied' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.PrivateCoin.crossing {I : Type} [Fintype I] (x y : I → ℚ) (b : ℚ) (hx : ∀ (i : I), x i ≤ b)
+  (hy : ∀ (i : I), 0 ≤ y i) (hit : ∃ i, b ≤ x i + y i) :
+  ∃ t, (0 ≤ t ∧ t ≤ 1) ∧ (∀ (i : I), x i + t * y i ≤ b) ∧ ∃ i, x i + t * y i = b
+'CF6753.PrivateCoin.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.PrivateCoin.construct {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {d : ℕ} (hd : 5 < d) (hp : p.legal) (hx : p.exactThrough CF6753.PrivateCoin.law d)
+  (hz : CF6753.Minimax.worst CF6753.PrivateCoin.law d p = 0) {W ε v : ℚ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1 / 6) (he : ε ≤ W)
+  (hu : W ≤ CF6753.PrivateCoin.limit d) (h4 : ε ≤ v) (h5 : v ≤ 2 / 3 + ε) :
+  ∃ Q,
+    Q.legal ∧
+      Q.exactThrough CF6753.PrivateCoin.law d ∧
+        CF6753.Minimax.worst CF6753.PrivateCoin.law d Q = W ∧
+          CF6753.PrivateCoin.overpay Q = ε ∧
+            CF6753.PrivateCoin.spread Q = v ∧ (v < 2 / 3 + ε → CF6753.PrivateCoin.PositivePair Q)
+'CF6753.PrivateCoin.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.PrivateCoin.region {d : ℕ} (hd : 5 < d) (att : CF6753.Sparse.Horizon.Attained d) (W ε v : ℚ) (strict : Bool) :
+  CF6753.PrivateCoin.Region d W ε v strict ↔
+    0 ≤ ε ∧ ε ≤ 1 / 6 ∧ ε ≤ W ∧ W ≤ CF6753.PrivateCoin.limit d ∧ ε ≤ v ∧ v ≤ 2 / 3 + ε ∧ (strict = true → v < 2 / 3 + ε)
+'CF6753.PrivateCoin.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.PrivateCoin.projection {d : ℕ} (hd : 5 < d) (att : CF6753.Sparse.Horizon.Attained d) (W v : ℚ) (strict : Bool) :
+  (∃ ε, CF6753.PrivateCoin.Region d W ε v strict) ↔
+    0 ≤ W ∧
+      W ≤ CF6753.PrivateCoin.limit d ∧ 0 ≤ v ∧ v ≤ 2 / 3 + min W (1 / 6) ∧ (strict = true → v < 2 / 3 + min W (1 / 6))
+'CF6753.PrivateCoin.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.PrivateCoin.exact_limit (d : ℕ) : CF6753.PrivateCoin.limit d = CF6753.Peak.total 5 d
+'CF6753.PrivateCoin.exact_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.PrivateCoin.limit15 : CF6753.PrivateCoin.limit 15 = 126089 / 24024
+'CF6753.PrivateCoin.limit15' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.PrivateCoin.localized {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {d : ℕ} (hd : 5 < d) (hp : p.legal) (hx : p.exactThrough CF6753.PrivateCoin.law d)
+  (hz : CF6753.Minimax.worst CF6753.PrivateCoin.law d p = 0) {ε t v : ℚ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1 / 6)
+  (ht : 0 ≤ t ∧ t ≤ 1) (hv : ε ≤ v) (hv' : v ≤ 2 / 3 + ε) :
+  ∃ Q,
+    Q.legal ∧
+      Q.exactThrough CF6753.PrivateCoin.law d ∧
+        CF6753.PrivateCoin.overpay Q = ε ∧
+          CF6753.PrivateCoin.spread Q = v ∧
+            (v < 2 / 3 + ε → CF6753.PrivateCoin.PositivePair Q) ∧
+              ∀ (u : CF6753.Word5),
+                List.length u < d →
+                  Q.cost u - CF6753.benchmark CF6753.PrivateCoin.law u =
+                    (if u = CF6753.PrivateCoin.word then ε else 0) +
+                      t * if u = CF6753.PrivateCoin.word then 0 else 1 - CF6753.benchmark CF6753.PrivateCoin.law u
+'CF6753.PrivateCoin.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservedSplit.card {A : Type} (w : List A) (S : Type) [Fintype S] :
+  Fintype.card (CF6753.ObservedSplit.New w S) = w.length + 2 + Fintype.card S
+'CF6753.ObservedSplit.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservedSplit.insert {A Y S : Type} [Fintype Y] [Fintype S] {w : List A} {p : CF6753.Policy A Y S} (hp : p.legal)
+  (hf : CF6753.ObservedSplit.Forced p w) {a b : A} {y z : Y} (hne : a ≠ b ∨ y ≠ z) {d : ℚ}
+  (hd : d ∈ TwoRows.Interval (p.cost w) (p.read w a y) (p.read w b z)) :
+  ∃ q,
+    q.legal ∧
+      CF6753.ObservedSplit.Same p q ∧
+        CF6753.ObservedSplit.gap q w a b y z = d ∧
+          ∀ (i : CF6753.ObservedSplit.New w S),
+            0 < q.reach w i →
+              |(q.step i).stopRead a y - (q.step i).stopRead b z| = d ∧
+                (q.step i).stopRead a y + (q.step i).stopRead b z = p.read w a y + p.read w b z
+'CF6753.ObservedSplit.insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservedSplit.upper {A Y S : Type} [Fintype Y] [Fintype S] {p : CF6753.Policy A Y S} (hp : p.legal) (w : List A)
+  {a b : A} {y z : Y} (hne : a ≠ b ∨ y ≠ z) (strict : Bool) :
+  CF6753.ObservedSplit.fibre p w a b y z strict ⊆
+    {d |
+      d ∈ TwoRows.Interval (p.cost w) (p.read w a y) (p.read w b z) ∧ (strict = true → d < p.read w a y + p.read w b z)}
+'CF6753.ObservedSplit.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservedSplit.exact_range {A Y S : Type} [Fintype Y] [Fintype S] {w : List A} {p : CF6753.Policy A Y S}
+  (hp : p.legal) (hf : CF6753.ObservedSplit.Forced p w) {a b : A} {y z : Y} (hne : a ≠ b ∨ y ≠ z) (strict : Bool) :
+  CF6753.ObservedSplit.fibre p w a b y z strict =
+    {d |
+      d ∈ TwoRows.Interval (p.cost w) (p.read w a y) (p.read w b z) ∧ (strict = true → d < p.read w a y + p.read w b z)}
+'CF6753.ObservedSplit.exact_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservedSplit.sibling {A Y S : Type} [Fintype Y] [Fintype S] {p : CF6753.Policy A Y S} (hp : p.legal)
+  (w : List A) (i j a b : A) (y z : Y) (c : Bool) :
+  CF6753.ObservedSplit.sumOrComplement p (w ++ [j]) a b y z c - CF6753.ObservedSplit.gap p (w ++ [j]) a b y z ≤
+    CF6753.ObservedSplit.sumOrComplement p (w ++ [i]) a b y z c - CF6753.ObservedSplit.gap p (w ++ [i]) a b y z +
+      2 * p.cost w
+'CF6753.ObservedSplit.sibling' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservedSplit.fibre_sibling {A Y S : Type} [Fintype Y] [Fintype S] {p : CF6753.Policy A Y S} (w : List A)
+  (i j a b : A) (y z : Y) (c strict : Bool) {d : ℚ} (hd : d ∈ CF6753.ObservedSplit.fibre p (w ++ [i]) a b y z strict) :
+  d ≤
+    CF6753.ObservedSplit.sumOrComplement p (w ++ [i]) a b y z c + 2 * p.cost w -
+      (CF6753.ObservedSplit.sumOrComplement p (w ++ [j]) a b y z c -
+        CF6753.ObservedSplit.sumOrComplement p (w ++ [j]) a b y z !c)
+'CF6753.ObservedSplit.fibre_sibling' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservedSplit.Hidden.ok : CF6753.ObservedSplit.Hidden.examplePolicy.legal
+'CF6753.ObservedSplit.Hidden.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservedSplit.Hidden.answers :
+  CF6753.ObservedSplit.Hidden.examplePolicy.exactThrough CF6753.ObservedSplit.Hidden.target 2
+'CF6753.ObservedSplit.Hidden.answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservedSplit.Hidden.zero :
+  CF6753.Minimax.worst CF6753.ObservedSplit.Hidden.target 2 CF6753.ObservedSplit.Hidden.examplePolicy = 0
+'CF6753.ObservedSplit.Hidden.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservedSplit.Hidden.unobserved : ¬CF6753.ObservedSplit.Forced CF6753.ObservedSplit.Hidden.examplePolicy [0]
+'CF6753.ObservedSplit.Hidden.unobserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservedSplit.Hidden.local_interval :
+  TwoRows.Mixtures (CF6753.ObservedSplit.Hidden.examplePolicy.read [0]) 0 1 0 1 = {d | 0 ≤ d ∧ d ≤ 1}
+'CF6753.ObservedSplit.Hidden.local_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservedSplit.Hidden.global_singleton :
+  CF6753.ObservedSplit.fibre CF6753.ObservedSplit.Hidden.examplePolicy [0] 0 1 0 1 false = {0}
+'CF6753.ObservedSplit.Hidden.global_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservedSplit.redirect_legal {A Y S : Type} [Fintype Y] [Fintype S] {w : List A} {p : CF6753.Policy A Y S}
+  (e : CF6753.ObservedSplit.Plan p w) (q : CF6753.Policy A Y S) (hp : p.legal) (hf : CF6753.ObservedSplit.Forced p w)
+  (hq : q.legal) : (CF6753.ObservedSplit.redirect e q).legal
+'CF6753.ObservedSplit.redirect_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservedSplit.redirect_reach {A Y S : Type} [Fintype Y] [Fintype S] {w : List A} {p : CF6753.Policy A Y S}
+  (e : CF6753.ObservedSplit.Plan p w) (q : CF6753.Policy A Y S) (he : ∀ (u : List A), q.reach u = p.reach u)
+  (u : List A) : (CF6753.ObservedSplit.redirect e q).reach u = CF6753.ObservedSplit.stage e u
+'CF6753.ObservedSplit.redirect_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservedSplit.redirect_observes {A Y S : Type} [Fintype Y] [Fintype S] {w : List A} {p : CF6753.Policy A Y S}
+  (e : CF6753.ObservedSplit.Plan p w) (q : CF6753.Policy A Y S) (he : ∀ (u : List A), q.reach u = p.reach u)
+  (hp : p.legal) (hf : CF6753.ObservedSplit.Forced p w) (u : List A) :
+  let r := if CF6753.ObservedSplit.Initial u w then p else q;
+  (∀ (y : Y), (CF6753.ObservedSplit.redirect e q).skip u y = r.skip u y) ∧
+    ∀ (a : A) (y : Y), (CF6753.ObservedSplit.redirect e q).read u a y = r.read u a y
+'CF6753.ObservedSplit.redirect_observes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservedSplit.redirect_gap {A Y S : Type} [Fintype Y] [Fintype S] {w : List A} {p : CF6753.Policy A Y S}
+  (e : CF6753.ObservedSplit.Plan p w) (q : CF6753.Policy A Y S) (he : ∀ (u : List A), q.reach u = p.reach u) (a b : A)
+  (y z : Y) (d : ℚ) (h : ∀ (i : Bool), |e.q i a y - e.q i b z| = d) :
+  CF6753.ObservedSplit.gap (CF6753.ObservedSplit.redirect e q) w a b y z = d
+'CF6753.ObservedSplit.redirect_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservableLaw.common_law {m K : ℕ} [NeZero m] (w : List (Fin m)) (hw : K ≤ w.length + 1) {y : CF6753.Box m K}
+  (hy : ∑ i, CF6753.ObservableLaw.values y i = K) :
+  CF6753.common (CF6753.boxLaw m K) w y =
+    (↑(CF6753.ObservableLaw.weight w (CF6753.ObservableLaw.values y)) +
+        ↑(CF6753.ObservableLaw.extra w (CF6753.ObservableLaw.values y))) /
+      CF6753.ObservableLaw.denominator K w
+'CF6753.ObservableLaw.common_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservableLaw.read_formula {m K : ℕ} [NeZero m] {S : Type} [Fintype S]
+  {p : CF6753.Policy (Fin m) (CF6753.Box m K) S} {w : List (Fin m)} (hp : p.legal)
+  (he : p.exactAt (CF6753.boxLaw m K) w) (ht : p.cost w = CF6753.benchmark (CF6753.boxLaw m K) w)
+  (hw : K ≤ w.length + 1) (hm : K ≤ m) {z : Fin m → ℕ} (a : Fin m) {y : CF6753.Box m K}
+  (hy : CF6753.ObservableLaw.values y = CF6753.ObservableLaw.putOne z a) (hz : ∑ i, z i + 1 = K) :
+  p.read w a y =
+    (↑(CF6753.ObservableLaw.weight w z) -
+        if CF6753.ObservableLaw.putOne z a = fun x => 1 then ↑(CF6753.ObservableLaw.extra w fun x => 1) else 0) /
+      CF6753.ObservableLaw.denominator K w
+'CF6753.ObservableLaw.read_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservableLaw.repeated {m K : ℕ} [NeZero m] {S : Type} [Fintype S] {p : CF6753.Policy (Fin m) (CF6753.Box m K) S}
+  {w : List (Fin m)} (hp : p.legal) (he : p.exactAt (CF6753.boxLaw m K) w)
+  (ht : p.cost w = CF6753.benchmark (CF6753.boxLaw m K) w) (hw : K ≤ w.length + 1) (hm : K ≤ m)
+  (z : CF6753.ObservableLaw.Old m K) (big : ∃ i, 2 ≤ ↑z i) (a : Fin m) :
+  CF6753.ObservableLaw.reindexed p w a z = ↑(CF6753.ObservableLaw.weight w ↑z) / CF6753.ObservableLaw.denominator K w
+'CF6753.ObservableLaw.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservableLaw.smaller {m K : ℕ} [NeZero m] {S : Type} [Fintype S] {p : CF6753.Policy (Fin m) (CF6753.Box m K) S}
+  {w : List (Fin m)} (hp : p.legal) (he : p.exactAt (CF6753.boxLaw m K) w)
+  (ht : p.cost w = CF6753.benchmark (CF6753.boxLaw m K) w) (hw : K ≤ w.length + 1) (hm : K < m)
+  (z : CF6753.ObservableLaw.Old m K) (a : Fin m) :
+  CF6753.ObservableLaw.reindexed p w a z = ↑(CF6753.ObservableLaw.weight w ↑z) / CF6753.ObservableLaw.denominator K w
+'CF6753.ObservableLaw.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservableLaw.square {m : ℕ} [NeZero m] {S : Type} [Fintype S] {p : CF6753.Policy (Fin m) (CF6753.Box m m) S}
+  {w : List (Fin m)} (hp : p.legal) (he : p.exactAt (CF6753.boxLaw m m) w)
+  (ht : p.cost w = CF6753.benchmark (CF6753.boxLaw m m) w) (hw : m ≤ w.length + 1) (a j : Fin m) :
+  CF6753.ObservableLaw.reindexed p w a (CF6753.ObservableLaw.missing j) =
+    (↑(CF6753.ObservableLaw.bonus w (fun x => 1) j) - if a = j then ↑(CF6753.ObservableLaw.extra w fun x => 1) else 0) /
+      CF6753.ObservableLaw.denominator m w
+'CF6753.ObservableLaw.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservableLaw.rank_dichotomy {m K : ℕ} [NeZero m] {S : Type} [Fintype S]
+  {p : CF6753.Policy (Fin m) (CF6753.Box m K) S} {w : List (Fin m)} (hp : p.legal)
+  (he : p.exactAt (CF6753.boxLaw m K) w) (ht : p.cost w = CF6753.benchmark (CF6753.boxLaw m K) w)
+  (hw : K ≤ w.length + 1) (hm : 2 ≤ m) (hk : 0 < K) (hl : K ≤ m) :
+  ((K = m ∧ ∀ (i : Fin m), 0 < List.count i w) ∧
+      ∀ (c : Fin m → ℚ),
+        (∀ (z : CF6753.ObservableLaw.Old m K), ∑ a, c a * CF6753.ObservableLaw.reindexed p w a z = 0) →
+          ∀ (a : Fin m), c a = 0) ∨
+    ¬(K = m ∧ ∀ (i : Fin m), 0 < List.count i w) ∧
+      (∀ (a b : Fin m) (z : CF6753.ObservableLaw.Old m K),
+          CF6753.ObservableLaw.reindexed p w a z = CF6753.ObservableLaw.reindexed p w b z) ∧
+        ∃ z, ∀ (a : Fin m), 0 < CF6753.ObservableLaw.reindexed p w a z
+'CF6753.ObservableLaw.rank_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Peak.common_mass {m : ℕ} [NeZero m] (w : List (Fin m)) (hw : m ≤ w.length) :
+  1 - CF6753.benchmark (CF6753.boxLaw m m) w =
+    (↑(w.length.choose m) + ↑(CF6753.ObservableLaw.extra w fun x => 1)) / CF6753.ObservableLaw.denominator m w
+'CF6753.Peak.common_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Peak.tangent (q x : ℕ) (hq : 0 < q) : ↑x ≤ CF6753.Peak.line q x
+'CF6753.Peak.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Peak.equality {m : ℕ} [NeZero m] (w : List (Fin m)) (hw : m ≤ w.length) :
+  ↑(CF6753.ObservableLaw.extra w fun x => 1) =
+      CF6753.Peak.envelope (w.length / m) (m - 1) (w.length - CF6753.Peak.ceiling m w.length) ↔
+    CF6753.Peak.balanced w
+'CF6753.Peak.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Peak.step_equality {m : ℕ} [NeZero m] (hm : 2 ≤ m) (w : List (Fin m)) :
+  1 - CF6753.benchmark (CF6753.boxLaw m m) w = CF6753.Peak.cap m w.length ↔ m ≤ w.length → CF6753.Peak.balanced w
+'CF6753.Peak.step_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Peak.cycle_optimal {m : ℕ} [NeZero m] (hm : 2 ≤ m) (d : ℕ) :
+  IsGreatest {x | ∃ w, w.length = d ∧ x = CF6753.Peak.cumulative w} (CF6753.Peak.total m d)
+'CF6753.Peak.cycle_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Peak.total_equality {m : ℕ} [NeZero m] (hm : 2 ≤ m) (w : List (Fin m)) :
+  CF6753.Peak.cumulative w = CF6753.Peak.total m w.length ↔
+    ∀ (i : ℕ), m ≤ i → i < w.length → CF6753.Peak.balanced (List.take i w)
+'CF6753.Peak.total_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservedSplit.oscillation_strict {A Y S : Type} [Fintype Y] [Fintype S] {p : CF6753.Policy A Y S} (hp : p.legal)
+  (w : List A) (i j : A) {f : S → ℚ} {m : ℚ} (hi : ∀ (s : S), f s ≤ m) (hc : 0 < p.cost w)
+  (h : ∀ (s : S), 0 < p.reach (w ++ [i]) s → 0 < f s) :
+  CF6753.ObservedSplit.test p (w ++ [j]) f < CF6753.ObservedSplit.test p (w ++ [i]) f + m * p.cost w
+'CF6753.ObservedSplit.oscillation_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.ObservedSplit.overlap_mean {A Y S : Type} [Fintype Y] [Fintype S] {p : CF6753.Policy A Y S} (hp : p.legal)
+  (w : List A) (a b : A) (y z t : Y) :
+  CF6753.ObservedSplit.test p w (CF6753.ObservedSplit.overlap p a b y z t) =
+    2 * p.skip w t + (p.read w a y + p.read w b z - CF6753.ObservedSplit.gap p w a b y z)
+'CF6753.ObservedSplit.overlap_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Splice.legal {A Y S T : Type} [Fintype S] [Fintype T] [Fintype Y] (p : CF6753.Policy A Y S)
+  (q : CF6753.Policy A Y T) (w : List A) (hp : p.legal) (hq : q.legal) (hf : CF6753.ObservedSplit.Forced p w) :
+  (CF6753.Splice.combined p q w).legal
+'CF6753.Splice.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Splice.reach_new {A Y S T : Type} [Fintype S] [Fintype T] (p : CF6753.Policy A Y S) (q : CF6753.Policy A Y T)
+  (w u : List A) :
+  (CF6753.Splice.combined p q w).reach (w ++ u) = CF6753.Stitch.push (CF6753.Splice.enter w) (q.reach u)
+'CF6753.Splice.reach_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Splice.new_gap {A Y S T : Type} [Fintype S] [Fintype T] (p : CF6753.Policy A Y S) (q : CF6753.Policy A Y T)
+  (w v : List A) (a b : A) (y z : Y) :
+  CF6753.ObservedSplit.gap (CF6753.Splice.combined p q w) (w ++ v) a b y z = CF6753.ObservedSplit.gap q v a b y z
+'CF6753.Splice.new_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Splice.new_positive {A Y S T : Type} [Fintype S] [Fintype T] (p : CF6753.Policy A Y S) (q : CF6753.Policy A Y T)
+  (w v : List A) (a b : A) (y z : Y)
+  (h : ∀ (s : T), 0 < q.reach v s → 0 < (q.step s).stopRead a y ∧ 0 < (q.step s).stopRead b z)
+  (s : CF6753.Splice.States w S T) (hs : 0 < (CF6753.Splice.combined p q w).reach (w ++ v) s) :
+  0 < ((CF6753.Splice.combined p q w).step s).stopRead a y ∧ 0 < ((CF6753.Splice.combined p q w).step s).stopRead b z
+'CF6753.Splice.new_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.root_cost : CF6753.benchmark CF6753.PrivateCoin.law CF6753.Shadow.root = 5 / 6
+'CF6753.Shadow.root_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.next_cost (a : CF6753.PrivateCoin.A) : CF6753.benchmark CF6753.Shadow.after [a] = 5 / 7
+'CF6753.Shadow.next_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.coordinates (a : CF6753.PrivateCoin.A) :
+  (CF6753.common CF6753.Shadow.after [a] (CF6753.Shadow.out 0) = if a = 0 then 2 / 7 else 1 / 21) ∧
+    ∀ (b : CF6753.PrivateCoin.A),
+      CF6753.Shadow.after [a, b] (CF6753.Shadow.out b) - CF6753.common CF6753.Shadow.after [a] (CF6753.Shadow.out b) =
+        if a = 0 then 5 / 7 else 5 / 21
+'CF6753.Shadow.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.local_interval {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {d : ℕ} (hd : 7 ≤ d) (hp : p.legal) (hx : p.exactThrough CF6753.PrivateCoin.law d)
+  (hz : CF6753.Minimax.worst CF6753.PrivateCoin.law d p = 0) :
+  TwoRows.Mixtures (p.read (CF6753.Shadow.root ++ [1])) 0 1 (CF6753.Shadow.out 0) (CF6753.Shadow.out 1) =
+    {v | 0 ≤ v ∧ v ≤ 10 / 21}
+'CF6753.Shadow.local_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.obstruction {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S} {d : ℕ}
+  (hd : 7 ≤ d) (hp : p.legal) (hx : p.exactThrough CF6753.PrivateCoin.law d)
+  (hz : CF6753.Minimax.worst CF6753.PrivateCoin.law d p = 0) :
+  0 ≤ CF6753.Shadow.probe p ∧
+    CF6753.Shadow.probe p ≤ 5 / 21 ∧ (CF6753.Shadow.positive p → CF6753.Shadow.probe p < 5 / 21)
+'CF6753.Shadow.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.reserve {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  (hp : p.legal) (z : S) (x : CF6753.PrivateCoin.A → S) (h0 : ∀ (a : CF6753.PrivateCoin.A), x a ≠ z)
+  (hi : Function.Injective x)
+  (h :
+    ∀ (a b : CF6753.PrivateCoin.A),
+      1 / 21 ≤ p.reach [a, b] z ∧
+        (if a = b then 17 / 42 else 5 / 21) ≤ p.reach [a, b] (x a) ∧ 1 / 6 ≤ p.reach [a, b] (x b))
+  (q : ℚ) : 0 ≤ q → q ≤ 1 / 21 → Nonempty (CF6753.Shadow.Space p q)
+'CF6753.Shadow.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.reach_two {S : Type} [Fintype S] (c : CF6753.Certificate CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S)
+  (ok : c.check CF6753.Shadow.after 10 = true) (a b : CF6753.PrivateCoin.A) : c.machine.reach [a, b] = c.mass [a, b]
+'CF6753.Shadow.reach_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.install {S : Type} [Fintype S] (c : CF6753.Certificate CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S)
+  (ok : c.check (CF6753.boxSuffixLaw 5 5 (CF6753.Numeric.vec 5 0 0 0 0)) 10 = true) (z : S)
+  (x : CF6753.PrivateCoin.A → S) (h0 : ∀ (a : CF6753.PrivateCoin.A), x a ≠ z) (hi : Function.Injective x)
+  (h :
+    ∀ (a b : CF6753.PrivateCoin.A),
+      1 / 21 ≤ c.mass [a, b] z ∧
+        (if a = b then 17 / 42 else 5 / 21) ≤ c.mass [a, b] (x a) ∧ 1 / 6 ≤ c.mass [a, b] (x b)) :
+  CF6753.Shadow.Room
+'CF6753.Shadow.install' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.residual_ok {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S} {x : ℚ}
+  (e : CF6753.Shadow.Space p x) (hp : CF6753.Shadow.Good p) (a : CF6753.PrivateCoin.A) :
+  (CF6753.Shadow.residual e a).balanced (5 / 6)
+'CF6753.Shadow.residual_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.choose {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S} {x : ℚ}
+  (e : CF6753.Shadow.Space p x) (hp : CF6753.Shadow.Good p) {v : ℚ} (hv : 0 ≤ v) (hu : v ≤ 1 / 7 + 2 * x) :
+  Nonempty (CF6753.Shadow.Choice e v)
+'CF6753.Shadow.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.machine_ok {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S} {x : ℚ}
+  (e : CF6753.Shadow.Space p x) {v : ℚ} (c : CF6753.Shadow.Choice e v) (hp : CF6753.Shadow.Good p) :
+  (CF6753.Shadow.machine e c).legal
+'CF6753.Shadow.machine_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.resume {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S} {x : ℚ}
+  (e : CF6753.Shadow.Space p x) {v : ℚ} (c : CF6753.Shadow.Choice e v) (a b : CF6753.PrivateCoin.A) :
+  (CF6753.Shadow.machine e c).reach [a, b] = CF6753.Stitch.push CF6753.Shadow.returnTo (p.reach [a, b])
+'CF6753.Shadow.resume' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.machine_same {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {x : ℚ} (e : CF6753.Shadow.Space p x) {v : ℚ} (c : CF6753.Shadow.Choice e v) :
+  CF6753.ObservedSplit.Same p (CF6753.Shadow.machine e c)
+'CF6753.Shadow.machine_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.machine_probe {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {x : ℚ} (e : CF6753.Shadow.Space p x) {v : ℚ} (c : CF6753.Shadow.Choice e v) :
+  CF6753.ObservedSplit.gap (CF6753.Shadow.machine e c) [1] 0 1 (CF6753.Shadow.out 0) (CF6753.Shadow.out 1) = v
+'CF6753.Shadow.machine_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.machine_positive {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {x : ℚ} (e : CF6753.Shadow.Space p x) {v : ℚ} (c : CF6753.Shadow.Choice e v) (hv : v < 1 / 7 + 2 * x)
+  (s : CF6753.Shadow.Phases S) (hs : 0 < (CF6753.Shadow.machine e c).reach [1] s) :
+  0 < ((CF6753.Shadow.machine e c).step s).stopRead 0 (CF6753.Shadow.out 0) ∧
+    0 < ((CF6753.Shadow.machine e c).step s).stopRead 1 (CF6753.Shadow.out 1)
+'CF6753.Shadow.machine_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.rebuild (room : CF6753.Shadow.Room) {x v : ℚ} (hx : 0 ≤ x) (hi : x ≤ 1 / 21) (hv : 0 ≤ v)
+  (hu : v ≤ 1 / 7 + 2 * x) :
+  ∃ T ft q,
+    CF6753.Shadow.Good q ∧
+      CF6753.Shadow.twice q [] = x ∧
+        CF6753.ObservedSplit.gap q [1] 0 1 (CF6753.Shadow.out 0) (CF6753.Shadow.out 1) = v ∧
+          (v < 1 / 7 + 2 * x →
+            ∀ (s : T),
+              0 < q.reach [1] s →
+                0 < (q.step s).stopRead 0 (CF6753.Shadow.out 0) ∧ 0 < (q.step s).stopRead 1 (CF6753.Shadow.out 1))
+'CF6753.Shadow.rebuild' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.combine {S T : Type} [Fintype S] [Fintype T]
+  {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {q : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y T} (hp : CF6753.Shadow.Optimal p 15)
+  (hq : CF6753.Shadow.Good q) : CF6753.Shadow.Optimal (CF6753.Splice.combined p q CF6753.Shadow.root) 15
+'CF6753.Shadow.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.combine_same {S T : Type} [Fintype S] [Fintype T]
+  {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {q : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y T} {U : Type} [Fintype U]
+  {r : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y U} (hp : CF6753.Shadow.Optimal p 15)
+  (h : CF6753.ObservedSplit.Same q r) :
+  CF6753.ObservedSplit.Same (CF6753.Splice.combined p q CF6753.Shadow.root)
+    (CF6753.Splice.combined p r CF6753.Shadow.root)
+'CF6753.Shadow.combine_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.fixed_space (att : CF6753.Sparse.Horizon.Attained 15) (room : CF6753.Shadow.Room) :
+  CF6753.Shadow.FixedSpace
+'CF6753.Shadow.fixed_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.exact_probe (h : CF6753.Shadow.FixedSpace) {d : ℕ} (hd : 7 ≤ d) (hu : d ≤ 15) (strict : Bool) :
+  CF6753.Shadow.achieved d strict = CF6753.Shadow.admissible strict
+'CF6753.Shadow.exact_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.single_fibre (h : CF6753.Shadow.FixedSpace) :
+  ∃ R ft r,
+    CF6753.Shadow.Optimal r 15 ∧
+      (∀ (strict : Bool),
+          CF6753.ObservedSplit.fibre r (CF6753.Shadow.root ++ [1]) 0 1 (CF6753.Shadow.out 0) (CF6753.Shadow.out 1)
+              strict =
+            CF6753.Shadow.admissible strict) ∧
+        TwoRows.Mixtures (r.read (CF6753.Shadow.root ++ [1])) 0 1 (CF6753.Shadow.out 0) (CF6753.Shadow.out 1) =
+          {v | 0 ≤ v ∧ v ≤ 10 / 21}
+'CF6753.Shadow.single_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.preserved {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  (f : CF6753.ObservedSplit.Plan p CF6753.PrivateCoin.word) :
+  CF6753.Shadow.probe (CF6753.ObservedSplit.refine f) = CF6753.Shadow.probe p ∧
+    (CF6753.Shadow.positive p → CF6753.Shadow.positive (CF6753.ObservedSplit.refine f))
+'CF6753.Shadow.preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.independent {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  (hp : CF6753.Shadow.Optimal p 15) {u : ℚ} (hl : 0 ≤ u) (hu : u ≤ 2 / 3) :
+  ∃ q,
+    CF6753.Shadow.Optimal q 15 ∧
+      CF6753.ObservedSplit.Same p q ∧
+        CF6753.PrivateCoin.spread q = u ∧
+          (u < 2 / 3 → CF6753.PrivateCoin.PositivePair q) ∧
+            CF6753.Shadow.hidden q = CF6753.Shadow.hidden p ∧
+              CF6753.Shadow.probe q = CF6753.Shadow.probe p ∧ (CF6753.Shadow.positive p → CF6753.Shadow.positive q)
+'CF6753.Shadow.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.rectangle (h : CF6753.Shadow.FixedSpace) : CF6753.Shadow.Rectangle
+'CF6753.Shadow.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.exact_rectangle (h : CF6753.Shadow.Rectangle) {d : ℕ} (hd : 7 ≤ d) (hu : d ≤ 15) (u v : ℚ) (a b : Bool) :
+  CF6753.Shadow.feasible d u v a b ↔
+    0 ≤ u ∧ u ≤ 2 / 3 ∧ 0 ≤ v ∧ v ≤ 5 / 21 ∧ (a = true → u < 2 / 3) ∧ (b = true → v < 5 / 21)
+'CF6753.Shadow.exact_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.compressed_bound {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {d : ℕ} (hd : 7 ≤ d) (hp : p.legal) (hx : p.exactThrough CF6753.PrivateCoin.law d)
+  (hz : CF6753.Minimax.worst CF6753.PrivateCoin.law d p = 0) :
+  0 ≤ CF6753.Shadow.hidden p ∧
+    CF6753.Shadow.hidden p ≤ 1 / 21 ∧
+      0 ≤ CF6753.Shadow.probe p ∧
+        CF6753.Shadow.probe p ≤ 1 / 7 + 2 * CF6753.Shadow.hidden p ∧
+          (CF6753.Shadow.positive p → CF6753.Shadow.probe p < 1 / 7 + 2 * CF6753.Shadow.hidden p)
+'CF6753.Shadow.compressed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.machine_twice {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {x : ℚ} (e : CF6753.Shadow.Space p x) {v : ℚ} (c : CF6753.Shadow.Choice e v) :
+  CF6753.Shadow.twice (CF6753.Shadow.machine e c) [] = x
+'CF6753.Shadow.machine_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.twice_push {S T : Type} [Fintype S] [Fintype T] [DecidableEq T]
+  (p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S)
+  (q : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y T) (u v : CF6753.Word5) (f : S → T)
+  (hr : q.reach v = CF6753.Stitch.push f (p.reach u))
+  (hf :
+    ∀ (s : S),
+      q.step (f s) =
+        CF6753.Stitch.liftRow (Equiv.refl CF6753.PrivateCoin.A) (Equiv.refl CF6753.PrivateCoin.Y) f (p.step s)) :
+  CF6753.Shadow.twice q v = CF6753.Shadow.twice p u
+'CF6753.Shadow.twice_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.fixed_traces (att : CF6753.Sparse.Horizon.Attained 15) (room : CF6753.Shadow.Room) :
+  CF6753.Shadow.FixedTraces
+'CF6753.Shadow.fixed_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.joint_traces (h : CF6753.Shadow.FixedTraces) : CF6753.Shadow.JointTraces
+'CF6753.Shadow.joint_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.exact_traces (h : CF6753.Shadow.JointTraces) {d : ℕ} (hd : 7 ≤ d) (hu : d ≤ 15) (u x v : ℚ) (a b : Bool) :
+  CF6753.Shadow.realizable d u x v a b ↔
+    0 ≤ u ∧
+      u ≤ 2 / 3 ∧
+        0 ≤ x ∧ x ≤ 1 / 21 ∧ 0 ≤ v ∧ v ≤ 1 / 7 + 2 * x ∧ (a = true → u < 2 / 3) ∧ (b = true → v < 1 / 7 + 2 * x)
+'CF6753.Shadow.exact_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.native_space {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  (hp : CF6753.Shadow.Optimal p 15) :
+  Nonempty (CF6753.Shadow.Space (CF6753.Shadow.tailPolicy p) (CF6753.Shadow.hidden p))
+'CF6753.Shadow.native_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.at_fixed_trace {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  (hp : CF6753.Shadow.Optimal p 15) {v : ℚ} (hv : 0 ≤ v) (hu : v ≤ 1 / 7 + 2 * CF6753.Shadow.hidden p) :
+  ∃ q,
+    CF6753.Shadow.Optimal q 15 ∧
+      CF6753.ObservedSplit.Same p q ∧
+        CF6753.Shadow.hidden q = CF6753.Shadow.hidden p ∧
+          CF6753.Shadow.probe q = v ∧ (v < 1 / 7 + 2 * CF6753.Shadow.hidden p → CF6753.Shadow.positive q)
+'CF6753.Shadow.at_fixed_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.class_constraints {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  (hp : CF6753.Shadow.Optimal p 15) (u x v : ℚ) (a b : Bool) :
+  CF6753.Shadow.onClass p u x v a b ↔
+    CF6753.Shadow.possible p x ∧
+      0 ≤ u ∧ u ≤ 2 / 3 ∧ 0 ≤ v ∧ v ≤ 1 / 7 + 2 * x ∧ (a = true → u < 2 / 3) ∧ (b = true → v < 1 / 7 + 2 * x)
+'CF6753.Shadow.class_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.every_class {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  (hp : CF6753.Shadow.Optimal p 15) (u v : ℚ) (a b : Bool) (h0 : 0 ≤ u) (h1 : u ≤ 2 / 3) (h2 : 0 ≤ v) (h3 : v ≤ 1 / 7)
+  (ha : a = true → u < 2 / 3) (hb : b = true → v < 1 / 7) : CF6753.Shadow.onClass p u (CF6753.Shadow.hidden p) v a b
+'CF6753.Shadow.every_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.rational_interval {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {x y z : ℚ} (hx : CF6753.Shadow.possible p x) (hy : CF6753.Shadow.possible p y) (h0 : x ≤ z) (h1 : z ≤ y) :
+  CF6753.Shadow.possible p z
+'CF6753.Shadow.rational_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.mask_separation.{u_1, u_2, u_3} {F : Type u_1} {I : Type u_2} {S : Type u_3} [Field F] [LinearOrder F]
+  [IsStrictOrderedRing F] [Fintype S] (L C : I → S → F) (lp : ∀ (i : I) (s : S), 0 ≤ L i s)
+  (ls : ∀ (i : I), ∑ s, L i s ≤ 1) (cp : ∀ (j : I) (s : S), 0 ≤ C j s) (ch : ∀ (j : I) (s : S), C j s ≤ 1) {t : F}
+  (ht : 0 < t) {i j : I} (hm : ∀ (s : S), t ≤ C j s → t ≤ C i s) : t * ∑ s, L i s * C j s ≤ t ^ 2 + ∑ s, L i s * C i s
+'CF6753.Shadow.mask_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.finite_gap.{u_1, u_2, u_3} {F : Type u_1} {I : Type u_2} {S : Type u_3} [Field F] [LinearOrder F]
+  [IsStrictOrderedRing F] [Fintype S] [Fintype I] (L C : I → S → F) (lp : ∀ (i : I) (s : S), 0 ≤ L i s)
+  (ls : ∀ (i : I), ∑ s, L i s ≤ 1) (cp : ∀ (j : I) (s : S), 0 ≤ C j s) (ch : ∀ (j : I) (s : S), C j s ≤ 1)
+  (big : 2 ^ Fintype.card S < Fintype.card I) {x b t r : F} (ht : 0 < t) (ht' : t ≤ 1)
+  (diag : ∀ (i : I), x + ∑ s, L i s * C i s ≤ b + t * r)
+  (off : ∀ (i j : I), i ≠ j → b + 2 * t + r ≤ x + ∑ s, L i s * C j s) : x < b - t ^ 2
+'CF6753.Shadow.finite_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.observed_gap {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {I : Type} [Fintype I] (hp : p.legal) (a : CF6753.PrivateCoin.A) (y : CF6753.PrivateCoin.Y) (u v : I → CF6753.Word5)
+  (big : 2 ^ Fintype.card S < Fintype.card I) {b t r : ℚ} (ht : 0 < t) (ht' : t ≤ 1)
+  (zero : ∀ (i j : I), p.answer (CF6753.Shadow.onePair ++ u i ++ v j) a y = 0)
+  (diag : ∀ (i : I), 1 - p.answer (CF6753.Shadow.zeroPair ++ u i ++ v i) a y ≤ b + t * r)
+  (off : ∀ (i j : I), i ≠ j → b + 2 * t + r ≤ 1 - p.answer (CF6753.Shadow.zeroPair ++ u i ++ v j) a y) :
+  CF6753.Shadow.hidden p < b - t ^ 2
+'CF6753.Shadow.observed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.reflect_pair (u v : List Bool) :
+  CF6753.Shadow.dist2 u v = CF6753.Shadow.cross u v + CF6753.Shadow.dist2 u.tail v.tail / 4
+'CF6753.Shadow.reflect_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.grid (n i : ℕ) (hi : i ≤ 2 ^ n) : ∃ u, u.length = n + 1 ∧ CF6753.Shadow.value u * 2 ^ n = ↑i
+'CF6753.Shadow.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.grid_gap {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {a : CF6753.PrivateCoin.A} {y : CF6753.PrivateCoin.Y} {b c : ℚ} (hp : p.legal) (hc : 0 < c) (hu : c ≤ 1) (n : ℕ)
+  (hn : Fintype.card S ≤ n)
+  (sig : ∀ (u v : List Bool), u.length = n + 1 → v.length = n + 1 → CF6753.Shadow.ReadsGrid p a y b c u v) :
+  CF6753.Shadow.hidden p < b - (c * CF6753.Shadow.scale n ^ 2 / 2) ^ 2
+'CF6753.Shadow.grid_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.class_grid_gap {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {a : CF6753.PrivateCoin.A} {y : CF6753.PrivateCoin.Y} {b c : ℚ} (hc : 0 < c) (hu : c ≤ 1)
+  (sig : ∀ (u v : List Bool), CF6753.Shadow.ReadsGrid p a y b c u v) {x : ℚ} (hx : CF6753.Shadow.possible p x) : x < b
+'CF6753.Shadow.class_grid_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.residual_floor {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {D : ℕ} (hd : 7 ≤ D) (hp : CF6753.Shadow.Optimal p D) (u v : CF6753.Word5) (d : CF6753.PrivateCoin.A)
+  (y : CF6753.PrivateCoin.Y) (hz : CF6753.Shadow.stopped p (u ++ v) d y 1 1 = 0) :
+  ∑ s, CF6753.Shadow.leftFlow p u s * CF6753.Shadow.rightTest p v d y s =
+    (CF6753.Shadow.hidden p - CF6753.Shadow.readFloor p (u ++ v) d y) / 2
+'CF6753.Shadow.residual_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.lower_grid_gap {S : Type} [Fintype S] {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {D : ℕ} (hd : 7 ≤ D) {a : CF6753.PrivateCoin.A} {y : CF6753.PrivateCoin.Y} {b c : ℚ} (hp : CF6753.Shadow.Optimal p D)
+  (hc : 0 < c) (hu : c ≤ 1) (n : ℕ) (hn : 2 * Fintype.card S ≤ n)
+  (sig : ∀ (u v : List Bool), u.length = n + 1 → v.length = n + 1 → CF6753.Shadow.TestsFloor p a y b c u v) :
+  b + 2 * (c * CF6753.Shadow.scale n ^ 2 / 4) ^ 2 < CF6753.Shadow.hidden p
+'CF6753.Shadow.lower_grid_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Phase.card (k : ℕ) : Fintype.card (CF6753.Shadow.Phase k) = 21 * k + 169
+'CF6753.Shadow.Phase.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Phase.derivative {k : ℕ} (s : CF6753.Shadow.Phase k) (a : CF6753.PrivateCoin.A) (w : CF6753.Word5) :
+  ((s.update a).avg fun z => z.score w) = s.score (a :: w)
+'CF6753.Shadow.Phase.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Phase.generate (k : ℕ) (w : CF6753.Word5) :
+  CF6753.Shadow.Phase.execute w (CF6753.Shadow.Phase.start k) = CF6753.Shadow.Phase.bias k + CF6753.Shadow.kernelValue w
+'CF6753.Shadow.Phase.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Output.legal {S T : Type} [Fintype S] [Fintype T] (z : CF6753.Shadow.Output T)
+  (p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S) (hp : p.legal) : (z.extend p).legal
+'CF6753.Shadow.Output.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Output.preserves_twice {S T : Type} [Fintype S] [Fintype T] (z : CF6753.Shadow.Output T)
+  (p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S) :
+  CF6753.Shadow.twice (z.extend p) [] = CF6753.Shadow.twice p []
+'CF6753.Shadow.Output.preserves_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Output.enter_marks {S T : Type} [Fintype S] [Fintype T] (z : CF6753.Shadow.Output T)
+  (p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S) (hp : CF6753.Shadow.Good p)
+  (a b : CF6753.PrivateCoin.A) (w : CF6753.Word5) (hw : List.length w = 8) (f : CF6753.Shadow.Output.States S T → ℚ) :
+  CF6753.ObservedSplit.test (z.extend p) ([a, b] ++ w) f =
+    CF6753.Shadow.Output.markMean (CF6753.Shadow.twice p []) a b fun l => f (CF6753.Shadow.Output.post l z.start)
+'CF6753.Shadow.Output.enter_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Output.response {S T : Type} [Fintype S] [Fintype T] (z : CF6753.Shadow.Output T)
+  (p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S) (hp : CF6753.Shadow.Good p)
+  (a b : CF6753.PrivateCoin.A) (v : CF6753.Word5) (i : CF6753.PrivateCoin.A) :
+  (z.extend p).answer ([a, b] ++ List.replicate 8 0 ++ v) i (CF6753.Shadow.out 0) =
+    z.signal (CF6753.Shadow.twice p []) a b v
+'CF6753.Shadow.Output.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.feasible_depth (J : CF6753.Shadow.Window) {x : ℚ} (h : J.inside x) : ∃ k, J.Fits x k
+'CF6753.Shadow.Window.feasible_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.exact_signal (J : CF6753.Shadow.Window) {k : ℕ} {x : ℚ} (a : J.Fits x k)
+  (i j : CF6753.PrivateCoin.A) (w : CF6753.Word5) :
+  (J.controller a).signal x i j w = J.responseLaw i j (CF6753.Shadow.kernelValue w)
+'CF6753.Shadow.Window.exact_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.quantitative (J : CF6753.Shadow.Window) {S : Type} [Fintype S]
+  {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S} (hp : J.matchesLaw p)
+  (ht : CF6753.Shadow.Optimal p 15) :
+  (J.upperOpen = true → CF6753.Shadow.hidden p < J.h - (1 / 21 * CF6753.Shadow.scale (Fintype.card S) ^ 2 / 2) ^ 2) ∧
+    (J.lowerOpen = true →
+      J.l + 2 * (1 / 21 * CF6753.Shadow.scale (2 * Fintype.card S) ^ 2 / 4) ^ 2 < CF6753.Shadow.hidden p)
+'CF6753.Shadow.Window.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.build_matches (J : CF6753.Shadow.Window) {k : ℕ} {S T : Type} [Fintype S] [Fintype T]
+  {r : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y T}
+  (p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S) (hr : CF6753.Shadow.Optimal r 15)
+  (a : J.Fits (CF6753.Shadow.hidden r) k) : J.matchesLaw (J.build p r a)
+'CF6753.Shadow.Window.build_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.build_same (J : CF6753.Shadow.Window) {k k' : ℕ} {S T U : Type} [Fintype S] [Fintype T] [Fintype U]
+  {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {r : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y T}
+  {r' : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y U} (hp : CF6753.Shadow.Optimal p 15)
+  (hr : CF6753.Shadow.Optimal r 15) (hr' : CF6753.Shadow.Optimal r' 15) (a : J.Fits (CF6753.Shadow.hidden r) k)
+  (a' : J.Fits (CF6753.Shadow.hidden r') k') : CF6753.ObservedSplit.Same (J.build p r a) (J.build p r' a')
+'CF6753.Shadow.Window.build_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.realize (J : CF6753.Shadow.Window) (base : CF6753.Shadow.FixedTraces)
+  (nonempty : ∃ x, J.inside x) : ∃ T ft p, J.Realizes p
+'CF6753.Shadow.Window.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.size_lower (J : CF6753.Shadow.Window) {S T : Type} [Fintype S] [Fintype T]
+  {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {r : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y T} (h : J.Realizes p) (hr : r.legal)
+  (hs : CF6753.ObservedSplit.Same p r) :
+  (J.upperOpen = true → CF6753.Shadow.hidden r < J.h - (1 / 21 * CF6753.Shadow.scale (Fintype.card T) ^ 2 / 2) ^ 2) ∧
+    (J.lowerOpen = true →
+      J.l + 2 * (1 / 21 * CF6753.Shadow.scale (2 * Fintype.card T) ^ 2 / 4) ^ 2 < CF6753.Shadow.hidden r)
+'CF6753.Shadow.Window.size_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Phase.limited_derivative {k : ℕ} (s : CF6753.Shadow.Phase k) (a : CF6753.PrivateCoin.A)
+  (w : CF6753.Word5) : ((s.advance a).avg fun z => z.restricted w) = s.restricted (a :: w)
+'CF6753.Shadow.Phase.limited_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Phase.generate_finite (k : ℕ) (w : CF6753.Word5) (hw : List.length w ≤ k) :
+  (CF6753.Shadow.Phase.start k).restricted w = CF6753.Shadow.kernelValue w
+'CF6753.Shadow.Phase.generate_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.bounded_size (J : CF6753.Shadow.Window) {k : ℕ} {S T U : Type} [Fintype S] [Fintype T] [Fintype U]
+  {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {r : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y T}
+  {r' : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y U} (N : ℕ) (hp : CF6753.Shadow.Optimal p 15)
+  (hr : CF6753.Shadow.Optimal r 15) (hr' : CF6753.Shadow.Optimal r' 15) (a : J.Fits (CF6753.Shadow.hidden r) k)
+  (b : J.closure (CF6753.Shadow.hidden r')) :
+  ∃ q,
+    CF6753.Shadow.Optimal q 15 ∧
+      CF6753.Shadow.Window.SameTo N (J.build p r a) q ∧ CF6753.Shadow.hidden q = CF6753.Shadow.hidden r'
+'CF6753.Shadow.Window.bounded_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.all_depths (J : CF6753.Shadow.Window) (base : CF6753.Shadow.FixedTraces)
+  (nonempty : ∃ x, J.inside x) : ∃ T ft p, J.AllDepths p
+'CF6753.Shadow.Window.all_depths' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.simultaneous_closure (J : CF6753.Shadow.Window) {S : Type} [Fintype S]
+  {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S} (hp : J.AllDepths p) (x : ℚ) :
+  (∀ (n : ℕ), CF6753.Shadow.Window.toDepth n p x) ↔ J.closure x
+'CF6753.Shadow.Window.simultaneous_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.every_triple (J : CF6753.Shadow.Window) {S : Type} [Fintype S]
+  {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S} (hp : J.Realizes p) (u x v : ℚ) (a b : Bool) :
+  CF6753.Shadow.onClass p u x v a b ↔
+    J.inside x ∧ 0 ≤ u ∧ u ≤ 2 / 3 ∧ 0 ≤ v ∧ v ≤ 1 / 7 + 2 * x ∧ (a = true → u < 2 / 3) ∧ (b = true → v < 1 / 7 + 2 * x)
+'CF6753.Shadow.Window.every_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.missing_top (base : CF6753.Shadow.FixedTraces) :
+  ∃ T ft p,
+    CF6753.Shadow.Optimal p 15 ∧
+      (∀ (n : ℕ), CF6753.Shadow.Window.toDepth n p (1 / 21)) ∧
+        ¬CF6753.Shadow.possible p (1 / 21) ∧ ∀ (x : ℚ), CF6753.Shadow.possible p x ↔ 0 ≤ x ∧ x < 1 / 21
+'CF6753.Shadow.Window.missing_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.missing_bottom (base : CF6753.Shadow.FixedTraces) :
+  ∃ T ft p,
+    CF6753.Shadow.Optimal p 15 ∧
+      (∀ (n : ℕ), CF6753.Shadow.Window.toDepth n p 0) ∧
+        ¬CF6753.Shadow.possible p 0 ∧ ∀ (x : ℚ), CF6753.Shadow.possible p x ↔ 0 < x ∧ x ≤ 1 / 21
+'CF6753.Shadow.Window.missing_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.finite_size (J : CF6753.Shadow.Window) {N : ℕ} {S T : Type} [Fintype S] [Fintype T]
+  {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {q : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y T} (hp : J.AllDepths p) (hq : CF6753.Shadow.Optimal q 15)
+  (hs : CF6753.Shadow.Window.SameTo N p q) :
+  (J.upperOpen = true → CF6753.Shadow.hidden q = J.h → N < 2 * Fintype.card T + 19) ∧
+    (J.lowerOpen = true → CF6753.Shadow.hidden q = J.l → N < 4 * Fintype.card T + 19)
+'CF6753.Shadow.Window.finite_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.cheaper (J : CF6753.Shadow.Window) {S : Type} [Fintype S]
+  {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S} (h : J.AllDepths p) :
+  ∃ B,
+    ∀ (N k : ℕ) (x : ℚ),
+      J.closure x →
+        N ≤ k ∨ J.Fits x k →
+          ∃ T ft q,
+            CF6753.Shadow.Optimal q 15 ∧
+              CF6753.Shadow.Window.SameTo N p q ∧
+                (k < N → CF6753.ObservedSplit.Same p q) ∧
+                  CF6753.Shadow.hidden q = x ∧ Fintype.card T ≤ B + 756 * min N k
+'CF6753.Shadow.Window.cheaper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.finite_or_separated (J : CF6753.Shadow.Window) {N : ℕ} {S T : Type} [Fintype S] [Fintype T]
+  {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {q : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y T} (hp : J.AllDepths p) (hq : CF6753.Shadow.Optimal q 15)
+  (hs : CF6753.Shadow.Window.SameTo N p q) :
+  (J.upperOpen = true →
+      N < 2 * Fintype.card T + 19 ∨
+        CF6753.Shadow.hidden q < J.h - (1 / 21 * CF6753.Shadow.scale (Fintype.card T) ^ 2 / 2) ^ 2) ∧
+    (J.lowerOpen = true →
+      N < 4 * Fintype.card T + 19 ∨
+        J.l + 2 * (1 / 21 * CF6753.Shadow.scale (2 * Fintype.card T) ^ 2 / 4) ^ 2 < CF6753.Shadow.hidden q)
+'CF6753.Shadow.Window.finite_or_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.binary_depths (J : CF6753.Shadow.Window) (base : CF6753.Shadow.FixedTraces)
+  (nonempty : ∃ x, J.inside x) : ∃ T ft p, J.Binary p ∧ J.AllDepths p
+'CF6753.Shadow.Window.binary_depths' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Anchor.representation (v : CF6753.Word5) :
+  ∃ m,
+    CF6753.Shadow.Anchor.short m ∧
+      ∀ (c d : ℚ) (w : CF6753.Word5),
+        CF6753.Shadow.Anchor.eval (fun u => c + d * CF6753.Shadow.kernelValue (u ++ w)) m =
+          c + d * CF6753.Shadow.kernelValue (v ++ w)
+'CF6753.Shadow.Anchor.representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Anchor.witness_plus {S : Type} {k : ℕ} (U : Finset S) (μ test : CF6753.Word5 → S → ℚ)
+  (F : CF6753.Word5 → ℚ) {c d : ℚ} {B : ℕ}
+  (read : ∀ (v : CF6753.Word5), List.length v ≤ B → ∀ (w : CF6753.Word5), ∑ s ∈ U, μ v s * test w s = F (v ++ w))
+  (ok : ∀ (w : CF6753.Word5), List.length w < B → F w = c + d * CF6753.Shadow.kernelValue w)
+  (bad : ∃ w, F w ≠ c + d * CF6753.Shadow.kernelValue w) (y f : Fin k → S → ℚ) (he : CF6753.Space.Separated U y f)
+  (align :
+    ∀ (i : Fin k),
+      ∃ a b r,
+        ∀ (u : CF6753.Word5), List.length u ≤ B → ∑ s ∈ U, μ u s * f i s = a + b * CF6753.Shadow.kernelValue (u ++ r)) :
+  B - 2 + k ≤ U.card
+'CF6753.Shadow.Anchor.witness_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.depth_cost (J : CF6753.Shadow.Window) {N : ℕ} {S T : Type} [Fintype S] [Fintype T]
+  {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {q : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y T} (hp : J.matchesLaw p)
+  (h : CF6753.Shadow.Window.SameTo N p q) (miss : ¬J.matchesLaw q) : N - 18 ≤ (CF6753.Shadow.Window.lateSet q N).card
+'CF6753.Shadow.Window.depth_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.finite_forces (J : CF6753.Shadow.Window) {N : ℕ} {S T : Type} [Fintype S] [Fintype T]
+  {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {q : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y T} (hp : J.matchesLaw p)
+  (h : CF6753.Shadow.Window.SameTo N p q) (hn : (CF6753.Shadow.Window.lateSet q N).card + 19 ≤ N) : J.matchesLaw q
+'CF6753.Shadow.Window.finite_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.first_two (J : CF6753.Shadow.Window) {N : ℕ} {S T : Type} [Fintype S] [Fintype T]
+  {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {q : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y T} (hp : J.matchesLaw p)
+  (h : CF6753.Shadow.Window.SameTo N p q) (hq : q.legal) (hn : 16 ≤ N) :
+  CF6753.Space.Separated (CF6753.Shadow.Window.lateSet q N) (CF6753.Shadow.Window.entries q)
+    (CF6753.Shadow.Window.tests q)
+'CF6753.Shadow.Window.first_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.extra_depth (J : CF6753.Shadow.Window) {N : ℕ} {S T : Type} [Fintype S] [Fintype T]
+  {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {q : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y T} (hp : J.matchesLaw p)
+  (h : CF6753.Shadow.Window.SameTo N p q) (hq : q.legal) (hn : 16 ≤ N) (miss : ¬J.matchesLaw q) :
+  N - 18 + 2 ≤ (CF6753.Shadow.Window.lateSet q N).card
+'CF6753.Shadow.Window.extra_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.contact (J : CF6753.Shadow.Window) {N : ℕ} {S T : Type} [Fintype S] [Fintype T]
+  {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {q : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y T} (hp : J.Binary p)
+  (h : CF6753.Shadow.Window.SameTo N p q) (hn : 16 ≤ N) : CF6753.Shadow.Window.Contact q
+'CF6753.Shadow.Window.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.switch (J : CF6753.Shadow.Window) {S : Type} [Fintype S]
+  {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S} (hp : J.Binary p) : CF6753.Shadow.Window.Switch p
+'CF6753.Shadow.Window.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.mark_early {T : Type} [Fintype T] {q : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y T}
+  (hq : CF6753.Shadow.Optimal q 15) (w : CF6753.Word5) (hw : List.length w < 15) : CF6753.Shadow.Window.mark q w = 0
+'CF6753.Shadow.Window.mark_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.mark_separates {T : Type} [Fintype T]
+  {q : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y T} (hq : q.legal) {v u : CF6753.Word5}
+  (h0 : CF6753.Shadow.Window.mark q v = 0) (h1 : CF6753.Shadow.Window.mark q u = 1) {s : T} (hv : q.reach v s ≠ 0)
+  (hu : q.reach u s ≠ 0) : False
+'CF6753.Shadow.Window.mark_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.reserved {N : ℕ} {S T : Type} [Fintype S] [Fintype T]
+  {p : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y S}
+  {q : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y T} (hp : CF6753.Shadow.Window.Switch p)
+  (h : CF6753.Shadow.Window.SameTo N p q) (hq : CF6753.Shadow.Optimal q 15) (hn : 16 ≤ N) :
+  (CF6753.Shadow.Window.early q).card + ∑ i ∈ Finset.range 5, (CF6753.Shadow.Window.level q (10 + i)).card +
+      (CF6753.Shadow.Window.lateSet q N).card ≤
+    Fintype.card T
+'CF6753.Shadow.Window.reserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.in_quiet {T : Type} [Fintype T] {q : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y T}
+  (hq : q.legal) (h : CF6753.Shadow.Window.Contact q) (i j : CF6753.PrivateCoin.A) (hi : i ≠ 0) (hj : j ≠ 0)
+  (z : CF6753.Word5) {t : ℕ} (ht : 7 + List.length z = t) (hu : t ≤ 15) {s : T}
+  (hs : q.reach (CF6753.Shadow.Window.hist i j z) s ≠ 0) : s ∈ CF6753.Shadow.Window.quiet q t
+'CF6753.Shadow.Window.in_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+CF6753.Shadow.Window.enough {T : Type} [Fintype T] {q : CF6753.Policy CF6753.PrivateCoin.A CF6753.PrivateCoin.Y T}
+  (hq : q.legal) (h : CF6753.Shadow.Window.Contact q) (z : CF6753.Word5) {t : ℕ} (ht : 7 + List.length z = t)
+  (hu : t ≤ 15) (g : T → ℚ) (hg : ∀ (b : T), 0 ≤ g b ∧ g b ≤ 1)
+  (big : 1 / 21 < ∑ s, q.reach (CF6753.Shadow.Window.hist 0 0 z) s * g s) :
+  0 < ∑ s ∈ CF6753.Shadow.Window.active q t, q.reach (CF6753.Shadow.Window.hist 0 0 z) s * g s
+'CF6753.Shadow.Window.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS local theorem audit 151
+PASS kernel rejected the false interval at index 8
+tests/Groups.lean
+'CF6753.Sparse.Tests.through16' depends on axioms: [propext, Quot.sound]
+tests/Packing.lean
+'CF6753.Packed.lane_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Packed.lane_weighted_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Packed.sum_lanes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Packed.sum_atY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Packed.clean_goals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Packed.goals_skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Packed.goals_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Packed.fastGoals_eq_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Packed.DAG.direct_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Packed.Attack.borrow' depends on axioms: [propext]
+'CF6753.Packed.Attack.dirty' depends on axioms: [propext]
+'CF6753.Packed.Attack.truncation' depends on axioms: [propext]
+'CF6753.Packed.Attack.multiplicity' depends on axioms: [propext]
+'CF6753.Packed.Attack.residue' depends on axioms: [propext]
+'CF6753.Packed.Attack.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Packed.Attack.distinct' depends on axioms: [propext]
+'CF6753.Packed.Attack.divides' depends on axioms: [propext]
+tests/Partial.lean
+'CF6753.Sparse.Bag.linearFits_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Sparse.Plan.done' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Sparse.Horizon.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Sparse.Attack.mutated' depends on axioms: [propext]
+'CF6753.Sparse.Attack.nonempty' depends on axioms: [propext]
+'CF6753.Sparse.Attack.shared' depends on axioms: [propext]
+tests/Symmetry.lean
+'CF6753.Sparse.SplitCritique.legacySlots' depends on axioms: [propext]
+'CF6753.Sparse.SplitCritique.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Sparse.SplitCritique.links_everywhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Sparse.SplitCritique.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Sparse.SplitCritique.all_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Sparse.SplitCritique.edge_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Sparse.SplitCritique.collisions' depends on axioms: [propext, Quot.sound]
+'CF6753.Sparse.SplitCritique.oriented' depends on axioms: [propext, Quot.sound]
+'CF6753.Sparse.SplitCritique.boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Sparse.SplitCritique.half_mutation' depends on axioms: [propext, Quot.sound]
+'CF6753.Sparse.SplitCritique.capacities' depends on axioms: [propext]
+'CF6753.Sparse.Auto.Coded.done' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Sparse.Horizon.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+tests/Words.lean
+'CF6753.Sparse.Wide.part_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Sparse.Wide.fits_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Sparse.Wide.ok_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Sparse.Wide.join_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Sparse.Wide.Attack.borrowAcross' depends on axioms: [propext]
+'CF6753.Sparse.Wide.Attack.weightAcross' depends on axioms: [propext]
+'CF6753.Sparse.Wide.Attack.highAlias' depends on axioms: [propext]
+'CF6753.Sparse.Wide.Attack.edgeMass' depends on axioms: [propext]
+Expanded construction 42628815 indices, 26 bits
+JOINT begin local
+JOINT source PairMean.lean 7c8bae2bd0d31eb67aedbd01a87115ca89cb85ce89f1d408b0f24551d59c76f9
+2026-12-30T05:53:26+0500 start PairMean.lean 1
+CHECKED PairMean.lean constants=31 time=6105270835
+BATCH 1 imports=2138
+JOINT source PairMove.lean b8bbbaf1194af2541563fb85e2a12901a73cde6da44665f2b99e983b0fb05c63
+2026-12-30T05:53:29+0500 start PairMove.lean 1
+CHECKED PairMove.lean constants=22 time=6105271756
+BATCH 1 imports=2139
+JOINT source Equalize.lean 0872bb4ba4f686eeb3f6ebb703dabc402d501a035d7015e14c51f498dfb7e717
+2026-12-30T05:53:30+0500 start Equalize.lean 1
+CHECKED Equalize.lean constants=13 time=6105272592
+BATCH 1 imports=2140
+JOINT source Gain.lean 0c05b1936cc74e169541b367940e2240a9e0c0f88825ae84cf5d3da4b8d0df0f
+2026-12-30T05:53:30+0500 start Gain.lean 1
+CHECKED Gain.lean constants=17 time=6105273397
+BATCH 1 imports=2141
+JOINT source Envelope.lean a197e66057cedd63a1af952e3daf91dff6f75b9420c06736a44877bffb57b528
+2026-12-30T05:53:31+0500 start Envelope.lean 1
+CHECKED Envelope.lean constants=12 time=6105274047
+BATCH 1 imports=2142
+JOINT source Reading.lean 70faee0d4bbc27f09ea9ea144666acac342ed253ca88f878bb6e6850dd2eb2e9
+2026-12-30T05:53:32+0500 start Reading.lean 1
+CHECKED Reading.lean constants=43 time=6105275055
+BATCH 1 imports=2234
+JOINT source Five.lean 40b750432816c2cff6ecc2d08912c05843e87cca80c6afe10e294c5c240569e7
+2026-12-30T05:53:33+0500 start Five.lean 1
+CHECKED Five.lean constants=15 time=6105275608
+BATCH 1 imports=2235
+JOINT source Table.lean 2cc07282d2e1dc8dd8c15002484dc5da59c10bb7ab697e5273ff24dac6cb3aed
+2026-12-30T05:53:33+0500 start Table.lean 1
+CHECKED Table.lean constants=1920 time=6105289419
+BATCH 1 imports=2236
+JOINT source Reading15.lean a50a4a2586cc04a8c502d390888a3cb8b8d4c38c94603760edea126474c87f67
+2026-12-30T05:53:47+0500 start Reading15.lean 1
+CHECKED Reading15.lean constants=14 time=6105290384
+BATCH 1 imports=2237
+JOINT source Reflected.lean 83bd21230ae3b6385699a07ebf6695bc11d6a48b6988bc55477b38ae38419f08
+2026-12-30T05:53:48+0500 start Reflected.lean 1
+CHECKED Reflected.lean constants=20 time=6105291528
+BATCH 1 imports=2235
+JOINT source Closer.lean 6e8c0a2f65004010f0598c9c3a9dbd2fb3073f13d69dc255054f7ee503babf21
+2026-12-30T05:53:49+0500 start Closer.lean 1
+CHECKED Closer.lean constants=49 time=6105292599
+BATCH 1 imports=2236
+JOINT source FoldPair.lean 2192f3e70d4f879559587dfc4ca6ed74986ce5c733f37304b863d6d2dfe53b2d
+2026-12-30T05:53:51+0500 start FoldPair.lean 1
+CHECKED FoldPair.lean constants=16 time=6105293418
+BATCH 1 imports=2237
+JOINT source MatchStep.lean b9da316f65f13a104ee75c395a4549f567893e88fd13cb04e08227dd6e4e8ccd
+2026-12-30T05:53:51+0500 start MatchStep.lean 1
+CHECKED MatchStep.lean constants=22 time=6105293962
+BATCH 1 imports=2238
+JOINT source TraceOrder.lean 9b06e966d059c0759214150e22bf96f0411f3835326bd94b8df7bc2c49ae3db2
+2026-12-30T05:53:52+0500 start TraceOrder.lean 1
+CHECKED TraceOrder.lean constants=51 time=6105294636
+BATCH 1 imports=2239
+JOINT source UniformPath.lean 3d9603f2c6bbe8be74097c2525267aa180abfd5089be23d3bd89ff23382b5458
+2026-12-30T05:53:52+0500 start UniformPath.lean 1
+CHECKED UniformPath.lean constants=5 time=6105295339
+BATCH 1 imports=2240
+JOINT source WordTail.lean 2416faf6e53f67c523f8c1c6058bc64cf191942163e49529b3fc718ec00de43b
+2026-12-30T05:53:53+0500 start WordTail.lean 1
+CHECKED WordTail.lean constants=25 time=6105295956
+BATCH 1 imports=2241
+JOINT source AttainedTails.lean 8ee0a1521b4d91fead08bff86832cef2f8a27d8595735f816c0da0906c013efa
+2026-12-30T05:53:54+0500 start AttainedTails.lean 1
+CHECKED AttainedTails.lean constants=20 time=6105296557
+BATCH 1 imports=2245
+JOINT source Digits.lean 58304b02f542b29f6c84eee95a569f69f3935174571b046de989fdad1d17f2cc
+2026-12-30T05:53:54+0500 start Digits.lean 1
+CHECKED Digits.lean constants=15 time=6105297091
+BATCH 1 imports=2246
+JOINT source Distribution.lean 156c5ac23eb224bba524fb17aa2eb3fa7b9e19b70288811cefc8336b89317ef7
+2026-12-30T05:53:55+0500 start Distribution.lean 1
+CHECKED Distribution.lean constants=54 time=6105297805
+BATCH 1 imports=2247
+JOINT source Rows.lean c9a36e78c0353d6c501ef9ab524469afd6eeb860108133c9d8a44e9b6a9b8d63
+2026-12-30T05:53:56+0500 start Rows.lean 1
+CHECKED Rows.lean constants=4 time=6105298195
+BATCH 1 imports=2248
+JOINT source PackedTable.lean bed2a57297a9bb52844d84c2a852a083ef8781104d34a56877fd120ee9b55574
+2026-12-30T05:53:56+0500 start PackedTable.lean 1
+CHECKED PackedTable.lean constants=2246 time=6105312968
+BATCH 1 imports=2249
+JOINT source Chunked.lean 1558977cd5401751163509bcd2ebe7b00e08f934eb57282ecee61797279dbd75
+2026-12-30T05:54:11+0500 start Chunked.lean 1
+CHECKED Chunked.lean constants=4 time=6105314388
+BATCH 1 imports=2250
+JOINT source Threshold15.lean e22db08100aaf1d9d4ba46cfe61809ed7f5e5199c4cb70cce3af7a45989f81a6
+2026-12-30T05:54:12+0500 start Threshold15.lean 1
+CHECKED Threshold15.lean constants=11 time=6105315132
+BATCH 1 imports=2251
+JOINT source Mark.lean 9de64f4113850b1b7185bb209bc206916c249882aa439164e4d10e54036579e3
+2026-12-30T05:54:13+0500 start Mark.lean 1
+CHECKED Mark.lean constants=28 time=6105315721
+BATCH 1 imports=2241
+JOINT source Occupancy.lean a3617fa42b1e0d6b05c1b80db9d9232eb1d6926c0797cc325b7155b5c1c23170
+2026-12-30T05:54:13+0500 start Occupancy.lean 1
+CHECKED Occupancy.lean constants=17 time=6105316199
+BATCH 1 imports=2242
+JOINT source Ratio.lean 998e6c7863d9776086a5738a6ca85d202041bd5b62e275eb1085e4cbd5e8cda0
+2026-12-30T05:54:14+0500 start Ratio.lean 1
+CHECKED Ratio.lean constants=15 time=6105316918
+BATCH 1 imports=2243
+JOINT source PairProduct.lean 31a7cbeae4c0f536bd01d0c770b8dccd8d7949bf4bb40ba8e76d91e8357aeac9
+2026-12-30T05:54:15+0500 start PairProduct.lean 1
+CHECKED PairProduct.lean constants=14 time=6105317611
+BATCH 1 imports=2244
+JOINT source Diversity.lean d7a77cb48d794e1e4e543f06faf1439135fed9636f4de1e36245fb29adbd7a29
+2026-12-30T05:54:15+0500 start Diversity.lean 1
+CHECKED Diversity.lean constants=22 time=6105318522
+BATCH 1 imports=2245
+JOINT source Regret.lean 3ef061413b6865d5db9dc7546a8c0257ba7e7a7569927b9e6a7c54477bac17b8
+2026-12-30T05:54:16+0500 start Regret.lean 1
+CHECKED Regret.lean constants=10 time=6105319186
+BATCH 1 imports=2249
+JOINT source SharpControl.lean fa2bf401eb96179e5f1a627b9224c76da79ff85f5faf61ad117591da14bd2b3e
+2026-12-30T05:54:17+0500 start SharpControl.lean 1
+CHECKED SharpControl.lean constants=16 time=6105320065
+BATCH 1 imports=2250
+JOINT source Correction.lean a94c9ff04b7515d58a089e8f1a04249427e650ea88c88fa3ed8679c1cc894917
+2026-12-30T05:54:18+0500 start Correction.lean 1
+CHECKED Correction.lean constants=19 time=6105320956
+BATCH 1 imports=2251
+JOINT source Cover.lean 9afb9f2ee992c0e8b73880921dfa05beb360e57e3318988fd59a298e18fe2506
+2026-12-30T05:54:19+0500 start Cover.lean 1
+CHECKED Cover.lean constants=25 time=6105321653
+BATCH 1 imports=2252
+JOINT source CoverBound.lean dcaaa3bd8680dec00cc6a3d72f16142f38621b9f3c5ddc79ea82820af6dad053
+2026-12-30T05:54:19+0500 start CoverBound.lean 1
+CHECKED CoverBound.lean constants=9 time=6105322218
+BATCH 1 imports=2253
+JOINT source Positive.lean cb91a456d83078f462cb25fe31322a7c335700d00fe9154142de28d91848731c
+2026-12-30T05:54:20+0500 start Positive.lean 1
+CHECKED Positive.lean constants=17 time=6105322884
+BATCH 1 imports=2256
+JOINT source Blocks.lean 5a95116594661334c9b60d95734e03278e6cd0bfc454b1fc50c2ec6208b46afc
+2026-12-30T05:54:21+0500 start Blocks.lean 1
+CHECKED Blocks.lean constants=26 time=6105323483
+BATCH 1 imports=2257
+JOINT source Elementary.lean 29d27cb64d2625f9428068260adaa15541ec03e3e2de5a2799fcd4ff2a740e7c
+2026-12-30T05:54:21+0500 start Elementary.lean 1
+CHECKED Elementary.lean constants=20 time=6105324085
+BATCH 1 imports=2258
+JOINT source Crown.lean 6d8de49592d42f958560ec69060a37b71c4600d991391c1991059d0048d8ffa9
+2026-12-30T05:54:22+0500 start Crown.lean 1
+CHECKED Crown.lean constants=19 time=6105324603
+BATCH 1 imports=2259
+JOINT source LowerTail.lean 582879b8a6aaf4827315836afb600d4ba240b0db61e861c4b9f944fc156a5bc5
+2026-12-30T05:54:22+0500 start LowerTail.lean 1
+CHECKED LowerTail.lean constants=32 time=6105325843
+BATCH 1 imports=2266
+JOINT source Cylinder.lean 63b844c4581ec0e180cd916bc579e8bdb764116000f4940f6b510db5b80c7b97
+2026-12-30T05:54:24+0500 start Cylinder.lean 1
+CHECKED Cylinder.lean constants=24 time=6105326459
+BATCH 1 imports=2252
+JOINT source LastSkip.lean 7c0cf519e64fc598c630ab5ef55fcc7772a16e075d2534b260dbd6fc9c7858bd
+2026-12-30T05:54:24+0500 start LastSkip.lean 1
+CHECKED LastSkip.lean constants=19 time=6105326986
+BATCH 1 imports=2253
+JOINT source CylinderCost.lean 7823a85ea57fe0fed481fa52d434da9dcd674eed2150111988b5e770f448478e
+2026-12-30T05:54:25+0500 start CylinderCost.lean 1
+CHECKED CylinderCost.lean constants=26 time=6105327618
+BATCH 1 imports=2259
+JOINT source CylinderBounds.lean 704ccd2dbc91a079432505ffcb9ad153eba2ce78214cda5d4d8406b0d79c8d4b
+2026-12-30T05:54:25+0500 start CylinderBounds.lean 1
+CHECKED CylinderBounds.lean constants=18 time=6105328064
+BATCH 1 imports=2260
+JOINT source InvoiceSwap.lean d901eb1c2d62750363a3e0fe1ce9261852888bfbeaeb3dfadf3d3a0b73d3397e
+2026-12-30T05:54:26+0500 start InvoiceSwap.lean 1
+CHECKED InvoiceSwap.lean constants=17 time=6105328676
+BATCH 1 imports=2261
+JOINT source InvoiceStep.lean 2d88fd773758ae720336ad1bbeacf46cd9c742d65369889e609806edd8b6f879
+2026-12-30T05:54:26+0500 start InvoiceStep.lean 1
+CHECKED InvoiceStep.lean constants=11 time=6105329106
+BATCH 1 imports=2262
+JOINT source ForcedHead.lean 107729ff55e4db6f61c0ab62245ae8ae6035635df3262bc8123147a6327bd1db
+2026-12-30T05:54:27+0500 start ForcedHead.lean 1
+CHECKED ForcedHead.lean constants=14 time=6105329593
+BATCH 1 imports=2263
+JOINT source Marker.lean 3793194bc71968170e766c99f16f981111b45b6d8ccd557045fb6c0c4376569e
+2026-12-30T05:54:28+0500 start Marker.lean 1
+CHECKED Marker.lean constants=27 time=6105330312
+BATCH 1 imports=2254
+JOINT source MarkedFlow.lean 7802f2f34b51ac1ee094988558b830574fc0955d47a176a90e028dbd31177375
+2026-12-30T05:54:28+0500 start MarkedFlow.lean 1
+CHECKED MarkedFlow.lean constants=15 time=6105330953
+BATCH 1 imports=2255
+JOINT source OneWord.lean a8e8d9ea3f02d4f9913bcb308227f9aa845ac3051f3c3ed422fab771584845cd
+2026-12-30T05:54:29+0500 start OneWord.lean 1
+CHECKED OneWord.lean constants=11 time=6105331477
+BATCH 1 imports=2262
+JOINT source Isolated.lean 4db747b42ee63a8b3369f61a65858bfa23be62ba53855bfd51d2fe82c4924361
+2026-12-30T05:54:29+0500 start Isolated.lean 1
+CHECKED Isolated.lean constants=18 time=6105332014
+BATCH 1 imports=2263
+JOINT source Quote00005.lean 677ca66c9826f61905c92da2e80b39ef02b664d7f20fcd3e513597b9766ed56d
+2026-12-30T05:54:30+0500 start Quote00005.lean 1
+CHECKED Quote00005.lean constants=1291 time=6105342818
+BATCH 1 imports=2264
+JOINT source Quote00014.lean 0e7aa384a2197c95d913e07dab8d765b440f3c89ad77925e5d3c3276134ad092
+2026-12-30T05:54:41+0500 start Quote00014.lean 1
+CHECKED Quote00014.lean constants=3092 time=6105369547
+BATCH 1 imports=2264
+JOINT source Quote00023.lean 8dab87a42873bb57aef28fa5961d39bc5ca3f419796501bdbf472991184c8ab6
+2026-12-30T05:55:08+0500 start Quote00023.lean 1
+CHECKED Quote00023.lean constants=3092 time=6105395106
+BATCH 1 imports=2264
+JOINT source Quote00113.lean e21531974914ad39f30776cd79ed537a6d54a0ec0883083b19687c6c6ef765a4
+2026-12-30T05:55:33+0500 start Quote00113.lean 1
+CHECKED Quote00113.lean constants=3882 time=6105427444
+BATCH 1 imports=2264
+JOINT source Quote00122.lean 7eab4e4f9535ad32dd99f93c16848348c4a902997ef0e5038a00f282368564a2
+2026-12-30T05:56:06+0500 start Quote00122.lean 1
+CHECKED Quote00122.lean constants=3882 time=6105459947
+BATCH 1 imports=2264
+JOINT source Quote01112.lean d79219e52eed0ee8197fce8c9a6a9c54d4eb13ed3694a1caaa7ba87e78c6dbc1
+2026-12-30T05:56:38+0500 start Quote01112.lean 1
+CHECKED Quote01112.lean constants=3092 time=6105488841
+BATCH 1 imports=2264
+JOINT source Quote11111.lean b1d63764f23f062c1cb08728ff936f2f595c7ef2c8353a3b12514741ecb0e027
+2026-12-30T05:57:07+0500 start Quote11111.lean 1
+CHECKED Quote11111.lean constants=485 time=6105493765
+BATCH 1 imports=2264
+JOINT source QuoteHead.lean 45b3bfce06dfa0bf7cfb13482778613251a68cf9f19cd7ba1540fa435cc2149f
+2026-12-30T05:57:12+0500 start QuoteHead.lean 1
+CHECKED QuoteHead.lean constants=93 time=6105494850
+BATCH 1 imports=2271
+JOINT source Cylinder15.lean 9dc44d64f3652252cd774082a5c03f948a4286aed91d12e455000190f96d9359
+2026-12-30T05:57:13+0500 start Cylinder15.lean 1
+CHECKED Cylinder15.lean constants=9 time=6105495501
+BATCH 1 imports=2276
+JOINT source Centers.lean 142210f2eeaeedee784bc0f923a95eff9363a3688df20bec98c300a7a4c95e4c
+2026-12-30T05:57:13+0500 start Centers.lean 1
+CHECKED Centers.lean constants=15 time=6105496355
+BATCH 1 imports=2267
+JOINT source Continuation.lean e05c80178f191b6780f76ab7bf3f963ae493ef2647a489ea8e0110f7835efdc3
+2026-12-30T05:57:14+0500 start Continuation.lean 1
+CHECKED Continuation.lean constants=32 time=6105496966
+BATCH 1 imports=2268
+JOINT source LawPaths.lean d61cbc22aec902d8c3a1e1799880941bb5bf13a3a8b1d9722a16629ed4c5a196
+2026-12-30T05:57:15+0500 start LawPaths.lean 1
+CHECKED LawPaths.lean constants=58 time=6105497460
+BATCH 1 imports=2269
+JOINT source PathSymmetry.lean 68bdcfee1833cef4d5a22bfc200cbfe065dcba7a5889cbd5d765e46365174b20
+2026-12-30T05:57:15+0500 start PathSymmetry.lean 1
+CHECKED PathSymmetry.lean constants=21 time=6105497926
+BATCH 1 imports=2270
+JOINT source PathOrder.lean 555737224df60c17679f14f9c11c1c5f1d5460043e1d9dff21d71aed34b32cf1
+2026-12-30T05:57:16+0500 start PathOrder.lean 1
+CHECKED PathOrder.lean constants=8 time=6105498404
+BATCH 1 imports=2271
+JOINT source PathOpen.lean d5a7c33a8984f245a62f51dc05f4350839f91930529a2944c63619eee7eb69e1
+2026-12-30T05:57:16+0500 start PathOpen.lean 1
+CHECKED PathOpen.lean constants=9 time=6105499018
+BATCH 1 imports=2272
+JOINT source Association.lean eb4b8623115eed1661f47e5622de8ff41a2c124b41d3df3254dbb7c113743644
+2026-12-30T05:57:17+0500 start Association.lean 1
+CHECKED Association.lean constants=6 time=6105499575
+BATCH 1 imports=2273
+JOINT source Tilt.lean 5f005c164e75bf172f548f2ba2a6287c7e753a0b72ab14d6ca1ad7377d3e5fbf
+2026-12-30T05:57:17+0500 start Tilt.lean 1
+CHECKED Tilt.lean constants=18 time=6105500210
+BATCH 1 imports=2274
+JOINT source Walk.lean 02c6aea818ddb56c40ccbac06ad26c3c155a7f50471adfd4989de93d052bcac2
+2026-12-30T05:57:18+0500 start Walk.lean 1
+CHECKED Walk.lean constants=27 time=6105500762
+BATCH 1 imports=2275
+JOINT source ChangeLaw.lean 324e7183bad86047386a2d52a6dae69ce7e049be9da0de8f0aae6173e8755ab7
+2026-12-30T05:57:19+0500 start ChangeLaw.lean 1
+CHECKED ChangeLaw.lean constants=8 time=6105501224
+BATCH 1 imports=2276
+JOINT source Conditional.lean 91732b5900ce90d21b1fbd9536bd9559cd810541dfee1efa49ef6a93f4a37bf1
+2026-12-30T05:57:19+0500 start Conditional.lean 1
+CHECKED Conditional.lean constants=4 time=6105501689
+BATCH 1 imports=2277
+JOINT source GradeGain.lean e895e6048f812eea0bea6aef8ed7f3e49141799457eb1695bf1786413667d76d
+2026-12-30T05:57:20+0500 start GradeGain.lean 1
+CHECKED GradeGain.lean constants=15 time=6105502422
+BATCH 1 imports=2278
+JOINT source CoverPrice.lean 98636c3c171c1d072fc53f5ebdf3801aeacd44cd6f72f33fca0f9ac489ac7d42
+2026-12-30T05:57:20+0500 start CoverPrice.lean 1
+CHECKED CoverPrice.lean constants=16 time=6105503207
+BATCH 1 imports=2279
+JOINT source AllThresholds.lean bc4364de0b48ba25317b1c39dfcd560156807f9c79ccfb31bc4f9ae98d257657
+2026-12-30T05:57:21+0500 start AllThresholds.lean 1
+CHECKED AllThresholds.lean constants=12 time=6105503742
+BATCH 1 imports=2280
+JOINT source FinalConditional.lean 782ecc525e2fbbaa956f4620662f501a6ea588bb7fdd068c96333ca78a5ac4b6
+2026-12-30T05:57:21+0500 start FinalConditional.lean 1
+CHECKED FinalConditional.lean constants=7 time=6105504225
+BATCH 1 imports=2281
+JOINT source Moments.lean f5a111ec8a9f8f3e9869bc9e776815dc65deb3d11a11368a0715405f5d350e4e
+2026-12-30T05:57:22+0500 start Moments.lean 1
+CHECKED Moments.lean constants=19 time=6105504896
+BATCH 1 imports=2113
+JOINT source WordAudit.lean d6c44125254b87bd640a8065fbcea19450e743a19b698e401e879e81808e78de
+2026-12-30T05:57:23+0500 start WordAudit.lean 1
+CHECKED WordAudit.lean constants=27 time=6105505387
+BATCH 1 imports=2176
+JOINT source Recorded.lean 48a7df53c56e558216b6ef8dec60958842762d630edcdcd3cf702344afdf5f12
+2026-12-30T05:57:23+0500 start Recorded.lean 1
+CHECKED Recorded.lean constants=10 time=6105505860
+BATCH 1 imports=2277
+JOINT source ReadStart.lean c0ddf70909f05c529cc3c59a2625d2db2db4422a9745a3e05cde823917b7ea91
+2026-12-30T05:57:24+0500 start ReadStart.lean 1
+CHECKED ReadStart.lean constants=8 time=6105506493
+BATCH 1 imports=2278
+JOINT source ReadSuffix.lean 300238d01a9d4e2edb833def6b35438b144392ac5eea751f23fdcb2f3106f395
+2026-12-30T05:57:24+0500 start ReadSuffix.lean 1
+CHECKED ReadSuffix.lean constants=4 time=6105506934
+BATCH 1 imports=2278
+JOINT source FrameWitness.lean d86dcf681897f1c6ed4f6c53caef2e231d88ec9402f8ad900132173c15fd5ae5
+2026-12-30T05:57:25+0500 start FrameWitness.lean 1
+CHECKED FrameWitness.lean constants=21 time=6105507605
+BATCH 1 imports=2282
+JOINT source TableResidual.lean c912d50981b0dd95c5ea2ef8c5b2e1a3775a60bb82f24eda1d8314f9c7f802fc
+2026-12-30T05:57:25+0500 start TableResidual.lean 1
+CHECKED TableResidual.lean constants=5 time=6105507999
+BATCH 1 imports=2303
+JOINT source WideInterval.lean 4ae58de4c29648da49120e1204ec7cee676056ad8b87e709a9978ee3ce52ee7d
+2026-12-30T05:57:26+0500 start WideInterval.lean 1
+CHECKED WideInterval.lean constants=5 time=6105508397
+BATCH 1 imports=2305
+JOINT source SinglePrice.lean 62858dc2670c3bb3661349f5e11741605631fe68b55796addb8bc0ec72e34f74
+2026-12-30T05:57:26+0500 start SinglePrice.lean 1
+CHECKED SinglePrice.lean constants=2 time=6105509166
+BATCH 1 imports=2278
+JOINT source tests/Interface.lean f57b6c26253f6ef725c172318055564c63e20a33b49914530aef3f4198fd80dd
+2026-12-30T05:57:27+0500 start tests/Interface.lean 1
+'Draws.Joint.simultaneously' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Joint.from_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CHECKED tests/Interface.lean constants=21 time=6105510820
+BATCH 1 imports=2304
+JOINT end local 83
+50000 {'simple_entries': 7592, 'repeated_entries': 92869, 'active_read_contexts': 2065, 'small_active': 960, 'small_tied': 597, 'simple_variables': 1923, 'simple_expanded': 11551, 'repeated_active': 2065, 'repeated_seeds': 21304, 'repeated_expanded': 129435, 'repeated_orbits': 92869, 'additional_constraints': 65750, 'not_forced': 2012, 'not_forced_k1': 2012, 'forced_by_symmetry_and_row_sums': 53} signatures 67 seconds 0.35 maxrss 48529408
+2026-12-30T05:57:29+0500 SUPPORT PASS 50000
+PASS 50000 digest {'packed': [266097, 'e12e15da9679f053f068e165b3dd3e04a9b186e6b1a1cac5367be84883c295d4'], 'records': 145473, 'derived': 15248, 'raw': [9864191, '2b3d2739f3df4ac2260e877c050865c5366a429463622b26c5984a9cf4f32d2f']} 1.7 rss 93700096
+BIND 50000 {'raw': 145473}
+INDEX 50000 24288 10692
+PASS 50000 P 24288 X 10692 rep 765 unit 224172748800000000000000 answers 2393586 active 1267156 rawBytes 66428807 bytes 16231590 sha256 a99dadbe12cebd441d8b3485449088426c383dad6bf0db8d0d171c3b405117f4 rawSHA256 98cf3b3306c46a2a63390bbfbf18f14b6198181de1caa16bf07c5763785c6aef time 3.75 ru_maxrss 104087552
+50000.frame.gz 7008 sha256 a314e76ace73b8710099337d447232bbb735498e9af4014261c687caa935d615 rawSHA256 35abf1886afcccda91dcc545b7b457cd3719c3fb62c96b2088e1037020e485cc
+50000.perm.gz 1731332 sha256 31499a5beb3a7d19de4a2b8453a375d890a6baa5ebb6c99d977ce5b8e8f2a581 rawSHA256 2b47d618240f6ad3a625515d306e0bb73d4d2550a04682b37396a7a6f038abd4
+PASS 50000 24 24288 10692 765 seconds 0.48 ru_maxrss 104087552
+ORBIT export/50000.txt.gz M=24 generators=3 frame=765
+PASS export/50000.txt.gz at depth 10 P=24288 X=10692 reps=765 edges=12210 peakRSS=112181248
+2026-12-30T05:57:34+0500 reading 50000 10
+2026-12-30T05:57:35+0500 import 24288 765 3 24
+level 0 edges 5 aligned 5 failures {} buckets 0 max 0
+level 1 edges 10 aligned 0 failures {'duplicates': 10} buckets 33 max 5
+level 2 edges 20 aligned 0 failures {'duplicates': 20} buckets 165 max 16
+level 3 edges 35 aligned 0 failures {'duplicates': 35} buckets 634 max 36
+level 4 edges 60 aligned 0 failures {'duplicates': 60} buckets 2139 max 87
+level 5 edges 90 aligned 0 failures {'duplicates': 90} buckets 5911 max 126
+level 6 edges 135 aligned 0 failures {'duplicates': 135} buckets 14627 max 252
+level 7 edges 190 aligned 162 failures {'incompatible': 28} buckets 10484 max 699
+level 8 edges 665 aligned 596 failures {'incompatible': 69} buckets 68407 max 2097
+2026-12-30T05:57:36+0500 prepared T50000_10 165 4856209
+2026-12-30T05:57:36+0500 SOURCE MATCH 50000 165
+2026-12-30T05:57:36+0500 start kernel/T50000_10/Params.lean 1
+CHECKED kernel/T50000_10/Params.lean constants=5 time=6105518704
+BATCH 1 imports=2246
+2026-12-30T05:57:37+0500 start kernel/T50000_10/Partr0.lean.gz 9
+CHECKED kernel/T50000_10/Partr3036.lean.gz constants=255 time=6105520967
+CHECKED kernel/T50000_10/Partr6072.lean.gz constants=255 time=6105520989
+CHECKED kernel/T50000_10/Partr0.lean.gz constants=255 time=6105521012
+CHECKED kernel/T50000_10/Partr9108.lean.gz constants=255 time=6105521367
+CHECKED kernel/T50000_10/Partr12144.lean.gz constants=255 time=6105522975
+CHECKED kernel/T50000_10/Partr15180.lean.gz constants=255 time=6105523400
+CHECKED kernel/T50000_10/Partr18216.lean.gz constants=255 time=6105523481
+CHECKED kernel/T50000_10/Partr21252.lean.gz constants=255 time=6105523661
+CHECKED kernel/T50000_10/Partn0.lean.gz constants=63 time=6105523940
+BATCH 9 imports=2247
+2026-12-30T05:57:42+0500 start kernel/T50000_10/Data.lean 1
+CHECKED kernel/T50000_10/Data.lean constants=4 time=6105524698
+BATCH 1 imports=2256
+2026-12-30T05:57:43+0500 start kernel/T50000_10/Action1.lean 27
+CHECKED kernel/T50000_10/hP0.lean constants=191 time=6105531908
+CHECKED kernel/T50000_10/hP1024.lean constants=191 time=6105537577
+CHECKED kernel/T50000_10/hP2048.lean constants=191 time=6105543202
+CHECKED kernel/T50000_10/Action3.lean constants=1242 time=6105547847
+CHECKED kernel/T50000_10/Action1.lean constants=1242 time=6105548255
+CHECKED kernel/T50000_10/Action2.lean constants=1242 time=6105548749
+CHECKED kernel/T50000_10/hP3072.lean constants=191 time=6105548987
+CHECKED kernel/T50000_10/hP4096.lean constants=191 time=6105552719
+CHECKED kernel/T50000_10/hP5120.lean constants=191 time=6105552812
+CHECKED kernel/T50000_10/hP6144.lean constants=191 time=6105553573
+CHECKED kernel/T50000_10/hP7168.lean constants=191 time=6105553790
+CHECKED kernel/T50000_10/hP9216.lean constants=191 time=6105557144
+CHECKED kernel/T50000_10/hP8192.lean constants=191 time=6105557486
+CHECKED kernel/T50000_10/hP10240.lean constants=191 time=6105558235
+CHECKED kernel/T50000_10/hP11264.lean constants=191 time=6105558425
+CHECKED kernel/T50000_10/hP12288.lean constants=191 time=6105561504
+CHECKED kernel/T50000_10/hP13312.lean constants=191 time=6105562259
+CHECKED kernel/T50000_10/hP15360.lean constants=191 time=6105563098
+CHECKED kernel/T50000_10/hP14336.lean constants=191 time=6105563121
+CHECKED kernel/T50000_10/hP16384.lean constants=191 time=6105566384
+CHECKED kernel/T50000_10/hP17408.lean constants=191 time=6105567087
+CHECKED kernel/T50000_10/hP19456.lean constants=191 time=6105567730
+CHECKED kernel/T50000_10/hP18432.lean constants=191 time=6105568024
+CHECKED kernel/T50000_10/hP20480.lean constants=191 time=6105571464
+CHECKED kernel/T50000_10/hP23552.lean constants=95 time=6105571726
+CHECKED kernel/T50000_10/hP22528.lean constants=191 time=6105572252
+CHECKED kernel/T50000_10/hP21504.lean constants=191 time=6105572253
+BATCH 27 imports=2257
+2026-12-30T05:58:30+0500 start kernel/T50000_10/hPAll.lean 1
+CHECKED kernel/T50000_10/hPAll.lean constants=1 time=6105572762
+BATCH 1 imports=2281
+2026-12-30T05:58:31+0500 start kernel/T50000_10/Swap1_0.lean 32
+CHECKED kernel/T50000_10/Swap1_2304.lean constants=1535 time=6105586249
+CHECKED kernel/T50000_10/Swap1_1536.lean constants=1535 time=6105586745
+CHECKED kernel/T50000_10/Swap1_768.lean constants=1535 time=6105588536
+CHECKED kernel/T50000_10/Swap1_0.lean constants=1535 time=6105594438
+CHECKED kernel/T50000_10/Swap1_3072.lean constants=1535 time=6105598168
+CHECKED kernel/T50000_10/Swap1_3840.lean constants=1535 time=6105599287
+CHECKED kernel/T50000_10/Swap1_4608.lean constants=1535 time=6105601492
+CHECKED kernel/T50000_10/Swap1_6144.lean constants=191 time=6105604692
+CHECKED kernel/T50000_10/Swap1_6912.lean constants=191 time=6105605285
+CHECKED kernel/T50000_10/Swap1_7680.lean constants=191 time=6105605397
+CHECKED kernel/T50000_10/Swap1_5376.lean constants=1535 time=6105606146
+CHECKED kernel/T50000_10/Swap1_9984.lean constants=191 time=6105610599
+CHECKED kernel/T50000_10/Swap1_9216.lean constants=191 time=6105610823
+CHECKED kernel/T50000_10/Swap1_8448.lean constants=191 time=6105610961
+CHECKED kernel/T50000_10/Swap1_10752.lean constants=191 time=6105612277
+CHECKED kernel/T50000_10/Swap1_12288.lean constants=191 time=6105613231
+CHECKED kernel/T50000_10/Swap1_11520.lean constants=191 time=6105616772
+CHECKED kernel/T50000_10/Swap1_13056.lean constants=191 time=6105617069
+CHECKED kernel/T50000_10/Swap1_14592.lean constants=191 time=6105617475
+CHECKED kernel/T50000_10/Swap1_13824.lean constants=191 time=6105617972
+CHECKED kernel/T50000_10/Swap1_16896.lean constants=191 time=6105620075
+CHECKED kernel/T50000_10/Swap1_16128.lean constants=191 time=6105623256
+CHECKED kernel/T50000_10/Swap1_15360.lean constants=191 time=6105624134
+CHECKED kernel/T50000_10/Swap1_18432.lean constants=191 time=6105625118
+CHECKED kernel/T50000_10/Swap1_17664.lean constants=191 time=6105626020
+CHECKED kernel/T50000_10/Swap1_19968.lean constants=191 time=6105627462
+CHECKED kernel/T50000_10/Swap1_19200.lean constants=191 time=6105627704
+CHECKED kernel/T50000_10/Swap1_20736.lean constants=191 time=6105631164
+CHECKED kernel/T50000_10/Swap1_21504.lean constants=191 time=6105631908
+CHECKED kernel/T50000_10/Swap1_22272.lean constants=191 time=6105632131
+CHECKED kernel/T50000_10/Swap1_23808.lean constants=191 time=6105633360
+CHECKED kernel/T50000_10/Swap1_23040.lean constants=191 time=6105633777
+BATCH 32 imports=2258
+2026-12-30T05:59:32+0500 start kernel/T50000_10/Swap1_All.lean 1
+CHECKED kernel/T50000_10/Swap1_All.lean constants=1 time=6105634338
+BATCH 1 imports=2290
+2026-12-30T05:59:32+0500 start kernel/T50000_10/Swap2_0.lean 32
+CHECKED kernel/T50000_10/Swap2_2304.lean constants=1535 time=6105646036
+CHECKED kernel/T50000_10/Swap2_1536.lean constants=1535 time=6105646937
+CHECKED kernel/T50000_10/Swap2_768.lean constants=1535 time=6105647895
+CHECKED kernel/T50000_10/Swap2_0.lean constants=1535 time=6105655429
+CHECKED kernel/T50000_10/Swap2_3072.lean constants=1535 time=6105657523
+CHECKED kernel/T50000_10/Swap2_4608.lean constants=1535 time=6105658579
+CHECKED kernel/T50000_10/Swap2_3840.lean constants=1535 time=6105658583
+CHECKED kernel/T50000_10/Swap2_6144.lean constants=191 time=6105662826
+CHECKED kernel/T50000_10/Swap2_7680.lean constants=191 time=6105663919
+CHECKED kernel/T50000_10/Swap2_6912.lean constants=191 time=6105664018
+CHECKED kernel/T50000_10/Swap2_5376.lean constants=1535 time=6105666325
+CHECKED kernel/T50000_10/Swap2_8448.lean constants=191 time=6105667751
+CHECKED kernel/T50000_10/Swap2_9216.lean constants=191 time=6105668911
+CHECKED kernel/T50000_10/Swap2_9984.lean constants=191 time=6105669604
+CHECKED kernel/T50000_10/Swap2_10752.lean constants=191 time=6105671052
+CHECKED kernel/T50000_10/Swap2_11520.lean constants=191 time=6105672360
+CHECKED kernel/T50000_10/Swap2_12288.lean constants=191 time=6105673570
+CHECKED kernel/T50000_10/Swap2_13056.lean constants=191 time=6105675031
+CHECKED kernel/T50000_10/Swap2_13824.lean constants=191 time=6105676322
+CHECKED kernel/T50000_10/Swap2_14592.lean constants=191 time=6105677433
+CHECKED kernel/T50000_10/Swap2_15360.lean constants=191 time=6105678490
+CHECKED kernel/T50000_10/Swap2_16128.lean constants=191 time=6105679779
+CHECKED kernel/T50000_10/Swap2_16896.lean constants=191 time=6105681034
+CHECKED kernel/T50000_10/Swap2_17664.lean constants=191 time=6105682732
+CHECKED kernel/T50000_10/Swap2_18432.lean constants=191 time=6105684138
+CHECKED kernel/T50000_10/Swap2_19968.lean constants=191 time=6105684643
+CHECKED kernel/T50000_10/Swap2_19200.lean constants=191 time=6105685100
+CHECKED kernel/T50000_10/Swap2_20736.lean constants=191 time=6105688160
+CHECKED kernel/T50000_10/Swap2_21504.lean constants=191 time=6105689412
+CHECKED kernel/T50000_10/Swap2_22272.lean constants=191 time=6105689958
+CHECKED kernel/T50000_10/Swap2_23040.lean constants=191 time=6105690376
+CHECKED kernel/T50000_10/Swap2_23808.lean constants=191 time=6105691108
+BATCH 32 imports=2258
+2026-12-30T06:00:29+0500 start kernel/T50000_10/Swap2_All.lean 1
+CHECKED kernel/T50000_10/Swap2_All.lean constants=1 time=6105691660
+BATCH 1 imports=2290
+2026-12-30T06:00:30+0500 start kernel/T50000_10/Swap3_0.lean 32
+CHECKED kernel/T50000_10/Swap3_2304.lean constants=1535 time=6105702043
+CHECKED kernel/T50000_10/Swap3_1536.lean constants=1535 time=6105702489
+CHECKED kernel/T50000_10/Swap3_768.lean constants=1535 time=6105702491
+CHECKED kernel/T50000_10/Swap3_0.lean constants=1535 time=6105709317
+CHECKED kernel/T50000_10/Swap3_4608.lean constants=1535 time=6105710718
+CHECKED kernel/T50000_10/Swap3_3072.lean constants=1535 time=6105711089
+CHECKED kernel/T50000_10/Swap3_3840.lean constants=1535 time=6105712001
+CHECKED kernel/T50000_10/Swap3_6144.lean constants=191 time=6105715283
+CHECKED kernel/T50000_10/Swap3_6912.lean constants=191 time=6105715384
+CHECKED kernel/T50000_10/Swap3_7680.lean constants=191 time=6105716546
+CHECKED kernel/T50000_10/Swap3_5376.lean constants=1535 time=6105718576
+CHECKED kernel/T50000_10/Swap3_9216.lean constants=191 time=6105719660
+CHECKED kernel/T50000_10/Swap3_8448.lean constants=191 time=6105719931
+CHECKED kernel/T50000_10/Swap3_9984.lean constants=191 time=6105720734
+CHECKED kernel/T50000_10/Swap3_10752.lean constants=191 time=6105723067
+CHECKED kernel/T50000_10/Swap3_11520.lean constants=191 time=6105724000
+CHECKED kernel/T50000_10/Swap3_12288.lean constants=191 time=6105724205
+CHECKED kernel/T50000_10/Swap3_13056.lean constants=191 time=6105725084
+CHECKED kernel/T50000_10/Swap3_13824.lean constants=191 time=6105727327
+CHECKED kernel/T50000_10/Swap3_15360.lean constants=191 time=6105728357
+CHECKED kernel/T50000_10/Swap3_14592.lean constants=191 time=6105728389
+CHECKED kernel/T50000_10/Swap3_16128.lean constants=191 time=6105729237
+CHECKED kernel/T50000_10/Swap3_16896.lean constants=191 time=6105731377
+CHECKED kernel/T50000_10/Swap3_17664.lean constants=191 time=6105732567
+CHECKED kernel/T50000_10/Swap3_18432.lean constants=191 time=6105732613
+CHECKED kernel/T50000_10/Swap3_19200.lean constants=191 time=6105733415
+CHECKED kernel/T50000_10/Swap3_19968.lean constants=191 time=6105735248
+CHECKED kernel/T50000_10/Swap3_20736.lean constants=191 time=6105736949
+CHECKED kernel/T50000_10/Swap3_21504.lean constants=191 time=6105736958
+CHECKED kernel/T50000_10/Swap3_22272.lean constants=191 time=6105737574
+CHECKED kernel/T50000_10/Swap3_23040.lean constants=191 time=6105739255
+CHECKED kernel/T50000_10/Swap3_23808.lean constants=191 time=6105739376
+BATCH 32 imports=2258
+2026-12-30T06:01:17+0500 start kernel/T50000_10/Swap3_All.lean 1
+CHECKED kernel/T50000_10/Swap3_All.lean constants=1 time=6105739917
+BATCH 1 imports=2290
+2026-12-30T06:01:18+0500 start kernel/T50000_10/Group.lean 1
+CHECKED kernel/T50000_10/Group.lean constants=1888 time=6105742876
+BATCH 1 imports=2359
+2026-12-30T06:01:21+0500 start kernel/T50000_10/hX0.lean 24
+CHECKED kernel/T50000_10/hX0.lean constants=95 time=6105754158
+CHECKED kernel/T50000_10/hX96.lean constants=95 time=6105768584
+CHECKED kernel/T50000_10/hX64.lean constants=95 time=6105769793
+CHECKED kernel/T50000_10/hX32.lean constants=95 time=6105771411
+CHECKED kernel/T50000_10/hX224.lean constants=95 time=6105785876
+CHECKED kernel/T50000_10/hX256.lean constants=95 time=6105792736
+CHECKED kernel/T50000_10/hX288.lean constants=95 time=6105801241
+CHECKED kernel/T50000_10/hX320.lean constants=95 time=6105812174
+CHECKED kernel/T50000_10/hX128.lean constants=95 time=6105813144
+CHECKED kernel/T50000_10/hX192.lean constants=95 time=6105814473
+CHECKED kernel/T50000_10/hX160.lean constants=95 time=6105822966
+CHECKED kernel/T50000_10/hX352.lean constants=95 time=6105823010
+CHECKED kernel/T50000_10/hX416.lean constants=95 time=6105823385
+CHECKED kernel/T50000_10/hX384.lean constants=95 time=6105827500
+CHECKED kernel/T50000_10/hX512.lean constants=95 time=6105833263
+CHECKED kernel/T50000_10/hX544.lean constants=95 time=6105834022
+CHECKED kernel/T50000_10/hX448.lean constants=95 time=6105835416
+CHECKED kernel/T50000_10/hX480.lean constants=95 time=6105836148
+CHECKED kernel/T50000_10/hX672.lean constants=95 time=6105842739
+CHECKED kernel/T50000_10/hX576.lean constants=95 time=6105843538
+CHECKED kernel/T50000_10/hX640.lean constants=95 time=6105844109
+CHECKED kernel/T50000_10/hX608.lean constants=95 time=6105845616
+CHECKED kernel/T50000_10/hX736.lean constants=86 time=6105846275
+CHECKED kernel/T50000_10/hX704.lean constants=95 time=6105847356
+BATCH 24 imports=2360
+2026-12-30T06:03:05+0500 start kernel/T50000_10/hXAll.lean 1
+CHECKED kernel/T50000_10/hXAll.lean constants=1 time=6105847944
+BATCH 1 imports=2384
+2026-12-30T06:03:06+0500 start kernel/T50000_10/Result.lean 1
+'CF6753.Sparse.T50000_10.win' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+THEOREM CF6753.Sparse.T50000_10.win verified dependencies
+CHECKED kernel/T50000_10/Result.lean constants=1 time=6105849708
+BATCH 1 imports=2410
+2026-12-30T06:03:08+0500 CASE PASS 50000 165
+2026-12-30T06:03:08+0500 start tests/Mutations15.lean 1
+'CF6753.Sparse.T50000_10.Mutations.scale' depends on axioms: [propext, Quot.sound]
+
+'CF6753.Sparse.T50000_10.Mutations.wrongHistogram' depends on axioms: [propext, Quot.sound]
+
+'CF6753.Sparse.T50000_10.Mutations.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'CF6753.Sparse.T50000_10.Mutations.composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'CF6753.Sparse.T50000_10.Mutations.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CHECKED tests/Mutations15.lean constants=14 time=6105851634
+BATCH 1 imports=2360
+2026-12-30T06:03:10+0500 start LayerIn.lean 1
+'CF6753.Sparse.T50000_10.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+THEOREM CF6753.Sparse.T50000_10.layer verified dependencies
+CHECKED LayerIn.lean constants=11 time=6105853660
+BATCH 1 imports=2424
+JOINT begin demo
+JOINT source tests/Positive50000.lean fc368a1ddecb432168342a32671fe969de9b5c1b0ff447247748a6b14380ab99
+2026-12-30T06:03:12+0500 start tests/Positive50000.lean 1
+'Draws.Recorded.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.read_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.last_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.from_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.cash' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.quote_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.reserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.decoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.all_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.concentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Draws.Recorded.quote50000' depends on axioms: [propext, Quot.sound]
+
+'Draws.Recorded.refuse50000' depends on axioms: [propext, Quot.sound]
+
+'Draws.Recorded.checked50000' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CHECKED tests/Positive50000.lean constants=5 time=6105856876
+BATCH 1 imports=2475
+JOINT end demo 1
+2026-12-30T06:03:15+0500 PASS smoke only certificate modules 165

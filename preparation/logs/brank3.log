@@ -1,0 +1,7 @@
+954bc17039052985f1840719c2d4ab504edf5452ff3ef08cd479f83c19e433e0 exact/data/machine179.json
+8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d constrained/affine197.json
+3e1a6a01ab565181ec3e62119087446f629f63eeadf97ce7d764302da6e54dfe constrained/affine197-axes.json
+PASS 176 fixed, quotient spans 39, differences span 32, constant quotient dimension 7
+PASS 5 common relations and 8 independent additional rows with the stated coefficients
+PASS all 15 support patterns, separately for both blocks
+PASS augmented branch rank = 191 - [p is a vertex] - [q is a vertex]

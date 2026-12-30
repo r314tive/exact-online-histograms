@@ -1,0 +1,10 @@
+PASS positive compositions 2002 mean 3035774897/47607421875 quadratic loss 19243825422/22216796875 relative 288657381330/21250424279
+PASS cover witness 98402304/6103515625 exceeds 1/64
+PASS schedules 715 rank moves 121415 endpoints 23 filters 53 words 4809004200
+PASS coverage 192360168/244140625 best product factor 78125/8007
+conditional (4,1,1) 72973/90910 2917/3630
+PASS early coincidence 15/61 vs 6/25, one-step comparison 35574/204205 133057/724260
+PASS short dual 495 lines, numerator 45360 mass 13566 lower bound 360/323323
+PASS 243 three-letter words, upper bound 9/20 on reading all five
+PATH checks n=6 [(1, (1, 2)), (2, (19, 66)), (3, (31, 449)), (4, (19, 111)), (5, (5, 6)), (6, (1, 2))]
+PASS conditional paths 21 cases, 219466 ordered filter pairs

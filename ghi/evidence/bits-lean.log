@@ -1,0 +1,217 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+'HistogramBalance.Schedule.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramBalance.Schedule.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramBalance.Schedule.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TERM HistogramBalance.Schedule.forced #[propext, Quot.sound, Classical.choice]
+TERM HistogramBalance.Schedule.rectangle #[propext, Quot.sound, Classical.choice]
+TERM HistogramBalance.Schedule.criterion #[propext, Quot.sound, Classical.choice]
+PASS Balance.lean trust=0 declarations=32 reports=3
+'HistogramRows.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramRows.pair_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramRows.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramRows.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramRows.longest' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramRows.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TERM HistogramRows.exchange #[propext, Quot.sound, Classical.choice]
+TERM HistogramRows.margin #[propext, Quot.sound, Classical.choice]
+TERM HistogramRows.pair_collision #[propext, Quot.sound, Classical.choice]
+TERM HistogramRows.line #[propext, Quot.sound, Classical.choice]
+TERM HistogramRows.criterion #[propext, Quot.sound, Classical.choice]
+TERM HistogramRows.longest #[propext, Quot.sound, Classical.choice]
+TERM HistogramRows.fixed #[propext, Quot.sound, Classical.choice]
+PASS CompleteRows.lean trust=0 declarations=25 reports=7
+'HistogramBits.safe_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramBits.step_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramBits.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramBits.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramBits.no_collision' does not depend on any axioms
+
+'HistogramBits.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramBits.Labels.no_duplicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramBits.Labels.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramBits.Labels.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramBits.Labels.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TERM HistogramBits.exists_input #[propext]
+TERM HistogramBits.low_gap #[propext, Quot.sound, Classical.choice]
+TERM HistogramBits.high_gap #[propext, Quot.sound, Classical.choice]
+TERM HistogramBits.safe_cons #[propext, Quot.sound, Classical.choice]
+TERM HistogramBits.watch_clear #[]
+TERM HistogramBits.step_bound #[propext, Quot.sound, Classical.choice]
+TERM HistogramBits.upper #[propext, Quot.sound, Classical.choice]
+TERM HistogramBits.step_choice #[propext]
+TERM HistogramBits.realizes #[propext, Quot.sound, Classical.choice]
+TERM HistogramBits.no_collision #[]
+TERM HistogramBits.sharp #[propext, Quot.sound, Classical.choice]
+TERM HistogramBits.Labels.downward #[propext, Quot.sound]
+TERM HistogramBits.Labels.normalize_part #[propext, Quot.sound]
+TERM HistogramBits.Labels.normalize_word #[propext, Quot.sound]
+TERM HistogramBits.Labels.singleton_choice #[propext, Quot.sound]
+TERM HistogramBits.Labels.lift_part #[propext, Quot.sound, Classical.choice]
+TERM HistogramBits.Labels.lift_word #[propext, Quot.sound, Classical.choice]
+TERM HistogramBits.Labels.thin_count #[propext, Quot.sound]
+TERM HistogramBits.Labels.represents #[propext, Quot.sound]
+TERM HistogramBits.Labels.encode #[propext, Quot.sound]
+TERM HistogramBits.Labels.lift_digit #[propext, Quot.sound, Classical.choice]
+TERM HistogramBits.Labels.choices #[propext, Quot.sound, Classical.choice]
+TERM HistogramBits.Labels.unique #[propext, Quot.sound, Classical.choice]
+TERM HistogramBits.Labels.realizable #[propext, Quot.sound, Classical.choice]
+TERM HistogramBits.Labels.no_duplicate #[propext, Quot.sound, Classical.choice]
+TERM HistogramBits.Labels.read_part #[propext, Quot.sound]
+TERM HistogramBits.Labels.read_digit #[propext, Quot.sound]
+TERM HistogramBits.Labels.image #[propext, Quot.sound]
+TERM HistogramBits.Labels.injective #[propext, Quot.sound]
+TERM HistogramBits.Labels.criterion #[propext, Quot.sound, Classical.choice]
+TERM HistogramBits.Labels.reduction #[propext, Quot.sound, Classical.choice]
+TERM HistogramBits.Labels.optimum #[propext, Quot.sound, Classical.choice]
+PASS BitCapacity.lean trust=0 declarations=443 reports=32
+'HistogramSpread.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramSpread.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramSpread.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramSpread.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramSpread.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramSpread.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramSpread.fixed_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramSpread.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TERM HistogramSpread.diameter #[propext, Quot.sound, Classical.choice]
+TERM HistogramSpread.spread #[propext, Quot.sound, Classical.choice]
+TERM HistogramSpread.envelope #[propext, Quot.sound, Classical.choice]
+TERM HistogramSpread.code #[propext, Quot.sound, Classical.choice]
+TERM HistogramSpread.cross #[propext, Quot.sound, Classical.choice]
+TERM HistogramSpread.squares #[propext, Quot.sound, Classical.choice]
+TERM HistogramSpread.arbitrary #[propext, Quot.sound, Classical.choice]
+TERM HistogramSpread.fixed_bits #[propext, Quot.sound, Classical.choice]
+TERM HistogramSpread.block #[propext, Quot.sound, Classical.choice]
+PASS Spread.lean trust=0 declarations=38 reports=9
+'HistogramOrdinal.Band.exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramOrdinal.Band.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramOrdinal.Band.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramOrdinal.Band.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramOrdinal.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramOrdinal.append' depends on axioms: [propext, Quot.sound]
+
+TERM HistogramOrdinal.Band.read_rank #[propext, Quot.sound, Classical.choice]
+TERM HistogramOrdinal.Band.line #[propext, Quot.sound, Classical.choice]
+TERM HistogramOrdinal.Band.exactly #[propext, Quot.sound, Classical.choice]
+TERM HistogramOrdinal.Band.bounds #[propext, Quot.sound, Classical.choice]
+TERM HistogramOrdinal.Band.recover #[propext, Quot.sound, Classical.choice]
+TERM HistogramOrdinal.Band.reverse #[propext, Quot.sound, Classical.choice]
+TERM HistogramOrdinal.Band.optimal #[propext, Quot.sound, Classical.choice]
+TERM HistogramOrdinal.product_bound #[propext, Quot.sound, Classical.choice]
+TERM HistogramOrdinal.append #[propext, Quot.sound]
+PASS Ordinal.lean trust=0 declarations=68 reports=9
+'HistogramFibres.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramFibres.high_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramFibres.window' depends on axioms: [propext, Quot.sound]
+
+'HistogramFibres.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramFibres.exact_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramFibres.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramFibres.as_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramFibres.convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramFibres.one_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramFibres.transfer' depends on axioms: [Quot.sound]
+
+TERM HistogramFibres.criterion #[propext, Quot.sound, Classical.choice]
+TERM HistogramFibres.enlarge #[]
+TERM HistogramFibres.high_tag #[propext, Quot.sound, Classical.choice]
+TERM HistogramFibres.window #[propext, Quot.sound]
+TERM HistogramFibres.many #[propext, Quot.sound, Classical.choice]
+TERM HistogramFibres.exact_length #[propext, Quot.sound, Classical.choice]
+TERM HistogramFibres.binary #[propext, Quot.sound, Classical.choice]
+TERM HistogramFibres.as_sum #[propext, Quot.sound, Classical.choice]
+TERM HistogramFibres.convolution #[propext, Quot.sound, Classical.choice]
+TERM HistogramFibres.one_point #[propext, Quot.sound, Classical.choice]
+TERM HistogramFibres.transfer #[Quot.sound]
+PASS Fibres.lean trust=0 declarations=28 reports=11
+'HistogramIndex.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramIndex.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramIndex.prior_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramIndex.slack' depends on axioms: [propext, Quot.sound]
+
+'HistogramIndex.prior_unique' depends on axioms: [propext]
+
+'HistogramIndex.regroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramIndex.column_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramIndex.product_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramIndex.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramIndex.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramIndex.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramIndex.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramIndex.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramIndex.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramIndex.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramIndex.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'HistogramIndex.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TERM HistogramIndex.carry #[propext, Quot.sound, Classical.choice]
+TERM HistogramIndex.size #[propext, Quot.sound, Classical.choice]
+TERM HistogramIndex.prior_iff #[propext, Quot.sound, Classical.choice]
+TERM HistogramIndex.slack #[propext, Quot.sound]
+TERM HistogramIndex.prior_unique #[propext]
+TERM HistogramIndex.regroup #[propext, Quot.sound, Classical.choice]
+TERM HistogramIndex.column_count #[propext, Quot.sound, Classical.choice]
+TERM HistogramIndex.product_size #[propext, Quot.sound, Classical.choice]
+TERM HistogramIndex.feasible #[propext, Quot.sound, Classical.choice]
+TERM HistogramIndex.minimum #[propext, Quot.sound, Classical.choice]
+TERM HistogramIndex.step #[propext, Quot.sound, Classical.choice]
+TERM HistogramIndex.monotone #[propext, Quot.sound, Classical.choice]
+TERM HistogramIndex.range #[propext, Quot.sound, Classical.choice]
+TERM HistogramIndex.separated #[propext, Quot.sound, Classical.choice]
+TERM HistogramIndex.cover #[propext, Quot.sound, Classical.choice]
+TERM HistogramIndex.block #[propext, Quot.sound, Classical.choice]
+TERM HistogramIndex.split #[propext, Quot.sound, Classical.choice]
+PASS JointIndex.lean trust=0 declarations=105 reports=17
+VERIFIED 7 modules, 88 local theorem dependencies

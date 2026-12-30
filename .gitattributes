@@ -1,0 +1,6 @@
+# Checksums cover the original bytes on every platform.
+* -text
+*.pdf binary
+*.gz binary
+*.xz binary
+*.z binary

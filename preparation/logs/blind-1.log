@@ -1,0 +1,33 @@
+Python 3.14.4
+Running paper-review/blind-rigidity.py
+K3 half-grid: 129 attained, 129 budgets, 12 minimal. Equal-to-one counterexample confirmed.
+K3 earlier increase 1/2 uniform increment 1/18
+K 4 block tables 43 uniform optimizers 16 full invariance cases 36 Dq 3/2
+K 5 block tables 142 uniform optimizers 142 full invariance cases 80 Dq 8/9
+Running paper-review/blind-packet.py
+PASS all 3330 forced laws from full stopped answers
+PASS five-prefix marking: 224 plus original nine rows
+PASS fixed-law example: m=228, S=64, d7=4, d8-336L=4, 80 partial triples
+Running paper-review/blind-optima.py
+D 176 peak 17/252 mean 54/15625 improved 0 PASS
+better179 176 peak 17/252 mean 358/109375 improved 3600 PASS
+swap179 179 peak 17/252 mean 554/171875 improved 5400 PASS
+horizon 1037 peak 17/252 mean 48/15625 improved 33600 PASS
+mean209 209 peak 17/252 mean 48/15625 improved 33600 PASS
+Python 3.11.14
+Running paper-review/blind-rigidity.py
+K3 half-grid: 129 attained, 129 budgets, 12 minimal. Equal-to-one counterexample confirmed.
+K3 earlier increase 1/2 uniform increment 1/18
+K 4 block tables 43 uniform optimizers 16 full invariance cases 36 Dq 3/2
+K 5 block tables 142 uniform optimizers 142 full invariance cases 80 Dq 8/9
+Running paper-review/blind-packet.py
+PASS all 3330 forced laws from full stopped answers
+PASS five-prefix marking: 224 plus original nine rows
+PASS fixed-law example: m=228, S=64, d7=4, d8-336L=4, 80 partial triples
+Running paper-review/blind-optima.py
+D 176 peak 17/252 mean 54/15625 improved 0 PASS
+better179 176 peak 17/252 mean 358/109375 improved 3600 PASS
+swap179 179 peak 17/252 mean 554/171875 improved 5400 PASS
+horizon 1037 peak 17/252 mean 48/15625 improved 33600 PASS
+mean209 209 peak 17/252 mean 48/15625 improved 33600 PASS
+PASS

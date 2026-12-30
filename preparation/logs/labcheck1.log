@@ -1,0 +1,65 @@
+Python 3.14.4
+RUN constrained/routing.py
+PASS width 197 varying middle branches [(21, -1), (27, -1), (34, -1), (45, -1)] destinations [126, 127, 128, 129, 130, 131] varying terminal labels 20 entries 396
+PASS 16 subsets times 16 vertices with equal branch responses and full reach
+PASS width 197 peak 17/252 mean 48/15625 626146994f42ad5fd5d64afa010bd9dd120f21a22f5c42d8ed90a07a10156621
+PASS width 198 peak 17/252 mean 48/15625 1e10a08c9595368200facdc6fa980042eee6e4e2106cec3f71fdec0f056a8408
+PASS width 198 peak 17/252 mean 48/15625 641f486ea366ed749b4335fc09ad9e00f2e632595d5b2ad0e294087ba3e260a1
+PASS width 199 peak 17/252 mean 48/15625 e11890776ae429114a57f5211ab3591cb305adb9ac5e394c2acd6633fe5f3d67
+PASS width 198 peak 17/252 mean 48/15625 89de73ddedc061216d587b9c543ff4af27c938adab7d208d047f3f3fe8d5d032
+PASS width 199 peak 17/252 mean 48/15625 d3880a17681a92423785f3fa2b87aee8bf10c2b8d110e44ba692f2a96389c31e
+PASS width 199 peak 17/252 mean 48/15625 2075252df5dfc999f276b67b86b5933d1fa1107a409778b623ab619ba40ee969
+PASS width 200 peak 17/252 mean 48/15625 daed9c577164dafc9ddb171ca1e0755e2fd83b27df7d1ebf150a4f926fefce40
+PASS width 198 peak 17/252 mean 48/15625 9faf04344b1375314cfeaa10542001416401468cfc2bbb36d15dc570dc4b70a2
+PASS width 199 peak 17/252 mean 48/15625 69d2d56adb657e7743f2ab3f93cd8ba2d474f6354f20df93b519bb8a50501371
+PASS width 199 peak 17/252 mean 48/15625 67aeda318f13c552a9460c0ad940498f4e9905c7bcd35a859f6e0478817abf11
+PASS width 200 peak 17/252 mean 48/15625 6d2d638da4cb005c472e2166d2f910507788197c51391218e3cc3e27c71240e0
+PASS width 199 peak 17/252 mean 48/15625 09dde811ce3a14538d73a6ea8ed6bae04b886afe7af57383b741570d0a6eae5d
+PASS width 200 peak 17/252 mean 48/15625 089b734d6b7192d0ebffcfc3b63a6e7c9df13f72bac9d6e578d1c7109333e5f1
+PASS width 200 peak 17/252 mean 48/15625 ce6d0c42111614ef70b02a995c303a9594c6a23aa659c21c9883d354620b3a39
+PASS width 201 peak 17/252 mean 48/15625 1cdfaf70067ad119135210d9393cbb25d2e01cda8e2c6d80d6ca507adc2a50ec
+PASS every subset forward and backward at an interior point
+RUN paper-review/label-audit.py
+Darwin 25.6.0 arm64 3.14.4
+8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d affine197.json
+3e1a6a01ab565181ec3e62119087446f629f63eeadf97ce7d764302da6e54dfe affine197-axes.json
+PASS 179 states reachable, initial and middle stopping laws, no earlier loss.
+PASS 1017 constant branches. Pure rank 160, diagonal rank 4, positive S.
+PASS 12 S-free residuals of rank 11. Relation, supports, all 3 identities.
+PASS 16 vertices, 28 exceptional branches including all R choices, 4 varying skips.
+PASS common minimizing input at each old word. No product of varying factors.
+PASS all 1070 groups, uniform final deficit 48/15625, consistent branch masses.
+Conditional minimum 160 + 4 + 1 + 12 + 20 = 197 by label-audit.ru.md.
+Python 3.11.14
+RUN constrained/routing.py
+PASS width 197 varying middle branches [(21, -1), (27, -1), (34, -1), (45, -1)] destinations [126, 127, 128, 129, 130, 131] varying terminal labels 20 entries 396
+PASS 16 subsets times 16 vertices with equal branch responses and full reach
+PASS width 197 peak 17/252 mean 48/15625 626146994f42ad5fd5d64afa010bd9dd120f21a22f5c42d8ed90a07a10156621
+PASS width 198 peak 17/252 mean 48/15625 1e10a08c9595368200facdc6fa980042eee6e4e2106cec3f71fdec0f056a8408
+PASS width 198 peak 17/252 mean 48/15625 641f486ea366ed749b4335fc09ad9e00f2e632595d5b2ad0e294087ba3e260a1
+PASS width 199 peak 17/252 mean 48/15625 e11890776ae429114a57f5211ab3591cb305adb9ac5e394c2acd6633fe5f3d67
+PASS width 198 peak 17/252 mean 48/15625 89de73ddedc061216d587b9c543ff4af27c938adab7d208d047f3f3fe8d5d032
+PASS width 199 peak 17/252 mean 48/15625 d3880a17681a92423785f3fa2b87aee8bf10c2b8d110e44ba692f2a96389c31e
+PASS width 199 peak 17/252 mean 48/15625 2075252df5dfc999f276b67b86b5933d1fa1107a409778b623ab619ba40ee969
+PASS width 200 peak 17/252 mean 48/15625 daed9c577164dafc9ddb171ca1e0755e2fd83b27df7d1ebf150a4f926fefce40
+PASS width 198 peak 17/252 mean 48/15625 9faf04344b1375314cfeaa10542001416401468cfc2bbb36d15dc570dc4b70a2
+PASS width 199 peak 17/252 mean 48/15625 69d2d56adb657e7743f2ab3f93cd8ba2d474f6354f20df93b519bb8a50501371
+PASS width 199 peak 17/252 mean 48/15625 67aeda318f13c552a9460c0ad940498f4e9905c7bcd35a859f6e0478817abf11
+PASS width 200 peak 17/252 mean 48/15625 6d2d638da4cb005c472e2166d2f910507788197c51391218e3cc3e27c71240e0
+PASS width 199 peak 17/252 mean 48/15625 09dde811ce3a14538d73a6ea8ed6bae04b886afe7af57383b741570d0a6eae5d
+PASS width 200 peak 17/252 mean 48/15625 089b734d6b7192d0ebffcfc3b63a6e7c9df13f72bac9d6e578d1c7109333e5f1
+PASS width 200 peak 17/252 mean 48/15625 ce6d0c42111614ef70b02a995c303a9594c6a23aa659c21c9883d354620b3a39
+PASS width 201 peak 17/252 mean 48/15625 1cdfaf70067ad119135210d9393cbb25d2e01cda8e2c6d80d6ca507adc2a50ec
+PASS every subset forward and backward at an interior point
+RUN paper-review/label-audit.py
+Darwin 25.6.0 arm64 3.11.14
+8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d affine197.json
+3e1a6a01ab565181ec3e62119087446f629f63eeadf97ce7d764302da6e54dfe affine197-axes.json
+PASS 179 states reachable, initial and middle stopping laws, no earlier loss.
+PASS 1017 constant branches. Pure rank 160, diagonal rank 4, positive S.
+PASS 12 S-free residuals of rank 11. Relation, supports, all 3 identities.
+PASS 16 vertices, 28 exceptional branches including all R choices, 4 varying skips.
+PASS common minimizing input at each old word. No product of varying factors.
+PASS all 1070 groups, uniform final deficit 48/15625, consistent branch masses.
+Conditional minimum 160 + 4 + 1 + 12 + 20 = 197 by label-audit.ru.md.
+PASS bundle

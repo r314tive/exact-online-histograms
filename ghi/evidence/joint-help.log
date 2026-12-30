@@ -1,0 +1,7 @@
+JOINT base 85f66e3e25d60d1b2b7026c3778345ad1e42c5daebd85fdaef629ce6b827ff9b
+PASS 213 input files
+Lean (version 4.19.0, MOCK)
+PASS 214 exact ZIP entries, 19 simulated cache arguments, all 5 distinct direct Mathlib imports from 87 private files
+PASS mocked Lake, anchored LEAN_PATH and driver arguments full
+PASS mocked Lake, anchored LEAN_PATH and driver arguments smoke
+PASS clean shell and paths with spaces. Download, toolchain and actual proof omitted from this command test.

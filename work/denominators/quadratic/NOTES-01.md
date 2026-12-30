@@ -1,0 +1,13 @@
+# Quadrics, n = 4, Q = 8. Working record 01
+
+**Screening only.** No proof by floating point. The target consists of 10 distinct nonnegative integral compositions of 3 into five slots. Domain in homogeneous coordinates is 3x_i+sum(x)≥0 after choosing the sign with sum(x)>0. Store marks as a 35-bit mask, most significant bit first, per points.py.
+
+Initial exclusions are incidence of ≥3 on a line or ≥5 on a plane, since all quadrics would then vanish on an arc through some selected point. For the latter, any four among five without three collinear are separated from the fifth by a union of two lines. Five impose five independent conditions on quadrics in the plane. A nonzero conic through these points must contain an arc, since a singular real quadric with isolated zero has only one projective zero.
+
+For independent evaluations (rank 10), a split member of the vanishing kernel is a product of two hyperplane equations covering the marks. Three such members with all eight choices independent cut eight lines. For each line with two marks, a fourth quadric suffices on that line unless identically zero. With one mark it needs opposite nonzero endpoint signs or a double root there. With zero marks use a quadratic sign test on the segment. We search this pencil numerically. A promising candidate will be checked exactly before use.
+
+Two split members with four distinct factors cut four planes. Let F be three quadrics supplementing these two in the kernel. A direction missed in all four planes gives two more equations. With two marked coordinates and a third vector, the plane's restrictions factor as F=A(xy,xz,yz,z²). For rank three project through the one-dimensional kernel of A, then test the quadratic p0 p3=p1 p2 and domain. With three marks this becomes ordinary quadratic Cremona inversion. For four marks the span has dimension at most two.
+
+The seven-point hyperplane variant takes the first equation H times the hyperplane spanned by the three outside marks and a selected s on H. On the latter hyperplane three tangent choices lead to a linear system in reciprocals. The case H itself is addressed by preserving the complete three-dimensional restriction on H.
+
+Review limits. survey3.cpp and survey4.cpp explore incidence and ranks in a prime field. survey5.cpp searches four split members, survey6.cpp introduces numerical pencils and survey8.cpp numerical plane tests. survey9.cpp adds the seven-point specialisation. All live under quadratic. Logs dqsur3 through dqsur9 in the pointwise logs directory. Current handoff for independent reviewer is dqsur9.log, lines beginning "task 7". In every script the contiguous label 6 is used for ≤6 on a hyperplane. This is discovery material and not the eventual independent checker.

@@ -1,0 +1,1 @@
+Discovery trails only. The exploratory searches include sufficient tests, unsuccessful attempts and numerical heuristics. A discarded candidate in these files is not an impossibility proof. For the actual exact verifiers use only the three verify_*.py scripts in the parent directory and their accompanying proofs.

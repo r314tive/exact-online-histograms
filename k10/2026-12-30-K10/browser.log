@@ -1,0 +1,7 @@
+Chrome 160.0.8195.45
+PASS 709998 positions and payload inverses
+PASS 1050 ru light targets, errors, widths, presets, keyboard, locale, no external requests
+PASS 390 en dark targets, errors, widths, presets, keyboard, locale, no external requests
+PASS 320 ru light targets, errors, widths, presets, keyboard, locale, no external requests
+PASS 720 en light targets, errors, widths, presets, keyboard, locale, no external requests
+PASS 832 ru dark targets, errors, widths, presets, keyboard, locale, no external requests

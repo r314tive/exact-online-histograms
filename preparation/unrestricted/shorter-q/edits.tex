@@ -1,0 +1,997 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{navy}{HTML}{143B58}
+\definecolor{teal}{HTML}{05655F}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+ pdfauthor={},
+ pdftitle={Editing a transition table for exact online sampling},
+ pdfsubject={Two row budgets and the integer cost of changing terminal responses},
+ pdfkeywords={online sampling, Hamming distance, nonnegative factorization, exact certificates}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ssu}{\mathrm s}
+\newcommand{\ph}{\varphi}
+\newcommand{\Dt}{\mathcal D}
+\newcommand{\mt}[1]{\mathrm{#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\prf}{\textup{[P]}}
+\setlength{\emergencystretch}{1.2em}
+\addtolength{\textwidth}{2em}
+\addtolength{\oddsidemargin}{-1em}
+\addtolength{\evensidemargin}{-1em}
+\addtolength{\textheight}{33pt}
+\addtolength{\topmargin}{-16.5pt}
+\raggedbottom
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Cen}{\mathcal C}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\eij}[2]{[#1#2]}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ax}{\operatorname{ax}}
+\newcommand{\ol}{\overline}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\del}{\mathop{\rm d}\nolimits}
+\newcommand{\price}{\mathsf P}
+\newcommand{\code}[1]{\textit{#1}}
+\newcommand{\sm}{\smallskip\noindent}
+\newcommand{\row}[1]{\boldsymbol{#1}}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+
+\title[Editing a transition table]{Editing a transition table\\
+for exact online sampling}
+\date{30 December 2026. Research draft}
+\keywords{Online sampling, Hamming distance, nonnegative factorization}
+\thanks{The data for this question are a particular memory law and a
+particular transition table. Both are included in the companion package.
+The two Zenodo records listed below cover the earlier preprints.}
+\begin{abstract}
+A fixed table maps the memory of an exact sampler to 187 terminal
+states. Across a family of equally good ways of preparing the last
+read we want as few statewise answer laws as possible to change.
+How many rows of the given table must we edit? We separate four
+rows from all the others. The feasible integer budgets for the two
+kinds of edits and for the number of changing answers satisfy five
+linear inequalities, which also describe their convex hull in the
+nonnegative orthant. The minimum number of edits to reach fourteen
+changing answers is seven. The proof uses a support count at small
+Hamming distance, two forced changes on disjoint sets of rows, and
+a signed comparison on a single edge. A merge of conditional laws
+gives every required intermediate budget. The bounds persist on
+subfamilies that approach four vertices sufficiently closely.
+\end{abstract}
+\maketitle
+
+\section{The cost of editing a given table}\label{intro}
+A table shared by many sampling laws can require a large part
+of the decoder to depend on the law. How much does that
+requirement decrease if we revise a few table rows once?
+We answer this question in a finite example. There are two flat steps when only the
+total number of edits is recorded. Separating four rows explains
+both of them.
+
+\subsection{Data and notion of cost}
+Letters come from $\A=\{0,1,2,3,4\}$. Fix a stream and its stop
+time independently of private randomness. At each step the decision
+to read precedes observation of the input and of the stop signal.
+A skipped letter is hidden. At every stop up to length eight the
+required output is the histogram of a uniform sample of five
+positions without replacement, or of all positions if fewer are
+available. We require the least read probability on each prefix
+at each step~\cite{B}. The clock is free.
+
+Write $wac$ for an eight-letter stream with $|w|=6$. The entire
+memory after $w$ has the fixed distribution $\mu_w$ of the
+179-state construction of~\cite{D}. All subsequent costs are
+conditioned on this data. The old part of a last read consists
+of four letters to which $c$ is added. Preparation settles the old
+part before the sampler sees $c$. The deficit at $wa$ is the
+difference between the maximum preparation given that history
+and the actual preparation, both including the read probability.
+We impose the smallest possible mean deficit, $48/15625$, under
+uniform seven-letter prefixes~\cite{P,T}. This additional
+criterion is essential.
+
+The optimal deficit vectors form a product of two tetrahedra
+with parameters $p,q\in\Delta$, the probability simplex on
+$I=\{1,2,3,4\}$. For example, take $w$ with three zeros and
+three distinct nonzero letters missing $i$. The deficit in units
+of $1/336$ at $wa$ is $8+4p_i+q_i$ for $a=0$, $7/2+4p_i$
+for $a=i$, and $4+4p_i$ otherwise. We use the full vector in
+\cite[Section 1]{W}, including its dependence on order.
+
+The memory immediately after $wa$ is a terminal label $l$.
+Given state $s$ after $w$, a transition row records the
+\emph{joint} probabilities of a branch and each label.
+There are six rows at $s$, indexed by $\star$ for the skip and
+by each possible value of the seventh letter for a read.
+The skip row and any one read row together have mass one.
+We count one edit per changed row, regardless of how many
+entries change in it. The reference table is
+\emph{static187} of~\cite[Section 6]{W}. State numbers start
+at zero. The terminal labels have one common numbering, which
+may be chosen before counting edits. The decoder at stop seven
+is free subject to the model. We do not prescribe the answer
+of any individual branch.
+
+Fix $q$. The same table must work at all the indicated values
+of $p$. Its \emph{price} is the number of reachable labels on
+which the output law at a fixed last input varies with $p$, taking
+the union over the five inputs. We count each such label once.
+All decoders may depend on the profile. There is no continuity
+or linearity requirement.
+
+\begin{theorem}\label{result}
+Let the terminal width be at most 187. Set
+\[
+  (K_1,K_2,K_3,K_4)=(44,33,26,20),\qquad N_i=(K_i,0).
+\]
+Let $s,b,P$ be nonnegative integer caps on edits within the
+four rows $N_i$, edits in all other rows, and price, respectively.
+For the full $p$-simplex and any fixed $q$, feasibility is
+equivalent to
+\begin{equation}\label{facets}
+\begin{gathered}
+ P\ge14,\qquad P+s\ge18,\qquad P+b\ge17,\\
+ P+2b\ge18,\qquad P+s+b\ge19 .
+\end{gathered}
+\end{equation}
+The same inequalities with $s,b\ge0$ give the convex hull of
+all feasible triples. The lower bounds already hold for the four
+vertices. The upper bounds use a single table on the full product
+for each pair of edit caps, with the same price on every slice
+and price 21 on the product.
+\end{theorem}
+
+\begin{corollary}\label{total}
+For a nonnegative integer cap $k$ on all row edits, with
+locations free, the minimum price equals
+\[
+     \max\{14,\ 19-k,\ \lceil(35-k)/2\rceil\}.
+\]
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$k$ & 0&1&2&3&4&5&6&7\\
+\midrule
+Minimum price&19&18&17&16&16&15&15&14\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{corollary}
+\begin{proof}
+Add the second and third inequalities in~\eqref{facets} to get
+$2P+k\ge35$. The first and last give the other bounds.
+Substitution of $s=\min(4,\lceil k/2\rceil)$ and
+$b=\min(3,\lfloor k/2\rfloor)$ gives the reverse bound.
+\end{proof}
+
+The decoder of the reference table can be revised even at
+zero edit cost. Also, an upper bound on the number of
+edits leaves their locations free. A prescribed set of seven rows
+can miss a necessary row. We will see this already in the second
+inequality of~\eqref{facets}.
+
+\subsection{Ingredients and dependence on prior results}
+The memory law in~\cite{D} and the deficit optimum in~\cite{P}
+fix the problem. Earlier work counts moving branches as
+the profile varies~\cite{S}, or prescribes a terminal family
+before minimizing the price~\cite{F}. Here we count edits to
+the initial table, with both caps imposed at once.
+The branch identities of~\cite{V,W} and the
+width and price results of~\cite{C} constrain every competitor.
+For large edit budgets the proof needs the rank result
+of~\cite[Lemma 2.1 and Proposition 5.7]{C}. With at most two
+edits outside the four $N_i$ we give a direct argument.
+It uses only support tests, identities on the optimal face,
+and counts of available labels. Section~\ref{near} explains the
+extra inputs needed away from the vertices.
+
+\section{Rows on the optimal face}\label{rows}
+\subsection{Observation and normalization}
+Use strings for multisets. Concatenation is followed by sorting.
+Write $V_{ij}=00xy$ for $\{i,j,x,y\}=I$, $U_i$ for $01234$
+with $i$ removed, $W_i=0U_i$, and $T_j=000j$. A terminal
+law consists of a skip $S_y$, a prepared read $P_v$, and a
+residual read $F_c(v)$ at input $c$. Here $y$ has size five and
+$v$ size four. These are joint masses. The notation $P_v$ always
+has a subscript when it denotes preparation. For each $c$ the
+total mass is one, so the total residual mass is independent of
+$c$. The observed output law is
+\begin{equation}\label{observe}
+ O(c,y)=S_y+\sum_{v:\,v+c=y}\bigl(P_v+F_c(v)\bigr).
+\end{equation}
+
+On a reachable label the laws $O$ determine $S,P,F$. First take
+$\min_c O(c,y)$. An excess over $S_y$ would pass to a reaching
+history and contradict minimal reading. Subtract the skips, remove
+the last letter, and minimize over $c$ again for each $v$.
+A strict excess over $P_v$ would allow an increase of preparation
+on a reachable label, improving the mean. This gives recovery
+of $P$ and then of $F$. Thus an assertion about a changing
+coordinate is also an assertion about the observed law.
+The same reasoning applies to a mixture of decoders with common
+transitions. In particular zeros of nonnegative coordinates in a
+mixture with positive coefficients hold at every constituent.
+
+A branch law is the weighted sum of its terminal laws. We multiply
+joint transition probabilities by 56. In addition, on the states
+$K_i,K_i+1,K_i+2$ multiply by
+\[
+       \alpha=123/112,\qquad \beta=69/56,\qquad \gamma=45/112
+\]
+respectively. In the following, branch coordinates include their
+stated factors. Label coordinates always have probability scale.
+Write
+\[
+\begin{array}{lll}
+ M_i=(K_i,\star),& N_i=(K_i,0),& C_i=(K_i+2,0),\\
+ h_i=(K_i+1,\star),& P_i^*=(K_i+1,0),& Q_i=(K_i+1,i),\\
+ R_{ij}=(K_i+1,j) && (i\ne j).
+\end{array}
+\]
+For $v=V_{ij}$ put
+\[
+\begin{array}{ll}
+ H_{ij}=P_v(h_i),& u_{ij}=P_v(Q_i)=P_v(R_{ij}),\\
+ n_{ij}=P_v(N_i),& w_{ij}=P_v(P_i^*),\\
+ a_{ij}=P_v(C_i),& A_i=S_{W_i}(Q_i)+P_{U_i}(Q_i).
+\end{array}
+\]
+All indices in pairs are distinct and in $I$ unless specified.
+
+\subsection{Finite identities}\label{identity}
+Put $x_{ij}=F_i(M_i,V_{ij})/2$. We use the following
+equalities, in the indicated units, on the whole optimal face.
+The symmetric $x$ lie in $[0,1]$ and have degrees $1+2p_i$.
+At $p=e_s$ this forces $x_{ij}=\ind{s\in\{i,j\}}$.
+For any $t\ne i$ in $I$ we have
+\begin{align}
+ F_j(R_{it},V_{ij})=F_j(N_i,V_{ij})=F_j(Q_i,V_{ij})&=2x_{ij},
+       \label{readV}\\
+ F_i(R_{it},U_i)=2,\qquad F_i(Q_i,U_i)&=3/2. \label{readU}
+\end{align}
+For pairwise distinct $i,j,k$,
+$F_i(P_i^*,T_j)=F_k(N_i,T_j)=1-q_j$.
+Further,
+\begin{align}
+ H_{ij}+H_{ji}+u_{ij}+u_{ji}&=9-2x_{ij},\label{edges}\\
+ n_{ij}+n_{ji}+a_{ij}+a_{ji}&=9-2x_{ij},\label{rowedge}\\
+ S_{W_i}(N_i)+S_{W_i}(C_i)&=9,\label{skipa}\\
+ S_{W_i}(h_i)+S_{W_i}(Q_i)&=9,\label{skipb}\\
+ A_i+\sum_{j\ne i}u_{ij}&=3,\label{three}\\
+ \sum_{j\ne i}(H_{ij}+u_{ij})&=|h_i|-12. \label{sum}
+\end{align}
+Here $|h_i|$ includes the factor $\beta$. For $t=(153,113,110,108)$
+and the coordinates $P_{V_{ij}},S_{W_i}$, the corresponding branch
+rows \emph{without} the additional factors satisfy
+\begin{equation}\label{aux}
+ 4(K_i+2,0)=(K_i+3,0)+(K_i+4,0)+(K_i+5,0)+(t_i,0).
+\end{equation}
+This equality holds coordinate by coordinate. It does not impose
+an equality on the rows of transition probabilities.
+
+These identities are finite inputs, checkable independently of
+the tables attaining the bounds. Use the exposed face of
+\cite{P,W}, with 57,799 linear equations of rank 9,024 after
+the exposed zeros. The script \code{slicelower/lower.py}
+checks the identities and the support restrictions used below
+by exact elimination. An implied equality is checked by reduction
+of its coefficient row to zero including the constant column.
+Restrictions on permissible residual parts use the exposed
+coordinates, which are nonnegative on every branch.
+
+\subsection{Twelve changing labels}\label{twelve}
+Call a label a $V$-supplier if any of its residual entries for
+an old part $V_{ij}$ is positive at a chosen point. A $T$-supplier
+is defined in the same way using $T_j$. A positive residual
+supplier on a branch must have a permissible old part at
+\emph{every} input. This makes some pairs of branches incompatible.
+We recall precisely what we need from~\cite[Lemma 7.2]{C}
+and give the equality case at the four vertices.
+
+\begin{lemma}\label{roles}
+At the four vertices at least twelve changing $V$-suppliers
+are required on $M,Q,R$. None can carry a residual $T_j$.
+At equality among the changing $V$-suppliers on these branches,
+there is one residual supplier on each $M_i$ and a single
+one, denoted $D_i$, common to the three $R_{it}$ for each $i$.
+The only one of the twelve available on $N_i$ is $D_i$.
+If there is no other supplier of $F_j(N_i,V_{ij})$ for any $j$,
+the weights of $D_i$ on $N_i$ and on all $R_{it}$ agree in
+the scaled units.
+\end{lemma}
+
+\begin{proof}
+On $M_i$ at input $i$ the only residual parts are the three
+$V_{ij}$. Each is zero at some vertex. Every residual supplier
+on $M_i$ therefore changes. On $R_{it}$ the only residual part
+at input $i$ is $U_i$, and at input $j\ne i$ in $I$ the only
+parts are on star $i$, meaning $V_{i\ell}$ for $\ell\ne i$.
+At $e_i$ the entire residual mass two at input $j$ goes to
+$V_{ij}$. Outside the pair this entry vanishes. A supplier
+constant at all four vertices would have zero residual mass.
+The four $M$ groups and four $R$ groups are pairwise
+incompatible for a positive residual contribution, by their
+inputwise supports.
+
+For each $i,j$, on $Q_i$ some supplier of $F_j(V_{ij})$ at
+$e_i$ must put residual mass outside $U_i$ at input $i$.
+Otherwise \eqref{readU} would allow only $3/2$ of the two
+units in \eqref{readV}. This supplier changes and can be on
+no $R,N$ or other $Q$. Of the $M$ rows it can be used only
+on $M_j$, with $V_{ij}$ then the only possible residual
+part at input $j$. These exclusions are the inputwise
+intersections checked in \code{slicelower/lower.py}.
+
+Let $B$ be the set of indices $i$ for which no such witness
+for any $j$ can be chosen outside the $M$ rows. For each
+$M_j$ count $|B\setminus\{j\}|$ separate witnesses and one
+more if any of the three positions is uncovered. Add four
+for $R$ and $4-|B|$ for the remaining $Q$. For $|B|=0,1,2,3,4$
+the resulting counts are $12,14,16,17,16$. Equality forces
+one supplier per $M$, one per $R$ group, and four new
+$Q$ witnesses. The unique supplier on $M_j$ must supply
+all three positions over the four vertices. An $N_i$ allows
+at most one of them at that input. This leaves only $D_i$
+on $N_i$. Compare the same positive entry in \eqref{readV}
+to equate its scaled weights.
+\end{proof}
+
+\subsection{Two further changes}\label{signed}
+There is a useful identity on the first six letters.
+For the following words the order shown matters. The row
+\begin{equation}\label{Z}
+\begin{split}
+ Z=672\big(&\mu_{002344}+\mu_{001344}+\mu_{001244}
+       +\mu_{001233}\\
+       &+\mu_{012344}-\mu_{001234}\big)
+\end{split}
+\end{equation}
+is nonnegative, vanishes at all $K_i$, and equals 92 at
+all $K_i+1$. With seventh input zero the only states that
+can send mass to a $V$-supplier are $K_i$. Thus the positive
+sum of terminal laws induced by $Z$ gives no weight to those
+suppliers. It gives positive weight to every label used on
+any $h_i$. For every last input its observed law is fixed by
+accuracy on the six histories. Consequently, a change on $h$
+requires at least two changing labels in the sum.
+
+For the rank argument take the equal mixture of the four
+vertices. If each row of $H$ had a simultaneous minimum
+of its three coordinates, the strict inequalities for the
+mixed row projections in~\cite[Lemma 2.1]{C} would hold.
+The paragraph following Proposition 5.7 there would require
+width at least 190. Positive rescaling by $\beta$ preserves
+the minimizers. Hence at least two positions in one row change.
+We shall also show the weaker fact required for small budgets
+directly. In particular \eqref{Z} and Lemma~\ref{roles} give
+\begin{equation}\label{p14}
+                         P\ge14 .
+\end{equation}
+
+The eight rows $N_i,P_i^*$ each need a $T$-supplier,
+even at a single $q$, since for each $i$ there is some
+$j\ne i$ with $1-q_j>0$. For each pair among these
+eight rows, some input has disjoint residual supports. Every
+row outside the eight forbids all residual parts $T_j$.
+Thus each $T$-supplier is private to one of the eight rows.
+A label carrying a different residual can be shared. For
+example, in \code{one18} at the center, label 175 has residual
+mass $2/3$ at every input and occurs with weights $2/41$ on
+$N_2$ and $1/23$ on $R_{21},R_{23},R_{24}$ before scaling.
+In the reference table each $N_i$ is concentrated on a
+single label. Keeping this row forces the label to carry
+both a residual $T$ and a changing residual $V$. Such a
+change is additional to the twelve and to the two in $Z$.
+Consequently
+\begin{equation}\label{p18}
+                         P+s\ge18 .
+\end{equation}
+
+\begin{remark}[Equality in the cancellation]
+If exactly two changing labels have weight in $Z$, then their
+observed increments are opposite in a fixed positive ratio.
+If one of them is pure, meaning it has zero residual mass,
+its changing preparations $V$ also change in the other label.
+Indeed, for $y=V_{ij}+c$ choose a letter $d$ absent from $y$.
+Then $O(c,y)-O(d,y)$ is the complete reading entry for the old
+part $V_{ij}$ at input $c$. On the pure label its change is
+independent of $c$. The same follows for the opposite increment.
+Taking a minimum over $c$ transfers the change to preparation.
+This argument needs no common minimizing input across labels.
+\end{remark}
+
+\section{The cost of one or two ordinary edits}\label{small}
+In this section $s,b$ are actual counts after the common numbering
+has been chosen. Disregard all $N$ rows when deriving forced
+properties from the table. Call the other rows ordinary for
+purposes of counting edits.
+
+\subsection{A finite support test}\label{forbid}
+For each label and candidate coordinate, record the ordinary
+rows using that label in the reference table that forbid the
+coordinate. If more than $b$ rows forbid it, the coordinate
+cannot be used. To exclude two coordinates together use
+the union of the two lists. This also applies if the two
+coordinates would be positive at different profiles, since
+the same rows must be retained. A sufficient source of prohibitions
+for an output $y$ or an old part $v$ is a reaching history
+that does not contain $y$ or $v$ as a submultiset. Adding the
+same last letter to a proposed $v$ and to the history cannot
+repair the shortage. For a skip pick a last letter that does
+not repair it. For residual restrictions use the support
+on the optimal face as well.
+
+Here is the finite information used below. The integers refer
+to terminal labels. It can be verified from \emph{static187}
+and $\mu$ by \code{row-audit/check.py}, \code{budget-rows/geometry.py}
+and \code{slicelower/lower.py}. We shall use the following two groups of rows.
+\[
+    \mathcal B_3=\{h_2,h_3,R_{31}\},\qquad
+    \mathcal B_4=\{h_4,R_{42},R_{43}\}.
+\]
+\begin{enumerate}
+\item For $b\le2$, labels $0,\ldots,161$ cannot carry a
+residual $V$ or $T$. They can prepare at most one $V$ each.
+The six labels $126,\ldots,131$ remain unit preparations
+of their respective $V$'s. The four $U$ preparations
+$134,135,137,139$ also remain unit laws.
+\item The four unit skips $W_i$, with labels $29,23,21,20$ in
+order of $i$, stay fixed for $b\le2$. To see why, put
+$I\setminus\{i\}=\{x,y,z\}$ with $x<y<z$. Take the histories
+$0000xyz,000xxzy,000yyzx$. Their sets of used rows are
+disjoint and avoid the four $N$ rows. At least one history
+retains every row. At last input $i$, the histogram $00xyz$
+can come only from a skip. Its required mass $6/56$ equals
+the reaching mass of the indicated label. Every other
+reached label has at least three prohibitions for this skip.
+\item In a retained $R_{1j}$ all labels except 170 are below
+162. At input $j$ the entire residual mass of two from
+\eqref{readU} must go to $V$ parts. Label 170 uses all
+its weight on residual reads at every profile. No other
+label there can prepare $V_{1j}$. Thus $u_{1j}=0$.
+In a retained $R_{31}$,
+$R_{42}$ or $R_{43}$, only label $170+5(i-1)$ can read the
+corresponding $V_{ij}$, and it must supply the residual
+in~\eqref{readV}. These facts hold for $b\le2$.
+\item If $b\le1$ or the edits are one in each $\mathcal B_i$,
+$i=3,4$, labels $162,\ldots,165$ have retained rows that
+exclude residual $V,T$ and preparation $V$. The other
+labels up to 161, when used on $h$ with a preparation $V$,
+must then be unit laws in that position. In the case
+of the two specified edits, the two retained prohibitions
+on each of $162,\ldots,165$ lie outside both groups.
+\end{enumerate}
+
+\subsection{Forcing a change on the skip branches}\label{hchange}
+For $b\le2$ every $h_i$ has scaled mass 24. A change of its
+mass also changes the masses of all five read rows at that
+state. Thus~\eqref{sum} gives row sum 12, and the sum of incoming
+$H_{ij}+u_{ij}$ at $e_j$ equals $3\cdot7-12=9$ by~\eqref{edges}.
+Suppose each row of $H$ had a common minimizing vertex $\nu_i$.
+Then
+\[
+  36+\sum_i A_i(\nu_i)
+   =\sum_{i\ne j}H_{ij}(\nu_i)
+   \le \sum_{i\ne j}H_{ij}(e_j)\le36 .
+\]
+This forces all $A_i(\nu_i)=0$ and all $u_{ij}(e_j)=0$.
+A retained $h_2$ gives $A_2=2$, and retaining all three
+$R_{1j}$ gives $A_1=3$. The only remaining possibility is
+a pair of edits $h_2,R_{1t}$. Even then, if $H$ were constant,
+$A_1$ would be identically zero. At $e_t$ all the $u_{1j}$
+vanish, contradicting~\eqref{three}. Thus some $H$ changes,
+sufficient for~\eqref{p14} and~\eqref{p18}. Outside this
+exception at least two positions in one row must change.
+
+\subsection{Counting places before counting changes}\label{active}
+If $b\le1$, or if the two edits are one in each $\mathcal B_i$,
+all twenty-one places $166,\ldots,186$ are accounted for.
+There are twelve $V$-suppliers from Lemma~\ref{roles}, eight
+private $T$-suppliers and a pure changing label $\lambda$ on
+a row $h_i$. For the last assertion use the support test
+of Section~\ref{forbid} and the change just proved. The
+$h_i$ have no residual part. All the named roles are distinct.
+In particular there is only one private supplier each on
+$N_i,P_i^*$. Call $i$ active if the private $N_i$ supplier
+changes. It is absent from \eqref{Z}, and costs an extra change.
+
+When $i$ is inactive, no private supplier can contribute to
+$F_j(N_i,V_{ij})$. A fixed positive entry would contradict
+a zero of $x_{ij}$. By Lemma~\ref{roles} the scaled weights of
+$D_i$ on $N_i,R_{it}$ agree. In particular
+\begin{equation}\label{dom}
+ n_{ij}\ge u_{ij}
+ \quad\text{for a retained } R_{ij},\quad ij\in\{31,42,43\},
+\end{equation}
+since only $D_i$ can supply the preparation in that position
+on the retained row.
+
+We also need~\eqref{dom} with two general edits and price
+fourteen, before counting places. The twelve changing
+$V$-suppliers and two changes in~\eqref{Z} already exhaust
+the price. Any positive contribution to $F_j(N_i,V_{ij})$
+changes and is excluded from $Z$. Only $D_i$ is possible.
+Thus~\eqref{dom} holds for all three indicated retained rows
+even in this case.
+
+\begin{lemma}\label{forces}
+With no ordinary edits, 3 and 4 are active.
+With one ordinary edit and price at most fifteen, the edit
+lies in $\mathcal B_3\cup\mathcal B_4$ and exactly one of
+3 and 4 is active. With two ordinary edits and price fourteen,
+one row in each of $\mathcal B_3,\mathcal B_4$ must change,
+and no index is active.
+\end{lemma}
+
+\begin{proof}
+For retained $h_2,h_3,h_4$ the respective $H$ triples in order
+of increasing other index are
+\[
+             (4,5,2),\quad (0,2,7),\quad (5,4,0).
+\]
+The reference values for three entries in~\eqref{rowedge}
+supply the lower bounds
+\begin{equation}\label{auxbounds}
+       a_{13}\ge9/2,\qquad a_{24}\ge7,\qquad a_{43}\ge7.
+\end{equation}
+Each bound follows from a retained unit preparation on the
+left of~\eqref{aux}. If that row was changed, the sum on
+the right gives the same bound unless at least one of its
+four rows also changed. The factors in~\eqref{aux} are applied
+before rescaling. The row sets for $i=1,2,4$ are disjoint
+from one another and from $\mathcal B_3,\mathcal B_4$.
+
+Suppose $\mathcal B_3$ was kept and the first bound holds.
+At $e_3$ the edges $23,34$ force $u_{32}=u_{34}=0$
+by~\eqref{edges}. Thus $u_{31}=3$. But~\eqref{rowedge}
+gives $n_{31}\le7-9/2=5/2$, contrary to~\eqref{dom}.
+Suppose $\mathcal B_4$ was kept and the other two bounds hold.
+At $e_4$, $n_{42}=n_{43}=0$. Now~\eqref{dom} would force
+$u_{42}=u_{43}=0$, giving $H_{41}+u_{41}=5+3>7$.
+
+The two obstructions use disjoint row sets. Each can be
+prevented by an edit in its group or, outside the group,
+only by at least two edits in its own auxiliary rows.
+An active index costs one change beyond fourteen.
+With two ordinary edits at price fourteen, \eqref{dom} was
+available without the place count, so both groups must be
+hit. There are just nine pairs. The place count and
+inactivity then follow. This also proves the other assertions.
+\end{proof}
+
+\subsection{Two changes on the read-zero branches}\label{wforce}
+We first take $b=0$, keeping all $N$ rows free. We show that
+at least two of the private $P_i^*$ suppliers change.
+A short calculation using twelve histories suffices for this step.
+
+Fix $i\ne j$ and take $w=V_{ij}jj$, with $V_{ij}$ written
+in increasing order. Compare seventh letters $0,j$ and last
+letter $i$. Histogram $V_{ij}+i$ requires a read, since $i$
+did not occur. The target probabilities are $3/56,1/56$.
+Multiply the difference by 504. Skip rows of the seventh
+step cancel. The only special states $K_\ell,K_\ell+1$
+with positive weight are $K_i,K_i+1$, with masses
+$82/672,92/672$. These give precisely the factors
+$56\alpha,56\beta$ on transition probabilities. The branch
+$(K_i,j)$ cannot give this old part. On $N_i,P_i^*,R_{ij}$
+there is no residual in this position at input $i$.
+From the other states only the unit preparation $V_{ij}$
+contributes, with scaled contribution $3z_{ij}/4$. The $z$
+rows, in increasing order of the other index, are
+\[
+ (18,20,8),\quad (8,8,24),\quad (8,24,8),\quad (32/3,8,24).
+\]
+They are obtained by summing
+$672\mu_w(s)$ times the difference of the two transition
+probabilities to that preparation over the remaining states.
+This proves
+\begin{equation}\label{twelveid}
+        n_{ij}+w_{ij}-u_{ij}=18-3z_{ij}/4.
+\end{equation}
+
+Since $u_{1j}=0$ and the other skip rows are fixed, the four
+sums $\sum_{j\ne i}u_{ij}$ are $0,1,3,3$. At $e_1$ the sum of
+incoming $u_{j1}$ is $21-12-(4+0+5)=0$. Thus $w_{31}\le12$
+by~\eqref{twelveid}. At $e_3$ we have $u_{31}=3$ and
+$n_{31}\le5/2$, so $w_{31}\ge25/2$. This gives one changing
+law. In addition $H_{12}(e_2)\le3$ and $H_{12}(e_3)\ge4$
+by~\eqref{edges} and $u_{21}\le1$. Adding~\eqref{twelveid}
+in the two directions and using~\eqref{edges} and~\eqref{rowedge}
+gives
+\[
+              w_{12}+w_{21}+H_{12}+H_{21}=21.
+\]
+Thus $P_1^*$ or $P_2^*$ changes as well. Each of these branches
+is a singleton in the reference table. Both changes are distinct
+from the twelve, the pure changing label and the active indices.
+Consequently
+\begin{equation}\label{zero}
+              P\ge17,\qquad P+s\ge19\qquad (b=0).
+\end{equation}
+
+\subsection{A sign obstruction on one edge}\label{cancel}
+We now exclude the three borderline cases
+\[
+                  (b,P)=(0,17),\ (1,15),\ (2,14).
+\]
+Lemma~\ref{forces} implies that $h_1$, every $R_{1j}$,
+every $P_i^*$ and every $C_i$ are retained.
+The label on $h_1$ is $\lambda=186$ with scaled weight 24.
+There are at least two changing positions of $H_1$. Indeed
+$A_1=3$ precludes a common minimum in all four rows at once.
+If the row lacking a common minimum were another $h_i$,
+its two changes would have to come from the unique changing
+pure label in the place count. There is only one possible
+pure label in $166,\ldots,186$, and label 186 is pure by its
+use on $h_1$. The two corresponding $V$'s cannot both
+lie on star 1. Thus the row is $h_1$.
+
+For $b=0$ there is no room at price seventeen beyond the twelve,
+the two active indices 3 and 4, $\lambda$, and two private
+$P^*$ changes. For $b=1$ the sole active index is 3 or 4.
+For $b=2$ none is active. In these last two cases exactly
+two changing labels have weight in $Z$. The second changes
+two preparations by the remark in Section~\ref{signed}.
+It is excluded from $0,\ldots,165$ by the support test.
+It has to be a private $P^*$ supplier by the place count
+and the exclusions from $Z$. This exhausts the price in
+each case.
+
+Choose a changing position $1t$ with neither endpoint active.
+At $b=0$ choose $t=2$ by Section~\ref{wforce}. In the other
+cases there are at least two choices of changing position
+and at most one active index. Every $a_{ij}$ is fixed because
+$C_i$ uses only fixed unit labels. In particular $C_1$ supplies
+nine units of $W_1$, so $S_{W_1}(N_1)=0$ by~\eqref{skipa}.
+But $S_{W_1}(h_1)\ge6$ by~\eqref{skipb} and~\eqref{three}.
+Thus $\lambda$ cannot appear on $N_1$.
+
+Take the difference $\partial$ between two profiles where the
+chosen position changes. Subtraction of~\eqref{edges}
+from~\eqref{rowedge} gives
+\begin{equation}\label{contra}
+  \partial(n_{1t}-u_{1t}+n_{t1}-u_{t1})
+                   =\partial(H_{1t}+H_{t1}).
+\end{equation}
+The $D$ terms on the left cancel by equality of the weights.
+Private suppliers on other rows cannot contribute. The two
+changing positions exclude $\lambda$ from $N_t,R_{t1},h_t$.
+Write $v=V_{1t}$ and let $m\ge0$ be the scaled transition
+weight of $\lambda$ on $R_{1t}$. The left side of~\eqref{contra}
+is $-m\,\partial P_v(\lambda)$ and the right side is
+$24\,\partial P_v(\lambda)$. This contradicts the choice of
+the position.
+
+We have proved the extra inequalities
+\[
+        b=0\ \Longrightarrow\ P\ge18,\qquad
+        b=1\ \Longrightarrow\ P\ge16,\qquad
+        b=2\ \Longrightarrow\ P\ge15 .
+\]
+Together with~\eqref{p14}, \eqref{p18} and~\eqref{zero},
+these are equivalent to~\eqref{facets} over the integers.
+All the resulting inequalities are monotone in the caps.
+
+\section{Perturbing the test vertices}\label{near}
+The row comparison \eqref{contra} has a useful feature.
+Both sides before subtraction contain the same $x_{ij}$.
+Hence the sign obstruction survives perturbations. We give
+an explicit sufficient neighborhood.
+
+\begin{proposition}\label{partial}
+For any nonempty family of first parameters at fixed $q$,
+Theorem~\ref{result} holds whenever
+\[
+        \theta=\sum_{i\in I}(1-\sup p_i)<1/8,
+\]
+where the suprema are taken over the family.
+\end{proposition}
+\begin{proof}
+Choose four actual points $z_i$ with
+$\delta_i=1-p_i(z_i)$ and $\tau=\sum_i\delta_i<1/8$.
+At $z_i$ the sum of $1-x_{ij}$ on incident edges is
+$2\delta_i$, and the sum of the three opposite $x$'s
+is also $2\delta_i$. In particular every edge varies,
+with $x_{ij}(z_i)>3/4$.
+Restrict all counts of changes and all tests of constancy to
+these four points. A lower bound there suffices for the family.
+We first count only suppliers whose residual entries change
+on the four points. For distinct $i,j,k$, the increase in
+$F_j(Q_i,V_{ij})$ from $z_k$ to $z_i$ is at least
+\[
+           2-4(\delta_i+\delta_k)>3/2 .
+\]
+At $z_i$ the suppliers whose residual at input $i$ is confined
+to $U_i$ contribute at most $3/2$ to this entry by~\eqref{readU}.
+The others contribute more at $z_i$ than the whole row does
+at $z_k$. One of them increases this entry. Use such witnesses
+in Lemma~\ref{roles}. All three positions at input $j$ on
+$M_j$ still vary, as does a residual entry on each $R_{it}$.
+Hence the same count and its equality case apply to changing
+suppliers. Additional stationary suppliers are allowed.
+
+For $b\ge3$, the argument from~\cite[Lemma 2.1 and the paragraph
+following Proposition 5.7]{C} applies to these points, since
+$\tau<1/2$. For $b\le2$ use the direct calculation in
+Section~\ref{small}. If the rows of $H$ have simultaneous
+minima at $\nu_i$, respectively, then
+\[
+       \sum_i A_i(\nu_i)+\sum_{i\ne j}u_{ij}(z_j)\le4\tau
+\]
+by~\eqref{edges} and~\eqref{sum}. Keeping $h_2$ or all three
+$R_{1j}$ would violate this inequality. In the exceptional
+pair $h_2,R_{1t}$, constancy of $H$ would permit $\nu_1=z_t$.
+But $A_1(z_t)+u_{1t}(z_t)=3$. Thus $H$ changes, and outside
+this pair two positions in one row must change. The signed
+count gives~\eqref{p14} and~\eqref{p18}. A retained $N_i$
+still carries a changing $V$ because $x_{ij}$ varies.
+
+At $b=2$ and price fourteen, even before counting places,
+only $D_i$ can account for the variation of the entry
+$(j,V_{ij})$ on both $N_i$ and $R_{it}$. The two changes
+in~\eqref{Z} cannot carry any residual $V$. Taking differences
+between profiles with different $x_{ij}$ equates the scaled
+weights of $D_i$. This proves~\eqref{dom} on the indicated
+retained rows by the support test. Whenever the count of
+twenty-one places applies, the same comparison works on any
+inactive $N_i$, even if its private supplier makes a constant
+contribution to this entry.
+
+For $\mathcal B_3$ at $z_3$, if all relevant rows are kept,
+\[
+ u_{31}\ge 3-4\delta_3+2(1-x_{31}),\qquad
+ n_{31}\le 5/2+2(1-x_{31}).
+\]
+The first inequality follows by bounding $u_{32}+u_{34}$
+by $2(1-x_{32})+2(1-x_{34})$. The second uses
+\eqref{auxbounds}. For $\mathcal B_4$ at $z_4$, inactivity
+would imply $u_{42}+u_{43}\le2(1-x_{42})+2(1-x_{43})$,
+so
+\[
+          H_{41}+u_{41}\ge 8-4\delta_4+2(1-x_{41})
+                    >9-2x_{41}.
+\]
+Both contradictions persist. The row sets that can remove
+each contradiction are unchanged. This recovers
+Lemma~\ref{forces}.
+
+At $b=0$ the sum of incoming $u_{j1}$ at $z_1$ is
+$4\delta_1$. Equation~\eqref{twelveid} holds unchanged.
+It gives $w_{31}(z_1)\le12+4\delta_1$ and
+$w_{31}(z_3)\ge25/2-4\delta_3$. Likewise
+$H_{12}(z_2)\le3+4\delta_2$ and $H_{12}(z_3)\ge4-4\delta_3$.
+Both differences are strict by the choice of $\tau$.
+The same cancellation on $1t$ completes the lower bounds.
+The constructions in Section~\ref{attain} restrict to the given
+family. No sharpness of the constant $1/8$ is claimed.
+\end{proof}
+
+\section{Attainment by restoring private rows}\label{attain}
+\subsection{Five tables}
+The five rational tables in Table~\ref{seeds} all work on the
+full product. They have affine conditional laws, with no cross
+terms in $p,q$. For each label, an entry is specified by its
+value at the two barycenters and two zero-sum lists of four
+coefficients. The value elsewhere is the central entry plus
+the two dot products. The companion files consist of one
+central machine and one coefficient list per table.
+
+\begin{table}[ht]
+\caption{Starting points. The indices in the middle two columns
+list all edits in the indicated groups.}\label{seeds}
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Table & $N_i$ & $h_i$ & Price on a slice & Full price\\
+\midrule
+\code{fixed19}& none & none &19&21\\
+\code{one18}&2& none &18&21\\
+\code{three16}&2,4&4&16&21\\
+\code{five15}&1,2,4&1,4&15&21\\
+\code{seven14}&1,2,3,4&1,2,4&14&21\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{merge}
+Any subset of the edited $N_i$ in any of these tables can
+be restored. This costs at most one additional changing
+label per restored row and leaves the full price at 21.
+\end{lemma}
+\begin{proof}
+The reference $N_i$ has a single label $l_i=167+5(i-1)$.
+In each table in which we need the restoration, this label
+has positive weight on $N_i$ and no weight elsewhere.
+The row mass is unchanged. Let $t_l$ be the current joint
+weight at label $l$ and $t=\sum_l t_l$. Replace the row by
+weight $t$ at $l_i$, and its law by
+\[
+             L'_{l_i}=\frac{1}{t}\sum_l t_l L_l .
+\]
+This construction uses the old law of $l_i$ on the right.
+Other rows are unaffected. A different private restoration
+cannot involve $l_i$. The stopping decoder at seven is
+unchanged. All weighted skips and complete reading entries
+on the row agree with their former values. The observed laws
+therefore agree on every word.
+
+For each old part the minimum over last inputs of a weighted
+sum of complete readings is at least the weighted sum of the
+minima. If there were a strict gain on one old part, the
+positive reaching mass of the row and the positive weight
+of each history would improve the optimal mean. Thus there
+is equality for every old part at each profile. This argument
+also guards against accidentally preparing too much by merging.
+For these data there is a direct check as well. For each
+of $70(1+2+3+4)=700$ row and old-part pairs, the donors
+have a common minimizing input over all sixteen corners.
+The same input minimizes at every profile by affinity.
+
+Only $l_i$ can be newly changing. On the full product it
+already changes by its $T_j$ residuals. Thus the product
+price stays at most 21 and equals 21 by~\cite[Theorem 1.1]{C}.
+\end{proof}
+
+For $b=0$ take \code{fixed19} when $s=0$, and \code{one18}
+otherwise. For $b\ge1$ put $j=\min(b,3)$ and take the table
+with $j$ edited skip rows. Keep $\min(s,j+1)$ edits among
+the $N$ rows and restore the rest. The price is at most
+\[
+             18-\min(s,j+1)=\max\{18-s,17-b,14\}.
+\]
+This proves attainment in~\eqref{facets}. It also gives
+a selector with no combinatorial search over input histories.
+
+\subsection{Convex hull}\label{hull}
+The five vertices in $(s,b,P)$ coordinates are
+\[
+  (0,0,19),\quad (0,1,18),\quad (1,0,18),\quad
+  (2,1,16),\quad (4,3,14).
+\]
+To see that these suffice, fix $P$ and examine the coordinatewise
+minimal $(s,b)$ permitted by~\eqref{facets}. The possible sets are
+\[
+\begin{array}{cl}
+ 14\le P\le16 & (18-P,17-P),\\
+ 16\le P\le18 & [(18-P,1), (10-P/2,(18-P)/2)],\\
+ 18\le P\le19 & [(0,19-P),(19-P,0)],\\
+ P\ge19 & (0,0).
+\end{array}
+\]
+Brackets denote closed segments. Each endpoint varies linearly
+between vertices. The recession cone is the positive orthant,
+as all three coordinates are upper caps. The five vertices are
+feasible by Table~\ref{seeds} and Lemma~\ref{merge}. From each
+vertex every nonnegative integer shift is feasible. Their convex
+hull contains the entire translated real orthant. Hence
+the polyhedron is the convex hull of feasible integer caps.
+In particular its minimal lattice points include the additional
+triples $(1,1,17)$ and $(3,2,15)$. Actual sampling laws for them
+are given by the same construction. This finishes the proof of
+Theorem~\ref{result}.
+
+\subsection{The numbering convention}\label{numbering}
+The individual minima of the two edit counts over global
+permutations can be attained simultaneously. A row matching
+a reference $N_i$ after relabeling is a singleton with the
+correct total mass. Its label must be private because it
+supplies a residual $T$ unavailable anywhere else. Its target
+name in the reference table is also private. Start with a
+permutation minimizing $b$. None of the singleton labels to
+be matched or their target names occur in any matched ordinary
+row. The desired matching thus extends to a permutation on
+the remaining names, preserving every matched ordinary row.
+
+There is a different distance under which the theorem fails.
+Sort the weights within each row independently. In \code{three16}
+the only ordinary edit swaps $4/69$ and $5/69$ at 127 and 129
+in $h_4$. This distance would report $(s,b)=(2,0)$ at price 16.
+In \code{seven14} a second permutation in $h_2$ exchanges the
+weights at 128 and 131, leaving $(4,1)$ at price 14. Both
+violate~\eqref{facets}. A shared terminal decoder is the reason
+to compare rows with a single consistent numbering.
+
+\section{Certificates and scope}\label{verify}
+All file names below are relative to the \code{unrestricted}
+directory of the companion package. The data in \code{slicelower}
+supply the five tables. The verification is independent of the
+search for their coefficients. Here is a compact audit trail.
+\begin{enumerate}
+\item For the analytic lower bounds,
+\code{slicelower/lower.py} checks the support and linear
+identities of Section~\ref{rows} on the original optimal face.
+It also verifies the rows of Section~\ref{wforce} a second way,
+adding 11,650 equations for the unchanged branches and
+the unknown label laws. The smaller derivation via $z_{ij}$
+uses \code{row-audit/check.py}.
+\item For the upper bounds, \code{budget-rows/check.py} starts
+from the machine data and checks the five bases, the
+intersections of minimizing inputs, the aggregate laws after
+restoration and the prices. There are $1+2+4+8+16=31$ choices
+of a base and a subset to restore. Different choices can give
+the same budget. The twenty capped pairs
+$0\le s\le4$, $0\le b\le3$ suffice for the selector.
+The separate script \code{budget-rows/geometry.py} enumerates
+the vertices, rays and facets over the rationals.
+\item Run \code{shorter-q/coarsen.py} with the option \code{-{}-all}
+to decode all 31 restorations at the sixteen product corners.
+This includes the last read and skip.
+The fixed six-letter experiment has 630 representatives
+with their multiplicities. With the seventh input this gives
+3,150 cases per machine. Verification covers all stops through
+eight, minimal reading, label reachability, the profile, the
+mean and the maximum deficit $17/252$.
+\end{enumerate}
+The same script with the option \code{-{}-emit} writes one checked
+machine to standard output. For example, take edit caps $(2,1)$
+and the two probability vectors
+\[
+     p=(1/2,1/3,1/9,1/18),\qquad q=(1,6,5,1)/13 .
+\]
+The corresponding table has two special edits, one ordinary
+edit, and a family price of sixteen. The reproduction guide
+gives the exact command.
+
+The Lean modules \code{Edits} and \code{Hull} verify the
+integer implications, selection arithmetic, convex
+representation of the epigraph, and selected inequalities
+in the lower bound. The support classification, identification
+of the inequalities with sampler coordinates and reduction of
+the original sampling problem are mathematical arguments in
+the text and its cited inputs. The finite computations use exact
+rational or integer arithmetic. No timing or memory-performance
+claim follows from this price metric.
+\begin{thebibliography}{99}
+\bibitem{B}
+\emph{The state cost of optimal reads in online
+histogram sampling}, preprint B, version 1.0, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25738437}{doi:10.5281/zenodo.25738437}.
+\bibitem{D}
+\emph{The price of a state limit in exact online
+sampling}, preprint D, version 1.0, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25758249}{doi:10.5281/zenodo.25758249}.
+\bibitem{P}
+\emph{Preparing a read in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{0140b46265578f25}.
+\bibitem{T}
+\emph{Terminal memory for optimal preparation in
+exact online sampling}, earlier local draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{e4eb603ce3d60c50}.
+\bibitem{S}
+\emph{Switching costs in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{23781a8c7c76dab5}.
+\bibitem{V}
+\emph{How many output laws must change?
+Exact witnesses for an online sampler}, local research draft,
+30 December 2026. Bundled PDF, SHA-256 prefix
+\textit{ce47559a3bbce258}.
+\bibitem{W}
+\emph{Exact terminal memory for optimal preparation
+in online sampling}, local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{54214a6c45f097e5}.
+\bibitem{F}
+\emph{Changing the terminal law of an exact sampler},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{472a9523b68b68a3}.
+\bibitem{C}
+\emph{Common transitions in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{a6c6ff20c0255f08}.
+\end{thebibliography}
+\end{document}

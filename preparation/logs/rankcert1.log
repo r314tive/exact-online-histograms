@@ -1,0 +1,21 @@
+Python 3.14.4
+RUN paper-review/rank-certificate.py
+Darwin 25.6.0 arm64 3.14.4
+8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d constrained/affine197.json
+3e1a6a01ab565181ec3e62119087446f629f63eeadf97ce7d764302da6e54dfe constrained/affine197-axes.json
+6a4aa419e6043e5b71ce37307c354fb60f7e40fe25825f82230badcbac939172 lean/Separation.lean
+PASS 300 entries, det=48 without E4, left relation, 60I, three separating forms
+PASS 95 maximal rectangles, 200 cells, 10204 strict pairs
+PASS 1596 six-covers, 82 to 339 failed pairs, no one-rectangle extension
+PASS 3 refined seven-covers by maximal rectangles, one for each 2+2 split
+Python 3.11.14
+RUN paper-review/rank-certificate.py
+Darwin 25.6.0 arm64 3.11.14
+8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d constrained/affine197.json
+3e1a6a01ab565181ec3e62119087446f629f63eeadf97ce7d764302da6e54dfe constrained/affine197-axes.json
+6a4aa419e6043e5b71ce37307c354fb60f7e40fe25825f82230badcbac939172 lean/Separation.lean
+PASS 300 entries, det=48 without E4, left relation, 60I, three separating forms
+PASS 95 maximal rectangles, 200 cells, 10204 strict pairs
+PASS 1596 six-covers, 82 to 339 failed pairs, no one-rectangle extension
+PASS 3 refined seven-covers by maximal rectangles, one for each 2+2 split
+PASS bundle

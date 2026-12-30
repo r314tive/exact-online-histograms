@@ -1,0 +1,1302 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\ifdefined\XeTeXpdffile
+\newcommand{\vectorFig}[1]{\leavevmode\XeTeXpdffile "#1" width \linewidth\relax}
+\else
+\usepackage{graphicx}
+\newcommand{\vectorFig}[1]{\includegraphics[width=\linewidth]{#1}}
+\fi
+\definecolor{ink}{HTML}{143B58}
+\definecolor{water}{HTML}{04645D}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=water,urlcolor=water,
+ pdftitle={A single costly prefix in exact online sampling},
+ pdfsubject={Exact bounds on concentrating excess read costs in one observable prefix},pdfkeywords={Online sampling, partial observation, decision trees, rational certificates, Lean 4},pdfauthor={}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sk}{\mathcal S}
+\newcommand{\rd}{\mathcal R}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\fl}[1]{\emph{#1}}
+\newcommand{\dd}[1]{\textcolor{water}{\textbf{#1}}}
+\addtolength{\textwidth}{2em}
+\addtolength{\oddsidemargin}{-1em}
+\addtolength{\evensidemargin}{-1em}
+\addtolength{\textheight}{47pt}
+\addtolength{\topmargin}{-15pt}
+\setlength{\emergencystretch}{1.2em}
+\setcounter{topnumber}{2}
+\renewcommand{\topfraction}{.86}
+\renewcommand{\bottomfraction}{.80}
+\renewcommand{\textfraction}{.12}
+\raggedbottom
+\begin{document}
+\title[A single costly prefix]{A single costly prefix\\in exact online sampling}
+\date{30 December 2026}
+\keywords{Online sampling, partial observation, decision trees, rational certificates, Lean 4}
+\thanks{Working paper. No external peer review.}
+\thanks{\copyright\ 2026. Text and data under CC BY 4.0. Code under MIT}
+
+\newcommand{\Acc}{\mathcal A}
+\newcommand{\Dlt}{\mathcal D}
+\newcommand{\grp}{\mathcal H}
+\newcommand{\jall}{J_{\rm all}}
+\newcommand{\barE}{\overline E}
+\newcommand{\radius}{\frac{2994520}{2654090439}}
+\newcommand{\largeR}{\frac{1605102442283127218039}{56932761600000000000000}}
+\begin{abstract}
+A machine must return the exact histogram of a uniform sample at
+every possible stop in a stream. Compare its expected reads on each
+word with the sum of the local minimum costs. For five letters, five
+draws and fifteen arrivals, let $R$ be the worst accumulated excess
+and $A$ its uniform mean multiplied by $5^{14}$. The elementary
+bound $A\ge R$ is an equality precisely when the entire local excess
+is confined to one ordered prefix of length fourteen. We prove that
+equality is attainable for every rational $R$ from zero through
+$13/200$. On the other hand $A\ge2R-7237/50050$. The latter
+constant is exact for a continuation experiment with eleven known
+letters. The endpoint for the original problem lies between these
+two rational numbers. The proof combines a necessary private event,
+an exchange of partially observed histories and a finite system of
+dual inequalities. We give separately the smaller interval proved
+in Lean and the extensions using exact arithmetic certificates.
+\end{abstract}
+\maketitle
+\markboth{A SINGLE COSTLY PREFIX}{A SINGLE COSTLY PREFIX}
+
+\section{How far can a mean conceal a worst case?}
+
+Fix an alphabet $\Acc=\{0,1,2,3,4\}$. A stream arrives one letter
+at a time. Before learning whether the stream ends at a given
+arrival, a machine decides whether to inspect that letter. At a stop
+it must return the histogram of five positions drawn uniformly
+without replacement, using all the available positions if there are
+fewer than five. The requirement holds separately on every input
+word of length at most fifteen.
+
+There is a lower bound for the cost of the next decision when the
+whole past word is given. A single finite machine attains these
+bounds at \emph{all} prefixes through the stated horizon
+\cite{fifteen}. This enables a precise question about stability.
+If a machine spends an extra $R$ expected reads on its worst word,
+how small can the average excess be?
+
+A uniform word has probability $5^{-15}$. But a charge for the last
+decision cannot depend on the last letter. A single exceptional
+prefix of length fourteen has five continuations, giving a first
+lower bound $R/5^{14}$ on mean excess. Whether this lower bound can
+actually be attained is a question about information. A machine that
+skipped one earlier letter may fail to recognize that exceptional
+prefix. Our constructions and obstructions exploit this same
+restriction in opposite directions.
+
+\begin{theorem}[Main bounds]\label{thm:main}
+In the finite rational policy model of Section~\ref{sec:model}, let
+$R$ be the worst word excess, $\barE$ its uniform mean and
+$A=5^{14}\barE$. Then
+\begin{equation}\label{eq:main}
+ A\ \ge\ \max\{R,\,2R-B\},\qquad B=\frac{7237}{50050}.
+\end{equation}
+For every rational $0\le\delta\le13/200$ there exists an exact
+policy with $A=R=\delta$. The largest possible $R$ on the line
+$A=R$ is rational and lies in $[13/200,B]$.
+\end{theorem}
+
+\begin{figure}[tb]
+\centering
+\vectorFig{single-prefix.pdf}
+\caption{A lower bound on $A$ as a function of $R$. The thick
+segment is attained. The horizontal band marks the range in which
+the endpoint of equality lies. No attainment on the steeper line is
+asserted.}
+\label{fig:gap}
+\end{figure}
+
+For example, $\delta=13/200$ gives mean excess
+$13/(200\cdot5^{14})$, approximately $1.065\cdot10^{-11}$
+reads. It is invisible to many practical estimates of an average
+even though the charged word sees a difference of $0.065$ reads.
+No timing claim follows from this observation. The constructions
+may use considerable additional state.
+
+\subsection{Which constants solve which problems?}
+Table~\ref{tab:scope} distinguishes a guarantee for every optimal
+machine, results obtained by selecting and modifying specific
+machines, and bounds in experiments granting information for free.
+
+\begin{table}[tb]
+\centering
+\caption{The first three rows give attainable lower bounds on the
+endpoint for the original problem. The last two give sharp maxima in
+the indicated continuation experiments.}\label{tab:scope}
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Claim & Size in reads & Evidence\\
+\midrule
+Every optimum
+ & $0.00112826\ldots$ & Lean and deletion prices\\[3pt]
+One certified machine
+ & $0.02819294\ldots$ & Lean and a table path\\[3pt]
+After exchanges
+ & $13/200$ & Rational flow checks\\[3pt]
+Known first twelve
+ & $883/6006$ & Three-arrival flow\\[3pt]
+Known first eleven
+ & $7237/50050$ & Primal and dual\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Related models}
+Reservoir sampling provides a simple feasible strategy
+\cite{vitter}. We follow the stopped-law model of
+\cite{collection,fifteen,private}, where the histogram alone
+must have its prescribed distribution. The companion study
+\cite{paths} concerns optimal savings under laws on input words.
+Here the input law for the mean is uniform and fixed. We vary the
+machine while preserving correctness on every word.
+
+A useful analogy is with nonnegative literal representations of
+randomized decision trees. Kaniewski, Lee and de Wolf
+\cite[Theorem 9 of the preprint]{klw} characterize query complexity
+in expectation for nonnegative functions on the Boolean cube by
+the degree of such representations. In Section~\ref{sec:delete}
+we study the \emph{mass} of paths that use every available query
+in an ordered, five-letter sampling problem. The mass calculation
+alone does not enforce chronology, flow conservation at each
+decision or exact answers at earlier stops. We restore those
+constraints explicitly in the later sections.
+
+\section{Observable laws and local excess}\label{sec:model}
+
+A policy has a finite set of states and a rational initial law.
+Each state has a probability of reading the next letter, fixed
+before both the letter and the stop signal. Given the decision,
+the machine specifies a law of the answer on a stop and a law of
+the next state on continuation. Only a read may use the incoming
+letter. All probabilities are rational. A clock may be included in
+the state. Inputs are fixed independently of the private coins.
+Correctness at different potential stops refers to separate
+experiments. There is no prescribed coupling of hypothetical answers.
+
+For a word $w$ let $x=x(w)$ be its count vector and $e_i$ the
+coordinate vector of letter $i$. Use $|x|=\sum_i x_i$. At a stop
+the law required for the answer $y\in\{0,\ldots,5\}^5$ is
+\[
+  P_x(y)=\ind_{\{|y|=s\}}\frac{\prod_i\binom{x_i}{y_i}}{\binom{|x|}{s}},
+  \qquad s=\min(5,|x|).
+\]
+For vectors of answer masses let $|v|$ denote their sum, $\wedge$
+the coordinatewise minimum, and write $v\le v'$ coordinatewise.
+After $w$ the joint mass of skipping and answering $y$ cannot
+depend on the new letter $a$. Thus it is bounded by the common
+mass
+\begin{equation}\label{eq:meet}
+ S_w=\bigwedge_{a\in\Acc} P_{x+e_a},\qquad
+ M_w^a=P_{x+e_a}-S_w,\qquad c_w=1-|S_w|.
+\end{equation}
+A machine that knows the past and need solve only this step can
+use these masses directly. The first five letters are compulsory,
+since at any earlier prefix different next letters require different
+point masses.
+
+Every exact policy $q$ determines a vector $D_w$ for $|w|<15$.
+Its two stopped masses on the next arrival are necessarily
+\begin{equation}\label{eq:defect}
+   S_w-D_w,\qquad M_w^a+D_w,\qquad 0\le D_w\le S_w .
+\end{equation}
+Its read probability is $c_w+e(w)$ where $e(w)=|D_w|$.
+These vectors are observed after aggregating over all private
+states reached on $w$. Choosing them separately at every prefix
+does not ensure that a single policy can realize them.
+
+Use $v_{:j}$ for the first $j$ letters of $v$. Define
+\begin{align*}
+ E(v)&=\sum_{j=0}^{14}e(v_{:j}),&
+ R&=\max_{v\in\Acc^{15}} E(v),&
+ \barE&=5^{-15}\sum_{v\in\Acc^{15}} E(v).
+\end{align*}
+A policy is optimal when $R=0$. This term refers throughout to
+the word-specific lower bound~\eqref{eq:meet}.
+
+\begin{proposition}[Equality profile]\label{prop:line}
+For any exact machine, $A=5^{14}\barE\ge R$.
+Equality holds if and only if there is some $w\in\Acc^{14}$ such
+that $e(z)=R\,\ind_{\{z=w\}}$ for every $|z|<15$.
+\end{proposition}
+\begin{proof}
+Expand the uniform average over prefixes,
+\begin{equation}\label{eq:tree}
+    A=\sum_{j=0}^{14}5^{14-j}\sum_{|z|=j} e(z).
+\end{equation}
+Choose a word with excess $R$. Each prefix on that word contributes
+with weight at least one, and strictly more than one if its length
+is below fourteen. Every other contribution is nonnegative. Equality
+therefore forces the claimed profile. Conversely, substitute the
+profile into~\eqref{eq:tree}. For $R=0$ any $w$ will do.
+\end{proof}
+
+\subsection{Flows on observed histories}\label{sec:flows}
+A transcript records a read letter or a symbol $*$ for a skip at
+each step. Let $\Sigma=\Acc\cup\{*\}$. A transcript $h$ is compatible
+with a true word $w$ of the same length, written $h\sim w$, if its
+read letters agree. Let $B_h$ denote the probability of observing
+$h$ on continuation, and $V_h(y)$ the joint mass of $h$ and answer
+$y$ if stopped at its last step. These quantities are the same for
+all compatible true inputs. This follows by induction from the
+restriction on skips. Use $B_\varnothing=1$, and at terminal depth
+use $B_h=|V_h|$ by convention. The complete conditions on the flow
+are nonnegativity and
+\begin{align}
+  |V_h|&=B_h\quad (h\ne\varnothing),&
+  B_{h*}+B_{ha}&=B_h\quad(a\in\Acc),                     \label{eq:balance}\\
+  \sum_{h\sim w} V_{h*}&=S_w-D_w,&
+  \sum_{h\sim w} V_{ha}&=M_w^a+D_w .                     \label{eq:flows}
+\end{align}
+The last three equations that mention children apply at nonterminal
+histories. In~\eqref{eq:flows} the compatibility sum runs over the
+transcripts through $w$, before that child.
+
+Conversely, any rational solution gives a finite policy. Retain the
+transcript as state. Divide child masses by $B_h$ at every positive
+node to obtain the unconditional branch probabilities, and divide
+each nonzero answer vector by its sum on that branch. Choose arbitrary
+legal rows at zero nodes and after the required horizon. In particular
+one may separate stopped answers from continuing subtrees of the
+same total mass. One need not retain which private state supplied
+which part of a transcript.
+
+For a fixed exceptional prefix $w$, impose $D_z=0$ for $z\ne w$.
+Equations~\eqref{eq:balance}--\eqref{eq:flows} and the coordinate
+bounds on $D$ form a bounded rational polytope. Maximize $|D_w|$.
+A nonempty rational polytope attains this linear optimum at a rational
+point. There are finitely many $w$, and a zero-excess policy is
+available. Mixing the maximizing policy with a zero-excess one
+shows that the attainable equality set is a closed interval in the
+rational line. This proves the endpoint assertion of
+Theorem~\ref{thm:main} once its two numerical bounds are established.
+
+\section{A compulsory private event}\label{sec:delete}
+
+Fix an optimal machine. On a given $w$ of length fourteen, let
+$J(w)$ be the joint probability of reading all fourteen letters,
+skipping the next one and returning $\mathbf 1=(1,1,1,1,1)$ at that
+stop. Let $\jall(w)$ sum the same event over all answers. These are
+unconditional private probabilities on a fixed word. They include
+reads whose contents were later forgotten. In transcript notation,
+$J(w)=V_{w*}(\mathbf1)$ and $\jall(w)=B_{w*}$.
+For $x=x(w)$ the observable mass of the skip and this answer is
+\begin{equation}\label{eq:commonH}
+ H(w)=S_w(\mathbf1)=\frac{\prod_i x_i+\min_i\prod_{j\ne i}x_j}{3003},
+\end{equation}
+since $\binom{15}{5}=3003$. There is no conditioning on a skip.
+
+\begin{lemma}[Deletion prices]\label{lem:deletion}
+Fix the first five letters. Let $\lambda$ be a function of the
+remaining nine letters of $w$ such that its sum along every line
+obtained by varying one of them is nonpositive. Then, summing over
+the $5^9$ suffixes,
+\[
+   \sum_w\lambda(w)H(w)
+     \le\sum_w\lambda(w)J(w).
+\]
+In particular a price bounded above by one yields a lower bound
+on $\sum_w J(w)$. For any price with positive part of nonzero sum,
+\[
+   \max_w J(w)\ge
+        \frac{\sum_w\lambda(w)H(w)}{\sum_w\lambda(w)_+}.
+\]
+\end{lemma}
+\begin{proof}
+A transcript $h$ contributing to $H-J$ misses some position.
+It lies after the compulsory start. Its contribution is a
+nonnegative constant on the set of compatible words, which is a
+union of whole lines along that position. The signed sum of this
+contribution is nonpositive. Add over the transcripts and use
+nonnegativity of $J$.
+\end{proof}
+
+\subsection{A certificate with five nonzero covered prices}
+Start with the word $33444$. Among the next nine letters require
+that only $0,1,2$ occur, setting the price to zero if either other
+letter occurs. For a suffix missing any of $0,1,2$ within this
+restriction set the price to $-3$. Otherwise sort the three counts
+in increasing order. Table~\ref{tab:five} lists every nonzero
+remaining price. Set all unlisted prices to zero.
+
+\begin{table}[htb]
+\centering
+\caption{A short deletion certificate. The third row is the number
+of ordered suffixes, including all distinct assignments of the three
+counts.}\label{tab:five}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Sorted counts &135&144&225&234&333\\
+\midrule
+$\lambda$ & $-2$ & $3$ & $2$ & $-1$ & $2$\\
+Words & $3024$ & $1890$ & $2268$ & $7560$ & $1680$\\
+$3003 H$ & $108$ & $120$ & $144$ & $180$ & $216$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To check the sign condition, a line already containing $3$ or $4$
+has zero prices. For eight positions over the three allowed letters,
+if at least one type is missing, two completions have price $-3$
+and the third has price at most three. Otherwise the sorted counts
+are $116,125,134,224$ or $233$. The sums over the three completions
+are zero in each case. The two remaining letters always contribute
+zero. Thus
+\[
+  \sum_w3003\lambda H=45360,\qquad
+  \sum_w\lambda_+=13566,\qquad
+  \max_w J(w)\ge\frac{360}{323323}.
+\]
+
+\subsection{Sharp values of a relaxation}
+The deletion inequalities can be optimized at modest cost. Fix a
+five-letter start with counts $f$, let $z$ count the nine-letter
+suffix, and put $h(z)=3003H(w)$. Allocate each contribution to
+$3003(H-J)$ to one missing suffix position. Average over permutations
+of the nine positions. Contributions allocated to a position then
+depend on the other eight letters only through their counts.
+Consequently
+\begin{equation}\label{eq:relax}
+   h(z)=r(z)+\sum_{i:z_i>0}z_i b(z-e_i),\qquad r,b\ge0 ,
+\end{equation}
+where $r$ is the position average of $3003J$. The mean is unchanged
+and the peak cannot increase. Further averaging over permutations
+preserving $f$ retains these two properties. An uncovered endpoint
+has $h=0$ and forces every incident variable in~\eqref{eq:relax}
+to vanish. In particular $b$ vanishes if its eight-letter context
+together with $f$ fails to cover all five letters. One can complete
+that context without adding a missing letter.
+
+Let $w_z=9!/\prod_i z_i!$ count the words at each endpoint.
+The two objectives are the mean $\sum_z w_z r(z)/(3003\cdot5^9)$
+and the peak $\max_z r(z)/3003$.
+For the mean use $\lambda(z)\le1$. For the peak normalize
+$\sum_z w_z\lambda(z)_+=1$. In both cases check
+\begin{equation}\label{eq:lines}
+      \sum_i\lambda(v+e_i)\le0\qquad(|v|=8).
+\end{equation}
+Indeed, for each $v$, the coefficient
+$w_{v+e_i}(v_i+1)=9!/\prod_j v_j!$ is independent of $i$.
+The signed inequality follows by multiplication of~\eqref{eq:relax}.
+The primal and dual values agree separately for each objective in
+Table~\ref{tab:primal}. Equality is claimed for this relaxation only.
+An assignment of the $b$'s need not be consistent with earlier
+decisions of any sampler.
+
+\begin{table}[tb]
+\centering
+\caption{Optimal values of the deletion relaxation conditional on
+each start type. Starts count ordered words before relabelling. The
+two objectives use separate feasible witnesses.}\label{tab:primal}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$f$ & Starts & Mean & Peak\\
+\midrule
+00005 &5    & $384/279296875$ & $1/15015$\\
+00014 &100  & $25488/1955078125$ & $160/357357$\\
+00023 &200  & $114612/1955078125$ & $360/323323$\\
+00113 &600  & $12164982/155568359375$ & $14475/14316302$\\
+00122 &900  & $3791644/29326171875$ & $2994520/2654090439$\\
+01112 &1200 & $35828388/197462890625$ & $5/4433$\\
+11111 &120  & $98961/391015625$ & $39399/40839799$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For an exact check, the file \fl{deletion.json} supplies both
+nonnegative coefficients and signed prices. Missing uncovered prices
+are set to $-4$. Expand the certificates under simultaneous sorting
+of the pairs $(f_i,f_i+z_i)$. Check all $7\binom{12}{4}=3465$ labelled
+lines and all $7\binom{13}{4}=5005$ labelled endpoints per objective
+using~\eqref{eq:relax}--\eqref{eq:lines}. The expansions do not
+assume invariance of the actual policy. The direct price proofs in
+Lean apply to arbitrary optimal machines.
+
+\begin{corollary}\label{cor:obligation}
+Every optimal machine satisfies
+\[
+   5^{-14}\sum_w J(w)\ge\frac{9336101934552}{68741768798828125},
+   \qquad
+   \max_w J(w)\ge\radius .
+\]
+The lower bound for the peak holds already among words starting
+with $23344$.
+\end{corollary}
+\begin{proof}
+Average the mean column over the $3125$ starts. For the peak,
+use the row $00122$ on the specified ordered start. The
+certificate for that row holds independently of the order of the
+five compulsory letters, by the line test.
+\end{proof}
+
+\section{Turning a private event into a local charge}\label{sec:charge}
+
+\begin{lemma}[Recognized prefix]\label{lem:recognize}
+If an optimal policy has $\jall(w)\ge r$ on a length-fourteen word,
+then for every rational $0\le\delta\le r$ it admits a modification
+with local excess $\delta$ at $w$ and zero elsewhere.
+\end{lemma}
+\begin{proof}
+Retain a flag recording whether every letter so far has been read
+and has matched the prescribed prefix. A skip or mismatch clears
+the flag permanently. Before the last decision an active flag after
+fourteen reads is possible only on $w$. When active, replace a
+fraction $\delta/\jall(w)$ of the skip mass by a read that ignores
+its input and returns the same answer or uses the same continuation.
+If $\delta=0$, the original policy suffices. Apply the replacement
+to every incoming letter. Both total branch masses are consistent
+with the decision being taken before the letter and stop signal.
+All answer laws are unchanged and the increment in the probability of
+reading is exactly $\delta$ on $w$. The added memory is finite.
+\end{proof}
+
+Corollary~\ref{cor:obligation} therefore gives an interval from
+\emph{every} optimal machine. A larger interval follows by inspecting
+a particular certified one. In the construction of~\cite{private}
+start at the count vector $(3,2,0,0,0)$. Follow the nine local
+letter indices
+\[
+             4,\ 4,\ 4,\ 4,\ 4,\ 2,\ 2,\ 2,\ 4 .
+\]
+These indices are expressed in the successive representative
+frames of the certificate. They are not asserted to be the nine
+letters in the original alphabet. At each step apply the current
+inverse relabelling to obtain a true next letter. The checked
+transition transports the full-read contribution to the next
+representative. The terminal node is 18464. Its residual skip
+mass after subtracting the contributions already assigned to
+partially informed histories gives
+\begin{equation}\label{eq:formal}
+       \jall(w)\ \ge\ r_{\rm tab}:=\largeR.
+\end{equation}
+This is between 24 and 25 times the universal lower bound in
+Corollary~\ref{cor:obligation}. The use of all seven start witnesses
+is important. The bare existence of some optimal policy does not by
+itself identify the entries of this one. The proof in
+\fl{Wider.lean} constructs a witness retaining the indicated start
+and supplies the other six branches separately.
+
+\subsection{A limitation of the recognition argument}
+One cannot hope to determine the endpoint of equality by maximizing
+the particular event used in Lemma~\ref{lem:recognize} alone.
+There is a short counterexample at three letters, three draws and
+horizon six. The certificate in \fl{small.py} gives an exact machine
+with $e(00112)=11/20$ and all other costs minimal. On the specified
+word its probability of five initial reads is $8/20$.
+
+In fact every machine optimal through step five on this start has
+probabilities $5/20$ and $8/20$ of skipping positions four and five
+on this word. The double skip cannot depend on either letter. Its
+stopped answer law is bounded by the common part over all nine
+completions of $001$, of mass $2/20$. Thus the probability of
+reading both is at most $(20-5-8+2)/20=9/20$. This is less than
+the attainable charge. In fact the $9/20$ upper bound holds on every
+word. In units of $1/20$, the fourth skip mass, the smallest fifth
+skip mass over fourth letters, and the double-skip bound give
+$(5,8,2)$ for each start type $000$ and $001$, and $(10,10,6)$
+for $012$. These quantities depend only on the start histogram up to
+relabelling, so the three cases cover all ordered starts.
+The script \fl{examples.py} also checks all $3^5$ words directly.
+
+To check attainment, the small certificate
+specifies stopped masses at all histories with a skip for each
+compulsory start type and a special copy of $001$. The remaining
+masses are determined by subtraction from the required law.
+The checker verifies every balance and stop in units of $1/20$.
+Use the special copy only on the indicated ordered start. Otherwise
+select the ordinary table by the histogram of the known start and
+relabel the letters to match its counts.
+
+\section{Exchanging observed histories}\label{sec:exchange}
+
+The rest of the lower bound is an explicit construction using the
+start $00000$ of the certificate of~\cite{private}. All tables refer
+to that machine before any exchanges. We give enough information
+to reproduce the arithmetic, including how to recover a physically
+observed history when the machine has subsequently forgotten a read.
+The argument in this section and the next is outside Lean.
+
+On the all-zero input let $F_j$ be the probability of reading all
+of positions $1,\ldots,j$ and put $L=\jall(0^{14})$. The following
+values are rounded for orientation only.
+\[
+\begin{array}{c|ccccc}
+ & F_{11}& F_{12}& F_{13}& F_{14}& L\\
+\hline
+ & .08145195&.05727544&.03780071&.03119148&.00826079
+\end{array}
+\]
+We seek a new optimal machine with larger $\jall(0^{14})$. On
+a path that had already skipped a letter we can replace a read
+with a skip, transferring the read to a path that knows the entire
+past. This is safe only if the two changes compensate on \emph{every}
+true word compatible with the earlier skips. The main work is to
+find enough mass for all these compensations at once.
+
+\subsection{Which histories exchange mass?}
+Use a set $J$ of positions among $6,\ldots,14$ to describe a transcript
+that skips just those positions through time fourteen and reads zero
+elsewhere. Let $v_J$ be its probability together with a skip at
+position fifteen. The only possible stopped answer to that skip is
+$Y_0=5e_0$. Write $Y_a=4e_0+e_a$ for each $a\in\Acc$.
+We shall exchange the following amounts,
+\begin{align}
+  W_{15}&=F_{14}-L,& W_{14}&=F_{13}-F_{14}, \notag\\
+  W_{13}&=F_{12}-F_{13},& W_{12}&=13/200-F_{12}.              \label{eq:budgets}
+\end{align}
+Each is positive and $L+\sum_t W_t=13/200$.
+
+For step $t$ choose nonnegative rational amounts $u_{tJ}$ with
+\begin{align}
+  &\varnothing\ne J\subseteq\{6,\ldots,t-1\},\quad
+     \min J\le11\qquad\text{whenever }u_{tJ}>0,                 \label{eq:support}\\
+  &\sum_J u_{tJ}=W_t,\qquad \sum_t u_{tJ}\le v_J.               \label{eq:supply}
+\end{align}
+A partial transcript with mask $J$ will supply a subtree of mass
+$u_{tJ}$ just at this decision. Its read observations through $t-1$
+are all zero. For a true prefix $w$ of length $t-1$ starting with
+five zeros let $D(w)$ be the set of its nonzero positions. This
+supply applies on $w$ if and only if $D(w)\subseteq J$, so that
+the total amount to be exchanged on the fully read history $w$ is
+\begin{equation}\label{eq:demand}
+                M_t(w)=\sum_{J\supseteq D(w)}u_{tJ}.
+\end{equation}
+The notation $M_t(w)$ is a scalar demand, distinct from the read
+vector $M_w^a$ in~\eqref{eq:meet}.
+
+\begin{figure}[tb]
+\centering
+\vectorFig{allocation.pdf}
+\caption{For each exchange, the fraction of $W_t$ assigned to masks
+containing a given position. One mask may contain several positions,
+so row sums need not be $100\%$. A dash denotes an unavailable position.
+The certificate uses integer weights with denominator $10\,000$.}
+\label{fig:masks}
+\end{figure}
+
+\subsection{What is removed from partial histories?}
+At $t=15$ take $u_{15,J}$ from the partial skip with answer $Y_0$.
+Replace it by the same amount of reading, returning $Y_a$ on a read
+of $a$. On each compatible fully read history, replace
+$M_{15}(w)$ of read mass returning $Y_a$ for each $a$ by a skip
+returning $Y_0$. This operation has a single skip row independent of
+the incoming letter. On $0^{14}$ it consumes the entire previous
+read mass after fourteen reads. Indeed for any prefix of zeros the
+common stopped law has mass only at $Y_0$, and the minimum-cost read
+law for input $a$ has mass only at $Y_a$. By nonnegativity this
+support restriction holds on every compatible partial history too.
+
+At each $t\le14$ take a \emph{read subtree} from the partial history.
+For each letter $a$ its incoming mass is $u_{tJ}$ and its answer on
+an immediate stop is $Y_a$. If $a=0$, the designated part reads
+all remaining positions through fourteen on a continuation of
+zeros, then skips position fifteen. If $a\ne0$, continue with a
+subtree of the same mass supported by the original read branch.
+At every subsequent read before the final skip make the same
+extension on the first nonzero input. This describes a family of
+subtrees determined by earlier observations, with a prescribed
+branch on zero inputs. It does not test the value of an unread
+letter.
+
+\begin{lemma}[Simultaneous reservation]\label{lem:reserve}
+The inequality on supplies in~\eqref{eq:supply} suffices to obtain
+the stated read subtrees and final skips at the partial histories,
+all as disjoint parts of the original flow.
+\end{lemma}
+\begin{proof}
+Work first in the restriction of the transcript tree to the zero
+input. Split each terminal mass $v_J$ into the prescribed parts
+and a remainder. Flow conservation gives enough mass for all
+reserved paths at every ancestor. A reserved read of zero of total
+mass $b$ requires a read of the same mass for each other possible
+letter. By~\eqref{eq:balance} that branch has as much original
+mass as the zero branch. Allocate the same fractions of its entire
+subtree to the reservations, including its answer on a stop.
+After a nonzero read this branch contains no later prescribed
+all-zero observation. All earlier prescribed skips have only one
+child, independent of the hidden letter. Induction over the tree
+therefore gives legal disjoint pieces. The stopped answers used
+before a deviation have exactly the support stated above.
+\end{proof}
+
+\subsection{What replaces these reads?}
+For each $t=12,13,14$ we require a single normalized subtree $K_t$
+starting with a skip at $t$, independent of the earlier true prefix.
+At each fully read $w$ it must fit, cell by cell, within the original
+skip subtree there when multiplied by $M_t(w)$. For $M_t(w)=0$
+there is no requirement. A cell consists of a subsequent observed
+transcript and a stopped answer, including the immediate stop at $t$.
+
+Move $u_{tJ}K_t$ to the partial history in place of its reserved
+read subtree. On each compatible full history $w$, remove $M_t(w)K_t$
+and install all the corresponding reserved read subtrees. Each
+full history knows $w$ and can determine which masks are compatible.
+The partial history uses only the single common $K_t$. All new masses
+are nonnegative if the stated capacities hold. Since each piece and
+its replacement satisfy the same incoming balance, the differences
+also satisfy every balance. The total difference in stopped laws,
+even separately for the last read and skip, vanishes on each true
+word. To see it, fix the prefix $w$ and any actual continuation.
+The contribution subtracted at each compatible partial history
+appears exactly once at the fully read history and conversely.
+Sum this identity before averaging over the input.
+
+These modifications can be superposed. The original full histories
+consumed at steps $12,13,14$ have different positions of the first
+skip. The full history used at fifteen reads all fifteen letters.
+By~\eqref{eq:support}, all partial supplies already have a skip by
+eleven. They are disjoint from these full histories. Within the
+partial supplies use Lemma~\ref{lem:reserve}. All pieces are chosen
+from the original flow, even if a replacement would pass through
+a history affected by another exchange.
+
+On the zero input the contribution to $\jall$ grows by $W_{15}$
+from the last decision and by $W_t$ from each previous exchange.
+No removed piece contributed to this event. Therefore the resulting
+optimal policy has
+\begin{equation}\label{eq:lower}
+                 \jall(0^{14})=13/200.
+\end{equation}
+Its decisions through step eleven can be left unchanged after
+projecting away the additional memory of observations.
+The machine may remember the order and the actual mask even if
+the original machine forgot both. This construction does not bound
+its number of states.
+
+\section{Reproducing the exchanges}\label{sec:capacity}
+
+\subsection{Recovering actual transcripts}
+The certificate for start $00000$ groups the first seven positions
+after this start by retained counts, before a final block of three
+decisions. Use its integer unit
+$U=224172748800000000000000$. At a fixed true early count vector
+$u$ for positions starting at six, with $|u|\le7$, let $g\le u$
+be the retained counts and $m(u,g)=\prod_i\binom{u_i}{g_i}$.
+Denote by $B_u(g)$ the mass of that state in units of $1/U$.
+For $g\ne u$ this is the stored mass per copy multiplied by
+$m(u,g)$. For $g=u$ it is the residual $U-\sum_{g<u}B_u(g)$.
+Here $g<u$ means $g\le u$ and $g\ne u$.
+
+Let $T^*_{u}(g,r)$ and $T^a_{u}(g,r)$ be the unconditional transfer
+masses in the same integer units for a skip or a read of $a$.
+Multiply each stored transfer by $m(u,g)$. The one kind of transfer
+not stored directly is the read from $g=u$. For $u'=u+e_a$ recover it
+by conservation,
+\begin{equation}\label{eq:resid}
+ T^a_u(u,r)=B_{u'}(r)-\sum_{g\le u}T^*_u(g,r)
+                        -\sum_{g<u}T^a_u(g,r).
+\end{equation}
+The sum over $r$ of the skip and read row is $B_u(g)$ for each $a$.
+For a specified actual observation transcript, propagate masses
+$\pi(g)$ starting with $\pi(0)=1$. On its next symbol $d$ update by
+\[
+           \pi'(r)=\sum_{g:\pi(g)>0}\pi(g)\frac{T^d_u(g,r)}{B_u(g)} .
+\]
+Fill hidden letters with zero in this computation. They do not affect
+the observed transcript probability. The denominator is positive
+on every contributing state. This step keeps track of physical
+reads, including transitions which forget the letter just read.
+
+At the end of the seven positions let $G$ denote their true counts.
+For a final-block transcript $h$ and output $y$, let $X(g,h,y)$ be
+its stored joint mass per copy, divided by $U$ and expressed in
+the original answer coordinates by the stored permutation.
+For a recorded partial history its contribution is
+\begin{equation}\label{eq:weights}
+  \sum_g \frac{\pi(g)m(G,g)U}{B_G(g)} X(g,h,y) .
+\end{equation}
+Only positive $\pi(g)$ enter. In this block a partial state
+$(g,h)$ sends each continuing branch to $(g,hd)$ for its observed
+symbol $d$, without changing $m(G,g)$. Each partial destination
+receives exactly its stored mass from the unique predecessor,
+or from the stored skip grant when a fully informed history first
+skips. In particular no additional read transition from a fully
+informed parent is needed to fill a partial destination in this
+block. The successive branch ratios telescope to the table mass
+divided by the incoming mass per copy at $g$. This gives
+\eqref{eq:weights} for the partial histories. The same formula
+works for total branch masses. If $g=G$ and $h$ has no skip, the total per copy
+is obtained from $B_G(G)/U$ by subtracting the first-skip masses
+at the successive proper prefixes of $h$. Fully informed stopped
+read rows use the residual of~\eqref{eq:flows}. In particular
+one must not identify $\pi(G)$ with the full probability of
+having read the actual positions.
+
+\subsection{A finite list of capacities}
+The four lists in \fl{schedule.json} are ordered by $t=15,14,13,12$.
+An entry with key $j_1\cdots j_s$ and value $z$ means
+$J=\{6+j_1,\ldots,6+j_s\}$ and $u_{tJ}=zW_t/10000$.
+The lists have $14,13,57,22$ entries and use 88 distinct masks.
+The smallest slack $v_J-\sum_t u_{tJ}$ among used masks is at
+least $4.014\cdot10^{-8}$. Equations~\eqref{eq:resid}--\eqref{eq:weights}
+give the full supplies and the values in~\eqref{eq:budgets} as
+rational numbers.
+
+\paragraph{Position fifteen.}
+For a nonzero neighbour of $0^{14}$ it suffices to take the fully
+informed part of the read row, a subset of the physically fully
+read contribution. Its available mass at $Y_a$ is
+\begin{equation}\label{eq:neighbour}
+ \frac{\binom{14-|D(w)|}{4}}{3003}
+   -\sum_{(g,h)}m(G,g)X(g,ha,Y_a).
+\end{equation}
+Here $h$ is compatible with positions thirteen and fourteen.
+The sum covers all compatible retained counts and transcripts
+except the fully informed pair. The first term is the unmodified
+optimal read mass of $Y_a$, by counting the four retained zeros
+alongside the new letter. The letter set of $Y_a$ omits a type,
+so no all-ones correction enters this formula. For every $a$,
+\eqref{eq:neighbour} must be at least $M_{15}(w)$.
+The tests group the nonzero neighbours by the number of nonzero
+letters in positions six through twelve and by whether each of
+the last two is nonzero. Taking minima over labelled histograms
+and last letters gives 2945 tests, covering 5968 neighbouring
+prefixes. For $0^{14}$ use the full actual contribution $F_{14}-L$.
+
+\paragraph{Positions fourteen and thirteen.}
+Take $K_t$ to be the original full-history skip subtree on the
+zero prefix divided by $W_t$. The root is a skip with answer
+$Y_0$. For step fourteen there are seven cells to compare, one
+at the root and six for the next decision. For step thirteen
+there are 67 listed cells through horizon fifteen. For example,
+after reading a nonzero $a$ at step fourteen a skip can answer
+$Y_0$ or $Y_a$. A read of $b$ can answer $Y_b$ or
+$3e_0+e_a+e_b$. Check the cell sums at every branch. The support
+and balances exhaust the available root mass, so unlisted cells
+can be set to zero. Using~\eqref{eq:demand}, the proportional
+tests concern 241 full prefixes at fourteen and 6125 at thirteen,
+including the zero prefix.
+
+\paragraph{Position twelve.}
+Only a fraction of the full-history skip at twelve must move.
+Taking a common fraction of every cell is unnecessarily restrictive.
+For each prefix with $M_{12}(w)>0$, divide the available cells of
+the original full-history skip subtree by $M_{12}(w)$. Take coordinate
+minima over all such prefixes. Use only answer $Y_0$ at the root and
+the support of the zero-prefix subtree below it. Let $c(h,y)$ be the
+resulting ceilings, indexed by transcripts \emph{after} the skip at
+twelve, so the root is $\varnothing$. The available root mass at
+$Y_0$ is obtained from the common answer mass
+$\binom{x_0(w)}{5}/\binom{12}{5}$ by subtracting stored partial
+contributions for the fully informed state, then including all
+physically fully read histories by the propagation above.
+
+\begin{lemma}[Common continuation]\label{lem:cap}
+Define $U(h)=\sum_y c(h,y)$ at depth three. At smaller depths set
+\begin{equation}\label{eq:back}
+ U(h)=\min\left\{\sum_y c(h,y),\
+                   U(h*)+\min_{a\in\Acc}U(ha)\right\}.
+\end{equation}
+A normalized common subtree within the ceilings exists exactly when
+$U(\varnothing)\ge1$.
+\end{lemma}
+\begin{proof}
+Every possible incoming mass must fit under the stopped-answer
+ceilings. Its continuation must split between the skip and a read
+of the same total mass for every letter. This proves necessity.
+Conversely take any $b\in[0,U(h)]$. Fill the stopped-answer
+capacities greedily to total $b$. For continuation allocate
+$\min(b,U(h*))$ to the skip, and the difference to each read.
+The difference fits even the smallest read capacity. The child
+subtrees are disjoint, so induction implements these masses.
+All choices can be rational for rational data.
+\end{proof}
+
+The certificate uses 1737 full prefixes and 642 nonzero candidate
+cells below the root. The recursion visits $1+6+36+216=259$ nodes.
+For some long products the checker uses integer lower bounds on a
+grid of mesh $10^{-18}$. At a nonnegative transfer it multiplies
+a lower bound by the exact nonnegative coefficient, then rounds
+\emph{down} before summing. The same direction is used for
+the final cell masses, before division by exact positive demands.
+Only positive sums, minima and products are applied to these
+lower bounds. Subtractions used to recover the original transfer
+tables are exact. The resulting root capacity is at least
+$1.000254278$. The script also constructs the normalized flow by
+the recursion in the proof. Thus the original capacities suffice.
+
+\begin{proof}[Proof of the lower part of Theorem~\ref{thm:main}]
+The verified capacities give the four disjoint exchanges of
+Section~\ref{sec:exchange}. By~\eqref{eq:lower} and
+Lemma~\ref{lem:recognize}, every rational $\delta\le13/200$ with
+$\delta\ge0$ can be charged at $0^{14}$ alone. Proposition~\ref{prop:line}
+gives equality.
+\end{proof}
+
+A separate three-exchange certificate leaves the actual decision
+process unchanged through step twelve after projection. In this
+variant replace $\min J\le11$ in~\eqref{eq:support} by $\min J\le12$.
+There is no exchange at twelve, so the two classes of histories
+remain disjoint. The file \fl{simpleplan4.json} uses denominator
+$500$ for these three lists. The construction uses
+$W_{15},W_{14},W_{13}$ in~\eqref{eq:budgets} and reaches
+$\jall(0^{14})=F_{12}$. This is best for that event under the added
+preservation requirement, since reading all fourteen positions
+implies reading the first twelve. No such optimality is inferred
+for the four exchanges with only eleven positions preserved.
+
+\section{An obstruction from the last three arrivals}\label{sec:three}
+
+We now turn to upper bounds. First suppose all local excess is
+concentrated at one word $uij$, where $|u|=12$ and $i,j\in\Acc$.
+The prefix $u$ may be made known for free. Write $c=c_u$ and
+$d_k=c_{uk}$ for the optimal read probabilities at thirteen and
+fourteen. For the last arrival write
+\[
+  S_{kl}=S_{ukl},\quad M_{kl}^a=M_{ukl}^a,\quad
+  P_{kl}^a=P_{x(ukl)+e_a}.
+\]
+The right sides use definitions~\eqref{eq:meet}. In this section,
+subscripts of two letters on the left always include the fixed
+prefix $u$. Put
+\begin{align*}
+ p_*&=\left|\bigwedge_k S_{uk}\right|,&
+ e_*&=\left|\bigwedge_{k,l} S_{kl}\right|,&
+ s_k&=\left|\bigwedge_l S_{kl}\right|.
+\end{align*}
+The first quantity bounds the probability of skipping both positions
+thirteen and fourteen. The second bounds that of skipping all three.
+The third bounds a skip of the last two given the \emph{input} $uk$,
+with no conditioning on private decisions.
+
+Fix the last letter $a$ and suppress the superscript $a$ on
+$M$ and $P$. The following three read vectors bound pieces missing
+one of the last two prefix letters,
+\begin{align*}
+ L_{ij}&=P_{ij}\wedge\bigwedge_{k\ne i}M_{kj},&
+ \widetilde L_{ij}&=P_{ij}\wedge\bigwedge_{l\ne j}M_{il},&
+ H_k&=\bigwedge_l M_{kl}\quad(k\ne i).
+\end{align*}
+The vector $\widetilde L_{ij}$ equals $L_{ji}$ for these optimal
+tables, since the counts do not depend on order. We keep its
+different set of input words explicit. At the exceptional prefix
+we may use the whole law $P_{ij}$ as a cap for any read output.
+Let $\delta=e(uij)$.
+
+\begin{lemma}[Two hidden letters]\label{lem:three}
+For every $a$ and every $k\ne i$, put
+\[
+  Z=c+d_i-2+|S_{ij}|,\qquad
+  V_k=\big((M_{kj}\wedge(L_{ij}+H_k))+\widetilde L_{ij}\big)
+                                \wedge(P_{ij}+H_k).
+\]
+Then both bounds hold,
+\begin{align}
+  \delta &\le Z+e_*+|L_{ij}|+|\widetilde L_{ij}|,                \label{eq:first}\\
+  \delta &\le Z+d_k+p_*-1+s_k+|V_k|.                           \label{eq:second}
+\end{align}
+\end{lemma}
+\begin{proof}
+Count missing observations at positions thirteen and fourteen on
+the target, with multiplicity two if both are missing. Their
+expected number is $2-c-d_i$. On a skip at fifteen the contribution
+is at most $|S_{ij}|-\delta+e_*$, by counting the union and then
+the intersection. On a read at fifteen the two contributions
+are bounded by $L_{ij}$ and $\widetilde L_{ij}$. A missed letter
+can be changed without affecting the contribution of the transcript.
+This gives~\eqref{eq:first}.
+
+For~\eqref{eq:second}, add the mass of the event that position
+thirteen is read and fourteen is skipped on input $ukj$. Its
+probability is at least $1-d_k-p_*$. On a skip at fifteen, the
+extra mass and the target's double omission together skip the
+last two positions on $ukj$. Their total is at most $s_k$.
+The remaining union term is at most $|S_{ij}|-\delta$.
+
+On a read of $a$ at fifteen, let $T,U,V,W$ denote the vectors
+from observation patterns $**$, $*j$, $i*$ and $k*$ at positions
+thirteen and fourteen. They contribute $2T+U+V+W$. Coordinatewise,
+\begin{align*}
+  T+U&\le L_{ij},& T+V&\le\widetilde L_{ij},& T+W&\le H_k,\\
+  T+U+W&\le M_{kj},& T+U+V&\le P_{ij}.
+\end{align*}
+Group the contribution first as $(T+U+W)+(T+V)$ and then as
+$(T+U+V)+(T+W)$. The two upper bounds have minimum $V_k$.
+Adding the skip part and rearranging proves the result.
+\end{proof}
+
+\subsection{The exact result with a known twelve-letter prefix}
+Minimize~\eqref{eq:first}--\eqref{eq:second} over the available last
+letters and alternatives. There are 47 sorted count vectors $x(u)$,
+25 ordered pairs $(i,j)$, five choices of $a$ and 126 possible
+size-five outputs. All formulae can be evaluated in integer units
+of $1/18018$. The largest resulting upper bound is
+\begin{equation}\label{eq:free12}
+           2649/18018=883/6006 .
+\end{equation}
+Its single orbit has representative $x(u)=(0,2,2,2,6)$, $i=0$,
+$j=1$. The certificate \fl{three-step.json} reconstructs a matching
+flow. First use the optimal stopped masses at thirteen. For each
+action at fourteen allocate the mass after a hidden thirteenth
+letter within the meet of its five possible demand vectors, then
+use residuals for informed histories. The file gives the double
+skip amount, the partial terminal cells and the vector $D_{uij}$.
+Informed terminal rows again follow by subtraction. Direct checks
+cover $6+36+216=258$ nonempty transcripts and $5+25+125=155$ stops.
+On every other known twelve-letter prefix use an optimal conditional
+continuation. Such a continuation exists by conditioning the
+machine of~\cite{fifteen} on the fixed earlier input.
+
+This particular maximizing flow cannot be attached unchanged to an
+optimal twelfth step. In the flow, $V_{01*}$ is zero, using transcript
+notation for the three-arrival experiment. Suppose the twelfth
+letter is $b\in\{1,2,3,4\}$ and the previous counts are $x(u)-e_b$.
+Write $x_r=x(u)-e_b+e_r$ for the five possible completions. Split
+the skip of position twelve by the first subsequent skip, testing
+the target continuation $01$. The group skipping thirteen is
+bounded by $|\bigwedge_r S(x_r)|$, where $S(x)$ is the common law
+at counts $x$. Those reading thirteen and skipping fourteen have
+mass at most $|V_{0*}\wedge\bigwedge_r S(x_r+e_0)|$.
+The others must read fifteen since $V_{01*}=0$. Their mass is
+at most
+\[
+  \min_a\left|V_{01a}\wedge\bigwedge_{r\ne b}
+                M^a(x_r+e_0+e_1)\right|,
+\]
+where $M^a(x)$ denotes the corresponding optimal read vector.
+In units of $1/18018$ the sums of these three bounds for the
+four choices of $b$ are $10080$, $10296$, $10308$ and $10350$. All are
+strictly below $18018\cdot7/12$, the required twelfth-step skip
+mass. This calculation addresses only that one flow. To exclude
+all choices achieving~\eqref{eq:free12} we use a further level.
+
+\section{Four arrivals and a finite price certificate}\label{sec:four}
+
+Grant the first eleven letters for free. The local problem requires
+the optimal costs on arrivals twelve through fourteen, and on
+arrival fifteen except at one specified ordered prefix. Granting
+information enlarges the feasible set. An original policy can be
+simulated by initializing in its distribution after the given true
+input, with all earlier decisions continued.
+
+\begin{theorem}[Known start]\label{thm:four}
+With eleven initially known letters the maximum charge on one
+prefix is $B=7237/50050$. It is attained at a start with counts
+$(0,2,2,2,5)$ and distinguished continuation $(4,0,1)$, up to
+simultaneous relabelling and the order of the known start.
+\end{theorem}
+
+We describe the certificate and the finite verification of this
+statement. It uses no numerical tolerances. The input to each price
+table consists of a known count vector $x$ and a true suffix $t$
+of length $r\in\{2,3\}$, with $|x|+r=14$. The last decision follows
+$t$. In the notation below, $S_w$ and $M_w^a$ are computed at
+counts $x+x(w)$. Write $L_w^*=S_w$, $L_w^a=M_w^a$ for a read.
+A partial transcript contains at least one $*$.
+Only the distinguished last decision has $D_t=D$ potentially nonzero.
+
+\subsection{The coefficient system}
+The variables are the following nonnegative numbers.
+\begin{itemize}
+\item $B_h$ for each partial history $h$ with $1\le |h|\le r$.
+\item $Q_{ha}(y)$ for each such parent, $a\in\Sigma$ and each
+size-five answer. It is the stopped mass $V_{ha}(y)$.
+\item $D(y)$ for each $y$ with $S_t(y)>0$.
+\end{itemize}
+For $|h|\le r$ partial, put $T_{ha}=B_{ha}$ if $|h|<r$
+and $T_{ha}=\sum_y Q_{ha}(y)$ otherwise. The equality rows used
+in the certificate, named as in the data file, are
+\begin{align}
+  \text{pay}(h,a):\quad
+     &\sum_y Q_{ha}(y)-B_{ha}=0
+                       &&(|h|<r,\ a\in\Sigma),                \label{eq:pay}\\
+  \text{balance}(h,a):\quad
+     &T_{h*}+T_{ha}-B_h=0 &&(a\in\Acc),                        \label{eq:bal}\\
+  \text{skip}(w):\quad
+     &\sum_{h\sim w} B_{h*}=|S_w| &&(0\le |w|<r).              \label{eq:skip}
+\end{align}
+In~\eqref{eq:skip} the sum includes the fully observed history
+because its child ending with $*$ is partial. For $1\le |w|\le r$,
+$a\in\Sigma$, define $\epsilon_*=1$ and $\epsilon_a=-1$ on reads.
+The inequality rows are
+\begin{equation}\label{eq:law}
+  \text{law}(w,a,y):\quad
+  \sum_{\substack{h\sim w\\h\ {\rm partial}}}Q_{ha}(y)
+       +\ind_{\{w=t\}}\epsilon_aD(y)\ \le\ L_w^a(y).
+\end{equation}
+These inequalities leave the stopped masses at fully read parents
+as nonnegative residuals. Every actual policy yields feasible
+variables by~\eqref{eq:balance}--\eqref{eq:flows}. For the lower
+bound in this known-start problem we explicitly check all residuals
+and all balance equations, including those at fully read parents.
+
+For a proposed upper bound minimize $-\sum_yD(y)$.
+Give each equality a signed price and each inequality a nonpositive
+price. Require the weighted column sum to be at most $-1$ on
+every $D$ and at most zero on all other variables. Multiplication by
+nonnegative variables and summation then give
+\begin{equation}\label{eq:dual}
+   -\sum_yD(y)\ \ge\ \text{price}\cdot\text{right-hand side}.
+\end{equation}
+All coefficients may be checked one column at a time. For example
+the coefficient of $Q_{ha}(y)$ is the price of
+$\text{pay}(h,a)$ if $|h|<r$, plus the sum of all compatible
+$\text{law}(w,a,y)$ prices. At terminal depth replace the pay
+price by the balance price at $(h,a)$ for a read, or by the sum of
+the five balance prices for a skip. The $D(y)$ column has coefficient
+$\text{law}(t,*,y)-\sum_{a\in\Acc}\text{law}(t,a,y)$, where row
+names in arithmetic expressions denote their prices.
+
+Columns for a partial answer can be dropped if some compatible
+true word has zero capacity for it. For this test use $L_w^a(y)$,
+except that the target read has capacity $P_{x+x(t)+e_a}(y)$.
+This pruning needs a correction when we allow excess at other
+prefixes. Section~\ref{sec:robust} gives the correction.
+
+\subsection{Exhaustion and matching flow}
+In \fl{four-step.json} all omitted prices are zero. Divide each
+stored price by its own table's positive scale. The right-hand
+sides are evaluated as integers after multiplication by 72072.
+The file contains four tables with $r=2$ and ten with $r=3$.
+For a table with starting counts $x$ and suffix $t$, an orbit key
+is given by the sorted counts, the sequence $(x_{t_j})_j$, and
+the equality pattern of $t$. These data determine an orbit since
+we can match the distinguished letters first, then the remaining
+letters of each count.
+
+Enumerate the 47 sorted counts of a length-twelve start, each
+possible twelfth letter $b$ with positive count, and each ordered
+pair $i,j$. Subtract $e_b$ to obtain the eleven-letter counts.
+The enumeration has 4350 rows. The three-step inequalities
+of Lemma~\ref{lem:three} and the two lengths of price tables give
+the coverage in Table~\ref{tab:cases}. The count refers to the
+certificate ultimately used for a row. A three-arrival certificate
+may be used by granting one more known letter.
+\begin{table}[htb]
+\centering
+\caption{Coverage of all marked starts in the upper bound.}
+\label{tab:cases}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Inequalities used & Price tables & Rows\\
+\midrule
+Two hidden letters, explicit minima & 0 & 4318\\
+Three-arrival prices &4&8\\
+Four-arrival prices &10&24\\
+\midrule
+Total &14&4350\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The verifier checks 9412 nonzero prices and 195\,500 nonnegative
+columns. The largest final bound over the 4350 rows is $B$, on the single orbit
+in Theorem~\ref{thm:four}. To establish equality at that orbit
+the file also supplies 7885 positive coefficients for a primal
+flow. Divide the stored primal entries by $72072$ times the integer
+\fl{den} in the \fl{weight} record, and set all unlisted entries to
+zero. For each fully informed
+parent $w$, subtract the partial contributions from the required
+vectors in~\eqref{eq:defect}. This reconstructs the $V$'s. Verify
+nonnegativity, the complete balance~\eqref{eq:balance} and the
+stopped laws~\eqref{eq:flows}. This check covers
+$6+36+216+1296=1554$ nonempty transcripts and
+$5+25+125+625=780$ stops. It yields the stated single charge.
+For every other known start take an optimal conditional continuation,
+as in Section~\ref{sec:three}. This proves Theorem~\ref{thm:four}.
+
+\section{Allowing excess at arbitrary prefixes}\label{sec:robust}
+
+One upper bound on the equality interval now follows immediately
+from Proposition~\ref{prop:line} and Theorem~\ref{thm:four}. To
+obtain the stronger mean inequality~\eqref{eq:main}, we need to
+know how each certificate changes when excess is present away
+from its distinguished word.
+
+Fix an arbitrary prefix $w_*$ of length fourteen, and define
+\[
+  H=\sum_{|v|<14}e(v),\qquad
+  T=\sum_{\substack{|v|=14\\v\ne w_*}}e(v).
+\]
+We prove for the original machine, with no restriction on these
+sums,
+\begin{equation}\label{eq:robust}
+             e(w_*)\le B+2H+T .
+\end{equation}
+It suffices to do so on the known-start experiment attached to
+$w_*$. All excess contributions outside this experiment are
+nonnegative. In a three-arrival calculation one can grant the first
+twelve letters even if their actual acquisition had positive cost.
+
+\subsection{The explicit minima}
+In Lemma~\ref{lem:three}, the read probabilities $c,d_i,d_k$
+become their actual values by adding the corresponding local
+excesses. The common skip bounds $p_*,e_*,s_k$ remain valid,
+since every actual skip distribution is coordinatewise smaller.
+The target read is still at most $P_{ij}$. At an ordinary pair
+replace each $M_{kl}$ by $M_{kl}+D_{ukl}$. In~\eqref{eq:first}
+the two read bounds use disjoint sets of ordered ordinary words,
+even if $i=j$.
+
+For~\eqref{eq:second}, the shared word $(k,j)$ in $L_{ij}$ and $H_k$
+deserves care. At one answer coordinate write $r=M_{kj}$,
+$L_{ij}=\min(r,l)$ and $H_k=\min(r,h)$, suppressing the argument
+and using the current ordinary masses. The identity
+\[
+      \min\{r,\min(r,l)+\min(r,h)\}=\min(r,l+h)
+\]
+prevents charging this same increase twice. The other sets in
+$l,h,\widetilde L_{ij}$ are disjoint. Both alternatives forming
+$V_k$ therefore increase by at most the sum of the increases over
+the ordinary words in their union, coordinate by coordinate. Taking
+their minimum preserves that bound. Summing over the coordinates
+charges each ordinary excess at most once. The earlier words in
+$c,d_i,d_k$ are distinct. Thus the original minimizing choice
+of alternative and last letter gives an increase of at most $H+T$
+in these rows.
+
+\subsection{Restoring columns with zero original demand}
+For a price table, write $\sigma(w)$ for a skip equality price
+(zero when absent) and $\lambda(w,a,y)$ for a law price.
+If other words have excess, a previously impossible read column
+can reappear. The price check must cover all outputs for which
+every compatible \emph{full} law is positive. No analogous new
+skip column can appear, since a skip only loses mass.
+The following repair is performed with exact fractions.
+
+For each partial read column $(h,a,y)$ of positive coefficient
+$q$ on the expanded support, list the compatible true words $w$
+with $w\ne t$ and $L_w^a(y)=0$. At the last decision restrict this
+list further to those satisfying
+$-\sum_{c\in\Acc}\lambda(w,c,y)<1$. Write $J$ for the resulting
+list. It is nonempty for each offending column of the fourteen
+tables. Propose decreasing $\lambda(w,a,y)$ by $q/|J|$ for each
+$w\in J$. For each price take the largest proposed decrease over
+all columns, with zero if none was proposed. Each offending
+column now loses at least its full positive coefficient.
+These edits respect all price signs and cost zero in the nominal
+objective. They do not affect the target or any equality price.
+They can only decrease other partial read coefficients. The
+verifier checks all restored columns once more, with 5792 positive
+coefficients repaired by 72\,245 distinct price edits.
+
+Denote repaired prices by $\lambda'$.
+At an ordinary prefix with removed skip vector $D_w$, the skip
+total in~\eqref{eq:skip} drops by $|D_w|$. In~\eqref{eq:law}
+the skip right-hand side drops by $D_w$ and every read right-hand
+side increases by $D_w$. Thus the increase of the upper bound
+per unit of $D_w(y)$ is
+\begin{equation}\label{eq:slope}
+       \sigma(w)+\lambda'(w,*,y)-
+                   \sum_{a\in\Acc}\lambda'(w,a,y).
+\end{equation}
+At the empty suffix only the skip equality occurs. It suffices to
+check $y$ with $S_w(y)>0$. The exact maxima over the tables are
+at most two at prior decisions and one at the last decision.
+This proves~\eqref{eq:robust} also for these rows.
+
+\begin{proof}[Proof of the upper part of Theorem~\ref{thm:main}]
+Take $w_*$ from a word attaining $R$ and let $P$ be its excess
+before the last decision. Then $0\le P\le H$ and
+$R=P+e(w_*)$. Equation~\eqref{eq:tree} gives
+$A-R\ge T+5H-P$. Combining with~\eqref{eq:robust},
+\[
+         R-B\le T+2H+P\le T+5H-P\le A-R .
+\]
+This proves~\eqref{eq:main}. The interval and rationality argument
+at the end of Section~\ref{sec:model} completes the proof.
+\end{proof}
+
+\section{How to audit the claims}\label{sec:scope}
+
+The two lower endpoints $r_{\rm tab}$ and $13/200$ rely on
+different evidence. The larger one uses a history exchange not
+formalized in Lean. Table~\ref{tab:scope} and the following guide
+specify which parts can be verified in which way.
+
+\subsection{Formal results}
+The \fl{fullread} files establish the deletion inequalities by a
+backward calculation on private states. A signed test losing one
+letter contributes nonpositively under the line hypothesis. The
+five compulsory reads allow separate prices for each start. The
+module \fl{Cylinder15} proves the two universal lower bounds and
+the single-prefix modification through $2994520/2654090439$.
+Its interval theorem takes the minimum statement from the original
+sampling problem as a hypothesis. The \fl{joint} files supply this
+statement and the concrete witness. The formal equality profile is
+\fl{equality\_iff} in the module \fl{SinglePrice} and namespace
+\fl{Draws.Recorded}. The files \fl{ReadSuffix}, \fl{FrameWitness},
+\fl{TableResidual} and \fl{Checked32000} justify the passage from
+a number in a compressed table to mass on a physically read path.
+In \fl{Wider}, the theorem \fl{wider15} yields the exact minimum
+uniform mean $\delta/6103515625$ at every rational worst excess
+$0\le\delta\le r_{\rm tab}$. It draws on the seven original witness
+theorems. Neither the global endpoint nor the result at $13/200$
+is a conclusion of that theorem.
+
+\subsection{Arithmetic certificates}
+The Python programs in \fl{frontier} have no solver dependency.
+They use exact integers, rational fractions and the explicit
+one-sided bounds of Section~\ref{sec:capacity}. They concern the
+following finite checks.
+\begin{itemize}
+\item \fl{small.py} checks the three-letter counterexample.
+\fl{upper.py} checks two weaker variants of the last-three
+obstruction. \fl{three.py} checks Lemma~\ref{lem:three} on the full
+roster and verifies the known-start construction and the failure
+to extend that specific flow.
+\item \fl{fourcheck.py} verifies the columns of the fourteen price
+tables and reconstructs the matching history flow.
+\fl{robust.py} repairs the prices and checks~\eqref{eq:slope} on
+the expanded support.
+\item \fl{exchange.py}, \fl{transport.py} and \fl{continuation.py}
+read the specified version of the compressed sampling certificate.
+They verify the capacities for two, three and four exchanges,
+respectively. The last program checks the amounts in
+\eqref{eq:budgets} against the original transcript weights and
+constructs the common continuation.
+\end{itemize}
+The programs validate finite arithmetic obligations. Their use
+as bounds on all admissible policies requires the transcript and
+comparison arguments above. In particular a local matching flow
+from a known start is not a policy attaining that value at an earlier
+unknown start. For the original question neither the best supply
+schedule nor the best continuation-independent obstruction is known.
+The remaining gap is $7237/50050-13/200$, about $0.0796$ reads.
+
+\medskip
+\noindent\textit{Development note.} AI assistance was used in proof
+development, software, counterexample searches, checks and writing.
+The source files and verification guide document the scope of the
+formal and computational evidence.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{klw} J. Kaniewski, T. Lee and R. de Wolf,
+\href{https://doi.org/10.1007/978-3-662-47672-7_62}{Query complexity
+in expectation}, Proc. ICALP (2015), 761--772.
+\href{https://arxiv.org/abs/1411.7280}{Preprint}.
+\bibitem{vitter} J. S. Vitter,
+\href{https://doi.org/10.1145/3147.3165}{Random sampling with a reservoir},
+ACM Trans. Math. Software \textbf{11} (1985), 37--57.
+\bibitem{collection}
+\href{https://doi.org/10.5281/zenodo.25738437}{Exact online sample
+histograms under partial observation}, version 1.0, Zenodo, 2026.
+\bibitem{fifteen}
+\href{https://doi.org/10.5281/zenodo.25758249}{Optimal reads and state
+bounds for online sample histograms}, preprint C, Zenodo, 2026.
+\bibitem{private}
+\href{https://doi.org/10.5281/zenodo.25758249}{Hidden read probabilities
+in exact online sampling}, preprint E and accompanying certificate
+\fl{private-weights-lean.zip}, Zenodo, 2026.
+\bibitem{paths} \emph{Occupancy paths and read savings in
+exact online sampling}, private companion manuscript, 2026.
+\end{thebibliography}
+\end{document}

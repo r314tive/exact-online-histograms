@@ -1,0 +1,51 @@
+Python 3.14.4
+RUN paper-review/section-audit.py
+954bc17039052985f1840719c2d4ab504edf5452ff3ef08cd479f83c19e433e0 exact/data/machine179.json
+ee17fba8cfcca505f84dbdaf6e03b1ec60f57b0e9e5095caef430720c6027210 constrained/better179.json
+26507a6b9340195cbfe1b16d8d96efcae576393a769a2a3fb4bd72fc4a817ce5 constrained/swap179.json
+PASS D, better179 and swap179, class costs and multiplicities
+8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d constrained/affine197.json
+3e1a6a01ab565181ec3e62119087446f629f63eeadf97ce7d764302da6e54dfe constrained/affine197-axes.json
+PASS 197 center and 16 vertices, all stops and preparation, improved/worse at center 33600/0 and at vertices 56700/16500
+PASS branch ranks at center 191 and at all vertices 189, uniform lower bound 185
+16437640aba4ee23e084f60be2f74480ece27301edfaee4b35ece4afbba9e05e constrained/affine201.json
+971e0ffcf30e5a1481739307ba317bd4c9cc9d3c51995802c4fe8d42fa03f00f constrained/affine201-axes.json
+PASS 201 center and 16 vertices, all stops and preparation, improved/worse at center 33600/0 and at vertices 56700/16500
+PASS branch ranks at center 191 and at all vertices 189, uniform lower bound 185
+PASS identical branch laws for both widths
+All checks passed.
+RUN constrained/dominance.py
+PASS thresholds: 4p_i+q_i <= 2 at b=0, p_i <= 3/8 at b=i, p_i <= 1/4 otherwise
+PASS multiplicity 3300 per (i,b), 7200 fixed improvements
+PASS exact loss of D on the moving support, no regression elsewhere
+PASS width 197 varying middle branches [(21, -1), (27, -1), (34, -1), (45, -1)] destinations [126, 127, 128, 129, 130, 131] varying terminal labels 20 entries 396
+PASS improved 33600 worse 0
+PASS improved 30300 worse 0
+PASS improved 56700 worse 16500
+PASS improved 56700 worse 16500
+Python 3.11.14
+RUN paper-review/section-audit.py
+954bc17039052985f1840719c2d4ab504edf5452ff3ef08cd479f83c19e433e0 exact/data/machine179.json
+ee17fba8cfcca505f84dbdaf6e03b1ec60f57b0e9e5095caef430720c6027210 constrained/better179.json
+26507a6b9340195cbfe1b16d8d96efcae576393a769a2a3fb4bd72fc4a817ce5 constrained/swap179.json
+PASS D, better179 and swap179, class costs and multiplicities
+8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d constrained/affine197.json
+3e1a6a01ab565181ec3e62119087446f629f63eeadf97ce7d764302da6e54dfe constrained/affine197-axes.json
+PASS 197 center and 16 vertices, all stops and preparation, improved/worse at center 33600/0 and at vertices 56700/16500
+PASS branch ranks at center 191 and at all vertices 189, uniform lower bound 185
+16437640aba4ee23e084f60be2f74480ece27301edfaee4b35ece4afbba9e05e constrained/affine201.json
+971e0ffcf30e5a1481739307ba317bd4c9cc9d3c51995802c4fe8d42fa03f00f constrained/affine201-axes.json
+PASS 201 center and 16 vertices, all stops and preparation, improved/worse at center 33600/0 and at vertices 56700/16500
+PASS branch ranks at center 191 and at all vertices 189, uniform lower bound 185
+PASS identical branch laws for both widths
+All checks passed.
+RUN constrained/dominance.py
+PASS thresholds: 4p_i+q_i <= 2 at b=0, p_i <= 3/8 at b=i, p_i <= 1/4 otherwise
+PASS multiplicity 3300 per (i,b), 7200 fixed improvements
+PASS exact loss of D on the moving support, no regression elsewhere
+PASS width 197 varying middle branches [(21, -1), (27, -1), (34, -1), (45, -1)] destinations [126, 127, 128, 129, 130, 131] varying terminal labels 20 entries 396
+PASS improved 33600 worse 0
+PASS improved 30300 worse 0
+PASS improved 56700 worse 16500
+PASS improved 56700 worse 16500
+PASS bundle

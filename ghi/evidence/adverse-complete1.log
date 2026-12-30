@@ -1,0 +1,23 @@
+PASS joint complete1 {'cases': 7, 'certificate_modules': 10526, 'checked': 10531, 'batches': 102, 'registered_reports': 29, 'base_imports': 2246, 'concrete_counts_checked': True} 87
+REJECT complete1 duplicate
+REJECT complete1 missing
+REJECT complete1 source
+REJECT complete1 label
+REJECT complete1 early
+REJECT complete1 omitted quote
+REJECT complete1 kernel
+REJECT complete1 negative-control
+REJECT complete1 weakened
+REJECT complete1 late error
+REJECT complete1 missing original certificate
+REJECT complete1 reloaded result
+REJECT complete1 earlier version
+REJECT complete1 missing table
+REJECT complete1 no concrete minimum
+REJECT complete1 different quantifier
+REJECT complete1 no checked amount
+REJECT complete1 missing final claim
+REJECT complete1 wrong attachment
+REJECT complete1 wrong end
+REJECT complete1 one digit in the witness source
+PASS complete1 21 mutations

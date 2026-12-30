@@ -1,0 +1,189 @@
+EF 85f66e3e25d60d1b2b7026c3778345ad1e42c5daebd85fdaef629ce6b827ff9b
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+LEAN FLAGS -t0 -j1 -s65536 -DElab.async=false -DwarningAsError=true
+CHECKED CF6753/Law.lean 71e8f8ad8b401adc1568207be847a9e6718f24557d7aa0376ae75e7af19fb7c9
+CHECKED CF6753/Relabel.lean 058aaee196e35a8b886306fe041e43ae1fd3740397d694ea70c49b62e20325f3
+CHECKED CF6753/Model.lean e73ce005cf06657df4d4968af61adb903e67566d0d0b1c656b2ce95d91edaaf2
+CHECKED CF6753/Box.lean d12e05baf2b0071f95ebaa1830af68ecd243577ebd3343e58c00850c098b30c4
+CHECKED CF6753/Checker.lean 172b6f10218443a343920bd8875d12b5c43801651cf6090e7b1bb96f8140d05a
+CHECKED CF6753/Seven.lean 1ee982abb7fcccf3f8b1d0b16bcd0ae64680d87cdc2b2ad97286d4bbb355578d
+CHECKED CF6753/Glue.lean 25e3357e88354769657f6202c1cc1aa1cc6dc3dff20bf6bfa41f0194130c1b84
+CHECKED CF6753/Minimax.lean 7b1c2e7e9a51b1a0f72fa8fee4d06f265128edc2d32339f39b433db94643e004
+CHECKED Sparse/Decoder.lean edbc92aeb0787f0998be1545107629ae3f4f73e38f9975142a46683a6abeb95d
+CHECKED Sparse/Bags.lean abd85400521f061377d81767ce29d3aae111a664bdb11a0fb4128f418384cf48
+CHECKED CF6753/Numeric.lean 7153aad8bfa8959cd35788774debed57dc925dce961c272f6eb578ee190ca2aa
+CHECKED CF6753/NumericProof.lean 147ba844ad246c171ff79014a3ccf5d07acb17a3b9ce77f7205af406fceb655a
+CHECKED Sparse/Packed.lean f0915652a9432c2845c4497b629631176472d7f51d7ae7ca5ba897ac334072b3
+CHECKED CF6753/Parser.lean 4bd815e32ada0a42607bacfddc4c1ee9ce734523318b9b24b7d695cdbed267b9
+CHECKED Sparse/Codec.lean 5db5f97a7b346672d3225b2d9ccb82b3cb732e78bfe1103bd55c055e2fb1cbff
+CHECKED Sparse/Table.lean a83f4618df946f3ea653db7cf2c2df38afe2b77236eeab8f1a88459ebcd41b31
+CHECKED Sparse/Orbit.lean e4f1ac469a62a15993acc9a0d9bc39d756a2efa116c47961d5d6fceb55a54857
+CHECKED Sparse/Lift.lean 29da0a665edaaad83a9e3c0e80dcde6e28373b28df515be3423a3b4c122fc883
+CHECKED CF6753/Binding.lean 7e62007782f01e577a2dac693bc465ae6aa9f056accee1b0ae3d47fb78d2c938
+CHECKED Sparse/Goals.lean d5b5706fe66b3c40e5bfe4a60e014d34100d59d0d09cccc939b8d50bfed862e6
+CHECKED Sparse/Verify.lean 1f4346924d1c66e93ca6abfe0131f1c041ed861ec1474fe788d755da2d9c9660
+CHECKED Sparse/Horizon.lean f0684c3f1a1c56f436404a7a1848d82f561b0a041e245f128f60a56694f45eb1
+CHECKED CF6753/Protocol.lean 57729742b26843a2ae72a0d8d3d8ae2e4db98744afb8b27ebf87f80295a56db4
+CHECKED proofs/Attainment.lean 569f466932f35946ab466ac53de14d27dcef833581d136ac4a911c4571f68833
+CHECKED TwoRows.lean 407b7f8571234cece574f3bfc3f3ed71f10589fb8f37c836e4fc18ee3de2d785
+CHECKED ObservedSplit.lean 757873302f06ea82ad5e8702c16c19e868ea30570acf41dc14d955ddcc05b6d1
+CHECKED PrivateCoin.lean 81a4e7e8f96875293b89116833a89d43e06858e5fdb471161302dea9e34b09ba
+CHECKED Redirect.lean 06d0eaa0a6e13cb1e2f264b58cbf5339515647890b9d900fffccce559d187cb0
+CHECKED Excess.lean d94a357beb3d4c8b139511cbf0ff8c2ab97ae2c85f797ca2fd15093353317e39
+CHECKED ObservableLaw.lean 5ee9cca24b34611b3ec571656ac8a0c42165d6ba20bd156c107fb1e419eaf5a6
+CHECKED Peak.lean 3bd3a67016f1a637f7885e475ac728c5e96d722c1bef729cc15ce7223352fd16
+CHECKED PairMean.lean f7c36520a355acb2f7013c35c6fc5ee12f55c5640e43005774b74935e122e531
+CHECKED PairMove.lean 2861cae0ff5f08d68106b0c86d6bda9ba2272d59e52a767210defbb6c4f2106c
+CHECKED Equalize.lean 4d3cac14d69855875bddc9262ad2f4c19e05988c6cf18ff2bb18fa8128e2fb10
+CHECKED Gain.lean 7d3925237dfdcadd204a8df36aec79797541539e8b143f2c9929d296e52f677f
+CHECKED Envelope.lean 8da3e53bc6405be979509c137a8be079e3c903fb89d392a1d06142997602a1a0
+CHECKED Reading.lean 8aaa481c540c3852d7854c91364dbec90796b1f946ea44dea6e997fd7ea7960c
+CHECKED Five.lean 69d74c8c973d279eeb7be5ed6a69095e14f90b15f5d8b04191ba95fbbabed4b8
+CHECKED Table.lean 2cc07282d2e1dc8dd8c15002484dc5da59c10bb7ab697e5273ff24dac6cb3aed
+CHECKED Reading15.lean cc382c750e337981ba1d9375c6b5255519b3e7be0a9d1a4105a786c26d209298
+CHECKED Reflected.lean 2700c6434298a2132f231a76f99f4d252db9deb0425d416d263ebd1fed805e5b
+CHECKED Closer.lean 7482d3dd6773b3aea375e2555f2d408d69f450e10e3738b2695f07f2c115bf6b
+CHECKED FoldPair.lean 002ea0f468b2ca30c0a8d021850013de6a638327184bd43386ad5db73ea52dd9
+CHECKED MatchStep.lean b9f529fa28bf3ba275aaac77fab359052a548eb9613c665f40c9227088c6f02a
+CHECKED TraceOrder.lean 03b03e3022946ec93e3b9820af2cb6df77c194838bc3f1269881d7ff5ed0fd93
+CHECKED UniformPath.lean 3d9603f2c6bbe8be74097c2525267aa180abfd5089be23d3bd89ff23382b5458
+CHECKED WordTail.lean e47b0b36eaa2f8b25e0d5b39fe157695790b123cbcc66fe59e2863704865754a
+CHECKED AttainedTails.lean 0e614da0aab897b3fb1510ebe46bd2c96627c4ee658e2376278e6570627dcd90
+CHECKED Digits.lean f452a1e507a89575710cd890bc46814f4d06fbd8d1d028de1bbe6704de4061d1
+CHECKED Distribution.lean a04c6d055d72dfba9b9a1b663d42ea1bc95f40657c52a0c1e0b50932d53174b4
+CHECKED Rows.lean c9a36e78c0353d6c501ef9ab524469afd6eeb860108133c9d8a44e9b6a9b8d63
+CHECKED PackedTable.lean 11c53a9479b9db6ec42651a6684420d708c425da1cc0ce205ce3c23cf2fadda2
+CHECKED Chunked.lean f522697786b3fe9797b16e855297d0b5dcc80362cd62aad6faf293266f606d10
+CHECKED Threshold15.lean e72c9d90029edff00a0e50a9366c12fdd717fb4b1bec2ff380bf3c7dbdfb28ea
+CHECKED Mark.lean fa5a948d2d7cd10e05fad4f9520f3056bca5a1cae53255ceac216f674ddb0e48
+CHECKED Occupancy.lean 4f296d293d7912ab05771900a5f3bf967c3780cdb106f0e50a1698408f649d5f
+CHECKED Ratio.lean afdb7fab5394fecbe5723b3e23d7014065b939b01a7404d3bb7ed2a01188e45a
+CHECKED PairProduct.lean 60f0633de7f686cae371a5f88005129e58af325b2417dce6bc2766c2f093d7ad
+CHECKED Diversity.lean 1860916eca3295404d936e7f8b3020126990d7802117e2dcefd04428ba8bfcdd
+CHECKED Regret.lean 3ef061413b6865d5db9dc7546a8c0257ba7e7a7569927b9e6a7c54477bac17b8
+CHECKED SharpControl.lean eb5d17bb5fb183ed6cdb52e502a57a9eadb2f2022534c5939f5f84dcfeaf06b3
+CHECKED Correction.lean 97418ec033fb943faf6766f323844beca4a4466d69a0b9e576e86852864ad9ea
+CHECKED Cover.lean 6b3c2982ac606be0d66f18cdf76a6dab5401d44fd0aff3653df824de4cda6f07
+CHECKED CoverBound.lean dcaaa3bd8680dec00cc6a3d72f16142f38621b9f3c5ddc79ea82820af6dad053
+CHECKED Positive.lean 9523857d9ba3db886dae2a012b5800cd79cf0eb689b7aa7276e13ff5fb5b95ce
+CHECKED Blocks.lean b908ce4a0c1001f6c25d47e257952d8936b608e7ceaf326bc234906c1fddad21
+CHECKED Elementary.lean 7867cfd2a7c80c24ee8d839a9e3f82590e6f32b477962d02e2e0765c1a75205b
+CHECKED Crown.lean 6d8de49592d42f958560ec69060a37b71c4600d991391c1991059d0048d8ffa9
+CHECKED LowerTail.lean 65b8996b8e276737619ce2fd22ddf92f94cfe99373d27b00acf5dd2e3b2492cc
+CHECKED Centers.lean bf56207e9206a73f2813cd62f5d450c6c47a930f3cd69d5d12b104fa5056350a
+CHECKED Continuation.lean 6f2f450b03b410eb3860765e5b05d8485e5aed29a8099b415250798542879228
+CHECKED LawPaths.lean d9be4ad243baeb250173b7b83e4757aa1ae4f0e32721fc0665876c81ff3eab78
+CHECKED PathSymmetry.lean b1941fcb6d85780845996bf49be73b3e36d12ea0cced4167862ecdbd06ce6827
+CHECKED PathOrder.lean 555737224df60c17679f14f9c11c1c5f1d5460043e1d9dff21d71aed34b32cf1
+CHECKED PathOpen.lean fa51cd414278ac44a884a801a5f2cadf5af686b17738153e046c119726bf5e82
+CHECKED Association.lean 77c971a036d91cc17096cbac13513c08524eac56270851cd7738b2368d4d66a9
+CHECKED Tilt.lean 3bb860cfb159b8ae1cb18fdbeb9fdf5071979d57fc2bed862f4c455b25e0a178
+CHECKED Walk.lean aeba6264c99ad825d053170892e235ef18955646b4be41689bdb61616298db39
+CHECKED ChangeLaw.lean b6cc67f3a01177f9a8f281903312cf9190a3652b9afbcfe4a59ff2e9c9d233f5
+CHECKED Conditional.lean 91732b5900ce90d21b1fbd9536bd9559cd810541dfee1efa49ef6a93f4a37bf1
+CHECKED GradeGain.lean 1418f9528db842b0afcc71b047d43a429d4f6a40c200041eb3849f7ac24ab6df
+CHECKED CoverPrice.lean 7a45fa2d3eb2970539d586e6690e36b3b0d848c0c811a3fcea100f07e07e1a74
+CHECKED AllThresholds.lean 37f10a2eb94a071b708989ca37fffab2de0b6a7d10a1de3cf4110a39ecf333e2
+CHECKED FinalConditional.lean 782ecc525e2fbbaa956f4620662f501a6ea588bb7fdd068c96333ca78a5ac4b6
+CHECKED ConditionalReview.lean e7b2e4e8d001417c2c6272a29ad5374fe62f8c618c70cfb531ead4e823d27a8a
+'CF6753.Sparse.Horizon.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Sparse.Horizon.Attained.minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.times_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.center_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.center_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.center_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.center_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.mix_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.mix_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.mix_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.mix_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.ways_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.discovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.no_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.no_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.fill_closer' depends on axioms: [propext, Quot.sound]
+'Draws.Conditioned.after_repeat' depends on axioms: [propext, Quot.sound]
+'Draws.Conditioned.after_open' depends on axioms: [propext, Quot.sound]
+'Draws.Conditioned.not_full' depends on axioms: [propext, Quot.sound]
+'Draws.Conditioned.gain_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.update_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.value_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.turn_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.turn_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.turn_unmoved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.turn_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.turn_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.turn_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.center_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.update_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.sym_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.sym_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.sym_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.opens_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.value_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.lighter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.choose_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.same_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.at_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.repeat_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.sym_both' depends on axioms: [propext, Quot.sound]
+'Draws.Conditioned.association' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.likelihood_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.label_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.power_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.pair_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.tilt_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.tilt_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.tilted_better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.at_end' depends on axioms: [propext, Quot.sound]
+'Draws.Conditioned.another' depends on axioms: [propext, Quot.sound]
+'Draws.Conditioned.first' depends on axioms: [propext, Quot.sound]
+'Draws.Conditioned.updating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.join_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.unweighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.unit_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.count_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.change_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.unlabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.count_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.score_better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.conditioned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.perm_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.grade_silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.grade_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.walk_earned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.walk_utility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.utility_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.tail_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.rising' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.price_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.compare_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.factor_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.positive_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.bernoulli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.nearly_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.product_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.approach_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.least_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.tail_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.low_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.conditional_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.same_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.least_tail_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.actual_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.least_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.multiplier15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.sharp15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.sharp_actual15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.conditional15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Conditioned.product15' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 85 modules, 2 foundation and 98 conditional reports

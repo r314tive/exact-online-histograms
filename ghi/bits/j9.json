@@ -1,0 +1,51 @@
+{
+  "11111": {
+    "file": [
+      1561850,
+      "e91e37cd10bdcfebfca9736f48c88360aec5be459120c50923d0756e7759d062"
+    ],
+    "product": "7352c3e313485396e4e316ef08f2e367c6e1d7a419afeb57b062e9ac826285b1"
+  },
+  "21110": {
+    "file": [
+      16451640,
+      "cd644749c6b575a3ab7b751056b7e67af399a3e65c45b74252477b1a869bb09b"
+    ],
+    "product": "eec04810499d9c271aa11606e285f2f2f605d1821080736617696fef7d8751ba"
+  },
+  "22100": {
+    "file": [
+      20768246,
+      "c3ed1347a15117ea16d8aae683dc984c2070e07ba321b2f5d4a95c464017f362"
+    ],
+    "product": "ba32d39c2e0f02f8500c0fa26e523475b608562ea66604594fbd45217cf19642"
+  },
+  "31100": {
+    "file": [
+      18757150,
+      "b6059ba7dd331fdd3f017e4590fc1016375cb9bf7487589ad2efbf1a7f0e07ca"
+    ],
+    "product": "f62ac2a1aad94efd228bd510f624582012e3698f4c3eca7a0c1efa1d21dd36f2"
+  },
+  "32000": {
+    "file": [
+      11291381,
+      "5ec708a386c91d7fae62c45ed670eb479bb79e2f602db6c9a5c3b2e98d7a6db0"
+    ],
+    "product": "339b9a9b8b524440b1f4f683c002e20db236b666f6ee3f8ebead7a3509da37f6"
+  },
+  "41000": {
+    "file": [
+      3831815,
+      "0b2cfa37d4db9c935935e3f027cd4ed3542f7f0953490360bd193a37465e63e8"
+    ],
+    "product": "bd8b8917718b20bd8701f384bea00e181635367e77c924237b6f873fb6264d55"
+  },
+  "50000": {
+    "file": [
+      266023,
+      "fead9ebdfe95bffe2fc965106613857d02bb6b54654bdd0d028fc41b1859f319"
+    ],
+    "product": "e3ce6f63dbbefb9f5a879c67806142eab48a5eb2a75df9ecb76a42bdebc3d6d8"
+  }
+}

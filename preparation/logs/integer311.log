@@ -1,0 +1,9 @@
+Verified 20 distinct costs 20
+Verified 40 distinct costs 40
+Verified 60 distinct costs 60
+Verified 80 distinct costs 80
+Verified 100 distinct costs 100
+Verified 120 distinct costs 120
+Verified 140 distinct costs 140
+PASS wrong order profile rejected
+PASS 142 distinct full preparation tables, integer suffix computation at all stops

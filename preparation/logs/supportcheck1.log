@@ -1,0 +1,53 @@
+Python 3.14.4
+RUN constrained/support_floor.py
+954bc17039052985f1840719c2d4ab504edf5452ff3ef08cd479f83c19e433e0 exact/data/machine179.json
+8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d constrained/affine197.json
+3e1a6a01ab565181ec3e62119087446f629f63eeadf97ce7d764302da6e54dfe constrained/affine197-axes.json
+fixed exterior 1017 rank 176
+PASS 28 exceptional branches, 16 vertex checks, all 15 supports
+PASS residual compatibility for M,N,P,Q,R, triple and pair witnesses
+RUN paper-review/fixed-rank.py
+8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d affine197.json
+3e1a6a01ab565181ec3e62119087446f629f63eeadf97ce7d764302da6e54dfe affine197-axes.json
+PASS 1021 branches use 177 fixed states. 1017 constant rows have rank 176.
+PASS S=0 rank 175, including 160 pure dimensions and 4 diagonal ones.
+PASS C supports meet only at S. The 12 residual rows have rank 11.
+PASS 5 sum(C) + 2 sum(E) = 7 sum(D), all zero patterns and identities.
+Certified minimum 177 via the argument in fixed-rank.ru.md.
+RUN paper-review/rank-strata.py
+954bc17039052985f1840719c2d4ab504edf5452ff3ef08cd479f83c19e433e0 exact/data/machine179.json
+8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d constrained/affine197.json
+3e1a6a01ab565181ec3e62119087446f629f63eeadf97ce7d764302da6e54dfe constrained/affine197-axes.json
+16437640aba4ee23e084f60be2f74480ece27301edfaee4b35ece4afbba9e05e constrained/affine201.json
+971e0ffcf30e5a1481739307ba317bd4c9cc9d3c51995802c4fe8d42fa03f00f constrained/affine201-axes.json
+PASS all 179 states reachable, 1049 positive branches, equal maximal laws
+PASS 176 fixed dimensions + 7 constant pivots [(20, -1), (33, -1), (26, -1), (20, 0), (21, 0), (33, 0), (26, 0)]
+PASS 10 factored columns of rank 8 with two matching-sum relations
+PASS ranks of both column families on all nonempty supports
+Python 3.11.14
+RUN constrained/support_floor.py
+954bc17039052985f1840719c2d4ab504edf5452ff3ef08cd479f83c19e433e0 exact/data/machine179.json
+8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d constrained/affine197.json
+3e1a6a01ab565181ec3e62119087446f629f63eeadf97ce7d764302da6e54dfe constrained/affine197-axes.json
+fixed exterior 1017 rank 176
+PASS 28 exceptional branches, 16 vertex checks, all 15 supports
+PASS residual compatibility for M,N,P,Q,R, triple and pair witnesses
+RUN paper-review/fixed-rank.py
+8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d affine197.json
+3e1a6a01ab565181ec3e62119087446f629f63eeadf97ce7d764302da6e54dfe affine197-axes.json
+PASS 1021 branches use 177 fixed states. 1017 constant rows have rank 176.
+PASS S=0 rank 175, including 160 pure dimensions and 4 diagonal ones.
+PASS C supports meet only at S. The 12 residual rows have rank 11.
+PASS 5 sum(C) + 2 sum(E) = 7 sum(D), all zero patterns and identities.
+Certified minimum 177 via the argument in fixed-rank.ru.md.
+RUN paper-review/rank-strata.py
+954bc17039052985f1840719c2d4ab504edf5452ff3ef08cd479f83c19e433e0 exact/data/machine179.json
+8b7a5f8e7370c7320ee654db909277530c897edaa7d3b2b3c89240ea2584820d constrained/affine197.json
+3e1a6a01ab565181ec3e62119087446f629f63eeadf97ce7d764302da6e54dfe constrained/affine197-axes.json
+16437640aba4ee23e084f60be2f74480ece27301edfaee4b35ece4afbba9e05e constrained/affine201.json
+971e0ffcf30e5a1481739307ba317bd4c9cc9d3c51995802c4fe8d42fa03f00f constrained/affine201-axes.json
+PASS all 179 states reachable, 1049 positive branches, equal maximal laws
+PASS 176 fixed dimensions + 7 constant pivots [(20, -1), (33, -1), (26, -1), (20, 0), (21, 0), (33, 0), (26, 0)]
+PASS 10 factored columns of rank 8 with two matching-sum relations
+PASS ranks of both column families on all nonempty supports
+PASS bundle

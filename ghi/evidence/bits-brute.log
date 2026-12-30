@@ -1,0 +1,10 @@
+PASS three different erasure counts 4, 5, 6 for the three scopes
+PASS size alone does not determine uniqueness on the four-bit example
+PASS 65536 field permutations, all masks for eight writable bits
+PASS 5000 varied coefficient rosters, widths through 63 bits
+PASS 4900 boxes, 132010 nonempty fibres and 192700 points
+PASS 1000 mixed-radix tests, including 256-digit blocks
+PASS zero-bit and exhaustive 2 x 5 x 3 blocks
+PASS all 1024 supports, 5 levels, maximum 6
+PASS all 25317 decoding instances at 5 levels
+PASS all 262144 supports, 9 levels, maximum 10

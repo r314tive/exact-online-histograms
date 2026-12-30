@@ -1,0 +1,74 @@
+== review-checks/core1.py
+uniform 3 7/270
+3 162 profiles tested 9
+uniform 4 9/2560
+4 560 profiles tested 1
+uniform 5 32/65625
+5 3150 profiles tested 1
+6 180 profiles tested 1
+7 245 profiles tested 1
+K=7 asymmetric pool: zero loss for all b
+passed review-checks/core1.py
+== review-checks/rank1.py
+K N old_rank old_missing_rank old_terminal_rank 3 10 13 12 11
+min ternary det corners 4
+K N old_rank old_missing_rank old_terminal_rank 4 35 39 38 36
+r,width,count [((0, 42), 1), ((1, 43), 4), ((2, 43), 6), ((3, 43), 4), ((4, 43), 1)]
+K N old_rank old_missing_rank old_terminal_rank 5 126 131 130 127
+r,width,count [((0, 135), 1), ((1, 136), 15), ((2, 136), 55), ((3, 136), 55), ((4, 136), 15), ((5, 136), 1)]
+passed review-checks/rank1.py
+== review-checks/rank2.py
+4 singleton m 49/3 min old 3/2 eta 3/4 loss 3/70
+4 pair m 14 min old 2 eta 3/4 loss 3/70
+4 full m 56/3 min old 2 eta 3/2 loss 3/35
+5 singleton m 92/3 min old 16/9 eta 4/9 loss 1/63
+5 pair m 80/3 min old 2 eta 4/9 loss 1/63
+5 full m 100/3 min old 2 eta 8/9 loss 2/63
+passed review-checks/rank2.py
+== paper-review/finite.py
+Darwin arm64 3.14.4
+Abstract profiles: 142 distinct, counts by (rank,pairs) [((0, 0), 1), ((1, 0), 5), ((1, 1), 10), ((2, 0), 10), ((2, 1), 30), ((2, 2), 15), ((3, 0), 10), ((3, 1), 30), ((3, 2), 15), ((4, 0), 5), ((4, 1), 10), ((5, 0), 1)]
+PASS single181 (126, 181, 171) rank 5 max 2/63 mean 12/21875 above 1500 stops 19530 sha256 a03fe192ba1ba7ef5681fb9eb3ebdc31b5faf66bff76b97b1095252a39d1cd22
+PASS weighted181 (126, 181, 171) rank 5 max 2/63 mean 236/459375 above 1500 stops 19530 sha256 ffe55463e6fec285785ea31067a76016b8689acf376f017a27080cf84d989b3b
+PASS machine179 (126, 179, 176) rank 0 max 17/252 mean 54/15625 above 82200 stops 19530 sha256 954bc17039052985f1840719c2d4ab504edf5452ff3ef08cd479f83c19e433e0
+PASS reference281 (126, 281, 206) rank 5 max 2/63 mean 32/65625 above 0 stops 19530 sha256 5814113745e46be5a5f65c04a104a2d2b05b5170a689d93412fd3b19bb889d22
+PASS mask-0- (126, 181, 171) rank 0 max 2/63 mean 16/21875 above 6000 stops 19530 sha256 5f4bbaffc8366735445acec42ec15734af3b12bf06b7428500c2508c301fbee6
+PASS mask-31- (126, 186, 171) rank 5 max 2/63 mean 32/65625 above 0 stops 19530 sha256 7afbdbbd9475e1b49be1e1f28c40a6361c3290dd8e52fed934f75d4577f3c60e
+PASS mask-22-14 (126, 184, 173) rank 2 max 2/63 mean 208/328125 above 3600 stops 19530 sha256 6562aaa53635ec66fba91a5c064b6e49fee8751e765f5acc22f1e65a17e750dc
+PASS alt-22-14 (126, 184, 172) rank 2 max 2/63 mean 208/328125 above 3600 stops 19530 sha256 f9a5f7b0182236e6705aa2415d9662eb49057ac674f9b17b36532690d71548a4
+PASS mask-31-04,12 (126, 186, 175) rank 3 max 2/63 mean 64/109375 above 2400 stops 19530 sha256 37fc0b548d49296b3dc8b4199ddd620448ebdc0cf7f5f763a5f798bb3586fc5a
+PASS alt-31-04,12 (126, 186, 173) rank 3 max 2/63 mean 64/109375 above 2400 stops 19530 sha256 931c26cd32e5fceaa9f088ec00c7522507ad5dbcec7c1f82516aaede9a7bd07d
+PASS terminal law interpolation and support of the pair changes
+passed paper-review/finite.py
+== paper-review/dual.py
+exact/data/machine179.json 954bc17039052985f1840719c2d4ab504edf5452ff3ef08cd479f83c19e433e0
+constrained/a1mean.json e7b1ca3bde59f10947d79ff40fcf26800451f7dea6e6247d802ba1d9bf067c28
+groups 1070 peak 17/252 mean 54/15625
+groups 1070 peak 17/252 mean 358/109375
+terminal better/same/worse [3600, 387025, 0]
+constrained/better179.json ee17fba8cfcca505f84dbdaf6e03b1ec60f57b0e9e5095caef430720c6027210
+groups 1070 peak 17/252 mean 358/109375
+changed branch rows in better179 [(119, 1), (129, 2), (132, 3), (141, 4)]
+constrained/claim-peak.json e7c4801fbd34e3aa2fa54262d822b805cb10d2311cecacc46d096741da7542ba
+constrained/claim-mean.json 2dee060e466da29ecb6f59f2a3414042f2aaa1be8ede7796ace9cb23590385bf
+constrained/claim-free.json 70835541c4061c0d64220282f84407ea627745f549d9718a80ccdac18e2f6c13
+branch equations 1049 variables incl T 7946 zero branch 4400 blocked 176679
+rows before cap 21522 mean multiplier of cap -5400 offset 15524250
+peak Counter({'law': 129, 'mass': 8, 'pointwise': 2, 'peak': 1}) nonzero slacks 65 raw bound 68/3 slack T 0
+mean Counter({'law': 3152, 'mass': 393, 'pointwise': 98, 'peak': 1, 'cap': 1}) nonzero slacks 615 raw bound -15438330 slack T 0
+free Counter({'law': 3147, 'mass': 397, 'pointwise': 109}) nonzero slacks 590 raw bound -15438330 slack T 0
+PASS
+passed paper-review/dual.py
+== paper-review/independent_wide.py
+exact/data/machine179.json 954bc17039052985f1840719c2d4ab504edf5452ff3ef08cd479f83c19e433e0
+PASS analytic assumptions, forced peak on 1800 terminal inputs
+constrained/horizon.json 73f9c4c72fd7572761e8d6549120919c4d200d86c9cfa982a3252478de163cc9
+groups 1070 peak 17/252 mean 48/15625
+constrained/wide-primal.json 18ce969b76aba9854eaaaf099a3d5f47df314c8ab575ae40d0607d462e7a5fda
+constrained/wide-peak.json d6ab015ccccc28bf64bb4d2dc48d970cd5cbef68bf96cd2572993ca6527d1554
+constrained/wide-mean.json b874b46b580742ad937adc95c03acb961b4ea58680e01eda3bbc9b9dbce46fed
+full rows 59939 distinct rows 59359 orbits of variables 2506 compressed rows 3508 offset 15524250
+peak 24 Counter({'law': 14, 'norm': 8, 'skip': 1, 'peak': 1}) 68/3 283
+mean 505 Counter({'law': 381, 'norm': 75, 'common': 46, 'skip': 3}) -15443610 7027
+PASS
+passed paper-review/independent_wide.py

@@ -1,0 +1,4 @@
+Darwin arm64 3.14.4 1b28eaeafa7931d44bd5447cd43bc99809dcb25a060eab57ea30f52f8050f241
+Darwin arm64 3.11.14 a73c5b52cca82ffbfd0ee54190af77860304dfa2509b8eb47dcaffb569001430
+PASS body identical across interpreters ba9ece0d7a12b3bd52e7bd289b1a0124a371eb3c99251b0332ed16c0c2c6c1e2 142 distinct machine hashes [(0, 1), (1, 15), (2, 55), (3, 55), (4, 15), (5, 1)]
+PASS 2773260 stop cases per build and 55468750 weighted final inputs

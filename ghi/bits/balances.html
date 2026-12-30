@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Какие биты можно стереть?</title>
+<style>
+:root{--ink:#152f41;--paper:#f9f9f5;--quiet:#475e69;--line:#c6d4d1;--teal:#026959;--orange:#9a430e;--tint:#dceee8;--card:#fff;--focus:#aa4404;--h:#f4e3d0}
+@media(prefers-color-scheme:dark){:root{--ink:#edf5f2;--paper:#10232d;--quiet:#b6c8ce;--line:#425960;--teal:#81dfc8;--orange:#ffc291;--tint:#153e3d;--card:#162e38;--focus:#f7b578;--h:#462d20}}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:24px clamp(14px,4vw,36px) 36px;max-width:1032px;color:var(--ink);background:var(--paper);font:16px/1.49 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+:focus-visible{outline:2.5px solid var(--focus);outline-offset:3px}
+a{color:var(--teal);text-underline-offset:3px}
+button,input{color:inherit;font:inherit;min-width:0;min-height:44px}
+button{border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--card);line-height:1.26;padding:7px 11px}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--paper)}
+p,figure{margin:0}
+h1,h2,.score,#equation{font-family:ui-serif,Georgia,serif}
+h1{font-size:clamp(31px,5vw,47px);letter-spacing:-.03em;line-height:1.09;margin:22px 0 11px;max-width:760px;text-wrap:balance}
+h2{font-size:clamp(22px,3vw,26px);font-weight:600;line-height:1.18;margin:0 0 14px}
+.lead{max-width:760px;text-wrap:pretty}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{font-size:14px;color:var(--quiet)}
+header{border-bottom:1px solid var(--line);padding-bottom:12px}
+header a{font-weight:600}
+footer{padding-top:17px;border-top:1px solid var(--line);flex-wrap:wrap}
+#scope{display:flex;gap:8px;margin:20px 0 9px;flex-wrap:wrap}
+#scope button{flex:1 1 124px;font-weight:600}
+#task,.hint,.legend{color:var(--quiet);font-size:14px}
+#task{min-height:3em;max-width:760px}
+main,.readout{display:grid;grid-template-columns:1.26fr 1fr;gap:clamp(18px,3vw,32px);align-items:start}
+main{margin:9px 0 24px}
+section,figure{min-width:0}
+#eq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(10px,2.4vw,20px)}
+#equation{font-size:clamp(26px,3vw,34px);line-height:1.14;letter-spacing:-.018em;white-space:nowrap;color:var(--teal)}
+#plot{width:100%;display:block;min-height:156px}
+.legend{display:flex;flex-flow:row wrap;gap:4px 14px;align-items:center;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;background:var(--teal);flex-shrink:0}
+.legend .here{border-radius:1px;transform:rotate(45deg);background:var(--ink)}
+.legend .clash{border-radius:1px;background:var(--orange)}
+.slides{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.slides label{display:block;font-weight:600;min-width:0}
+input[type=range]{accent-color:var(--teal);display:block;width:100%;margin:0}
+#side{padding-top:8px}
+#toggles{margin:18px 0 21px;display:grid;grid-template-columns:repeat(4,1fr) .32fr repeat(3,1fr);gap:clamp(4px,.75vw,9px);align-items:end}
+#toggles button{font:600 19px/1.1 ui-monospace,Menlo,monospace;width:100%;padding:5px 0;height:48px}
+#toggles button[aria-pressed=false]{text-decoration:line-through 1.5px;color:var(--quiet);background:transparent;border-style:dashed;font-weight:400}
+#toggles div{display:grid;gap:6px;justify-items:center;min-width:0}
+#toggles span{font-size:14px;color:var(--quiet)}
+#toggles div:nth-child(5){grid-column:6}
+.summary{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0;margin:0 0 14px;gap:12px}
+.score{display:block;font-size:32px;line-height:1.18;font-weight:600}
+#result{color:var(--teal);font-weight:600;margin-bottom:5px}
+#result.bad{color:var(--orange)}
+#best{margin-top:16px;font-size:15px}
+#explain{min-height:4.48em;text-wrap:pretty}
+.readout{padding:21px 0 32px;border-top:1px solid var(--line)}
+table{border-collapse:collapse;font:15px/1.4 ui-monospace,Menlo,monospace;width:100%}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:7px 6px}
+th:first-child,td:first-child{text-align:left}
+th{font:500 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--quiet)}
+tr.current{font-weight:700;color:var(--teal);background:var(--tint)}
+#detail{padding-top:6px}
+#detail p{margin-bottom:13px;max-width:52ch}
+#limits{font-size:14px;color:var(--quiet)}
+@media(max-width:770px){main,.readout{grid-template-columns:1fr}#explain,#task{min-height:0}#task{margin-bottom:13px}#scope button{flex:1 1 75px;font-size:14px;padding:7px 5px}main{gap:16px}#toggles{gap:6px}#side{padding-top:0}body{padding-top:12px}#eq{padding-bottom:8px}.slides{padding-top:6px}#plot{min-height:0}}
+@media(max-width:365px){#scope button{font-size:13px}#toggles{gap:3px}table{font-size:14px}th{font-size:13px;padding:7px 3px}}
+@media print{body{padding:0}#lang,#best,input{display:none!important}figure,section{break-inside:avoid}button[aria-pressed=true]{color:var(--ink);background:transparent;border:2px solid}}
+</style>
+</head>
+<body>
+<header><a href="conditional-codes.pdf" data-ru="Записка I · Пример 1" data-en="Note I · Example 1"></a><button type="button" id="lang" aria-label="English">English</button></header>
+<h1 data-ru="Какие биты можно стереть?" data-en="Which bits can we erase?"></h1>
+<p class="lead" data-ru="У x четыре бита, у y три. Получатель знает сумму x + 3y. Сколько битов ему нужно ещё, чтобы различить пары?" data-en="The value x takes four bits and y takes three. The receiver knows x + 3y. How many more bits would distinguish the pairs?"></p>
+<div id="scope" role="group" data-title-ru="Что должен делать декодер" data-title-en="Decoding task">
+<button id="all" type="button" data-ru="Все суммы" data-en="All sums"></button>
+<button id="sum" type="button" data-ru="Одна сумма" data-en="One sum"></button>
+<button id="point" type="button" data-ru="Одна точка" data-en="One point"></button>
+</div>
+<p id="task"></p>
+<main>
+<figure id="eq">
+<div class="line"><strong id="equation"></strong></div>
+<svg xmlns="http://www.w3.org/2000/svg" id="plot" role="img"></svg>
+<figcaption class="legend"><span><i class="here"></i><b data-ru="Выбранная пара" data-en="Selected pair"></b></span><span><i></i><b data-ru="Та же сумма" data-en="Same sum"></b></span><span id="warn"><i class="clash"></i><b data-ru="Совпадение" data-en="Collision"></b></span></figcaption>
+<div class="slides">
+<label>x = <output id="vx" for="x">3</output><input type="range" min="0" max="15" value="3" id="x" aria-label="x"></label>
+<label>y = <output id="vy" for="y">1</output><input type="range" min="0" max="7" value="1" id="y" aria-label="y"></label>
+</div>
+</figure>
+<section id="side">
+<h2 data-ru="Что передаём" data-en="Bits to send"></h2>
+<p class="hint" data-ru="Нажмите на бит, чтобы стереть его или вернуть. Зачёркнутые биты скрыты." data-en="Press a bit to omit or restore it. Crossed-out bits are hidden."></p>
+<div id="toggles" role="group" data-title-ru="Видимые биты" data-title-en="Visible bits"></div>
+<div class="summary">
+<div><span class="hint" data-ru="Стерто сейчас" data-en="Erased now"></span><strong id="erased" class="score"></strong></div>
+<div><span class="hint" data-ru="Можно стереть" data-en="Best possible"></span><strong id="optimum" class="score"></strong></div>
+</div>
+<div role="status"><p id="result"></p><p id="explain"></p></div>
+<button type="button" id="best" data-ru="Показать лучшую маску" data-en="Show an optimal mask"></button>
+</section>
+</main>
+<div class="readout">
+<section>
+<h2 id="slice"></h2>
+<table>
+<thead><tr><th data-ru="Пара" data-en="Pair"></th><th data-ru="Видно" data-en="Visible"></th><th data-ru="Номер" data-en="Rank"></th><th data-ru="Код" data-en="Code"></th></tr></thead>
+<tbody id="points"></tbody>
+</table>
+</section>
+<section id="detail">
+<h2 data-ru="Если передать номер" data-en="Sending a rank"></h2>
+<p id="rank"></p>
+<p id="universal"></p>
+<p id="limits" data-ru="Во всех опытах маска известна получателю заранее. В режиме одной точки она подбирается для различения заранее указанной пары. Передача самой маски потребовала бы дополнительных битов." data-en="The receiver knows the mask in advance. In one-point mode it is chosen to distinguish a specified pair. Transmitting the mask itself would cost extra bits."></p>
+</section>
+</div>
+<footer><span>2026</span><a href="BitCapacity.lean" data-ru="Оптимальная маска в Lean" data-en="Optimal mask in Lean"></a></footer>
+<script>
+'use strict';
+const by=k=>document.getElementById(k);
+let english=false,mode='all',mask=7;
+const tr=(a,b)=>english?b:a;
+const weights=[8,4,2,1,4,2,1], bit=i=>64>>i;
+const masks=Array.from({length:128},(_,i)=>i);
+const pop=k=>k.toString(2).split('1').length-1;
+const priority=masks.slice().sort((a,b)=>pop(a)-pop(b)||a-b);
+const xx=k=>k>>3, yy=k=>k&7, sum=k=>xx(k)+3*yy(k);
+const pair=k=>'('+xx(k)+', '+yy(k)+')';
+const selected=()=>8*by('x').valueAsNumber+by('y').valueAsNumber;
+const slice=s=>masks.filter(v=>sum(v)===s).sort((a,b)=>yy(a)-yy(b));
+const code=(v,m)=>weights.map((_,i)=>bit(i)&m?Number(Boolean(v&bit(i))):'·').join('').replace(/(.{4})/,'$1 ');
+function collision(kind,v,m){
+ if(kind==='point'){
+    const u=slice(sum(v)).find(k=>v!==k&&((k^v)&m)===0);
+    return u===undefined?null:[v,u];
+ }
+ const seen=new Map();
+ for(const k of (kind==='sum'?slice(sum(v)):masks)){
+    const index=128*sum(k)+(k&m);
+    if(seen.has(index))return [seen.get(index),k];
+    seen.set(index,k);
+ }
+ return null;
+}
+function best(kind,v){return priority.find(m=>!collision(kind,v,m))}
+const point=(x,y)=>8*x+y;
+const parts=['x','x','x','x','y','y','y'];
+for(const [i,w] of weights.entries()){
+ const d=document.createElement('div'), label=document.createElement('span'), b=document.createElement('button');
+ label.textContent=parts[i]+({1:'₀',2:'₁',4:'₂',8:'₃'}[w]);
+ b.type='button'; b.id='bit'+i;
+ b.addEventListener('click',()=>{mask^=bit(i);draw()});
+ d.append(label,b);by('toggles').append(d);
+}
+
+
+function plot(v,clash){
+ const svg=by('plot'),width=Math.floor(svg.getBoundingClientRect().width);
+ if(width<100)return;
+ const step=(width-53)/15, dy=Math.min(Math.max(step*.87,16),33), h=Math.ceil(7*dy+54);
+ const xp=k=>25+xx(k)*step, yp=k=>25+(7-yy(k))*dy;
+ const nodes=[];
+ function add(kind,attrs,text){
+   const el=document.createElementNS(svg.namespaceURI,kind);
+   for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+   if(text!==undefined)el.textContent=text;
+   nodes.push(el);
+ }
+ const label=(x,y,s)=>add('text',{x,y,fill:'var(--quiet)','font-size':12,'text-anchor':'middle'},s);
+ svg.setAttribute('height',h);
+ svg.setAttribute('aria-label',tr('Пара ','Pair ')+pair(v)+tr(', сумма ',', sum ')+sum(v)+tr(', решений ',', solutions ')+slice(sum(v)).length);
+ for(let i=0;i<16;i++)if(i===15||width>=380||i%2===0&&i!==14)label(xp(point(i,0)),h-10,i);
+ for(let j=0;j<8;j++)label(9,yp(point(0,j))+4,j);
+ 
+ label(9,11,'y');label(width-5,h-10,'x');
+ const a=slice(sum(v));
+ function link(u,w,bad=false){
+   add('line',{x1:xp(u),y1:yp(u),x2:xp(w),y2:yp(w),stroke:bad?'var(--orange)':'var(--teal)','stroke-width':bad?1.8:1.55,'stroke-dasharray':bad?'5 3':'none'});
+ }
+ if(a.length>=2)link(a[0],a.at(-1));
+ if(clash)link(...clash,true);
+ for(const k of masks){
+   const x=xp(k),y=yp(k),conflict=clash?.includes(k);
+   if(k===v)add('polygon',{points:[x+','+(y-6.5),(x+6.5)+','+y,x+','+(y+6.5),(x-6.5)+','+y].join(' '),fill:'var(--ink)'});
+   else if(!conflict)add('circle',{cx:x,cy:y,r:sum(k)===sum(v)?4.2:2.2,fill:sum(k)===sum(v)?'var(--teal)':'var(--line)'});
+   if(conflict)add('rect',{x:x-5.8,y:y-5.8,width:11.6,height:11.6,fill:k===v?'none':'var(--orange)',stroke:'var(--orange)','stroke-width':2});
+ }
+ svg.replaceChildren(...nodes);
+}
+function draw(){
+ const v=selected(),t=sum(v),group=slice(t),b=best(mode,v),c=collision(mode,v,mask);
+ by('vx').value=xx(v);by('vy').value=yy(v);
+ by('equation').textContent=xx(v)+' + 3 × '+yy(v)+' = '+t;
+ by('warn').hidden=!c;
+ plot(v,c);
+ for(const id of ['all','sum','point'])by(id).setAttribute('aria-pressed',mode===id);
+ by('task').textContent=mode==='all'?tr('Одна маска должна работать для всех 128 пар. Для любой заданной суммы видимые биты должны различать все её решения.','One mask must work for all 128 pairs. For any given sum, the visible bits must distinguish all its solutions.'):
+   mode==='sum'?tr('Нужно различить любые две пары с суммой ','Distinguish every pair of points with sum ')+t+'.':
+   tr('Нужно отличить только пару ','Distinguish just the pair ')+pair(v)+tr(' от остальных с суммой ',' from the other points with sum ')+t+'.';
+ for(let i=0;i<7;i++){
+   const k=bit(i),e=by('bit'+i);
+   e.setAttribute('aria-pressed',Boolean(mask&k));
+   e.textContent=Number(Boolean(v&k));
+   e.setAttribute('aria-label',parts[i]+tr(', вес бита ',', bit value ')+weights[i]+', '+e.textContent);
+ }
+ by('erased').textContent=(7-pop(mask))+' / 7';
+ by('optimum').textContent=(7-pop(b))+' / 7';
+ by('result').classList.toggle('bad',!!c);
+ by('result').textContent=c?tr('Есть совпадение','Two codes coincide'):
+     pop(mask)===pop(b)?tr('Маска оптимальна','This mask is optimal'):tr('Можно стереть больше','A shorter mask exists');
+ if(c){
+   by('explain').textContent=pair(c[0])+tr(' и ',' and ')+pair(c[1])+tr(' дают одну сумму ',' both give ')+sum(c[0])+tr(' и один рисунок битов ',' and the same visible bits ')+code(c[0],mask)+'.';
+ }else if(mode==='all'){
+   by('explain').textContent=tr('Все 128 пар различимы по сумме и видимым битам. Проверьте сумму 15. У неё шесть решений.','All 128 pairs are distinguished by the sum and visible bits. Sum 15 alone has six solutions.');
+ }else if(mode==='sum'){
+   by('explain').textContent=tr('В таблице ниже каждая строка имеет свой рисунок видимых битов. Другие суммы здесь можно не учитывать.','Every row below has its own visible bits. Pairs with different sums are outside this test.');
+ }else{
+   const other=collision('sum',v,mask);
+   by('explain').textContent=pair(v)+tr(' распознаётся однозначно. ',' can be identified. ')+(other?tr('При этом ','Yet ')+pair(other[0])+tr(' и ',' and ')+pair(other[1])+tr(' неразличимы.',' coincide.'):tr('Все пары с этой суммой различимы.','All pairs at this sum are distinguishable too.'));
+ }
+ by('slice').textContent=tr('Пары с суммой ','Pairs with sum ')+t;
+ const n=group.length,w=Math.ceil(Math.log2(n));
+ by('points').replaceChildren(...group.map((k,r)=>{
+   const row=document.createElement('tr');
+   if(k===v)row.className='current';
+   for(const value of [pair(k),code(k,mask),r,w?r.toString(2).padStart(w,'0'):'∅']){
+      const cell=document.createElement('td');cell.textContent=value;row.append(cell);
+   }
+   return row;
+ }));
+ by('rank').textContent=tr('Число пар с этой суммой равно ','The number of solutions at this sum is ')+n+tr('. Упорядочим пары по y. Минимальная длина двоичного номера — ','. In increasing order of y, a binary rank identifies each pair. The number of bits is ')+w+tr(w===2||w===3?' бита':' бит','')+'.'+(w===0?tr(' Пустой код ∅ означает, что достаточно суммы.',' The empty code ∅ means that the sum alone suffices.'):'');
+ by('universal').textContent=tr('Если длина номера фиксирована для всех сумм, нужны три бита. Самая длинная таблица имеет шесть строк. Два бита различают лишь четыре варианта.','With one fixed rank length for every sum, three bits are necessary. The longest table has six rows. Two bits distinguish only four possibilities.');
+}
+function optimal(){mask=best(mode,selected());draw()}
+function translate(){
+ document.documentElement.lang=english?'en':'ru';
+ document.querySelectorAll('[data-ru]').forEach(e=>e.textContent=english?e.dataset.en:e.dataset.ru);
+ document.querySelectorAll('[data-title-ru]').forEach(e=>e.setAttribute('aria-label',english?e.dataset.titleEn:e.dataset.titleRu));
+ document.title=document.querySelector('h1').textContent;
+ by('lang').textContent=by('lang').ariaLabel=tr('English','Русский');
+ draw();
+}
+for(const id of ['all','sum','point'])by(id).addEventListener('click',()=>{mode=id;optimal()});
+for(const id of ['x','y'])by(id).addEventListener('input',()=>{if(mode==='all')draw();else optimal()});
+by('best').addEventListener('click',optimal);
+by('lang').addEventListener('click',()=>{english=!english;translate()});
+translate();
+window.addEventListener('resize',()=>plot(selected(),collision(mode,selected(),mask)));
+</script>
+</body>
+</html>

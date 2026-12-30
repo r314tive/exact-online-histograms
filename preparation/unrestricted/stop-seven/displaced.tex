@@ -1,0 +1,1788 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{navy}{HTML}{143B58}
+\definecolor{teal}{HTML}{05655F}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+ pdfauthor={},
+ pdftitle={The value of one more state in exact online sampling},
+ pdfsubject={The exact sensitivity curves at widths 188 and 189 under two price constraints},
+ pdfkeywords={Exact sampling, total variation, sensitivity, finite memory}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ssu}{\mathrm s}
+\newcommand{\ph}{\varphi}
+\newcommand{\Dt}{\mathcal D}
+\newcommand{\mt}[1]{\mathrm{#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\prf}{\textup{[P]}}
+\setlength{\emergencystretch}{1.2em}
+\addtolength{\textwidth}{2em}
+\addtolength{\oddsidemargin}{-1em}
+\addtolength{\evensidemargin}{-1em}
+\addtolength{\textheight}{33pt}
+\addtolength{\topmargin}{-16.5pt}
+\raggedbottom
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Cen}{\mathcal C}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\eij}[2]{[#1#2]}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ax}{\operatorname{ax}}
+\newcommand{\ol}{\overline}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\del}{\mathop{\rm d}\nolimits}
+\newcommand{\price}{\operatorname{pr}}
+\newcommand{\code}[1]{\textit{#1}}
+\newcommand{\sm}{\smallskip\noindent}
+\newcommand{\row}[1]{\boldsymbol{#1}}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+
+\newcommand{\Js}{\mathcal J}
+\newcommand{\Bcap}{B}
+\newcommand{\PL}{P_{\times}}
+\newcommand{\wmin}{f_{21}}
+\newcommand{\rated}{\mathsf D}
+\newcommand{\qstar}{B_{\mathrm{end}}}
+\newcommand{\ellr}{L_p}
+\title[The value of one more state]{The value of one more state in exact online sampling}
+\date{30 December 2026. Research draft}
+\keywords{Uniform sampling, total variation, exact computation, finite memory}
+\thanks{Local supplement to the two Zenodo records listed below.
+All optimality claims use the fixed memory law specified in Section 1.}
+\begin{abstract}
+A sampler uses the same transition table for every member of a
+two-parameter family of optimal preparation profiles. At widths
+188 and 189 the least possible number of changing terminal states is
+fourteen on one slice and twenty-one on the product. We impose
+both bounds and determine the minimum sensitivity of an observed
+output law to the first parameter for every feasible bound on
+sensitivity to the second. The optimum has nine pieces at 188 states and eight at 189.
+In each construction one state responds to both parameters. The row on which it is
+used can differ from the index singled out by a local rank
+deficiency. This distinction produces three rational pieces, a
+quadratic branch and a constant interval with value
+$(2\sqrt{22}-4)/27$. A single additional state lowers the
+minimum on exactly one open interval. We give an exact selector, including
+the case of a prescribed second sensitivity. Wherever the extra state helps, any strict improvement
+requires replacing at least two stationary laws of our
+smaller construction. Two suffice for the full gain. The lower bounds allow arbitrary
+response functions.
+\end{abstract}
+\maketitle
+
+\section{A constrained sensitivity curve}\label{intro}
+
+At second sensitivity $9/350$, a calculation with two labels
+suggests $17/50$. A machine at the same sensitivity attains
+$3/10$. The difference has a discrete cause. The row of a shared label and a zero in a rank
+witness carry different information. Requiring the moving
+row to be a centre excludes the better machine. This paper separates the cases and determines
+how long it pays to put them at different indices.
+
+\subsection{Data and conventions}
+An input word over $\{0,1,2,3,4\}$ and its stopping time are
+fixed independently of the sampler's private randomness. The
+clock is free. Before each letter the sampler decides whether
+to read it, without seeing the stop signal. It never inspects a
+skipped letter. At each stop $n\le8$ and on each word, the law
+of its answer is that of the histogram of a uniform sample of
+$\min(n,5)$ positions without replacement. Require the minimum
+read probability at every prefix~\cite{B}. Memory includes
+all information retained for future use. For each of the
+$5^6$ ordered six-letter histories $w$ prescribe the memory
+distribution $\mu_w$ of \emph{machine179} in~\cite{D}.
+
+Write the last two letters as $b,c$. On a final read the
+sampler returns a four-letter old part with $c$ added.
+It can prepare this old part before seeing $c$. The deficit
+at $wb$ is the greatest preparation probability with the
+entire history available minus the actual probability.
+Both include the probability of reading. Require minimum
+mean deficit $48/15625$ over uniform seven-letter histories,
+as in~\cite{P}.
+Put $I=\{1,2,3,4\}$, and write $\Delta$
+for its probability simplex. The minimizing deficit profiles
+are indexed by $(p,q)\in\Delta^2$. For histories $w$ with exactly
+$t\in\{2,3\}$ zeros and nonzero support $I\setminus\{i\}$, the
+deficit times 336 is
+\[
+  \frac{t}{3}
+  \begin{cases}
+  8+4p_i+q_i & b=0,\\
+  7/2+4p_i & b=i,\\
+  4+4p_i & b\in I\setminus\{i\}.
+  \end{cases}
+\]
+The remaining entries, which can depend on order, are fixed
+as in~\cite[Section 1]{W}. All entries are required, including
+those off the displayed set.
+
+At six-letter state $s$, the joint probability of using
+branch $a$ and reaching seven-letter state $l$ is
+$T_{s,a,l}/56$. The branch is either a skip $a=\star$ or
+a read $a=b$. We use one nonnegative table $T$ for the
+whole product of profiles, with at most $N$ reachable
+terminal labels $l$. The table may be chosen anew for
+each optimization problem. The decoder at stop seven can
+depend on the profile. We impose no individual branch
+law beyond the sampling and preparation requirements.
+See~\cite{T,S,F,W} for the effects of other restrictions.
+
+Write $O_{lc}(p,q)$ for the distribution of the observed
+histogram at label $l$ on last input $c$. The \emph{price}
+on a set of profiles counts the labels for which at least
+one of the five functions $O_{lc}$ is nonconstant there.
+Let $\PL$ be the price on the full product. We impose
+\[
+  N\in\{188,189\},\qquad
+  \PL\le21,\qquad
+  \price(\Delta\times\{q_0\})=14\text{ for some }q_0\in\Delta.
+\]
+At both width caps these are the two minimum prices~\cite{C}.
+The smaller set can use any point $q_0$, including a vertex.
+
+For probability laws $x,y$ put
+$\TV(x,y)=\frac12\sum_j|x_j-y_j|$. Define
+\begin{align*}
+ L_p&=\sup_{l,c,q,\,p\ne p'}
+  \frac{\TV(O_{lc}(p,q),O_{lc}(p',q))}{\TV(p,p')},\\
+ L_q&=\sup_{l,c,p,\,q\ne q'}
+  \frac{\TV(O_{lc}(p,q),O_{lc}(p,q'))}{\TV(q,q')},\\
+ L&=\sup_{l,c,\,(p,q)\ne(p',q')}
+  \frac{\TV(O_{lc}(p,q),O_{lc}(p',q'))}
+       {\max\{\TV(p,p'),\TV(q,q')\}}.
+\end{align*}
+These quantities can be infinite. In general
+$\max(L_p,L_q)\le L\le L_p+L_q$. The lower inequality
+can be strict at a label that responds to both vectors.
+We optimize the worst change in an observable distribution.
+In particular a change of skip probability can be cancelled
+by a change on the read branch. We add the two measures
+before taking distances.
+
+\subsection{Result}
+For a finite $B>0$ put
+\[
+ d=\frac{75}{2}-\frac{3}{4B},\qquad B(d)=\frac{3}{150-4d}.
+\]
+Thus $d<75/2$. The following three algebraic junctions lie
+between 13 and 15. Use the auxiliary scale $Z$.
+\begin{equation}\label{endpoints}
+ \begin{aligned}
+ Z&=3+3\sqrt{22}/2,&
+ d_a&=(9+\sqrt{9105})/8,\\
+ d_b&=(97-15\sqrt{22})/2,&
+ d_c&=17Z/12 .
+ \end{aligned}
+\end{equation}
+They are approximately $13.05252$, $13.32188$, and $14.21713$,
+respectively. Define
+\[
+        D_*(d)=\frac{45+\sqrt{2265+60d}}{10}.
+\]
+
+\begin{theorem}\label{solution}
+Feasibility under $L_q\le B$ is equivalent to $d\ge5$, or
+$B\ge3/130$. At $N=188$ the minimum of $L_p$ equals
+\begin{equation}\label{formula}
+ \wmin(188,d)=
+ \begin{cases}
+  11/(6(d-2)), & 5\le d\le17/3,\\
+  17/(6d),     & 17/3\le d\le85/11,\\
+  1/(d-5),     & 85/11\le d\le25/3,\\
+  5/(2d),      & 25/3\le d\le12,\\
+  5/(d+12),    & 12\le d\le d_a,\\
+  2/D_*(d),    & d_a\le d\le d_b,\\
+  2/Z,         & d_b\le d\le d_c,\\
+  17/(6d), & d_c\le d\le119/6,\\
+  1/7, & 119/6\le d<75/2 .
+ \end{cases}
+\end{equation}
+At $N=189$ the minimum $\wmin(189,d)$ agrees with
+\eqref{formula} up to 12, after which it is
+\begin{equation}\label{f19}
+ \begin{cases}
+  5/(d+12),& 12\le d\le161/12,\\
+  12/61,& 161/12\le d\le1037/72,\\
+  17/(6d),& 1037/72\le d\le119/6,\\
+  1/7,& 119/6\le d<75/2.
+ \end{cases}
+\end{equation}
+For both widths, under the cap the minimum of $L$ is the same. If instead
+$L_q=B$ is prescribed, the same $L_p$ is attainable with
+$L=\max\{\wmin(N,d),B\}$. In all cases the attaining examples
+have zero earlier deficits and peak final deficit $17/252$.
+\end{theorem}
+
+At $d=25/3$ the cap is $B=9/350$. The smaller value in
+the introduction follows from the fourth line. Without the product price bound the minima are
+$6/25$ at width 188 and $1/5$ at width 189,
+by~\cite[Theorem 1.1]{L}. This comparison uses the same fixed $\mu$ and
+the same requirement on a slice. Nothing here determines
+the least number of states for minimum reads alone.
+
+
+\begin{corollary}\label{benefit}
+A 189th terminal label strictly improves the optimum for
+$\ell=L_p$ exactly when
+\[
+              \frac{9+\sqrt{9105}}8<d<\frac{1037}{72}.
+\]
+The largest difference between the two minima is
+$2/Z-12/61$, approximately $0.002569$. The largest ratio,
+in the order 188 over 189, is $61/(6Z)$, approximately
+$1.013058$. Both are attained on exactly
+$[161/12,17Z/12]$.
+\end{corollary}
+\begin{proof}
+Through $d_a$ the functions agree. On $[d_a,d_b]$ the
+absolute difference increases strictly, since its derivative is
+\[
+ \frac{5}{(d+12)^2}
+       -\frac{6}{D_*(d)^2\sqrt{2265+60d}}
+ \ \ge\ \frac{5}{26^2}-\frac6{100\cdot55}>0 .
+\]
+This difference continues to increase until $161/12$,
+when both curves become locally constant on their right.
+As the smaller curve is nonincreasing, the ratio also
+increases strictly up to that point. On $[17Z/12,1037/72]$
+only the larger curve decreases, and afterwards they agree.
+\end{proof}
+
+We prove the theorem in three steps. First we reduce
+arbitrary answer laws to tests at four vertices. A rank count
+bounds the contributions of a pair of rows in the case
+where the two indices differ. A second set of tests, with
+unequal multiplicities, yields the quadratic in the sixth line.
+For attainment we give finite certificates. Their interpolation
+uses a variable separate from the profile parameters and a
+change of mass between labels. A direction with zero aggregate
+effect on every history then enforces the prescribed value
+of $L_q$.
+
+\section{Four vertices and two locations}\label{geometry}
+Keep $q=q_0$ and use $p=e_i$ for $i$ in $I$. Statements
+about changing and fixed entries in the lower bound refer
+to these four points unless the full product is specified.
+Set $\ell=L_p$. Feasibility will follow from weights
+alone, even if $\ell$ is infinite. We use $D=2/\ell$ and
+bounds on $\ell$ only when $\ell$ is finite.
+
+We record the structural inputs from~\cite{C,E,R,L}.
+All the branch quantities below can be evaluated on the
+arithmetic mean of the four decoders at fixed $T$. Since
+the same $T$ works at all four points, its use with a
+mixture preserves the aggregate constraints. A nonnegative
+entry vanishing at the mean vanishes at all four vertices.
+
+\subsection{Observable laws}
+Represent a multiset by a sorted word. At a terminal label let
+$S_y$ be the mass of skipping with output $y$, $P_v$ the mass
+of preparing old part $v$ for a read, and $F_c(v)$ the
+remaining read mass on $v$ for input $c$. The residual mass
+$\sum_v F_c(v)$ is independent of $c$. Then
+\begin{equation}\label{obsv}
+ O_c(y)=S_y+\ind{c\in y}(P_{y-c}+F_c(y-c)).
+\end{equation}
+At each reachable label the first term is the minimum over
+$c$ of the left side. Otherwise one could increase skipping.
+After it is removed, the minimum read mass over $c$ for each
+$v$ equals $P_v$, by optimality of the mean. Thus all three
+components are determined. The same holds for any finite
+mixture at fixed $T$. In particular nonnegative zeros in
+such a mixture are shared by all positive-weight summands.
+When estimating a distance we will always specify an event
+of \eqref{obsv}. Recovery alone would not give a Lipschitz
+constant of one for $F_c(v)$.
+
+Let $U_i=01234-i$, $W_i=0U_i$, $T_j=000j$ and
+$V_{ij}=00xy$ for $\{i,j,x,y\}=I$. Put $(K_1,K_2,K_3,K_4)=(44,33,26,20)$,
+using zero-based state numbers. We use the branches
+\[
+\begin{array}{lll}
+ M_i=(K_i,\star),&N_i=(K_i,0),&B_i=(K_i,i),\\
+ h_i=(K_i+1,\star),&P_i^*=(K_i+1,0),&Q_i=(K_i+1,i),\\
+ R_{ij}=(K_i+1,j) \quad(i\ne j),&
+ C_i=(K_i+2,0).
+\end{array}
+\]
+On these branches multiply $T$ by
+$\alpha=123/112$ at $K_i$, $\beta=69/56$ at $K_i+1$.
+At $C_i$ we will specify the multiplier separately.
+Use $S,P,F$ also for the resulting weighted sums of
+label quantities on a branch. Thus, for example,
+$P_v(R_{ij})=\beta\sum_l T_{K_i+1,j,l}P_v(l)$.
+Define
+\begin{align*}
+ H_{ij}&=P_{V_{ij}}(h_i),&
+ u_{ij}&=P_{V_{ij}}(Q_i)=P_{V_{ij}}(R_{ij}),\\
+ T_i'&=P_{U_i}(Q_i),&
+ A_i&=T_i'+S_{W_i}(Q_i),\qquad G_{ij}=H_{ij}+u_{ij}.
+\end{align*}
+For $j,t\ne i$ set $x_{ij}=p_i+p_j$ at the four points.
+By~\cite[Section 2]{R},
+\begin{align}
+ F_j(R_{it},V_{ij})&=F_j(N_i,V_{ij})=2x_{ij},
+     & F_i(R_{it},U_i)&=2,\label{dir}\\
+ G_{ij}+G_{ji}&=9-2x_{ij},
+     & A_i+\sum_{j\ne i}u_{ij}&=3,\label{row}\\
+ \sum_{j\ne i}G_{ij}&=|h_i|-12,
+     & \sum_{i\ne j}G_{ij}&=9+4(1-p_j).\label{fixed}
+\end{align}
+Here $|h_i|$ is the fixed scaled branch mass.
+The row sums of $G$ are constant and their sum is 48.
+We use the last two equations at general points only with
+the profile-dependent edge variables of~\cite{C}. We make
+no assumption that the interior values of these variables
+are $p_i+p_j$.
+
+\subsection{Centres and the fourteen labels}
+Use the multiplier $\gamma=45/112$ on $C_i$. Two facts
+about this branch will be useful. First, the finite
+skip identity, checked in \code{beta19/face.py}, is
+\begin{equation}\label{skip}
+       S_{W_i}(N_i)+S_{W_i}(C_i)=9 .
+\end{equation}
+Second, for $a\ne i$ let $Y_{ia}$ be the total preparation of
+$0aax$, $x\notin\{0,i,a\}$, on $(K_i+2,a)$, evaluated at
+the average. Call $i$ a \emph{centre for block $a$} if
+$Y_{ia}=0$. By~\cite[Proposition 5.7]{C} there is at least
+one such pair if $N\le189$. The slack identity of
+\cite[Section 2]{R} and nonnegativity give at each vertex
+\begin{equation}\label{center}
+  A_i\ge T_i'\ge2+P_{U_i}(R_{ia})\quad
+      \text{whenever $i$ is a centre for block $a$}.
+\end{equation}
+
+By~\cite[Section 2]{R}, at these vertices twelve labels
+change as suppliers of residual $V$ parts on $M,Q,R$.
+On each $R_{it}$ the only supplier of a positive residual
+at any of these points is $D_i$. Of the twelve only $D_i$
+can occur on $N_i$. It has the same scaled weight $d_i>0$
+on all four branches, with weighted residual mass two. The two remaining movers, denoted by $\lambda,\rho$,
+have proportional increments with opposite signs in the
+observations and in their $V$ preparations. They supply
+no residual $V$ parts. One row $H_{r\cdot}$ has at least
+two moving positions. The other three rows are fixed.
+The two additional labels change on all moving $V_{rj}$
+positions, and $\lambda$ is used on $h_r$.
+
+
+We call $r$ the \emph{moving row}. Product price at most
+twenty-one implies confinement of $\rho$ to $P_r^*$
+by~\cite[Section 2]{R}. Exactly one of the fourteen
+slice movers supplies a varying residual $T$ part among the
+eight required on the product. This statement concerns
+those eight suppliers. It does not exclude other forms of
+joint dependence.
+
+Here is the counting reason. On every $N_s,P_s^*$,
+some residual $T_j$ entry varies with $q$ at fixed $p$.
+Such a supplier is private to the branch since distinct
+branches have disjoint allowed residuals at some input.
+The eight required labels are distinct from the twelve
+residual $V$ movers and from $\lambda$ on $h_r$.
+Thus $12+1+8=21$ forces $\rho$ to be one of the eight.
+Its positive coefficient in the signed sum of
+\cite[Section 2]{R} excludes $N_s$. At $s\ne r$ at least
+one of the two changing parts $V_{rj}$ contains $s$ and
+is forbidden on $P_s^*$. This leaves $P_r^*$. The residual
+of $\rho$ need not be positive on the chosen slice.
+See also the proof of~\cite[Proposition 8.3]{C}.
+
+By~\cite[Section 3]{R}, in scaled units $\lambda$ has
+mass $h>0$ on $h_r$, $n$ on $N_r$ and $n-h$ on each
+$R_{rj}$. Thus $n\ge h$. Write
+\[
+           w=d_r,\qquad m=w+n,\qquad J=I\setminus\{r\}.
+\]
+The product bound on the second sensitivity gives
+\begin{equation}\label{cap}
+       m\le d,\qquad d_i\le d\quad(i\in I).
+\end{equation}
+Indeed, keep any one $p$ fixed and take the four $q$ vertices.
+The mass $m_i$ on $N_i$ with moving residual $T_j$ parts
+satisfies $3\le4m_i L_q$ by the proof of~\cite[Theorem 8.1]{C}.
+The branch has scaled mass $75/2$, and $D_i$ is excluded
+from $m_i$ by its use on $R_{it}$. In the confined case
+$\lambda$ is excluded from $m_r$ as well by its use on
+$h_r$. The argument uses the full product even if $q_0$
+is an interior point.
+
+For any centre $i$ we have
+\begin{equation}\label{centrebound}
+                  d_i\le12,\qquad \ell\ge1/7.
+\end{equation}
+Indeed, by~\cite[Lemma 3.1]{L}, in the weight $d_i$ the
+skip of $W_i$ on $D_i$ is at least $d_i-3$ and at most
+nine, and $3d_i\ell\ge5$, $4d_i\ell\ge d_i-5$.
+Adding the last two estimates gives the second result.
+The indexed symbol $D_i$ always denotes a label.
+
+For clarity, the possible nonresidual parts at $D_i$ are just
+the skip $W_i$ and preparations $U_i,V_{ij}$, by intersection
+of the allowed supports on $N_i$ and $R_{it}$. The same list
+at $i=r$ contains all parts at $\lambda$, by its use on
+$h_r$, a pure branch. See \code{beta19/face.py}. At input
+$b\in I\setminus\{i\}$ the two residual units at $D_i$ go
+entirely to the $V_{ij}$, by the directed edge sums
+of~\cite[Section 7]{C}. The single equality for $F_b$ in
+\eqref{dir} alone would not give this last assertion.
+
+\subsection{Column sums and observed events}
+Define the following constants and vertex values.
+\begin{align*}
+ A&=\sum_{i\in J} A_i,&
+ \Gamma&=\sum_{i\in J}\sum_{a\ne i}u_{ia}(e_a),&
+ K_0&=3+A+\Gamma,\\
+ v_j&=wP_{V_{rj}}(D_r),&
+ g_j&=nP_{V_{rj}}(\lambda),&
+ B_j^*&=v_j+g_j,\\
+ t&=\sum_{j\in J}v_j,&
+ V&=\sum_{j\in J}v_j(e_j),&
+ \bar t&=\tfrac13\sum_{j\in J}t(e_j).
+\end{align*}
+Here $A_i$ is constant for $i\in J$ by the fixed $H$ rows
+and~\eqref{fixed}. Write $t_a=t(e_a)$ and
+$v_{ja}=v_j(e_a)$. Increments of $B_j^*$ equal increments
+of $G_{rj}$ by the transfer identity~\cite[Section 4]{L}.
+For $i,a\in J$, $i\ne a$, put
+\[
+  E_{ia}=B_i^*(e_a)-B_i^*(e_i)=2+u_{ir}(e_i)-u_{ir}(e_a).
+\]
+The last equality uses the equation for $G_{ir}+G_{ri}$.
+We shall use the column sum, the paired falls and two
+consequences in the following form.
+\begin{align}
+ \sum_{j\in J}(B_j^*(p)-B_j^*(e_j))&=K_0
+                      &&\text{at every vertex},\label{column}\\
+ E_{ij}+E_{kj}&=K_0,\qquad E_{ij}\le d_i\ell
+                      &&(\{i,j,k\}=J),\label{drops}\\
+ K_0&\le n+t,\qquad t\le\min(3-A_r,w-2),\label{kt}\\
+ 5\le K_0+2&\le m\le d.\label{feasible}
+\end{align}
+
+To see~\eqref{column}, sum $G_{ij}(p)-G_{ij}(e_j)$ over
+all directed edges. The row and column sums give
+$48-4\cdot9=12$. The three rows outside $r$ supply
+$9-A-\Gamma$. At $p=e_j$ the sum in~\eqref{column}
+reduces to the two terms in~\eqref{drops}. The individual
+bound is the drop of $W_i$ at input $r$ on $D_i$ from
+$e_i$ to $e_j$, as proved in~\cite[Section 2]{L}.
+Finally $v_j\le u_{rj}$ by $R_{rj}$, while the residual
+on $D_r$ accounts for two units and $\lambda$ has total
+weight $n$. This proves~\eqref{kt} and~\eqref{feasible}.
+
+\begin{lemma}\label{basictests}
+For distinct $a,b\in J$ we have
+\begin{align}
+  w\ell &\ge 2+t_a-v_{ba}-t_r+v_{br},\label{double}\\
+  n\ell &\ge g_b(e_a)-g_b(e_b).\label{single}
+\end{align}
+Consequently
+\begin{align}
+ 6w\ell&\ge12-4t_r+3\bar t+V,\label{wtest}\\
+ 6n\ell&\ge3K_0-3\bar t+3V,\label{ntest}\\
+ 6m\ell&\ge12+3K_0-4t_r+4V.\label{joint}
+\end{align}
+\end{lemma}
+\begin{proof}
+These are the two tests in~\cite[Section 4]{L}. At
+$D_r$ and input $b$ take the two outputs $V_{rj}+b$
+with $j\in J\setminus\{b\}$. Both contain a repeated $b$
+so neither can receive the skip $W_r$. Their weighted
+residual mass rises by two from $e_r$ to $e_a$, giving
+\eqref{double}. At $\lambda$ and input $r$ the output
+$V_{rb}+r$ has weighted mass $g_b$. Compare $e_b$ with
+$e_a$ to obtain~\eqref{single}. Add over the six ordered
+pairs. In the second sum subtract the changes in $v_b$
+from the changes in $B_b^*$ and use~\eqref{column}.
+\end{proof}
+
+\section{Separating the two cases}\label{split}
+
+\subsection{The moving row is a centre}
+Now $t_r\le1$ by~\eqref{center} and~\eqref{kt}. Thus
+$n\ge2$ and $6d\ell\ge17$ by~\eqref{joint}. If
+$d\le17/3$ this gives $2\ell\ge1$. Since
+$\bar t\ge3-n$, the first test also gives
+\[
+ 6(d-2)\ell\ge 6(d-n)\ell+3(n-2)
+             \ge17-3n+3(n-2)=11.
+\]
+Together with~\eqref{centrebound} this proves
+\begin{equation}\label{at}
+    \ell\ge f_{\rm in}(d)=
+    \max\left\{\frac{11}{6(d-2)},\frac{17}{6d},\frac17\right\}.
+\end{equation}
+The first term is at most the second when $d\ge17/3$.
+
+\subsection{The centre is elsewhere}
+Suppose $r$ is not a centre. Then some $i\in J$ is
+a centre and $A\ge2$, $K_0\ge5$, $d\ge7$. There is at
+most one such $i$. To see this sum the six internal
+$u_{jk}$ of the triangle $J$ at $e_r$. Each unordered
+pair contributes at least two by the change of
+$G_{jk}+G_{kj}$ from $e_j$ and the constancy of $H$
+outside row $r$. Two centres would leave total mass at
+most $1+1+3=5$. Thus write $J=\{i,j,k\}$ with $i$ the
+unique centre.
+
+\begin{lemma}\label{outside}
+The following estimates hold simultaneously.
+\begin{equation}\label{firstthree}
+ \ell\ge\max\left\{\frac1{d-5},\frac5{2d},\frac5{d+12}\right\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+From~\eqref{ntest},
+$2n\ell\ge5-\bar t\ge\max(2,7-w)$.
+When $w\ge5$ we have $n\le d-5$. Otherwise
+\[
+  (7-w)(d-5)-2(d-w)=(5-w)(d-7)\ge0 .
+\]
+This gives the first term since $0<n\le d-w$.
+The two others follow by~\eqref{drops} with
+$d_i\le\min(12,d)$ and $d_j,d_k\le d$.
+\end{proof}
+
+Set $\theta=T'_r(e_r)$, $\alpha_0=A-2$ and $c=d_i$.
+The estimates in Lemma~\ref{basictests} used equal
+multiplicities. At higher $d$, single out the events in
+which the centre has a distinguished role.
+
+\begin{lemma}\label{unequal}
+For a centre outside the moving row,
+\begin{equation}\label{strong}
+              (3m+c)\ell\ge10+2\theta+2\alpha_0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use~\eqref{double} at $(a,b)=(i,j),(i,k)$ with weight one
+and at $(j,i),(k,i)$ with weight one half. This gives
+\[
+ 3w\ell\ge 6-2t_r+t_i+v_{ii}
+            +\frac{t_j-v_{ij}+t_k-v_{ik}}{2}.
+\]
+In~\eqref{column} at $e_i$ each of the two increments
+of $g$ is at most $n\ell$ by~\eqref{single}, and
+the increment sum of $v$ is at most $t_i$. Thus
+$t_i\ge K_0-2n\ell$. For the two other terms use
+\[
+ t_j-v_{ij}\ge v_{kj}\ge E_{kj}-n\ell
+                        \ge K_0-(c+n)\ell
+\]
+and its counterpart interchanging $j,k$. The middle
+inequality uses $v_{kk}\ge0$. Since $K_0\ge5+\alpha_0$
+and $t_r\le3-\theta$, the result follows.
+\end{proof}
+
+\section{A paired bound at width 188}\label{stars}
+
+For $s\in J$ put
+\[
+           \beta_s=d_sP_{U_s}(D_s)-T_s'.
+\]
+These numbers concern the stationary part of the last label.
+They should be distinguished from the common row multiplier
+$\beta=69/56$. A centre satisfies $\beta_i\le-2$
+by~\eqref{center}. We need joint control of the two remaining
+components. This is the only width-sensitive step in the lower
+bound.
+
+\begin{lemma}\label{three}
+Suppose $N\le188$ and $\rho$ is confined as above. At least
+three local blocks have non-strict type $\mt r$ in the rank
+count on the columns other than $\lambda$.
+\end{lemma}
+
+We give the rank argument since a direct use of
+\cite[Proposition 5.7]{C} would give only one such block.
+We use its spaces, support tests and ranks, referring to
+\cite[Sections 3--5]{C} for their construction. Letters in
+upright type refer to local types. In particular $\mt r$
+is a type and $r$ in italics is the moving row. A block
+of type $\mt r$ has four confined dimensions. The three
+non-axis edges are a star on a nonzero vertex. The star
+is non-strict precisely when its vertex is a centre for
+the block.
+
+\begin{proof}
+\emph{Which columns are counted.}
+Omit $\lambda$ in the rank count. The surviving list has
+size $N'\le187$. We do not change the sampler or its
+branch masses. We recall the support argument
+of~\cite[Section 8]{C} and~\cite[Sections 2--3]{R},
+since here the decoder on the seventh letter is free.
+The 561 histories avoiding the eight special states cover the
+other 171 states. The twelve residual movers are unavailable
+on these histories, and $\rho$ is confined to $P_r^*$. A
+sole changing label $\lambda$ cannot have positive weight
+there, by exactness with common transitions. On the four
+branches $(K_j,b)$ at each nonzero $b$ the sum of the four
+preparations of each shared part is fixed. Here again the
+other movers are excluded, so a changing shared preparation
+of $\lambda$ excludes it on every one of the four branches.
+This uses nonnegative coefficients and the fact that all
+contributions of one label have the same increment up
+to scale.
+
+Of the 854 selected pure branches only $h_r$ can use
+$\lambda$ and its individual representation is not needed.
+The 251 graph rows and five $U$ directions survive. A
+purely supported history cannot include $K_j+1$ without
+also reaching a $K_i$ with a positive residual at $M_i$.
+A branch with only $U$ preparations cannot use $\lambda$.
+Thus the 59 ordinary rows, the $\widehat F,M_p$ witnesses,
+and the two constituents of every local $C_{ij}$ survive.
+In particular $H,B_s$ and the rows defining $M$ and $E$
+are retained, including all external columns of zero $X$
+projection. The identities involving residuals on $R_{st}$
+are unaffected since $X(\lambda)=0$.
+The 20 exceptional and four diagonal charges use residual
+mass. The extra supplier needed in the matching cases has
+a skip $00iix$ forbidden on $h_r$. In particular the
+evaluation and single-edge lemmas still have their original
+witnesses. All the projections below are formed on the
+remaining columns.
+
+\emph{The local and shared counts.}
+Use $d_0,e,f,m_0,o,u$ for the counts of types
+$\mt d,\mt e,\mt f,\mt m,\mt o,\mt u$, and $R_+,\nu$
+for the strict and non-strict counts of type $\mt r$.
+The sum of these eight counts is four.
+On the 54 branches write $6+a$ for the external count,
+and on $H,B_i$ write $s$ for the additional external count,
+$z$ for those with nonzero shared part. Define $b_0$ by
+\[
+ N'=160+4(e+m_0+R_++\nu)+5u+6(d_0+f)+7o+a+b_0 .
+\]
+In the shared projection keep each non-strict star active.
+In the oriented projection take its private $Z$ position.
+With
+\[
+ \begin{aligned}
+   g&=d_0+o+u+\nu, & k&=e+f+u+\nu,\\
+   c_0&=a-2e-R_+-g, & t_0&=b_0-R_+-2m_0
+ \end{aligned}
+\]
+the exact accounting identity and the two shared bounds are
+\begin{align}
+  N'+\nu &=184+d_0+2o+c_0+t_0,\label{reclass}\\
+  t_0&\ge3+s-z,\qquad
+  t_0+d_0+R_++2m_0\ge6+s-z\quad(o=0).\label{shared}
+\end{align}
+The correction on the left of~\eqref{reclass} is essential.
+Each non-strict star still uses four local dimensions. It
+has been grouped with type $\mt u$ only for the two
+projections.
+
+Write $Y$ for the refined shared image and $D_Y$ for its
+dimension, using $\psi$ as in~\cite[Section 4]{C}. The
+inactive types are $\mt d,\mt o,\mt m$ and the strict stars.
+The extra local dimension for a strict star comes from the
+all-ones sum of the $C_{ij}$, outside its line. For a
+matching, the missing pair sees $(1,0)$ and $(1,1)$.
+A non-strict star needs only its four confined dimensions
+in the kernel. Its $C_{ij}$ suppliers touch no other local
+block. The refined projection thus gives
+\begin{equation}\label{sharedtwo}
+ \begin{split}
+ D_Y+s&\le t_0,\\
+ \dim\operatorname{span}\{\psi(C_{ij})+Y:j\ne i\}
+   &\le1+t_0-D_Y-s \qquad(i\text{ a strict star}).
+ \end{split}
+\end{equation}
+For the latter bound omit the initial projection at $i$
+only. Its four confined directions are still in the kernel.
+This saves just one dimension.
+
+For $k>0$ the three rows of any active source give
+$D_Y\ge2$ by physical rank. For $z\le1$ the opposite
+signs of the rows at $H$ and $B_i$ force the all-ones
+vector in the physical span. Two stars cannot cover the
+six edges, so $D_Y\ge3$. When $k\ge3$ we also have
+$D_Y+z\ge4$. For the remaining case $z=0$, a non-axis
+edge at an active source requires the opposite centre
+by the singleton rule of~\cite[Section 4]{C}. With no
+axes all four centres are needed. Removing one centre
+requires at least two axes, removing two requires at least
+three. Three axes still leave a non-axis edge at an active
+source. These are counts in the shared image, distinct from
+the local stars.
+
+\emph{The oriented count.}
+In the notation of~\cite[Section 5]{C} we have
+\begin{equation}\label{oriented}
+ \begin{split}
+ a&\ge\rank M\ge\rank M_*\ge 2e+R_++g+\ell_0,\\
+ \ell_0&=
+ \begin{cases}
+ 2 & m_0>0\ \text{or }R_+\ge3,\\
+ 1 & m_0=0,\ 1\le R_+\le2,\\
+ 0 & m_0=R_+=0 .
+ \end{cases}
+ \end{split}
+\end{equation}
+Indeed, by the pair bound, a non-strict star has a
+private $Z$ position since the degree at its vertex is
+three. Take this position first. It vanishes on all other
+indices. Each of these stars therefore meets the private
+alternative in the oriented count for the $g$ indices.
+They do not enter the remaining full-star or $L$ cases.
+Only the strict stars need the assertion about a nonzero
+residual in the kernel of the private positions. This gives
+\eqref{oriented} by the independence argument there, with
+no strictness assumption on an active block.
+
+\emph{Saturation.}
+Assume $\nu\le2$. By~\eqref{shared} and~\eqref{oriented},
+$d_0+2o+\ell_0+t_0\ge5+s-z$. For $o>0$ or $\ell_0=2$ use
+the first bound in~\eqref{shared}. Otherwise $m_0=0$ and
+$R_+\le2$ and the second bound suffices. Thus
+\[
+  189\ge N'+\nu\ge189+s-z.
+\]
+We have $N'=187$, $\nu=2$, $s=z$, $c_0=\ell_0$ and
+$\rank M_*=\rank M=a$. In particular the $X$ rank on the
+$6+a$ external columns is exactly six. Let $\mathcal V$
+denote the evaluation of the four $E$ rows on $\ker M_*$.
+Then $\dim\mathcal V\le s$ by the evaluation lemma
+of~\cite[Section 5]{C}. Its proof uses only the surviving
+rows and these ranks. When the $X$ rank on the larger list
+is $6+h$, $h>0$, the three differences of $E_i+(41/112)B_i$
+in the kernel bound the extra rank by $s-h+1$. When $h=0$
+the four kernel rows there give the bound $s$ directly.
+
+If $s=0$, adjoining $E$ costs no rank and gives
+\[
+                 c_0\ge R_++m_0+\lceil m_0/2\rceil .
+\]
+Each strict star takes two independent private positions
+$Z,E_i$, a matching takes $E_i$ and retains a nonzero
+residual. Each non-strict star uses its single private
+$Z$ position. The remaining $L$ indices and matching
+residuals need respectively two and one incidences apiece,
+with at most two per coordinate, as in~\cite[Section 5]{C}.
+
+Since $k\ge\nu=2$, at $t_0=3$ we must have
+$s=z=0$, $D_Y=3$, $k=2$. Hence
+$d_0+o+m_0+R_+=2=d_0+2o+c_0$, forcing $o=m_0=0$
+and $d_0+R_+=2$, contrary to~\eqref{shared}.
+For $t_0\ge4$ we have $o=0$, $c_0\le1$, $m_0=0$,
+$R_+\le2$. The second bound in~\eqref{shared} gives
+$R_+\ge1+c_0$. With $c_0=\ell_0$ this leaves only
+\[
+  R_+=\nu=2,\qquad c_0=1,\quad t_0=4,\quad a=5,\quad b_0=6.
+\]
+
+\emph{The two strict stars.}
+Relabel the two active blocks $1,2$ and the strict stars
+$3,4$ for this paragraph. The private $Z$ positions at all
+four indices have rank four. Their common kernel in the
+column image of $M_*$ has dimension one. Each strict star
+has a nonzero residual there. The common line must be
+supported on edge $[34]$, allowing either orientation.
+Each strict local column space has dimension two with
+private rank one. The single-edge lemma
+of~\cite[Section 5]{C} now puts the two coordinate axes
+at 3 and 4 in $\mathcal V$. Hence $s\ge2$ and
+\eqref{sharedtwo} forces $D_Y=s=z=2$.
+
+For each active source $i$ the three $\psi(C_{ij})$ span
+$Y$ by physical rank. None has an off-axis component in its
+own centre $i$. Thus centres 1 and 2 are absent. If $[12]$
+is not an axis then $Y$ vanishes there. The two rows
+$B_1,B_2$ need distinct negative external suppliers with
+skips $q_2^*,q_1^*$, each forbidden on the other row, and
+$H$ needs a third, positive one. This contradicts $z=2$.
+After the axis $[12]$ at most one axis or centre remains.
+Some inactive index, say 4, has both $[14]$ and $[24]$
+zero in $Y$. At $[14]$ one external supplier is positive
+for $H$, the other carries $q_4^*$ for $B_1$. Neither can
+contribute on $B_4$, by sign and skip exclusion respectively.
+The missing centres and edges exclude pure contributions
+to $q_1^*,q_2^*$ there as well. The rows $\psi(C_{41})$ and
+$\psi(C_{42})$ consequently give two independent vectors
+modulo $Y$, by the singleton rule and their distinct star
+supports. The right side in~\eqref{sharedtwo} is one.
+This final contradiction proves the lemma.
+\end{proof}
+
+\begin{corollary}\label{pairbound}
+At width at most 188, with the unique centre $i\ne r$,
+we have
+\begin{equation}\label{eleven}
+                        \beta_j+\beta_k\le11 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+A centre cannot label its own block. By Lemma~\ref{three}
+all three blocks other than $i$, including $r$, are
+non-strict stars centred at $i$. Use $t_s^0$ for the
+$s$th entry of $(153,113,110,108)$. Put
+\[
+  Z_s=(K_s+2,r),\quad X_s=(t_s^0,r),\quad
+  a_x=0rrx,\quad \sigma_s=S_{rU_s}(R_{sr}) .
+\]
+Use multipliers $\gamma$ on $Z_s$ and $\omega=15/112$
+on $X_s$. Set $n_i=r(I\setminus\{i\})$ as a multiset.
+The line on the three positions $n_i,a_j,a_k$
+of the star in block $r$ is generated by $(1,1,1)$.
+Indeed on $Z_i$ the two marked preparations vanish and
+the skip is positive, of mass at least $45/2-18=9/2$.
+For $\{s,l\}=\{j,k\}$ on both $Z_s$ and $X_s$ the first
+coordinate of the line vanishes, and another is
+$3P_{a_l}-S_{rU_s}$ up to sign. In particular
+$3P_{a_l}=S_{rU_s}$. The $X_s$ identity also follows from
+the unscaled formula
+\[
+ f(X_s)=4f(Z_s)-\sum_{b=3}^5f(K_s+b,r)
+       \quad(f=P_{a_l}, S_{rU_s})
+\]
+as in~\cite[Section 5]{L}. These witnesses are outside
+the exceptional states and have no changing supplier,
+so the relation at the mixture holds on all four vertices.
+
+Substitute into the slack identity of~\cite[Section 2]{R},
+using $S_{rU_s}(Z_s)-S_{rU_s}(X_s)=9-\sigma_s$. Then
+\[
+ \beta_s\le P_{U_s}(R_{sr})-T_s'
+       =1+P_{a_i}(Z_s)-P_{a_i}(X_s)-\tfrac43\sigma_s .
+\]
+The positive preparations total at most nine, by the column sum
+\[
+ \sum_{s\in\{j,k\}}(P_{a_i}(Z_s)+P_{a_i}(K_s,r))=9
+\]
+with multiplier $\alpha$ in the second term.
+\end{proof}
+
+\section{The mass bound and the cost of one state}\label{mass}
+
+Keep $i\ne r$ as the unique centre. Evaluate at $p=e_r$.
+For each $s\in I$ set
+\[
+  M_s=2+S_{W_s}(N_s)+P_{U_s}(N_s)+
+                      \sum_{l\ne s}P_{V_{sl}}(N_s),\qquad M=M_r.
+\]
+We have the finite identities and inequality
+\begin{equation}\label{vol}
+ \sum_s M_s=58,\qquad
+ P_{U_s}(N_s)=14-T_s'+P_{U_s}(P_s^*)-P_{U_s}(t_s^0,0)
+                   \ge13/2-T_s'.
+\end{equation}
+Here the last branch has scaled mass $15/2$. These
+identities of~\cite[Section 5]{L} hold on the entire
+exposed face, independently of width. See also
+\code{beta19/face.py} for a direct check.
+
+The moving labels on $N_r$ contribute $m$ including
+the two residual units of $D_r$. The $V$ preparations
+there have total at least $K_0$ by~\eqref{column}.
+On $N_s$, $s\in J$, only $D_s$ moves. These observations
+give
+\begin{equation}\label{costrows}
+ \begin{split}
+ M&\ge\max\{m,\ K_0+17/2-\theta\},\\
+ M_s&\ge d_s+13/2-2T_s'-\beta_s\qquad(s\in J).
+ \end{split}
+\end{equation}
+For the second inequality subtract $d_sP_{U_s}(D_s)$
+from the lower bound on $P_{U_s}(N_s)$ to count the
+additional fixed mass.
+
+\subsection{The algebraic endpoint at width 188}
+Let $D\ge10$. Using $\beta_i\le-2$,
+$\sum_{s\in J}T_s'\le A$ and~\eqref{eleven} gives
+\[
+ 58\ge M+\sum_{s\in J}d_s+21/2-2A,\qquad
+ \sum_{s\in J}d_s\ge D(3+A)-12 .
+\]
+For the latter bound sum the two tests with columns $j,k$
+in~\eqref{drops}, and use $c=d_i\le12$.
+Hence $A\ge2$ gives $m\le M\le127/2-5D$.
+By~\eqref{costrows}, $\theta\ge5D-50$.
+Keeping this term in~\eqref{strong} gives
+\begin{equation}\label{quad}
+  5D(D-9)/3-4\ \le\ m\ \le\ \min\{d,127/2-5D\}.
+\end{equation}
+Consequently $2D^2-12D-81\le0$, i.e.\ $D\le Z$.
+The bound by $d$ gives $D\le D_*(d)$.
+For $D<10$ the latter is automatic at $d\ge13$. When
+$d\le13$, by~\eqref{firstthree} it suffices to check
+$2(d+12)/5\le D_*(d)$. On $7\le d\le13$ this follows
+from $4d^2-9d-564\le0$. Thus in the outside case at 188
+the lower bound is
+\begin{equation}\label{out188}
+ f_{\rm out}(188,d)=\max\left\{
+       \frac1{d-5},\frac5{2d},\frac5{d+12},\frac2{D_*(d)},\frac2Z\right\}
+               \quad(d\ge7).
+\end{equation}
+
+\subsection{The rational endpoint at width 189}
+There is a weaker bound on each $\beta_s$ which needs no
+local rank count. At any vertex, take $s\ne b$ and write
+$X=(t_s^0,b)$, $Y(X)=\sum_{x\notin\{s,b\}}P_{0bbx}(X)$,
+summing over nonzero $x$. One of the twelve identities
+checked in \code{beta19/face.py} is
+\begin{equation}\label{singlebeta}
+ P_{U_s}(R_{sb})-T_s'=\frac{47}8-\frac14\!
+ \left(\sum_{u=3}^5P_{U_s}(K_s+u,b)+S_{bU_s}(X)+Y(X)\right).
+\end{equation}
+Use $\gamma$ on $K_s+3,\ldots,K_s+5$, and $\omega$ on $X$.
+In particular $\beta_s\le47/8$.
+At width 189 the sum $47/4$ will be attained, so
+\eqref{eleven} fails here.
+
+There is one more test, this time on both changing labels.
+At last input $r$ the event $V_{rk}+r$ has scaled probabilities
+$v_k$ at $D_r$ and $g_k$ at $\lambda$. The skip $W_r$ lacks $r$.
+The two units of residual mass at $D_r$ go to $U_r$ at this
+input by~\eqref{dir}. The label $\lambda$ has no residual.
+Thus both observations isolate the required preparations.
+Comparing $e_k$ with $e_j$ and using transfer gives
+\[
+  E_{kj}\le\min(d_k,m)\ell,\qquad
+  K_0=E_{ij}+E_{kj}\le (c+\min(d_k,m))\ell .
+\]
+Interchanging $j,k$ shows
+\begin{equation}\label{floor19}
+        2(c+x)\ge K_0D\qquad (x=m,d_j,d_k).
+\end{equation}
+In particular it would be unsafe to test only the
+last inputs in $J$ at $D_r$.
+
+For $C=\sum_{s\in J}(M_s-d_s)$, \eqref{costrows} and
+\eqref{singlebeta} give
+\begin{align*}
+ 4C-23+8\alpha_0
+ &\ge47-4(\beta_j+\beta_k)+4(-2-\beta_i)
+                 +8\left(A-\sum_{s\in J}T_s'\right)\ge0 .
+\end{align*}
+Combining with the three bounds in~\eqref{floor19},
+\[
+ 58\ge m+c+d_j+d_k+23/4-2\alpha_0
+ \ge 15D/2-2c+23/4+(3D/2-2)\alpha_0.
+\]
+At $D\ge10$ this implies $6D\le61$. The same conclusion
+is immediate below 10. Consequently the outside case gives
+\begin{equation}\label{out189}
+ f_{\rm out}(189,d)=\max\left\{
+       \frac1{d-5},\frac5{2d},\frac5{d+12},\frac{12}{61}\right\}
+             \quad(d\ge7).
+\end{equation}
+
+\begin{corollary}\label{rigid19}
+In the outside case at $D=61/6$, with the vertex-dependent
+quantities evaluated at $p=e_r$,
+\[
+ \begin{gathered}
+ A=2,\quad \Gamma=0,\quad K_0=5,\quad d_i=12,\quad
+ M=m=d_j=d_k=161/12,\\
+ \beta_i=-2,\quad\beta_j=\beta_k=47/8,\quad
+ T_i'=2,\quad T_j'=T_k'=0 .
+ \end{gathered}
+\]
+In particular each nonnegative term subtracted in
+\eqref{singlebeta} for $s=j,k$ vanishes for every $b\ne s$
+at $e_r$.
+\end{corollary}
+\begin{proof}
+Put $R_x=2(c+x)-K_0D$. Keeping every slack in the preceding
+argument gives
+\begin{equation}\label{stability19}
+ \begin{split}
+  5(61-6D)={}&(6D-8)\alpha_0+6D\Gamma+8(12-c)\\
+       &+(4C-23+8\alpha_0)+4(M-m)
+                   +2(R_m+R_{d_j}+R_{d_k}) .
+ \end{split}
+\end{equation}
+This identity also bounds deviations for $10\le D\le61/6$.
+At the endpoint all terms vanish. The conclusions follow
+from the bound for $C$ and from~\eqref{center}.
+\end{proof}
+
+\subsection{The lower envelope}
+For $d<7$ only~\eqref{at} is available. Thereafter take
+the smaller of~\eqref{at} and the appropriate outside
+bound. The first, second and third rational terms of
+\eqref{out188} and~\eqref{out189} switch at $25/3$ and
+12. The first crosses $17/(6d)$ at $85/11$. The third
+meets $2/D_*(d)$ at the positive zero of
+$4d^2-9d-564$, namely $d_a$. The next equality is
+$D_*(d_b)=Z$ with $2d_b=127-10Z$.
+For width 189 the third rational term reaches $12/61$
+at $161/12$. The two constant intervals end when
+$17/(6d)$ falls to their respective values.
+Finally $17/(6d)$ equals $1/7$ at $119/6$.
+All the equalities use positive denominators. For example
+the ordering follows from
+\[
+ 13<d_a<13.15<13.3<d_b<40/3<161/12<17Z/12<1037/72.
+\]
+This proves the lower half of Theorem~\ref{solution}.
+
+\section{Proportional incoming columns}\label{pencils}
+
+All upper bounds use labels numbered from zero. The data
+files are part of the proof. A file with suffix
+\code{.json.gz} contains a rational table and an array of
+increments. At each terminal skip or read entry the value is
+\[
+             a+\sum_{j=1}^4 b_jp_j+\sum_{j=1}^4 c_jq_j ,
+ \qquad \sum_j b_j=\sum_j c_j=0 .
+\]
+An omitted coefficient is zero. In the rest of the paper a
+\emph{law} includes the skip and all five read measures.
+A weighted law is multiplied by an incoming weight. We
+always compute distances after adding skip and read for
+the observed last letter.
+
+\subsection{An interpolation test}
+Let $u_l$ be the entire incoming column of a label and
+$R_l$ its law. Suppose two tables have identical first layers
+and identical answers at seven. For each label with different
+laws assume $u_l^1=r_lu_l^0$, $r_l>0$, and define, for
+$0\le x\le1$,
+\begin{equation}\label{line}
+ \begin{split}
+ u_l(x)&=(1-x)u_l^0+xu_l^1,\\
+ R_l(x)&=\frac{(1-x)R_l^0+xr_l R_l^1}{1-x+xr_l}.
+ \end{split}
+\end{equation}
+For an unchanged law only the column is interpolated.
+The product of column and law interpolates linearly, so
+the total on each branch does too. Nonnegativity and
+normalization are preserved. For actual preparation require,
+at each label and old part, an input minimizing the
+corresponding read term on all sixteen profile vertices
+in both tables. This one input still minimizes after either
+interpolation. Thus the same product calculation applies
+to the actual preparation, including at a change of
+minimizer. Earlier deficits remain zero since the earlier
+laws and branch totals are unchanged.
+
+For an affine probability law on a simplex the Lipschitz
+constant for total variation is the largest distance
+between vertex images. To see the upper bound write the
+difference of two points as their total variation times
+the difference of the normalized positive and negative parts.
+Apply convexity, then use vertex pairs for the reverse
+inequality. At label $l$ let $a_l,b_l$ be the largest such
+distances over the five inputs for $p,q$, respectively.
+For the joint bound we use $a_l+b_l$ before maximizing
+over labels.
+
+Here is a finite test for an entire line. Suppose that
+the eight direction coefficients at each entry of $R_l^0$
+equal those of $r_lR_l^1$, with $r_l=1$ for unchanged laws.
+Then both distances and their sum scale by $1/(1-x+xr_l)$
+from the left endpoint. To bound any of these quantities
+by the reciprocal of a positive affine function it is
+enough to check the two endpoints, by cross multiplication.
+A common tight label gives equality throughout. The sets
+of moving labels are unchanged.
+
+\subsection{Five segments}
+Use \eqref{line} with $x=(d-d_0)/(d_1-d_0)$ on each
+of the following rows. The third column is $1/L_p$.
+Throughout $L_q=B(d)$ and $L=L_p$. The final columns give
+one common tight label for each coordinate.
+\[
+ \begin{array}{lccrr}
+ \toprule
+ \text{segment}& [d_0,d_1] & 1/L_p & p&q\\
+ \midrule
+ \text{entry} & [5,17/3] & 6(d-2)/11 &170&167\\
+ \text{whole} & [17/3,119/6]& 6d/17&170&167\\
+ \text{short} & [21/2,119/6]& 6d/17&186&167\\
+ \text{away} & [85/11,25/3]& d-5&186&172\\
+ \text{central} & [25/3,12]& 2d/5&175&172\\
+ \bottomrule
+ \end{array}
+\]
+The first three rows use $r=1$, and the label responding
+to both parameters is 168. The last two use $r=2$, $i=1$,
+and that label is 173. Each table uses 188 labels, with
+fourteen changing on each fixed-$q$ slice and eight changing
+with $q$. The intersection size is one. The rows overlap.
+In particular the whole row need not be optimal in its middle.
+
+For replication, the first pair is \code{split-5},
+\code{split-17-3} under \code{stop-seven}. In the next
+two rows start at \code{full-low} and \code{short-low}
+respectively, both ending at \code{cap} under
+\code{confined188}. The last two rows join the three files
+\code{direct-85-11}, \code{direct-25-3}, \code{d12} under
+\code{bound21}. Append the compressed suffix in every case.
+The tests in \code{stop-seven/pencil.py} cover all
+$188\cdot70=13160$ label and old-part pairs per segment,
+the proportionality of the columns, all weighted increments,
+the prices and the tight labels. The distinct endpoints
+are decoded in \code{stop-seven/edges.py}.
+
+For example, on the short segment set $D=12d/17$,
+$y=14-D$. The three moving masses on $N_1$ in the
+order $D_1,\lambda,E_1$ are $5D/6,7D/12,75/2-d$.
+Here $D_s$ has index $165+5s$ and the private label $E_s$
+on $N_s$ has index $162+5s$.
+In the weighted laws move $5y/6$ of skip $W_1$ from
+$D_1$ and $7y/12$ of preparation $U_1$ from $\lambda$
+to $E_1$. On the three $R_{1j}$ return the first amount
+to unit label 29 and on $h_1$ return the second to unit
+label 139. These are all the affected branches. At $D=14$
+the respective reserves are at least $26/3$ and 4.
+The other $E_s$ have weight 27 and weighted $q$ slope
+$3/4$, forcing $B\ge1/36$. This explains why five
+transition edits of this particular form suffice only
+from $d=21/2$ onwards.
+
+All three first rows meet~\eqref{at} on the indicated
+portions before the final constant. The away and central
+rows attain the next two terms of the lower envelope.
+To continue from $d=12$ we need a second interpolation
+parameter. For example, interpolating the directions
+at label 170 directly from the tables at 12 and 13
+fails the elementary two-endpoint bound. Clearing
+the proposed bound for $d=12+x$ leaves slack
+\[
+        1-(24+x)((1-x)5/24+x/5)/5=(x^2-x)/600.
+\]
+This
+failure of a sufficient test does not exclude other
+one-parameter constructions.
+
+\section{The constructions with a displaced centre}\label{construct}
+
+Use $i=1,\ r=2,\ j=3,\ k=4$. The new tables allow
+one centre to serve several blocks. In the first family
+$20/3\le D\le Z$, and
+\begin{equation}\label{inverse188}
+    d=\max\{5D/4,\ 5D/2-12,\ 5D(D-9)/3-4\}.
+\end{equation}
+We will get $L=L_p=2/D$, $L_q=B(d)$. This reproduces
+the central row by a different construction and attains
+the two nonconstant pieces from 12 to $d_b$.
+
+\subsection{Six rational tables at width 188}
+Under \code{moving21} take the files indexed by the
+following three rows and two columns, for example
+\code{A-0.json.gz}. Use $a,z$ as coordinates on the grid
+and let $\theta$ be the indicated additional entry of
+each row.
+\[
+ \begin{array}{c|cc}
+     &a&\theta\\ \hline
+   \mathrm A&12&0\\
+   \mathrm B&13&0\\
+   \mathrm C&131/10&1/5
+ \end{array}
+ \qquad
+ \begin{array}{c|cc}
+     \text{column}&0&1\\ \hline
+     z&0&1/8
+ \end{array}
+\]
+The following are the scaled incoming weights on $N_s$.
+\[
+ \begin{array}{c|rrrr}
+ s&1&2&3&4\\ \hline
+ D_s&12&33/4&a&a\\
+ \lambda=186&0&5&0&0\\
+ E_s&51/2&97/4&75/2-a&75/2-a
+ \end{array}
+\]
+The $D_s$ have indices $170,175,180,185$. Each has
+the same scaled weight on the three $R_{sl}$, $l\ne s$.
+Each $E_s$ is private to $N_s$. The only other use of
+$\lambda$ is on $h_2$ with weight five. Label
+$\rho=173$ has weight 45 on $P_2^*$ and occurs nowhere
+else.
+
+Interpolate linearly in $z$ and between adjacent rows
+in $a$. Use the resulting four convex coefficients on
+the incoming columns. Interpolate the terminal laws with
+the same coefficients after multiplying the nine displayed
+laws by their respective weights. Then divide each of the
+nine by its interpolated weight. All other laws use
+multiplier one.
+
+The common first layer, answers at seven, proportionality
+of the columns of the varying laws, and common minima
+on all six tables and sixteen profile vertices are verified
+in \code{moving21/audit.py}. The same product argument as
+in~\eqref{line} proves every branch identity. The endpoint
+laws and preparations, including the earlier deficits, are
+checked independently in \code{moving21/independent.py}
+and \code{stop-seven/sentries.py}.
+
+\subsection{Parameters and transfers}
+For $48/5\le D\le Z$ take
+\begin{equation}\label{choice}
+ \begin{aligned}
+ a&=5D/2-12,\qquad
+ \theta=\max(0,2a-26),\qquad z=5/2-24/D,\\
+ 2w/D&=\max\{3/2-\theta/2+z,\ 3/2+\theta/6+z/3\},\\
+ 2n/D&=1+\theta/2 .
+ \end{aligned}
+\end{equation}
+Here $w,n$ prescribe the final weights of $D_2,\lambda$.
+The point $(a,z)$ is in the grid, since $Z<251/25$.
+The two alternatives in $2w/D$ switch at $\theta=z$.
+For $\theta\le z$ the sum $w+n$ is $a$, and for
+$\theta\ge z$ with $\theta>0$ the sum is $5D(D-9)/3-4$.
+The interior switch occurs at $D=(105+\sqrt{9105})/20$.
+Thus $w+n=d$. For $20/3\le D\le48/5$ use the single
+table A-0, set $w=3D/4$, $n=D/2$, and reduce the other
+three $D_s$ weights from 12 to $d=5D/4$.
+
+To change the weight of $D_s$ by a signed amount $h$,
+add $h$ times a unit law to its weighted law and subtract
+the same from $E_s$. On each $R_{sl}$ subtract $h$ from
+the weight of the indicated unit label. The unit labels
+for $s=1,2,3,4$ are $29,137,135,134$, carrying respectively
+the skip $W_1$ and the preparations $U_2,U_3,U_4$.
+For $\lambda$ use $E_2$ on $N_2$ and label 137 on $h_2$,
+always transferring $U_2$. Change $D_2$ first. Apply
+the new weights to the incoming probabilities and divide
+the new weighted laws by the new weights. A transferred
+preparation changes all five corresponding reads equally,
+so their minimum changes by that same amount. The branch
+sums of skips, reads and actual preparations are preserved.
+
+At A-0 the available amounts on $D_1,D_3,D_4$ are
+$9,47/8,41/8$, all at least $12-25/3$. For the two
+transfers at row 2 the initial amounts of $U_2$ on
+$D_2,\lambda,E_2$ are $13/4+\theta,3-\theta,1/4-\theta$.
+Their final amounts are
+\[
+           w-5+\theta,\qquad n-2-\theta,\qquad 27/2-\theta-d.
+\]
+They are nonnegative. Indeed $5\le w\le33/4$ and
+$10/3\le n<8$ follow by substitution into~\eqref{choice}
+and the A-0 rule. In the quadratic part of~\eqref{inverse188}
+the last inequality is precisely $2D^2-12D-81\le0$.
+In the linear part with $\theta>0$ it follows from
+$\theta\le z\le1/8$ and $a\le131/10$. The unit weight
+left at $h_2$ is $8-n$. All nine changing weights remain
+strictly positive.
+
+\subsection{Distances}
+Transfers of fixed parts keep the weighted directions.
+For $D_1,D_2,D_3,D_4,\lambda$ the weighted $p$ distances
+are bounded, in order, by
+\[
+ \frac52-z,\quad
+ \max\left\{\frac32-\frac\theta2+z,\frac32+\frac\theta6+\frac z3\right\},
+ \quad\frac52+z,\quad\frac52+z,\quad1+\frac\theta2 .
+\]
+The observable directions after weighting depend affinely
+on $(\theta,z)$ alone. Each bound thus follows by convexity
+from the vertices of the corresponding polygon, using
+the six tables and, in the second bound, also
+$(\theta,z)=(1/8,1/8)$. The extra point has weighted
+distance $25/16$ for $D_2$. After division by the new
+weights all bounds become $2/D$. For $\lambda$ equality
+is witnessed by the increase of output $00124$ at input
+2 from $p=e_3$ to $p=e_1$.
+
+Each $E_s$ has weighted $q$ distance $3/4$ and their
+minimum weight is $75/2-d$, attained at $E_2$. These
+labels depend only on $q$ and the previous five only on
+$p$. All remaining labels have $p$ distance at most
+$7/64$ and $q$ distance at most $1/60$. Their sum is
+less than $2/Z$. For each changing label a coefficient
+of a fixed observed event keeps a common strict sign
+over the six tables. Thus no moving label is lost.
+The tests in \code{moving21/audit.py} verify the signs,
+reserves, weighted directions and polygon bounds. This
+proves the three sensitivity claims at prices 14 and 21.
+
+\subsection{Two rational tables at width 189}
+From 12 to 13 we may keep the width-188 construction.
+For $10\le D\le61/6$ put
+\[
+ a=5D/2-12,\qquad \theta=1/12,\qquad z=5/2-24/D,
+\]
+\[
+ w=(3/2-\theta/2+z)D/2,\qquad n=(1+\theta/2)D/2.
+\]
+Then $d=a=w+n$, $13\le a\le161/12$ and
+$1/10\le z\le17/122$. Interpolate the terminal laws
+between \code{anchor.json.gz} and \code{end.json.gz} under
+\code{beta19}, linearly in $z$ over this last interval.
+The two tables have identical transitions and identical
+seventh answers. Their 32 profile vertices have common
+minimizers for every preparation. Thus before transfers
+the branch identities and actual preparations interpolate
+linearly.
+
+In order $D_2,\lambda,D_3,D_4$, reduce the initial weights
+\[
+       2339/288,\qquad 1525/288,\qquad 161/12,\qquad161/12
+\]
+to $w,n,a,a$. Use the transfer rule just proved, with
+unit labels $137,137,21,20$ carrying $U_2,U_2,W_3,W_4$
+respectively. Here $W_3,W_4$ are skips. The four available
+amounts are $923/288,925/288,61/24,61/24$. Each reduction
+is nonnegative and at most $5/12$. The two reductions
+in row 2 together equal $161/12-a$.
+
+The weighted $p$ distances of $D_1,D_2,D_3,D_4,\lambda$
+are bounded by
+\[
+ 5/2-z,\quad 3/2-\theta/2+z,\quad
+          5/2+z,\quad 5/2+z,\quad 1+\theta/2 .
+\]
+These affine bounds hold at the two anchors and therefore
+throughout by convexity. Division by $12,w,a,a,n$ gives
+$2/D$ in all five bounds. Equality for $\lambda$ is
+witnessed by the same output as before. Each $E_s$ has
+fixed weighted $q$ slope $3/4$, with minimum weight
+$75/2-a$ attained on three rows. Outside the nine labels
+the $p$ and $q$ distances are bounded by $161/1464$
+and $1/60$, with sum below $12/61$. Common strict signs
+of direction coefficients again give the exact prices.
+The checks of the anchors, reserves, signs and slopes are
+in \code{beta19/audit.py} and \code{beta19/replay19.py}.
+In particular the two branches with $\beta_3=\beta_4=47/8$
+coexist in one machine.
+
+Both constructions give $L=L_p=2/D$, $L_q=B(d)$.
+The outside bounds are attained on all their strictly
+decreasing portions used in the theorem.
+
+\section{An exact second sensitivity}\label{tilt}
+
+On a constant interval, fixing a table at its left end
+is enough under the upper bound $L_q\le B$. Equality
+requires a further argument. On the final constant interval
+$B$ has no finite upper limit, even though each output is
+a probability law.
+
+\begin{lemma}\label{prescribed}
+At each of the following left endpoints, $L_q$ can be
+raised to any larger finite value $B$ without changing
+$L_p$, either price, any transition, or the prescribed
+deficit profiles. The resulting joint constant is
+$\max\{L_p,B\}$.
+\[
+ \begin{array}{llcc}
+ \toprule
+ \text{family}&\text{left endpoint}&M_0&\text{initial }L_q\\
+ \midrule
+ \text{188, outside} &d_b&75/2-(5Z/2-12)&B(d_b)\\
+ \text{189, outside} &161/12&289/12&9/289\\
+ \text{inside} &119/6&27&9/212\\
+ \bottomrule
+ \end{array}
+\]
+\end{lemma}
+\begin{proof}
+Put $r_0=3/(4M_0)$. At these endpoints $r_0$ is the
+second sensitivity at label 177. It is at most the initial
+global $L_q$, with equality only on the middle row.
+In order $177,178,182,183$ set
+\[
+  (\xi_l)_l=(1,-M_0/45,-1,M_0/45),\qquad
+  h(q)=\min\{1/100,(B-r_0)q_3\}.
+\]
+At each of the four labels add $\xi_l h(q)$ to the
+preparation of $0001$ and subtract it from the preparation
+of $0002$. This changes the corresponding read on
+every last input by the same amount, preserving total
+preparation at the label. Each affected entry was at least
+$1/18$ and $|\xi_l|\le1$. All other entries are unchanged.
+
+To see why this is invisible on every word, propagate
+$\xi$ back through the two incoming transitions. For any
+nonzero seventh letter all coefficients vanish. For zero
+only the four six-letter states $26,27,20,21$ remain.
+In that order the resulting coefficients are
+\[
+             \frac{2M_0}{3}
+                \left(\frac1{41},-\frac1{46},
+                         -\frac1{41},\frac1{46}\right).
+\]
+Here the probabilities are unscaled. This vector is
+orthogonal to each of the 630 distributions after six
+letters. The computation can equivalently be done by
+multiplying the actual two transition matrices for each
+pair of input letters. The latter is the test in
+\code{stop-seven/six.py}. Thus every conditional law
+required by the sampling problem is preserved.
+
+The four laws depend only on $q$ and originally have
+second sensitivity at most $r_0$. Since $h$ has Lipschitz
+constant at most $B-r_0$, the new sensitivities are at most
+$B$. To attain it, start from $q=e_1$ and move a small
+positive distance $u$ towards $e_3$. At label 177 on
+last input 2 the component at $00012$ is nondecreasing
+and that at $00022$ is nonincreasing before the change.
+The original variation distance is $ur_0$. For
+$u(B-r_0)\le1/100$ the two changes are aligned with the
+original signs, giving distance exactly $uB$. Along the
+edge from $e_1$ to $e_2$ the perturbation vanishes and
+the changing labels still have nonconstant observed laws.
+Neither price changes. The joint constant on the four labels
+is at most $B$ and the remaining labels keep the previous
+bound $L_p$. The reverse inequality is universal.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{solution}]
+Choose a table separately for each $B$. For the decreasing
+pieces use Sections~\ref{pencils} and~\ref{construct}.
+When the inside case becomes optimal for the second time
+the short segment is available at either width. For each
+constant portion use the left endpoint under a cap and
+Lemma~\ref{prescribed} for a prescribed larger value.
+Width is an upper bound, so a table with 188 states also
+works under a bound of 189. No continuity of the choice of
+table across problems is asserted. For a fixed table the
+displayed constructions are Lipschitz in the two profiles.
+Their earlier deficits vanish. The exact prescribed final
+profiles give mean $48/15625$ and peak $17/252$.
+\end{proof}
+\section{How many stationary laws survive?}\label{changed}
+
+The two upper constructions need different stationary
+parts. One might try to adjoin a single state to the first
+construction and redistribute its incoming mass. We give
+an obstruction that allows \emph{all} transitions to be
+recomputed.
+
+Call a law stationary if the five observed distributions
+at a single reachable label are constant on the full product.
+We say it survives if it occurs as such a law in a second
+table. The labels can be permuted. A match requires the law at one label, even if a mixture
+of other labels could reproduce it.
+
+Use the width-188 family of Section~\ref{construct} as
+reference. Its stationary list consists of the same 167
+distinct laws throughout the interpolation. Indeed labels
+$0,\ldots,165,187$ agree in the six rational tables, and
+none of the transfers changes their laws. We keep
+the alphabet fixed. In particular we do not permute the
+letters of this reference list when analyzing a new table.
+
+\begin{theorem}\label{twoedits}
+Under the price constraints of Section~\ref{intro}, let
+$d_a<d<1037/72$ and $L_q\le B(d)$. In any table with
+width at most 189 and $L_p<\wmin(188,d)$, at most 165
+of the 167 stationary laws survive. On this entire open
+interval, 165 can be retained while attaining
+$L_p=L=\wmin(189,d)$ and $L_q=B(d)$.
+\end{theorem}
+
+\begin{proof}
+The inside case gives at least the width-188 minimum
+by~\eqref{at}. In the outside case the only use of
+the smaller width in deriving~\eqref{out188} was the
+inequality $\beta_j+\beta_k\le11$ at $e_r$. Consequently
+\[
+                        \beta_j+\beta_k>11
+\]
+there, for two distinct members $j,k$ of $J$.
+We prove the loss of two laws for any such strict excess
+at any one of the four vertices, with no restriction
+on the new location of the centre or moving row.
+
+Choose $b\in\{2,3,4\}\setminus\{j,k\}$ and write
+$\{b,x,s\}=\{2,3,4\}$, with the two orders of $x,s$
+available. In this argument $b$ is a block index and
+need not be $r$. Put
+\[
+   a_y=0bby,\quad n=b234,\quad y_x=00bbx,\qquad
+   k_u=(K_u,b),\quad Z_u=(K_u+2,b).
+\]
+Here the local symbol $n$ denotes a four-letter multiset.
+Use multipliers $\alpha$ on $k_u$ and $\gamma$ on $Z_u$.
+
+If $1\notin\{j,k\}$, take $\{s,x\}=\{j,k\}$.
+The slack identity and the column sums give
+\[
+ \beta_s\le -2+P_{a_1}(Z_s)+P_{a_x}(Z_s),\qquad
+ P_{a_1}(Z_s)+P_{a_1}(Z_x)\le9 .
+\]
+Thus $P_{a_x}(Z_s)>3$ for at least one choice. Set $u=s$.
+If instead $1\in\{j,k\}$, we have
+$\beta_1>11-47/8>4$ by~\eqref{singlebeta}. Now
+\[
+       \beta_1\le -2+P_{a_x}(Z_1)+P_{a_s}(Z_1),
+\]
+so we may take $P_{a_x}(Z_1)>3$ and set $u=1$.
+In both cases
+\[
+ \begin{aligned}
+ P_{a_x}(k_s)+P_{a_x}(k_1)&\le 9-P_{a_x}(Z_u)<6,\\
+ S_{y_x}(k_s)+S_{y_x}(k_1)&=9,\qquad S_{bU_s}(Z_s)\le9 .
+ \end{aligned}
+\]
+Consider $\mathcal G_x=\Dt_{a_x}-\Dt_n$, where
+\[
+   \Dt_v=3P_v-\sum_{t=0}^4(1+v_t)S_{v+t}
+\]
+and $v_t$ is the multiplicity of $t$. The expressions on
+the allowed parts of the four branches are
+\[
+\begin{array}{c|l}
+ k_s & 3P_{a_x}-2S_{y_x}-S_{bU_s}\\
+ k_1 & 3P_{a_x}-2S_{y_x}\\
+ Z_s & 3P_{a_x}-S_{bU_s}\\
+ Z_1 & 3P_{a_x}.
+\end{array}
+\]
+The support identities here and below are tested for each
+part separately, in all six orders, by \code{stop-seven/extend.py}.
+The weighted total of $3P_{a_x}-2S_{y_x}$
+over $k_s,k_1$ is negative. Hence some supplier $A$ has
+$S_{y_x}>0$ and $\mathcal G_x<0$. On $Z_u$ the total of
+$\mathcal G_x$ is strictly positive. There is a supplier $B'$
+with $\mathcal G_x>0$.
+
+Let $v$ be the other member of $\{1,s\}$ besides $u$.
+The ordered six-letter history $0vvbbx$ reaches state
+$K_u+2$ with probability $40/672$. Append $b$.
+On this prefix $B'$ has positive probability but no
+supplier with $S_{y_x}>0$ can occur, since the prefix has
+only one zero. The average of $\mathcal G_x$ is zero.
+Indeed, let $N(z)$ count subsets of the seven positions
+with histogram $z$. For any output $y$ the minimum probability
+over last letters is $N(y)/56$ by uniform sampling.
+If $y$ does not contain $u$, use last letter $u$. If it does,
+use a different last letter. The prefix misses $u$.
+The read optimum therefore gives skip mass $N(y)/56$
+for every $y$ and leaves read mass $N(z)/56$ on each
+four-letter old part $z$. Thus the average preparation
+is at most this much. Equality holds for every $z$ because
+the prescribed deficit on this history is zero
+by~\cite[Section 1]{W}. Counting extensions of four positions gives
+\[
+             \sum_t(1+z_t)N(z+t)=3N(z).
+\]
+Both terms of $\mathcal G_x$ therefore have zero mean.
+A third supplier $C'$ must have
+$\mathcal G_x<0$ and $S_{y_x}=0$. All three have different
+observable laws by recovery in Section~\ref{geometry}.
+
+Every moving label occurs on some $M,N,h,P^*$ or $Q$.
+Indeed the twelve residual movers include the suppliers
+on $R$ which also occur on $N$. The label $\lambda$ uses
+$h_r$, and the eight second-parameter witnesses use $N$
+or $P^*$. This exhausts the product price.
+On each of these branches all allowed parts annihilate
+$\mathcal G_x$. Hence $A,B',C'$ are stationary.
+The old stationary list annihilates all six
+local differences. There are at most $189-21=168$
+stationary labels in the new table and at least three new
+laws. At most 165 matches remain.
+
+For sharpness use \code{moving19/two.json.gz}.
+Only laws 26 and 46 disappear from the stationary list.
+Remove their preparations of $0223$ and renormalize.
+Adjoin label 188 preparing $0223$ alone. The values of
+$\mathcal G_3$ at $26,46,188$ are $-3/2,-1,3$.
+Here $b=2$, $s=4$, $x=3$. On $0112232$ the three probabilities are $0,3/28,1/28$.
+The new table has $P_{a_3}(Z_4)=9/2$ and
+$P_{a_4}(Z_3)=45/16$. The files under \code{moving19}
+verify the complete table with its new transitions,
+$Y_{12}=Y_{13}=Y_{14}=0$, both values $47/8$ and the
+sensitivities $12/61,9/289$. The earlier deficits vanish.
+
+The same list realizes the optimum throughout the required
+interval. The reader \code{stop-seven/retain.py} uses this
+endpoint in the two-table construction of
+Section~\ref{construct}. The left table at $z=1/10$ is
+recovered by changing the $V$ preparations with the
+slopes in \code{moving19/transfer.py}. The endpoint and
+the reconstructed table satisfy the same column relations,
+common minima and weighted variation bounds as the first
+189-state pair. The checks of both tables and the transfer
+are in \code{moving19/audit.py}. The proof by interpolation
+and transfer applies on $[13,161/12]$, and
+Lemma~\ref{prescribed} gives exact second sensitivity up
+to $1037/72$. Only the laws at labels 166 through 186
+are affected by these operations. Since $13<d_a$, this
+covers the entire open interval in the theorem.
+\end{proof}
+
+Three qualifications matter. First, the count by itself
+does not rule out a new width-188 table with many changes.
+That exclusion uses Corollary~\ref{pairbound} for a unique
+centre. More generally, the bound $\beta_j+\beta_k\le11$
+at width 188 holds for any distinct $j,k\in J$.
+If either is a centre use $-2$ and $47/8$.
+Otherwise all centres lie in the two complementary indices.
+At least one of their blocks is a non-strict star by
+Lemma~\ref{three}. Its centre is the other index. Use
+that block in the proof of Corollary~\ref{pairbound},
+replacing $r$ in the branch names by the block index.
+The weights $d_s$ are the same on every $R_{sb}$.
+
+Second, for $b=2$, $\{s,x\}=\{3,4\}$, if \emph{both} strict inequalities
+$P_{a_x}(Z_s)>3$ hold, there are at least five new laws.
+For each $x$ take the two suppliers of opposite signs
+on $01122x2$. On that prefix each supplier has
+$\mathcal G_s=0$ since $s$ is absent. Thus the four are
+distinct. The supplier with $S_{b_x}>0$ cannot be used on
+either prefix. In this case at most 163 old laws survive.
+
+Finally, changing the numbers by the permutation
+$(26\ 166)(46\ 167)$ in the example leaves every position
+stationary in \emph{both} tables unchanged. Counting such
+positions would miss the loss of two laws. Conversely
+the width constraint is essential. Writing $O_l$ for
+the new stationary laws, the two old ones are
+\[
+    \tfrac23 O_{26}+\tfrac13 O_{188},\qquad
+    \tfrac34 O_{46}+\tfrac14 O_{188}.
+\]
+These equalities hold separately for skips and reads.
+One can reinstate the first old law with mass $3/28$
+on branch $(9,3)$, drawn in the displayed proportions
+from $3/14,3/28$. Reinstate the second with mass $1/5$
+on $(22,2)$ from $2/5,1/5$. These are unscaled incoming
+probabilities. The components stay positive and every
+aggregate branch law is preserved. Widths 190 and 191
+then lose one and zero laws respectively. We make no
+claim about the minimum number of transition edits.
+
+\section{Verification and scope}\label{verify}
+
+The proof uses two kinds of finite data. The lower bound
+uses identities on the optimal face of~\cite{P}, independent
+of a proposed terminal table. The construction uses explicit
+probabilities on every reachable label. Mixing up the two
+tests could turn a property of a chosen realization into
+an unwarranted lower bound.
+
+\subsection{The lower bound}
+The face calculation in \code{beta19/face.py} starts from
+the branch equations and nonnegative variables on that face.
+It reduces 57,799 equations to rank 9,024 by exact elimination.
+It tests the identities by row reduction and the support
+inclusions by testing every surviving coordinate. Overestimating
+the support is harmless in an inclusion. The additional tests
+in \code{moving19/face.py} and \code{stop-seven/extend.py}
+cover Section~\ref{changed}. The rank cases in
+Section~\ref{stars} use the local classification of~\cite{C}.
+The file \code{Stars.lean} checks scalar implications of
+the rank inequalities, taking those inequalities as inputs. In particular these calculations
+do not assume that a search found an optimal basis.
+
+The scalar proofs under \code{stop-seven/lean} include the
+pressure inequalities for a centre, the quadratic junctions,
+the equality conditions at 189 and parts of the rank count.
+They take the stated structural and distance inequalities
+as hypotheses. They do not prove the realization theorem,
+the extraction of all branch equations or the correctness
+of the Python programs.
+
+\subsection{Attainment}
+In \code{stop-seven/products.py} use
+\code{--emit N B P Q --price21}, adding \code{--exact} for
+a prescribed $L_q$. The last two arguments give the four
+coordinates of $p,q$ as comma-separated lists of rationals.
+For $B$ give a rational or, at width 188, one of
+\code{Ba}, \code{Bm}, \code{Br} for $B(d_a),B(d_b),B(d_c)$
+respectively. Roots are compared by
+exact signs, with the sign checked before squaring.
+The formulas apply to real inputs. No sampling of the
+parameter space is needed to justify interpolation.
+In the data, output indices are ranks of sorted five-letter
+words in increasing lexicographic order, starting at zero.
+Terminal axes are added to the central table with weights
+$p_1,\ldots,p_4,q_1,\ldots,q_4$. Each group of four
+increments has zero sum.
+
+The independent decoder propagates the actual laws from
+the state after five letters. The first five positions
+can be grouped by their histogram. The sixth and seventh
+inputs are kept separate, giving 630 and 3,150 histories
+respectively. Their multiplicities are the multinomial
+counts of orders of the first five letters. At each step
+the test for a minimum read takes the coordinatewise
+minimum of the five target distributions. At the final
+step it recovers prepared mass from actual label laws
+before averaging. The extra reader \code{stop-seven/sentries.py}
+checks the two earlier preparation deficits separately.
+The selector and the independent decoder are compared at
+the junctions and on either side. Testing nearby points
+is useful for implementation errors at an endpoint.
+The proofs of the interval bounds use polynomial identities,
+signs and common minimizing coordinates.
+
+The two prices count nonconstant observed laws. They give
+no bound on the number of arithmetic operations needed to
+evaluate such a law. In particular the single overlap in
+the constructions does not classify the response functions
+of all optimizers. The fixed memory law, common transitions,
+pointwise read constraints, optimal mean and the distinction
+between a minimum on one slice and a minimum on every slice
+are all part of the question.
+
+\begin{thebibliography}{99}
+\bibitem{B}
+\emph{The state cost of optimal reads in online
+histogram sampling}, preprint B, version 1.0, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25738437}{doi:10.5281/zenodo.25738437}.
+\bibitem{D}
+\emph{The price of a state limit in exact online
+sampling}, preprint D, version 1.0, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25758249}{doi:10.5281/zenodo.25758249}.
+\bibitem{P}
+\emph{Preparing a read in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{0140b46265578f25}.
+\bibitem{T}
+\emph{Terminal memory for optimal preparation in
+exact online sampling}, earlier local draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{e4eb603ce3d60c50}.
+\bibitem{S}
+\emph{Switching costs in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{23781a8c7c76dab5}.
+\bibitem{V}
+\emph{How many output laws must change?
+Exact witnesses for an online sampler}, local research draft,
+30 December 2026. Bundled PDF, SHA-256 prefix
+\textit{ce47559a3bbce258}.
+\bibitem{W}
+\emph{Exact terminal memory for optimal preparation
+in online sampling}, local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{54214a6c45f097e5}.
+\bibitem{F}
+\emph{Changing the terminal law of an exact sampler},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{472a9523b68b68a3}.
+\bibitem{C}
+\emph{Common transitions in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{a6c6ff20c0255f08}.
+\bibitem{E}
+\emph{Editing a transition table for exact online
+sampling}, local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{8ceaa71ac21e9608}.
+\bibitem{R}
+\emph{Two moving states in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{e89cc1be37886987}.
+\bibitem{L}
+\emph{Sharp sensitivity bounds for exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{52c733bec4a2e68a}.
+\end{thebibliography}
+\end{document}

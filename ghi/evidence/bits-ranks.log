@@ -1,0 +1,2 @@
+PASS 6 boxes, 5192 explicit tags with their sums
+PASS 512 words, 7-bit arbitrary tags vs 8 visible bits under projection

@@ -1,0 +1,16 @@
+PASS explicit ranks, products and bytes 99 8010 47401
+PASS terminal carry, field and subset extremes
+REJECT short
+REJECT long
+REJECT rank
+REJECT padding
+REJECT empty
+REJECT coefficient
+REJECT overwide
+REJECT digit
+REJECT parity
+REJECT code suffix shortened
+REJECT code suffix extended
+REJECT invalid mixed radix integer
+REJECT valid different index
+PASS 13 adverse checks

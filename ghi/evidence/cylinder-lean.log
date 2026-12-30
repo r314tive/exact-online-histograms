@@ -1,0 +1,165 @@
+EF 85f66e3e25d60d1b2b7026c3778345ad1e42c5daebd85fdaef629ce6b827ff9b
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+LEAN FLAGS -t0 -j1 -s65536 -DElab.async=false -DwarningAsError=true
+CHECKED CF6753/Law.lean 71e8f8ad8b401adc1568207be847a9e6718f24557d7aa0376ae75e7af19fb7c9
+CHECKED CF6753/Relabel.lean 058aaee196e35a8b886306fe041e43ae1fd3740397d694ea70c49b62e20325f3
+CHECKED CF6753/Model.lean e73ce005cf06657df4d4968af61adb903e67566d0d0b1c656b2ce95d91edaaf2
+CHECKED CF6753/Box.lean d12e05baf2b0071f95ebaa1830af68ecd243577ebd3343e58c00850c098b30c4
+CHECKED CF6753/Checker.lean 172b6f10218443a343920bd8875d12b5c43801651cf6090e7b1bb96f8140d05a
+CHECKED CF6753/Seven.lean 1ee982abb7fcccf3f8b1d0b16bcd0ae64680d87cdc2b2ad97286d4bbb355578d
+CHECKED CF6753/Glue.lean 25e3357e88354769657f6202c1cc1aa1cc6dc3dff20bf6bfa41f0194130c1b84
+CHECKED CF6753/Minimax.lean 7b1c2e7e9a51b1a0f72fa8fee4d06f265128edc2d32339f39b433db94643e004
+CHECKED Sparse/Decoder.lean edbc92aeb0787f0998be1545107629ae3f4f73e38f9975142a46683a6abeb95d
+CHECKED Sparse/Bags.lean abd85400521f061377d81767ce29d3aae111a664bdb11a0fb4128f418384cf48
+CHECKED CF6753/Numeric.lean 7153aad8bfa8959cd35788774debed57dc925dce961c272f6eb578ee190ca2aa
+CHECKED CF6753/NumericProof.lean 147ba844ad246c171ff79014a3ccf5d07acb17a3b9ce77f7205af406fceb655a
+CHECKED Sparse/Packed.lean f0915652a9432c2845c4497b629631176472d7f51d7ae7ca5ba897ac334072b3
+CHECKED CF6753/Parser.lean 4bd815e32ada0a42607bacfddc4c1ee9ce734523318b9b24b7d695cdbed267b9
+CHECKED Sparse/Codec.lean 5db5f97a7b346672d3225b2d9ccb82b3cb732e78bfe1103bd55c055e2fb1cbff
+CHECKED Sparse/Table.lean a83f4618df946f3ea653db7cf2c2df38afe2b77236eeab8f1a88459ebcd41b31
+CHECKED Sparse/Orbit.lean e4f1ac469a62a15993acc9a0d9bc39d756a2efa116c47961d5d6fceb55a54857
+CHECKED Sparse/Lift.lean 29da0a665edaaad83a9e3c0e80dcde6e28373b28df515be3423a3b4c122fc883
+CHECKED CF6753/Binding.lean 7e62007782f01e577a2dac693bc465ae6aa9f056accee1b0ae3d47fb78d2c938
+CHECKED Sparse/Goals.lean d5b5706fe66b3c40e5bfe4a60e014d34100d59d0d09cccc939b8d50bfed862e6
+CHECKED Sparse/Verify.lean 1f4346924d1c66e93ca6abfe0131f1c041ed861ec1474fe788d755da2d9c9660
+CHECKED Sparse/Horizon.lean f0684c3f1a1c56f436404a7a1848d82f561b0a041e245f128f60a56694f45eb1
+CHECKED CF6753/Protocol.lean 57729742b26843a2ae72a0d8d3d8ae2e4db98744afb8b27ebf87f80295a56db4
+CHECKED proofs/Attainment.lean 569f466932f35946ab466ac53de14d27dcef833581d136ac4a911c4571f68833
+CHECKED TwoRows.lean 407b7f8571234cece574f3bfc3f3ed71f10589fb8f37c836e4fc18ee3de2d785
+CHECKED ObservedSplit.lean 757873302f06ea82ad5e8702c16c19e868ea30570acf41dc14d955ddcc05b6d1
+CHECKED PrivateCoin.lean 81a4e7e8f96875293b89116833a89d43e06858e5fdb471161302dea9e34b09ba
+CHECKED Redirect.lean 06d0eaa0a6e13cb1e2f264b58cbf5339515647890b9d900fffccce559d187cb0
+CHECKED Excess.lean d94a357beb3d4c8b139511cbf0ff8c2ab97ae2c85f797ca2fd15093353317e39
+CHECKED ObservableLaw.lean 5ee9cca24b34611b3ec571656ac8a0c42165d6ba20bd156c107fb1e419eaf5a6
+CHECKED Peak.lean 3bd3a67016f1a637f7885e475ac728c5e96d722c1bef729cc15ce7223352fd16
+CHECKED PairMean.lean f7c36520a355acb2f7013c35c6fc5ee12f55c5640e43005774b74935e122e531
+CHECKED PairMove.lean 2861cae0ff5f08d68106b0c86d6bda9ba2272d59e52a767210defbb6c4f2106c
+CHECKED Equalize.lean 4d3cac14d69855875bddc9262ad2f4c19e05988c6cf18ff2bb18fa8128e2fb10
+CHECKED Gain.lean 7d3925237dfdcadd204a8df36aec79797541539e8b143f2c9929d296e52f677f
+CHECKED Envelope.lean 8da3e53bc6405be979509c137a8be079e3c903fb89d392a1d06142997602a1a0
+CHECKED Reading.lean 8aaa481c540c3852d7854c91364dbec90796b1f946ea44dea6e997fd7ea7960c
+CHECKED Five.lean 69d74c8c973d279eeb7be5ed6a69095e14f90b15f5d8b04191ba95fbbabed4b8
+CHECKED Table.lean 2cc07282d2e1dc8dd8c15002484dc5da59c10bb7ab697e5273ff24dac6cb3aed
+CHECKED Reading15.lean cc382c750e337981ba1d9375c6b5255519b3e7be0a9d1a4105a786c26d209298
+CHECKED Reflected.lean 2700c6434298a2132f231a76f99f4d252db9deb0425d416d263ebd1fed805e5b
+CHECKED Closer.lean 7482d3dd6773b3aea375e2555f2d408d69f450e10e3738b2695f07f2c115bf6b
+CHECKED FoldPair.lean 002ea0f468b2ca30c0a8d021850013de6a638327184bd43386ad5db73ea52dd9
+CHECKED MatchStep.lean b9f529fa28bf3ba275aaac77fab359052a548eb9613c665f40c9227088c6f02a
+CHECKED TraceOrder.lean 03b03e3022946ec93e3b9820af2cb6df77c194838bc3f1269881d7ff5ed0fd93
+CHECKED UniformPath.lean 3d9603f2c6bbe8be74097c2525267aa180abfd5089be23d3bd89ff23382b5458
+CHECKED WordTail.lean e47b0b36eaa2f8b25e0d5b39fe157695790b123cbcc66fe59e2863704865754a
+CHECKED AttainedTails.lean 0e614da0aab897b3fb1510ebe46bd2c96627c4ee658e2376278e6570627dcd90
+CHECKED Digits.lean f452a1e507a89575710cd890bc46814f4d06fbd8d1d028de1bbe6704de4061d1
+CHECKED Distribution.lean a04c6d055d72dfba9b9a1b663d42ea1bc95f40657c52a0c1e0b50932d53174b4
+CHECKED Rows.lean c9a36e78c0353d6c501ef9ab524469afd6eeb860108133c9d8a44e9b6a9b8d63
+CHECKED PackedTable.lean 11c53a9479b9db6ec42651a6684420d708c425da1cc0ce205ce3c23cf2fadda2
+CHECKED Chunked.lean f522697786b3fe9797b16e855297d0b5dcc80362cd62aad6faf293266f606d10
+CHECKED Threshold15.lean e72c9d90029edff00a0e50a9366c12fdd717fb4b1bec2ff380bf3c7dbdfb28ea
+CHECKED Mark.lean fa5a948d2d7cd10e05fad4f9520f3056bca5a1cae53255ceac216f674ddb0e48
+CHECKED Occupancy.lean 4f296d293d7912ab05771900a5f3bf967c3780cdb106f0e50a1698408f649d5f
+CHECKED Ratio.lean afdb7fab5394fecbe5723b3e23d7014065b939b01a7404d3bb7ed2a01188e45a
+CHECKED PairProduct.lean 60f0633de7f686cae371a5f88005129e58af325b2417dce6bc2766c2f093d7ad
+CHECKED Diversity.lean 1860916eca3295404d936e7f8b3020126990d7802117e2dcefd04428ba8bfcdd
+CHECKED Regret.lean 3ef061413b6865d5db9dc7546a8c0257ba7e7a7569927b9e6a7c54477bac17b8
+CHECKED SharpControl.lean eb5d17bb5fb183ed6cdb52e502a57a9eadb2f2022534c5939f5f84dcfeaf06b3
+CHECKED Correction.lean 97418ec033fb943faf6766f323844beca4a4466d69a0b9e576e86852864ad9ea
+CHECKED Cover.lean 6b3c2982ac606be0d66f18cdf76a6dab5401d44fd0aff3653df824de4cda6f07
+CHECKED CoverBound.lean dcaaa3bd8680dec00cc6a3d72f16142f38621b9f3c5ddc79ea82820af6dad053
+CHECKED Positive.lean 9523857d9ba3db886dae2a012b5800cd79cf0eb689b7aa7276e13ff5fb5b95ce
+CHECKED Blocks.lean b908ce4a0c1001f6c25d47e257952d8936b608e7ceaf326bc234906c1fddad21
+CHECKED Elementary.lean 7867cfd2a7c80c24ee8d839a9e3f82590e6f32b477962d02e2e0765c1a75205b
+CHECKED Crown.lean 6d8de49592d42f958560ec69060a37b71c4600d991391c1991059d0048d8ffa9
+CHECKED LowerTail.lean 65b8996b8e276737619ce2fd22ddf92f94cfe99373d27b00acf5dd2e3b2492cc
+CHECKED Cylinder.lean a4db30e2a926c12d143def06e0cbc5fe0fc68fdb31ae41b6b03672f567169c1b
+CHECKED LastSkip.lean 8bf6b2eb2c4d3da322171a084b2a6ceeefb72e06f2cf9cb11a499090b5d90a58
+CHECKED CylinderCost.lean 0ee69656a4cf735100c5bd9fc5ba8f869d712d6711ec0c837cca410242084101
+CHECKED CylinderBounds.lean 76c28211717d04c949e8e664fbe667e789e0068a8d12384644464538aa93b74a
+CHECKED InvoiceSwap.lean 644adfcb38d376697f60596a192c1ffa5fbd970317b62f14e3cae11341e9d079
+CHECKED InvoiceStep.lean 82d8190289027a4aa1a2219780fee65ecf7976ea5ae32d97d07d7bde66aa37ff
+CHECKED ForcedHead.lean cce60e3cd7d7c97954a17f353807c22555d34681ff4e80615b426d85b8568410
+CHECKED Marker.lean a086b005db65ff2eb1ae56e19d709c2d2e1fdf52a4073f93f88a3ec9980562ca
+CHECKED MarkedFlow.lean 7802f2f34b51ac1ee094988558b830574fc0955d47a176a90e028dbd31177375
+CHECKED OneWord.lean 3686bbcad48ff87414c116cb03c7bc4f1d8dd66122a05436523eb5f8d7d6bb30
+CHECKED Isolated.lean 4db747b42ee63a8b3369f61a65858bfa23be62ba53855bfd51d2fe82c4924361
+CHECKED Quote00005.lean 614aabb95449be8ad00adcd8bba9e8008312f6598eb7adc977702eff1139802d
+CHECKED Quote00014.lean 6c67767969c47439855b6388e72d62772f86f1718d1a6c809b65b55cfedb1c91
+CHECKED Quote00023.lean 8212912f13f8ca56d6f39031ba07faea853b06209ec5a8ed89462197e717e24a
+CHECKED Quote00113.lean 9e72cc1b4d6649ae9d5ba74e3d018e00e7ee4b960852705d3988ac0da9ed4810
+CHECKED Quote00122.lean 519b2eebe78013233cedf67d496e3284d2b16e18e91d93fdec04f66e90c490e7
+CHECKED Quote01112.lean e107ade153fd27cf9ee7c65a2ffcfa387a9c6bdda2deac7bf8390071b253433a
+CHECKED Quote11111.lean 975f7390f7c7a3c85e7e2dcd68afb01045a695f5779029ce6c2b36e14f68d354
+CHECKED QuoteHead.lean 45b3bfce06dfa0bf7cfb13482778613251a68cf9f19cd7ba1540fa435cc2149f
+CHECKED Cylinder15.lean 494185abd4ed525cb29453922a8e73abeeef94281435f14f42c318d9d1518185
+CHECKED CylinderReview.lean 480cdf3b75ff26da9a83eb79d372791864e2545590ce6e980221f52b87cfaca9
+'CF6753.Sparse.Horizon.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CF6753.Sparse.Horizon.Attained.minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.law_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.read_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.path_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.all_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.seen_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.joint_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.joint_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.integrate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.mandatory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.signed_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.dual_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.upper_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.joint_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.Invoice.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.stamp_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.target_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.test_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.mean_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.undo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.close_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.mean_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.root_make' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.front_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.front_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.front_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.root_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.front_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.mark_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.lift_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.split_go' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.expect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.test_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.answer_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.skip_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.cost_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.single_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.single_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.fair_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.PointCost.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.PointCost.worst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.PointCost.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.S00005.quote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.S00014.quote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.S00023.quote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.S00113.quote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.S00122.quote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.S01112.quote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.S11111.quote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.combined_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.full_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.compulsory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.floor15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Draws.Cylinder.exact_trade15' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 90 modules, 2 foundation and 69 cylinder reports

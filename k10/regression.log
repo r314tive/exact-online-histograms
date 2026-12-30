@@ -1,0 +1,23 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+SOURCE 94d01a4b654f6fd103db22151fb4ef802238578205adff9c5f325040f693085e TESTS 9aac3cda43b78764110a9927d917fe61b5d8be8a628b2613ec4b3a1265340715 INSPECTOR cda716da25f277b5361cc64b145034e5079615c5469ee2942ab23cc28cd5445d
+TERM Regression.finite_test #[propext, Quot.sound, Classical.choice]
+TERM Regression.ordinary_test #[propext, Quot.sound, Classical.choice]
+TERM Regression.shortest_test #[propext, Quot.sound, Classical.choice]
+TERM Regression.first_read #[propext, Quot.sound, Classical.choice]
+TERM Regression.second_read #[propext, Quot.sound, Classical.choice]
+TERM Regression.first_short #[propext, Quot.sound, Classical.choice]
+TERM Regression.second_short #[propext, Quot.sound, Classical.choice]
+TERM Regression.accepts_one_only #[propext, Quot.sound, Classical.choice]
+TERM Regression.loss_even_with_length #[propext, Quot.sound, Classical.choice]
+TERM Regression.two_directions #[propext]
+PASS Combined.lean trust=0 declarations=424 reports=10
+
+TERM specimen #[]
+PASS Positive.lean trust=0 declarations=1 reports=1
+
+REJECT Missing theorem is not local to the module: specimen2
+REJECT Definition not a registered theorem: specimen
+REJECT ExtraAxiom unexpected axiom spare
+REJECT Unproved declaration uses 'sorry'
+REJECT FalseEquality tactic 'decide' proved that the proposition [0, 1, 1] = [0, 1, 2] is false
+COMPLETE 10 additional theorems, one positive and five negative inspector controls

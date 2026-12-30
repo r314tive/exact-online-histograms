@@ -1,0 +1,1386 @@
+% Part 01
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{navy}{HTML}{143B58}
+\definecolor{teal}{HTML}{05655F}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+ pdfauthor={},
+ pdftitle={Changing the terminal law of an exact sampler},
+ pdfsubject={Geometric thresholds, common transitions and a prescribed price curve},
+ pdfkeywords={online sampling, stochastic automata, memory, nonnegative factorization}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ssu}{\mathrm s}
+\newcommand{\ph}{\varphi}
+\newcommand{\Dt}{\mathcal D}
+\newcommand{\mt}[1]{\mathrm{#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\prf}{\textup{[P]}}
+\setlength{\emergencystretch}{1.2em}
+\addtolength{\textwidth}{2.4em}
+\addtolength{\oddsidemargin}{-1.2em}
+\addtolength{\evensidemargin}{-1.2em}
+\addtolength{\textheight}{37pt}
+\addtolength{\topmargin}{-18.5pt}
+\raggedbottom
+\newcommand{\CE}{C_p}
+\newcommand{\LL}{\Lambda}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Gu}{g_{\rm u}}
+\begin{document}
+\title[Changing the terminal law]{Changing the terminal law\\of an exact sampler}
+\date{30 December 2026. Research draft}
+\keywords{Online sampling, finite memory, common transitions, parametric linear inequalities}
+\thanks{The accompanying archive includes the prior arguments, rational tables
+and executable certificates. The two Zenodo records in the references contain
+the earlier series of six preprints.}
+\begin{abstract}
+Consider exact sampling on five symbols, with the six-step memory
+experiment fixed. Optimal preparations for a last read are indexed by
+two probability vectors. With common transitions, how many terminal
+labels must change their answer distributions?
+For the first parameter the sum of the distances from the four
+vertices to the parameter set gives two sharp thresholds.
+Below $1/2$ the price is twelve. Below $3/4$ it is eleven or twelve,
+decided by explicit interval comparisons. Both statements allow
+arbitrary nonclosed sets. For each family we construct a common transition table
+attaining its optimal price with at most 194 terminal labels.
+For the individual branch outputs of its initial 190-label table
+we determine the exact price at every width, including a lower bound
+on width plus price. Six profiles always certify the entire curve
+for a fixed second parameter, and seven may be needed when it varies.
+\end{abstract}
+\maketitle
+
+\section{One family, two specifications}\label{intro}
+
+Take two first parameters
+\[
+  (0,1/2,1/2,0),\qquad (1/2,1/4,1/4,0)
+\]
+and use the same second parameter at both points. There is a
+191-label sampler with eight changing answers. One can also choose
+the same number of changes using four splits of a particular
+190-label table. For the individual branch outputs of that table,
+all four extra labels are necessary. The first sampler is cheaper
+in width because it can change those branch outputs.
+This distinction is relevant even when two procedures agree
+on all output distributions observable to the user of the sampler.
+
+\subsection{The experiment}
+The alphabet is $\A=\{0,1,2,3,4\}$, with $I=\{1,2,3,4\}$.
+A stream and a stop are fixed independently of the sampler's
+randomness. Before each symbol and its stop signal the sampler
+decides whether to read. A skip discloses nothing.
+At each stop $n\le8$ the answer must have the law of the histogram
+of a uniform subset of $\min(n,5)$ positions, with minimum read
+probability on every input at every step~\cite{B}. The clock is free.
+
+Write $wbc$ for a complete input, with $|w|=6$.
+The law $\mu_w$ of the \emph{entire} memory after every ordered
+$w$ is prescribed by \emph{machine179} of~\cite{D}. This includes
+any retained random seed. A branch $(s,a)$ from one of the
+179 states $s$ either skips ($a=\star$) or reads the seventh
+symbol ($a=b$). The terminal labels are the complete states
+after $wb$. For each branch the transition weights
+$T_{s,a,l}/56$ give joint probabilities of branch and terminal
+label $l$ conditional on $s$. They include the probability of
+taking the branch. Both these weights and label names are common
+to the whole family.
+
+On the last read the sampler must add the new symbol to an old
+part of size four. It may choose this old part before seeing $c$.
+The \emph{deficit} at $wb$ is the maximum mass of such preparation
+with the past fully known, less the mass actually prepared. Both
+are joint probabilities including the read. We require the minimum
+arithmetic mean over the $5^7$ prefixes. Its value for the fixed
+experiment is $48/15625$~\cite{P}.
+
+Write $\Delta$ for the simplex of probability vectors on $I$.
+The optimal deficit profiles have parameters $(p,q)\in\Delta^2$.
+To identify them, take a six-letter past with three zeros and
+three distinct members of $I$, missing $i$. In units of $1/336$
+its deficit after $b$ is
+\[
+ 8+4p_i+q_i\quad(b=0),\qquad
+ 7/2+4p_i\quad(b=i),\qquad
+ 4+4p_i\quad(b\in I\setminus\{i\}).
+\]
+These entries distinguish the profiles. The remaining entries
+are given in~\cite[Section 1]{W}. All are affine on the product.
+
+Let $\Theta\subseteq\Delta^2$ be nonempty,
+$\LL$ its first projection and $\epsilon$ the indicator that
+$q$ varies. We impose no regularity or product condition on $\Theta$.
+The \emph{width} is the size of the finite terminal layer.
+The common table may be chosen separately for each family.
+The \emph{price} is the number of reachable labels on which the
+conditional law of the output histogram varies on $\Theta$ for
+some fixed last symbol. It counts labels, irrespective of how
+many coordinates change. We do not charge for changes in the
+seventh-stop decoder. That decoder must still work at every point.
+
+A last-step label has normalized masses $S_y,P_v,F_c(v)$ for a skip
+returning $y$, a preparation of $v$ and a residual read producing
+old part $v$ on input $c$. Here and below a sorted word describes
+a multiset. The row mass is
+$\sum_y S_y+\sum_v P_v+\sum_v F_c(v)=1$ for every $c$.
+Hence $f=\sum_v F_c(v)$ is independent of $c$.
+The branch row is the weighted sum of its labels, in units of
+$1/56$. For a label or branch with positive reach, $S$ can be
+recovered from its output laws by the minimum over $c$ at each
+histogram. Indeed, extra common mass would survive averaging
+at a reaching history and contradict minimum reading.
+After subtracting skips and removing the final symbol, $P$
+is the minimum over $c$ for each old part at a label. A strict
+gap would improve the optimal mean. In particular any change
+of $F$ costs a change of output law.
+
+\subsection{Results and dependencies}
+In the \emph{free} problem only the experiment, exactness,
+read constraints and prescribed optimal profiles are imposed.
+By~\cite[Sections 2--5]{V}, its unrestricted-width price is
+$\CE(\LL)+8\epsilon$. The first price lies in
+$\{0,6,8,9,10,11,12\}$. Define
+\[
+ \ell_i=\inf_{\LL}p_i,\quad t_i=1-\sup_{\LL}p_i,\quad
+ m_{ij}=\inf_{\LL}(p_i+p_j),\quad
+ \theta=\sum_i t_i,\quad D=1-\sum_i\ell_i .
+\]
+Thus $\theta$ is the sum of the four distances, in total
+variation, from the vertices of $\Delta$ to $\LL$.
+
+\begin{theorem}\label{geometry}
+For $\theta<1/2$ the first price is twelve.
+For $\theta<3/4$ it is eleven or twelve, determined by the
+interval test of Theorem~\ref{single}. At $\theta=1/2$ it
+equals eleven precisely when some $i$ satisfies
+\[
+       t_i=1/4,\qquad \sum_{j\ne i}\ell_j=1/8.
+\]
+Both strict thresholds are sharp.
+\end{theorem}
+
+\begin{theorem}\label{upper}
+The free minimum price is attainable with the following
+sufficient widths, for either value of $\epsilon$.
+\[
+\begin{array}{c|rrrrrrr}
+ \CE&0&6&8&9&10&11&12\\
+ \hline
+ \text{width}&185+\eta&193&194&193&192&191&190
+\end{array}
+\]
+Here $\eta=0$ at the four vertices and six edge midpoints
+of the constant first parameter and $\eta=1$ elsewhere.
+The entry 194 can be lowered to 191 under the condition of
+Proposition~\ref{singlecut}. The normalized conditional output
+laws can be chosen Lipschitz with constant $2/3$, in the metric
+of Section~\ref{regular}.
+\end{theorem}
+
+The table \emph{uniform190} of Section~\ref{table} fixes a
+particular affine law at every branch. In the \emph{prescribed}
+problem each branch must have its unnormalized conditional
+output law for every last symbol. Even the decision to read
+can be omitted from this prescription. We allow a fresh choice
+of common transitions. Put
+\[
+  \rho_{ij}=m_{ij}+\ell_k+\ell_l,\quad \{i,j,k,l\}=I,
+  \qquad
+  \Gu=\bigl|\{i:\rho_{ij}\ge1/4\text{ for all }j\ne i\}\bigr|.
+\]
+
+\begin{theorem}\label{curve}
+For the prescribed problem, no width below 190 is possible,
+even for one profile. At every integer width cap $N\ge190$
+the minimum price is
+\begin{equation}\label{rec}
+ C_N^{\rm u}(\Theta)=
+ \begin{cases}
+  8\epsilon & p\text{ constant},\\
+  \max(12-\Gu,202-N)+8\epsilon & p\text{ varying}.
+ \end{cases}
+\end{equation}
+The whole function of $N$ can be certified by at most six
+profiles for constant $q$ and seven for varying $q$.
+Both numbers are best possible. On convex sets six suffice.
+\end{theorem}
+
+Theorems~\ref{geometry} and~\ref{upper} use the exact
+orientation reduction, common-mass construction and slope
+estimates of~\cite{V}. We give the specific inputs below.
+The rank count for Theorem~\ref{curve} uses the support
+method of~\cite[Section 7]{W} on different matrices.
+The earlier papers and all numerical premises for the new
+statements accompany the text.
+In particular \eqref{rec} imposes more constraints than the
+free problem. One cannot infer a general lower bound of 190
+from this formula.
+
+\section{Geometry of the first parameter}\label{geo}
+
+\subsection{The four-vertex reduction}
+For each $p$ choose weights $x_{ij}=x_{ji}\in[0,1]$ on the six
+edges of $I$, and a nonnegative orientation $y^c$ for each root
+$c\in I$, with
+\begin{equation}\label{orient}
+ \sum_{j\ne i}x_{ij}=1+2p_i,\quad
+ y^c_{ij}+y^c_{ji}=x_{ij},\quad
+ \sum_{j\ne i}y^c_{ij}=\ind{i\ne c}.
+\end{equation}
+In particular $\sum_{i<j}x_{ij}=3$, and $y^j_{ij}=x_{ij}$.
+An index $i$ is \emph{good} for this choice on $\LL$ if
+\begin{equation}\label{good}
+       \sum_{j\ne i}\inf_{\LL} y^c_{ij}\ge1/4
+       \qquad(c\ne i).
+\end{equation}
+When $D>3/4$, $\CE=12-g_*$, where $g_*$ is the maximum
+number of simultaneously good indices~\cite[Section 5]{V}.
+Different choices at a repeated $p$ cannot improve this
+test, since one can keep just one choice per $p$.
+The reduction counts varying residual-read labels in its
+lower bound. It concerns a single choice working across
+the family, including families with no attained extrema.
+
+\begin{lemma}\label{two}
+One good index requires $\theta\ge1/2$.
+Two good indices for the same orientations require $\theta\ge3/4$.
+\end{lemma}
+\begin{proof}
+Put $a_{ij}=\inf x_{ij}$ and $L_i=\sum_{j\ne i}a_{ij}$.
+The triangle omitting $k$ has total weight $2(1-p_k)$, so
+the sum of its edge infima is at most $2t_k$.
+Use the three triangles containing $i$ and discard edges
+not incident with $i$. Each retained edge is counted twice,
+which gives $L_i\le\theta-t_i$.
+
+If $i$ is good, then $L_i\ge1/4$ since $y^c_{ij}\le x_{ij}$.
+At root $j\ne i$ the two arcs from $i$ other than the one to
+$j$ have total $1-x_{ij}$. Thus $1/4\le a_{ij}+1-x_{ij}$ at
+every point. Sum over $j$, use the degree at $i$, and take
+the infimum on the right to get
+\begin{equation}\label{twocost}
+     3/4\le L_i+2t_i,\qquad
+     \theta\ge L_i+t_i\ge\max(1/4+t_i,3/4-t_i)\ge1/2 .
+\end{equation}
+Equality in the last bound forces $L_i=t_i=1/4$.
+
+For two good indices $i,j$, $L_i+L_j$ equals the sum of
+the edge infima on the two triangles omitting $k$ and $l$,
+where $\{i,j,k,l\}=I$. Both sides count $ij$ twice.
+Consequently
+\[
+ 3/2\le L_i+L_j+2(t_i+t_j)\le2\theta.\qedhere
+\]
+\end{proof}
+
+Also $\sum_{i\ne k}\ell_i\le t_k$ for every $k$, whence
+$3\sum_i\ell_i\le\theta$. In particular $\theta<3/4$ implies
+$D>3/4$. Thus in this region we only have to decide whether
+one prescribed index can be good, trying the four possibilities.
+Individual feasibility of two indices need not imply joint
+feasibility.
+
+\subsection{An interval test}
+The following test works for every $\LL$, even when its
+price is outside the range of Theorem~\ref{geometry}.
+We use the scale of~\cite[Section 4]{V}. Set
+\[
+ u_j=8\ell_j,\qquad v_{ij}=8m_{ij},\qquad w_j=8t_j.
+\]
+Fix $i$, and let $j$ range over $I\setminus\{i\}$.
+Use $k,l$ for the other two vertices. Write
+\[
+ \begin{array}{ll}
+ A_j=\max(0,1-u_k-u_l),& B_j=\min(1,v_{ij}),\\
+ C_j=\max(0,1-u_j),& T_j=w_j .
+ \end{array}
+\]
+Here $T_j$ is a scalar bound, independent of transition notation.
+All sums immediately below run over the three neighbours of $i$.
+
+\begin{theorem}\label{single}
+Index $i$ can be made good if and only if for every $j$,
+\begin{equation}\label{box}
+ A_j\le B_j,\quad C_j\le T_j,\quad
+ A_k+A_l\le T_j,\quad B_k+B_l\ge C_j,
+\end{equation}
+and the following lower endpoint does not exceed the upper
+one. Terms with $j$ include all three choices.
+\begin{align*}
+ K_-&=\max\left(1,3-w_i,\sum A_j,\tfrac12\sum C_j,
+                    A_j+C_j,C_k+C_l-B_j\right),\\
+ K_+&=\min\left(\sum B_j,\tfrac12\sum T_j,
+                    B_j+T_j,T_k+T_l-A_j\right).
+\end{align*}
+\end{theorem}
+\begin{proof}
+Work with $4x,4y$. By the common-row elimination
+of~\cite[Section 5]{V}, for the single good index we may
+take bounds $L_j\le4x_{ij}\le3+L_j$ with $0\le L_j\le1$,
+and use $[0,4]$ elsewhere. To see the normalization,
+choose common outgoing masses of total one at each root
+other than $i$. For an edge $ij$ take the maximum assigned
+to it over these choices. At root $j$ the assignment to
+$j$ can be raised to this maximum by reducing the other
+entries. This only relaxes the lower bounds away from
+the root. The remaining amount to distribute is $1-L_j$.
+It fits exactly when
+\[
+ 1\le L_j+\min(L_k,u_k)+\min(L_l,u_l).
+\]
+Here each nonroot recipient has incoming supply $8p_k$ or
+$8p_l$ by \eqref{orient}, and there is no competing common
+row. The edge upper bound follows from reserving this
+remaining amount. Conversely these tests allow the two
+nonroot assignments. After fixing the arcs into the root
+and subtracting the common masses, the remaining triangle
+has nonnegative supplies and demands with equal total and
+each demand at most its incident supply. Its edge interval
+in~\cite[Section 4]{V} realizes the flow.
+
+Write $K=\sum L_j$. Expanding the minima gives exactly
+$K\ge1$, $L_j\ge A_j$ and $K-L_j\ge C_j$.
+The opposite-edge interval test for $4x$ requires
+$L_j\le v_{ij}$ and $1-L_j\le v_{kl}$. The latter follows
+from $L_j\ge A_j$ and $v_{kl}\ge u_k+u_l$.
+Among the star and triangle tests for the three opposite
+shifts, the upper cut on star $i$ gives $3-K\le w_i$.
+The lower cut on the triangle missing $j$ gives
+$K-L_j\le w_j$. The upper cut on star $j$ is
+$1-L_j\le w_j$, already implied by $v_{kl}\le w_j$.
+All other cuts follow from $0\le L_j\le1$.
+
+It remains to select three numbers of sum $K$ with
+$K\ge\max(1,3-w_i)$ and
+\begin{equation}\label{total}
+ A_j\le L_j\le B_j,\qquad C_j\le K-L_j\le T_j .
+\end{equation}
+Intersect the two intervals for each $L_j$.
+They must be nonempty and their sum must contain $K$.
+This says
+\[
+  \sum\max(A_j,K-T_j)\le K\le\sum\min(B_j,K-C_j).
+\]
+Expanding the eight choices on each side and including
+nonemptiness gives precisely \eqref{box} and $K_-\le K_+$.
+One can take $K=K_-$ and fill the intervals in any fixed order.
+\end{proof}
+
+\subsection{The boundary}
+\begin{proof}[Proof of Theorem~\ref{geometry}]
+Only the boundary characterization and sharpness remain.
+Suppose $\theta=1/2$ and $i$ is good. By \eqref{twocost},
+$t_i=L_i=1/4$, in the original units of the lemma.
+For each $c\ne i$, all the inequalities
+$\inf y^c_{ij}\le a_{ij}$ are equalities, by their sum.
+For $c$ outside $\{i,j\}$ the incoming flow at $j$ is
+$2p_j$. Thus $a_{ij}\le2\ell_j$. Summing gives
+$\sum_{j\ne i}\ell_j\ge1/8$. The reverse follows by adding
+$\ell_k+\ell_l\le t_j$ over the three neighbours $j$.
+
+Conversely, if $t_i\ge1/4$ and $\sum_{j\ne i}\ell_j\ge1/8$,
+choose $0\le L_j\le u_j$ of sum one. At root $j$ the other
+two entries can be $L_k,L_l$. We have $L_j\le v_{ij}$,
+$L_k+L_l\le w_j$ and $3-1\le w_i$. Thus \eqref{total} holds
+and the construction makes $i$ good.
+
+At $\theta=1/2$ take
+$(3/4,1/12,1/12,1/12)$ and the three permutations of
+$(0,11/12,1/24,1/24)$ fixing the first coordinate.
+The condition holds at $i=1$. The first price is eleven.
+For any $1/2\le\theta<3/4$, move these points a common
+fraction $(\theta-1/2)/(3-1/2)$ towards the uniform law.
+The sufficient inequalities persist. At $\theta=3/4$ take
+all four permutations of $(13,1,1,1)/16$. Then $D=3/4$
+and the first price is eight by~\cite[Section 5]{V}.
+\end{proof}
+
+\begin{remark}
+Moving each point of the first example towards its own
+peak vertex by any common fraction $r>0$ up to one gives
+$\theta=(1-r)/2$, hence price twelve. The check in
+\textit{spread.py} includes $r=10^{-18}$. There is no
+probability grid in the threshold argument.
+\end{remark}
+
+
+\subsection{Separate versus joint feasibility}\label{separate}
+Call $i$ individually feasible if some choice on the entire
+family makes $i$ good. Different indices may use different
+choices.
+
+\begin{proposition}\label{separateth}
+The smallest possible values of $\theta$ for at least one,
+two, three and four individually feasible indices are
+respectively
+\[
+                       1/2,\qquad 9/16,\qquad 7/12,\qquad 3/5 .
+\]
+\end{proposition}
+\begin{proof}
+Put $W=\sum w_i=8\theta$. For a feasible $i$ the test gives
+$K\ge\max(1,3-w_i)$, $K-L_j\le w_j$ for $j\ne i$.
+Thus $2K\le W-w_i$ gives $6-W\le w_i\le W-2$.
+Also $K\le w_k+w_l$ by adding the two inequalities indexed
+by $k,l$, and $K\le1+w_j$. Hence
+\[
+                 w_j\le W-3,\qquad w_i+w_j\ge2.
+\]
+One feasible index gives $6-W\le W-2$. Two imply
+$6-W\le W-3$, by bounding one of them in both systems.
+For three use $w_i+w_j\ge2$ for the remaining vertex $j$
+and one feasible vertex $i$ and use $6-W$ for both others.
+Then $W\ge2+2(6-W)$. For four, $W\ge4(6-W)$.
+
+For one index use the boundary example above. For the other
+three cases take the four points in each row, $j\in I$.
+The last column certifies~\eqref{total} for index 1 in
+order $2,3,4$. Symmetry gives the other required indices.
+\[
+\begin{array}{c|c|c}
+\text{number}&p& (L_2,L_3,L_4)\\
+\hline
+2&((0,0,3,3)+26e_j)/32&(0,3/4,3/4)\\
+3&((1,1,1,4)+29e_j)/36&(1/3,1/3,1)\\
+4&((1,1,1,1)+16e_j)/20&(3/5,3/5,3/5)
+\end{array}
+\]
+All four examples have first price eleven by Lemma~\ref{two}
+and the individual successes.
+\end{proof}
+
+\section{A table with 190 labels}\label{table}
+
+The rational files \textit{uniform190.json} and
+\textit{uniform190-axes.json} specify the table at the
+uniform pair and its affine increments. The following
+construction also allows recalculating it at other orientations.
+Only the values at the star mixture
+\begin{equation}\label{star}
+ x_{ij}=p_i+p_j,\qquad
+ y^c_{ij}=\ind{i\ne c}(p_j+p_i\ind{j=c})
+\end{equation}
+are used to prescribe individual branch laws.
+
+\subsection{Constant labels}
+Put $u=01234$, $U_i=u-e_i$ for $i\in\A$,
+$V_{ij}=00kl$ for $\{i,j,k,l\}=I$, and
+$T_j^*=000j$. All labels and states are numbered from zero.
+Below, normalize each label by its total mass at one input.
+All five input masses agree. For $i=1,\ldots,4$ take
+$(b_i,h_i)$ successively equal to
+$(2,3),(1,4),(4,1),(3,2)$. Let $r_i$ be the remaining
+nonzero symbol outside $\{i,b_i,h_i\}$. Define
+\[
+  \mathcal B_i=\{iih_ir_i,0iir_i\},\quad
+  \mathcal B=\bigcup_i\mathcal B_i,\qquad
+  \mathcal Z=\{iU_{b_i}:i\in I\}.
+\]
+The following assignments are independent of the family.
+
+\begin{enumerate}
+\item Labels 0 through 125 have one unit of skip mass each,
+in lexicographic order of five-letter multisets $t$.
+For each deletion of a position, add preparation of weight
+$1/3$ at the remaining word $v$ when it has fewer than three
+distinct letters or when $v\in\mathcal B$ and $t\notin\mathcal Z$.
+Count positions separately, including repeated letters.
+\item Labels 126 through 152 are unit preparations at the
+27 words with at least three distinct letters outside
+$\mathcal B$, in lexicographic order. Each label from 153
+through 156 has one unit at each member of $\mathcal B_i$.
+\item Labels 157 through 161 have unit read rows $W_i$ for
+$i\in\A$. On $c\ne i$ the old part is $U_i$. On $c=i$ choose
+$U_j$ uniformly for $j\in I\setminus\{i\}$.
+\item The next two groups of four labels each have two unit
+skips $iU_0,iU_{h_i}$ for $i\in I$. For labels 162 through 165
+add a read on the $U_j$ with matrix $(2/9)(J-W_i)$, where
+$J_{cj}=\ind{c\ne j}$. For labels 166 through 169 add a read
+of mass $4/9$ using $U_c$ on $c\ne i$ and the law of $W_i$ on
+$c=i$.
+\end{enumerate}
+These formulas are compared to the certificate by
+\textit{structure.py}.
+
+\subsection{The five labels for each index}\label{rows}
+Write $(s_1,s_2,s_3,s_4)=(44,33,26,20)$,
+$\alpha=123/112$, $\beta=69/56$ and use the branch names
+\[
+ \begin{gathered}
+  M_i=(s_i,\star),\quad N_i=(s_i,0),\quad P_i^*=(s_i+1,0),\\
+  Q_i=(s_i+1,i),\qquad R_{ij}=(s_i+1,j),\quad j\in I\setminus\{i\}.
+ \end{gathered}
+\]
+The three $R_{ij}$ have the same residual read.
+We write $R_i$ when any one suffices.
+
+Extend $y$ to $c=0$ by $y^0_{ij}=\tfrac14\sum_{c\in I}y^c_{ij}$.
+For $i\in I$ form two nonnegative rows $D_i,A_i$ with no
+skips. Their only old parts are $V_{ij}$ and $U_i$.
+For every $j\ne i$ in $I$, use
+\[
+\begin{array}{c|cc}
+     & D_i&A_i\\ \hline
+ P_{V_{ij}}&3/2-2y^0_{ji}&3/2-2y^0_{ij}\\
+ F_c(V_{ij})&2y^c_{ji}&2y^c_{ij}\\
+ F_c(U_i),\ c\in I &2\ind{c\ne i}&2\ind{c=i}\\
+ F_0(U_i)&3/2&1/2
+\end{array}
+\]
+The $U_i$ entries apply once per row.
+The nonzero root at the source gives zero outgoing flow,
+so every average is at most $3/4$. Directly from
+\eqref{orient}, the two row masses are 6 and 5.
+
+Use a circle for the uniform point of \eqref{star} and normalized
+reference labels $L^\circ$. Put $h=170+5(i-1)$ and
+\[
+ D_i^*=24L^\circ_h-D_i^\circ,\qquad
+ A_i^*=45L^\circ_{h+3}-A_i^\circ.
+\]
+Write $L_j^q$ for the convex combination with weights $q_t$
+of normalized label $j$ at the four second-parameter vertices
+and uniform first parameter. The five individual rows are
+\begin{equation}\label{five}
+\begin{array}{c|l|c|l}
+ \text{label}&\text{branches}&\text{mass}&\text{unnormalized row}\\ \hline
+ h&M_i&24&D_i^*+D_i\\
+ h+1&N_i&65/2&(65/2)L_{h+1}^q\\
+ h+2&P_i^*&45&45L_{h+2}^q\\
+ h+3&Q_i&45&A_i^*+A_i\\
+ h+4&N_i,\ R_{ij}&5&A_i
+\end{array}
+\end{equation}
+For each listed use, the transition weight is the mass divided
+by $\alpha$ on $M_i,N_i$ and by $\beta$ on the other branches.
+All other transition entries are left as in the certificate.
+The table specifies $D_i^*\ge0$. The only negative entries
+of $A_i^*$ are $-1/2$ at the two read positions
+$(0,U_i),(i,U_i)$. Thus \eqref{five} is nonnegative.
+All constant differences and the full list of uses are checked
+in \textit{uniform.py}.
+
+\subsection{Splitting a good row}\label{split}
+For a good index $i$, take a fixed subrow $z^c_{ij}\le y^c_{ij}$
+of mass $1/4$ at each $c\in I\setminus\{i\}$. Define $H_i$
+of mass $1/2$ by putting the entire read on $U_i$ at
+$c=0,i$, and $2z^c_{ij}$ on $V_{ij}$ at the remaining roots.
+Then $0\le H_i\le A_i$, and $A_i^*+H_i\ge0$.
+Replace $A_i$ on $N_i,R_{ij}$ by the pair
+\[
+                 A_i-H_i,\quad H_i
+\]
+of masses $9/2,1/2$. On $Q_i$ use the same first row
+$A_i-H_i$ and the constant row $A_i^*+H_i$ of mass $81/2$.
+The transition convention is unchanged.
+Every affected branch sum is identical to its value before
+the split. One more label suffices. The remainder on $Q_i$ is now
+constant and the label for $A_i-H_i$ is shared with $N_i$
+and the three $R_{ij}$.
+
+\begin{lemma}\label{certificate}
+For every pair of parameters and every feasible orientation,
+the construction with any subset of good rows split realizes
+the sampling and preparation laws. At \eqref{star} without
+splits it gives the reference table.
+\end{lemma}
+\begin{proof}
+The first layer and the seventh-stop decoder are those in the
+certificate. Positivity follows from the checks above.
+For the remaining identities we give a finite rational
+verification. In a branch sum $H_i$ cancels. All aggregate
+masses, including the actual prepared old parts, are affine
+in $(p,q,x,y)$. There are twelve affine parameters.
+The two probability vectors contribute six. Write
+\[
+ x_{ij}=p_i+p_j+d_{ij},\quad d_{ij}=d_{kl},\quad
+ d_{12}+d_{13}+d_{14}=0
+\]
+on complementary pairs. These are precisely the solutions of
+the four degree equations before signs are imposed, giving
+two further parameters. At each root, arcs into the root are
+fixed, leaving one circulation on the remaining triangle.
+This gives four more.
+
+For every one of the 16 subsets, \textit{validate\_uniform.py}
+uses the affine basis check of~\cite[Section 3]{V}.
+It evaluates a base point and twelve independent increments,
+first varying the probabilities, then the two shifts, then the
+four separate circulations. It checks all 1,070 distinguishable
+groups of histories at each of these 208 tests. At the star
+mixture the coefficient identity is checked against the
+eight vertex increments of the two simplices.
+The basis tests use signed masses for identities only.
+Feasibility of a specific common part follows separately from
+the inequalities in Section~\ref{split}.
+\end{proof}
+
+\subsection{The choice of levels}\label{levels}
+By~\cite[Sections 3--5]{V}, one may choose the orientations
+for the whole family by using fourteen extrema and an exact
+linear feasibility problem. A frozen index has all its
+outgoing arcs constant. Its edges are then constant since
+$y^j_{ij}=x_{ij}$, and the incoming arcs are constant too.
+All three first-parameter rows in~\eqref{five} at that index
+are fixed. A good active index uses one split and at most
+two changes. Another active index costs at most three changes.
+
+For first price six, freeze one index and split the
+other three. For first prices eight through twelve the
+construction in~\cite{V} uses $12-\CE$ splits without a
+frozen index. Together with the eight $q$-rows when needed,
+the resulting upper bounds meet the lower bound in~\cite{V}.
+For a constant first parameter, take the individual
+$185+\eta$ construction of~\cite[Section 6]{W}. Its
+transition weights are fixed as $q$ varies, and only eight
+answers vary if $\epsilon=1$.
+This proves the width entries in Theorem~\ref{upper}.
+
+\begin{proposition}\label{singlecut}
+Suppose $\CE=8$. In this construction an optimal choice with
+one frozen index and one split exists precisely when for some
+$h\in I$ and $r\in[0,1]$,
+\begin{equation}\label{shortcut}
+   p_h=r\ \text{on }\LL,\qquad r+2D\le1,\qquad
+   \bigl|\{i:\sup_{\LL} p_i-\ell_i>3/8\}\bigr|=1.
+\end{equation}
+This is a criterion for the indicated pattern, with no
+minimal-width assertion.
+\end{proposition}
+\begin{proof}
+With $h$ frozen, put $w'_i=x_{ih}$ for $i\ne h$.
+These are constants, and on the remaining three indices
+\[
+             x_{ij}=1+w'_k-2(r+p_k).
+\]
+The constraints on the fixed arcs at $h$ give $r+2D\le1$
+by the inactive-index argument of~\cite[Section 5]{V}.
+For completeness, write $t_i=y^k_{ih}$ and $t_j=y^k_{jh}$.
+They sum to $2r$, while $t_i\ge w'_i-2\ell_i$ and similarly
+for $j$. Therefore $w'_k\ge1-2(\ell_i+\ell_j)$. Summing
+gives the claimed inequality. If all coordinate oscillations
+are at most $3/8$, the first price would be six by the same
+classification. If two exceed $3/8$, two edges have oscillation
+exceeding $3/4$. Each precludes a common mass of $1/4$
+at both ends, by taking the other end as the root. This
+excludes all three candidates for the split.
+
+Conversely, construct the $w'_i$ and fixed arcs as in the
+first-price-six argument of~\cite[Section 5]{V}, using
+$r+2D\le1$. In detail, choose total $1+2r$ within
+\[
+ \max(0,1-2(\ell_j+\ell_k))\le w'_i\le\min(1,2(r+\ell_i)).
+\]
+At root $k$ choose constants $t_i,t_j$ of sum $2r$ in
+$[\max(0,w'_i-2\ell_i),w'_i]$ and its analogue for $j$.
+The same interval argument there uses no oscillation bound.
+The remaining arrows at that root are forced. Let $i$ be
+the unique coordinate with large oscillation. The two edges
+from $i$ to $j,k$ oscillate by at most $3/4$. At root $j$
+or $k$ a constant arrow to $h$ leaves two complementary
+entries with this oscillation bound. At root $h$ take
+\[
+ y^h_{ij}=\max(0,x_{ij}+w'_j-1,1-w'_i-x_{ik}).
+\]
+This is the lower endpoint of the triangle interval.
+Each entry of the maximum oscillates by at most $3/4$.
+Its complementary entry has the same oscillation.
+Thus $i$ is good at every required root. Split just that
+row, giving width 191.
+\end{proof}
+
+For the opening example, $h=4$ and $i=1$ work, with
+$(w'_1,w'_2,w'_3)=(0,1/2,1/2)$. The star mixture
+also makes all four rows good. Thus a price alone does not
+specify the number of splits. The program \textit{choice.py}
+checks the alternative pattern by a separate call to the
+linear feasibility test and verifies the recovered flows.
+
+\subsection{Continuity of the construction}\label{regular}
+Give parameter pairs the maximum of the two total variation
+distances. Use the maximum output total variation over labels
+and last symbols. We finish the proof of Theorem~\ref{upper}
+by recording the constants in these metrics.
+
+For a first-parameter row, changes in the histogram law at
+a fixed input occur on three old parts $V_{ij}$ and sum to
+zero. Thus the distance is the largest absolute coordinate
+difference. Write $Y_c$ for a directional derivative of one
+oriented edge at root $c\in I$. For a label of mass $m$
+in~\eqref{five} or the moving part after a split, the output
+coordinate derivative has absolute value
+\begin{equation}\label{slope}
+       \frac{\left|4Y_c-\sum_{t\in I}Y_t\right|}{2m},
+       \qquad m\in\{24,45,5,9/2\}.
+\end{equation}
+At input zero, before any preparation correction,
+the derivative vanishes. For the star mixture
+the four entries for a transfer $d$ between two vertices
+are $0,d_i+d_j,d_j,d_j$ up to order and exchanging $i,j$.
+The numerator is at most 3. Hence the bound is $1/3$
+with splits and $3/10$ without them.
+
+For $D>3/4$ use the capped shifts and midpoint flows
+of~\cite[Section 10]{V}. The numerator for a unit transfer
+is at most 6 on each affine piece. An independent check
+in \textit{colduniform/check.py} enumerates 18 downward
+closed families and 31 distinct averaged derivative patterns.
+The other two roots range over a rectangle of possible
+midpoint derivatives, on which the maximum is attained at
+a corner. Since the smallest moving mass is $9/2$, the
+bound is $2/3$. When $D\le3/4$ and no row is frozen, the
+star mixture suffices.
+
+With one frozen row, use the preparation adjustment
+of~\cite[Section 10]{V}. Write $J'=I\setminus\{h\}$ and
+$B_{ij}=\sum_{c\in J'}y^c_{ij}/3$ for $i\in J'$.
+For $i,j\in J'$ replace the averages in \emph{preparations only}
+by $B_{ij}+(v_i-v_j)/3$, where
+$v_i=1/12+(B_{ih}-x_{ih})/4$.
+Arcs touching $h$ stay fixed. Here $v_i$ is the constant
+shortfall of the row total from $3/4$ before the correction.
+These shortfalls sum to zero. The adjustment restores row totals
+and preserves opposite sums on each edge. To see why this is valid at every history,
+fix $w,b$ and set
+\[
+ a_i=\mu_w(s_i)/\alpha,\qquad
+ \xi_i=\begin{cases}
+     a_i& b=0,\\
+     \mu_w(s_i+1)/\beta&b\ne0 .
+ \end{cases}
+\]
+The six-letter table gives $a_i-\xi_i$ independent of $i$.
+For $b\ne0$ this difference is zero on 625 of the 630 past
+descriptions and $1/9$ on the other five.
+The two orientations of $ij$ have equal aggregate multipliers
+$a_i+\xi_j=a_j+\xi_i$ at $V_{ij}$ in branch units.
+The antisymmetric correction thus cancels at each old part.
+
+This also gives a direct check of the effect of an arbitrary
+orientation change at fixed $p,q$. By~\eqref{five} it adds
+$2(a_i+\xi_j)\Delta x_{ij}$ to the residual read at $V_{ij}$
+for every input and subtracts the same amount from the
+preparation. The read law is unchanged. The change in total
+preparation vanishes since
+\[
+  2\sum_{i<j}(a_i+\xi_j)\Delta x_{ij}
+     =\sum_i(a_i+\xi_i)\sum_{j\ne i}\Delta x_{ij}=0 .
+\]
+For the specific correction, each new average is at most
+$2/3+1/12=3/4$, since $-1/6\le v_i\le1/12$.
+Hence every changed preparation remains nonnegative.
+
+For a transfer among the three active vertices, the derivatives
+of an active arc at the three active roots are $0,-2d_k,2d_j$,
+up to order. The derivative at $h$ lies between their extremes
+by the endpoint formulas. This also covers the choice in
+Proposition~\ref{singlecut}. Their range has length at most
+two. Each differs from the mean at the three active roots by
+at most $4/3$. Thus the bound is $2(4/3)/(9/2)=16/27$.
+After correction, the change in each output coordinate
+at input zero is the average of its changes at the other
+four inputs, which preserves the bound.
+
+Every zero-sum increment is a sum of transfers with total
+weight equal to its total variation. The same extrema bounds
+hold on the convex hull of the family. We use the same
+formulas there along each segment between profiles and integrate
+the bounds over the finitely many affine pieces. For the
+eight $q$-labels the maximum ratio over the six pairs of
+vertices is $7/65$. These rows are affine in $q$, so the same
+bound holds globally by the transfer argument.
+The smaller tables for a constant first parameter have
+$q$-bound at most $6/25$ by \textit{structure.py}.
+Each row depends on at most one parameter in the constructions
+used here. Taking the maximum proves the asserted bound.
+
+\section{When the individual branch outputs are prescribed}\label{lower}
+
+We prove the two lower bounds behind Theorem~\ref{curve} and
+attain them simultaneously. The reference law is that
+of~\eqref{star} and~\eqref{five}, including the first 170
+labels. Prescribing a branch output means giving the sum of
+the skip and final read contributions to each histogram,
+including the branch probability. The labels of a competing
+realization are arbitrary.
+
+\begin{lemma}\label{recover}
+For these prescribed laws the entire $(S,P,F)$ row of each
+branch agrees with the reference row.
+\end{lemma}
+\begin{proof}
+Summation gives the branch probability. The argument from
+Section~\ref{intro} gives the skip row and hence the read
+row. For each old part there is an input on which the
+reference branch has zero residual mass. This check is made
+at the uniform parameters, which average all product vertices
+with positive coefficients. Nonnegativity and affinity carry
+each zero over the whole product. Thus every branch uses all
+the preparation allowed by its read row. A loss at any old
+part of any positive branch would strictly increase the mean,
+since every such branch has positive average reach and no
+branch has any possible gain. Hence the weighted sum of label
+preparations is the reference preparation, coordinate by
+coordinate. Subtraction gives the last assertion.
+\end{proof}
+
+Call a label a \emph{supplier} on a branch if it has positive
+weight there and $f>0$ at some profile. Then its $f$ is
+positive at all inputs of that profile. A supplier of an
+individual residual entry must give it positive mass at some
+profile. All exclusions used below hold throughout the
+parameter space. In particular, if two branches have disjoint
+residual supports at some input, a common supplier is impossible.
+The weights being fixed is essential even if the positive
+entries are witnessed at different profiles.
+
+\subsection{The ordinary branches}\label{ordinary}
+Take one profile for this part. The following selection of
+branch names uses label numbers only in the reference table.
+Write $X=(F,S_u)$ and set
+\[
+ \Delta_v=3P_v-\sum_{c\in\A}(1+v_c)S_{v+c},\qquad
+ T_i'=\Delta_{iih_ir_i}-\Delta_{0iir_i}.
+\]
+Here $v_c$ is the multiplicity of $c$ in $v$, and $v+c$
+denotes adjoining that letter.
+
+Among the positive reference branches select those reaching
+only labels in $\{0,\ldots,156\}\setminus\{49\}$,
+excluding those with both $iU_0$ and
+$iU_{h_i}$ as positive skips for some $i$. There are 923
+rows. They have rank 156, with $X=0$ and all $T_i'=0$.
+Let $\mathcal P$ be the labels reached on these branches
+in the competing realization. They too have $X=0$ by
+nonnegativity. The four functionals need not vanish on
+their individual rows.
+
+In order of $i$, take
+\[
+ Z_i=(65,2),(88,1),(73,4),(76,3)
+\]
+respectively. Let $Z_i'$ increase the state number by one.
+Each $Z_i$ has skip mass 6 at $iU_0$. Suppose a label in
+$\mathcal P$ supplies this skip there. It cannot supply
+$iU_{h_i}$ by the selection rule, or $u$ since $X=0$.
+On $Z_i$ both preparations of every functional $T_j'$ are
+forbidden. Of the remaining skips only $iU_0$ contributes
+to the four functionals, with vector $-e_i$ per unit.
+Consequently if this happens at $a$ indices, the image of
+the span of $\mathcal P$ under the four functionals has
+dimension at least $a$. Its kernel already has dimension at
+least 156, giving $|\mathcal P|\ge156+a$.
+
+At each other index take a label outside $\mathcal P$
+supplying that skip on $Z_i$. Form branch combinations
+\[
+            56 Z_i+41Z_i'-(224/3)(75,\star).
+\]
+Here and below the same combinations may be applied to
+transition rows or their images. They have $X=0$.
+On the chosen outside labels the transition combinations
+give a positive diagonal matrix of order $4-a$, since the
+skip is absent on all other pairs and on $(75,\star)$.
+Restrict the coefficient rows to labels outside $\mathcal P$.
+The restriction does not change $X$. The six rows
+\[
+  (22,4),\quad (75,\star),\quad
+  (3/4)(75,i)+(9/8)(132+2i,\star)\quad (i\in I)
+\]
+have independent $X$ images. Rank plus nullity on the
+restricted coefficient space gives at least $6+4-a$ labels.
+Only $U_j$ with $j\ne c$ occur in residual reads at $c$
+on all the branches used so far.
+
+Finally consider
+\[
+              (119,1),\ (129,2),\ (132,3),\ (141,4).
+\]
+Only $U$ parts are possible. At zero the only one is $U_0$,
+so the suppliers are new. Their four branch images on the
+diagonal entries $F_j(U_j)$ for $j\in I$ have rank four.
+Thus the ordinary branches require at least
+\[
+                  156+a+6+4-a+4=170
+\]
+labels. All matrices here are constant in the parameters.
+The accompanying \textit{colduniform/check.py} checks the
+selection, support assertions, identities and all three ranks
+by rational arithmetic. No rank interpolation is needed.
+
+\subsection{Separation on the remaining branches}\label{special}
+On $N_i,P_i^*$ choose eight suppliers of $T_t^*=000t$.
+For any two of these branches, the residual supports are
+disjoint at some input. These old parts are forbidden on
+the ordinary branches and on every $M,R,Q$ branch.
+For distinct $i,k,t\in I$ we have
+\[
+  \alpha F_k(N_i,T_t^*)=\beta F_i(P_i^*,T_t^*)=1-q_t,
+\]
+where the extra argument names the branch. If $q$ varies,
+for every $i$ there is some varying $q_t$ with $t\ne i$.
+We may then choose eight changing suppliers.
+
+Fix one $R_i$ per index. Write $\mathcal M_j$ and
+$\mathcal R_i$ for the sets of suppliers on $M_j$ and $R_i$.
+These eight sets are disjoint from one another and from
+the labels counted on ordinary branches. In each comparison
+some input has disjoint supports. A supplier of a $V$
+or of the diagonal $(i,U_i)$ on $Q_i$ also lies outside
+the ordinary labels. For the diagonal, the first group
+of ordinary branches forbids the entry itself. The last
+four would require $U_0$ at zero, which $Q_i$ forbids.
+
+We record the other support facts used in the proof.
+They follow by evaluating~\eqref{five} at~\eqref{star},
+as checked in \textit{colduniform/check.py} at the uniform
+pair and the 16 product vertices.
+\begin{enumerate}
+\item $\beta f(R_i)=2$, all on $U_i$ at input $i$, and
+$\beta F_0(R_i,U_i)=1/2$. On $Q_i$ this last entry is
+zero and $\beta F_i(Q_i,U_i)=3/2$. At each $c\in I$
+other than $i$, the $V$ mass on either branch in $\beta$
+units is two, with entries
+\begin{equation}\label{matched}
+ \beta F_c(Q_i,V_{ij})=\beta F_c(R_i,V_{ij})
+             =2(p_j+\ind{j=c}p_i)\qquad(j\ne i).
+\end{equation}
+Only incident $V$ parts are possible on $Q_i$, and none
+at $i$. At $j\ne i$ the part $U_j$ is forbidden there.
+Thus $Q_i$ cannot use a member of $\mathcal R_j$ for $j\ne i$.
+\item On $M_j$ at $j$ only parts $V_{jk}$ occur, with
+$\alpha F_j(M_j,V_{jk})=2(p_j+p_k)$. In particular $M_j$
+cannot share a supplier with $Q_j$. At $i\ne j$ the
+intersection of supports for $M_j$ and $Q_i$ is contained
+in $\{U_j\}$, with $\alpha F_i(M_j,U_j)=2$.
+Also $\alpha f(M_j)=2+4p_j$. A member of $\mathcal M_j$
+can serve at most one $Q_i$, since at $j$ it would have to
+give all its residual mass to $V_{ij}$. No such member
+can supply a $Q$ diagonal.
+\item On $Q_i$, the entries $(j,V_{ij})$ for $j\ne i$
+and $(i,U_i)$ are forbidden on every other $Q$. Any
+supplier of a $V$ part on $Q_i$ serves at most two $Q$
+branches, by incidence. If used also on $Q_k$, it cannot
+supply any $V$ at input $k$.
+\end{enumerate}
+
+Take one member of each $\mathcal M_j$, one supplier
+of $(0,U_i)$ on each $R_i$ and one of $(i,U_i)$ on each
+$Q_i$. The two choices with the same $i$ on $R_i,Q_i$
+are distinct by input zero. The facts above give twelve
+distinct labels. Together with the previous counts,
+\begin{equation}\label{min190}
+                  n\ge170+8+12=190
+\end{equation}
+for the actual width $n$. This holds even at one profile.
+It also proves the price assertion for constant $p$, since
+the reference then has only the eight possible $q$ changes.
+
+\subsection{The cost of a saved change}\label{weight}
+Suppose $p$ varies. Some pair sum varies because the three
+sums incident with $i$ add to $1+2p_i$. Its complement varies
+as well. Fix these two edges as a matching. Thus each index
+has an incident varying pair sum. By~\eqref{matched} and
+the formula on $M_j$, each $\mathcal M_j$ and $\mathcal R_i$
+contains a changing supplier.
+
+Give a label weight one plus its change indicator, and
+let $C$ denote the actual price. The total weight is $n+C$.
+First reserve $170+8+8\epsilon$ units as above. We show
+that a further 24 units are necessary.
+
+\begin{lemma}\label{solitary}
+If $\mathcal M_j$ has just one changing member, it serves
+no $Q_i$.
+\end{lemma}
+\begin{proof}
+Only $i\ne j$ is possible. At input $i$ the label would
+have all its residual mass on $U_j$. The corresponding
+entry on $M_j$ is fixed, as are all other contributions.
+The transition weight is constant and positive, so this
+label has constant $f$. At input $j$ its whole residual
+mass would be on $V_{ij}$. Thus the entire residual row
+of $M_j$ at $j$ is fixed, contradicting the varying
+matched sum.
+\end{proof}
+
+Reserve two units per $\mathcal M_j$. With two or more
+changing members, use one change unit from each of two.
+Otherwise reserve both units of the sole changing member.
+By Lemma~\ref{solitary} this leaves at least one unit
+on each member used on a $Q$, available to only one $Q$.
+
+For index $i$ take all units of $\mathcal R_i$.
+For the following $Q_i$ entries a supplier outside
+$\mathcal R_i$ lies in no other $\mathcal R$. Use one unit
+from an exclusive supplier among the $Q$ branches, or two
+if changing and outside all $\mathcal M$. From a supplier
+shared with another $Q$ use just half a unit at either end.
+The previous exclusions ensure that the charges do not
+overlap. We check that each index receives at least four.
+
+If $|\mathcal R_i|\ge2$, it gives at least three units.
+Its members on $Q_i$ together give at most $3/2$ residual
+mass in $\beta$ units, since at $i$ the whole contribution
+goes to $U_i$. At every $c\in I$ other than $i$, some
+supplier outside $\mathcal R_i$ must therefore supply $V$
+on $Q_i$. An exclusive one suffices. If all are shared,
+a single one shared with $Q_k$ would fail at $k$. Two half
+units suffice.
+
+If $|\mathcal R_i|=1$, its sole member gives two units and
+cannot serve $Q_i$, by $(0,U_i)$. On $Q_i$ take a diagonal
+supplier and a changing supplier of $(j,V_{ij})$ for the
+matched $j$. Both are exclusive. If they coincide the label
+is outside all $\mathcal M$ by the diagonal, so still gives
+two units. This proves
+\begin{equation}\label{weighted}
+              n+C\ge170+8+8\epsilon+8+16=202+8\epsilon .
+\end{equation}
+
+\subsection{The floor at arbitrary width}
+Count the eight changing suppliers on $M,R$. Consider an
+index $i$ failing the test in Theorem~\ref{curve}. If
+at least two members of $\mathcal R_i$ change, count a
+second. Otherwise the sole changing member $L$ contributes
+a constant fraction $d$ of $\beta f(R_i)=2$, since all
+other contributions are fixed. At each $c\in I$ other
+than $i$, the fixed part is a common $V$ subrow. In units
+of half the scaled mass,
+\[
+                 1-d\le m_{ic}+\ell_k+\ell_l=\rho_{ic},
+                 \qquad \{i,c,k,l\}=I.
+\]
+Thus $d>3/4$. The ratio of the transition weight of $L$
+on $Q_i$ to its weight on $R_i$ is at most $(3/4)/d<1$
+by the diagonal. For matched $j$, the change in
+$(j,V_{ij})$ agrees on these two branches by~\eqref{matched}.
+Consequently a changing supplier of that coordinate on $Q_i$
+lies outside $\mathcal R_i$.
+
+This additional supplier is exclusive among $Q$ branches.
+Among the $M$ sets it can only belong to $\mathcal M_j$.
+In fact $(j,V_{ij})$ is zero on $M_t$ for $t\ne j$ by
+the $D_t$ row of Section~\ref{rows} and the constant part,
+as checked in \textit{coldcurve/lawcheck.py}.
+If so, Lemma~\ref{solitary} supplies another changing member
+of $\mathcal M_j$ for the original count. The matching
+makes at most one such request per $j$. Thus all the counted
+changes are distinct, and
+\begin{equation}\label{floor}
+                  C\ge8+(4-\Gu)+8\epsilon .
+\end{equation}
+
+In~\eqref{star} the left side of~\eqref{good} at root $c$
+is exactly $\rho_{ic}$. For varying $p$ split
+$\min(\Gu,N-190)$ qualifying rows by Section~\ref{split}.
+Every split preserves the prescribed law and saves a
+change at the cost of one label. This attains the maximum
+of the bounds from~\eqref{weighted} and~\eqref{floor}
+at cap $N$, proving~\eqref{rec}. The construction has
+Lipschitz constant $1/3$, or $3/10$ with no split, by
+Section~\ref{regular}.
+
+\section{How many actual profiles are needed?}\label{witness}
+For varying $p$ set $b=12-\Gu$. Call an edge bad when
+$\rho_{ij}<1/4$. The number of vertices incident with bad
+edges is $b-8$. A witness is a finite subset of $\Theta$
+giving the very same function of the width cap as $\Theta$.
+
+\begin{theorem}\label{points}
+For varying $p$ the sharp universal bounds on witness size are
+\[
+\begin{array}{c|ccc}
+ b& q\text{ fixed}& q\text{ varying}& q\text{ varying, convex }\Theta\\
+ \hline
+ 8&2&2&2\\
+ 10&3&4&3\\
+ 11&5&6&5\\
+ 12&6&7&6
+\end{array}
+\]
+For constant $p$ the bound is $1+\epsilon$.
+At a single cap $N\ge190$, two points suffice when $p$
+varies and $b\le202-N$. Otherwise the same bounds apply.
+\end{theorem}
+
+\begin{proof}
+A witness for the whole curve must preserve variation of
+$p$ and $q$ and the same $b$ when $p$ varies. Indeed,
+at cap 190 the four possibilities for variation give
+$0,8,12,20$ respectively. For varying $p$ the limiting
+value then determines $b$. At a single width with varying
+$p$ there is one possible coincidence with a constant first
+parameter, at price 8. This would require $q$ to vary on
+the subset while fixed on the original set, which is impossible.
+The price with varying $p$ and $q$ is at least 16.
+Thus for a given cap the number of bad endpoints needs
+to be preserved precisely when $b>202-N$.
+
+One bad edge requires three minima, one pair and two
+singletons. Two adjacent bad edges use two pair and three
+singleton minima. To cover four vertices, take two disjoint
+bad edges if possible, with two pair and four singleton
+minima. If there are no disjoint edges, an intersecting graph
+covering four vertices contains a three-edge star. This needs
+three pair and three singleton minima.
+
+Take one actual point per infimum, approximating it to
+within less than one third of the least strict failure
+margin. Restriction cannot create new bad edges. Add one
+point to show variation of $q$ if needed. On a convex set,
+instead move one selected point slightly towards a point
+with different $q$. All required strict failures persist.
+Where no failure is needed one can take a pair differing
+in both parameters if both vary. Indeed, if a first-distinct
+pair has equal second parameters, another point with different
+second parameter differs in the first from at least one of
+that pair.
+
+We give sharp examples that also handle unattained extrema.
+Write $Z_i^0$ for the point with zero at $i$ and $1/3$
+elsewhere, and $A_{ij}^0$ for the point with $1/10$ at
+$i,j$ and $2/5$ elsewhere. Use these lists of first parameters,
+adjoining a point $d$ as specified.
+\[
+\begin{array}{c|l|c}
+ b&\text{list}&\text{bad edges}\\
+ \hline
+ 10&(0,0,1/2,1/2), Z_3^0,Z_4^0 &12\\
+ 11&A_{12}^0,A_{13}^0,Z_2^0,Z_3^0,Z_4^0&12,13\\
+ 12&A_{12}^0,A_{34}^0,Z_1^0,Z_2^0,Z_3^0,Z_4^0&12,34
+\end{array}
+\]
+Take $d=(2,2,3,3)/10$ in the first case, uniform in
+the other two. Let $H$ be the convex hull including $d$.
+With $\delta=1/1000$, take
+\[
+  G=\{p\in\operatorname{relint}\Delta:
+                 \operatorname{dist}_\infty(p,H)<\delta\}.
+\]
+It is convex and open in the affine hull of the simplex.
+Every point of $H$ can be approached within $G$ by mixing
+with $d$. No nonconstant linear coordinate function on that
+affine hull attains its infimum on $G$. On $H$ every edge
+outside the indicated list has $\rho\ge1/3$ by direct
+evaluation. On $G$ this value drops by at most $4\delta$.
+All the strict failures persist and all are necessary.
+
+In a finite witness all minima are attained. For $b=10$
+any two of $p_1+p_2,p_3,p_4$ at the same point sum to at
+least $1/3-3\delta$ by the vertex check. Thus three distinct
+points are necessary. For $b=11,12$ every pair sum is at
+least $0.198$. Each needed singleton minimum must be below
+$0.052$, and each needed pair minimum below $1/4$. Two
+required singleton minima cannot occur together. For each
+point of $G$ take a point of $H$ within $\delta$ in the
+maximum norm and fix a representation as a mixture.
+A singleton witness forces the corresponding $Z_i^0$ weight
+above $0.47$, since all other generators have coordinate at
+least $1/10$. A pair witness forces the corresponding
+$A_{ij}^0$ weight above $0.61$, since every other generator
+has pair sum at least $1/3$ and the witness has pair sum
+below $0.252$ on $H$. These requirements cannot share a point.
+Hence five or six points are necessary.
+
+For fixed $q$ take a single positive vector. For varying
+$q$ on a convex set take $G\times\operatorname{relint}\Delta$.
+To force the extra point take instead the graph over $G$ of
+the smooth function
+\[
+ q(p)=\bar q+\tfrac18(e_1-e_2)
+           \psi(\|p-d\|_2^2/\delta^2),\qquad
+ \psi(t)=
+ \begin{cases}
+    \exp(-1/(1-t)) & t<1,\\
+    0 & t\ge1 ,
+ \end{cases}
+\]
+where $\bar q$ is uniform. Inside the ball of variation
+no required minimum is sufficiently small. Thus every
+necessary witness for $p$ has the same $q$, and one more
+point is needed. For $b=8$ simply use a neighbourhood of
+the uniform point small enough that no edge is bad.
+This completes the proof of Theorem~\ref{curve} as well.
+\end{proof}
+
+\section{An identification result}\label{normal}
+One can weaken the prescription of Theorem~\ref{curve}.
+For a branch positive in the reference, prescribe only
+the conditional law of its output given that branch and
+the last input, if the branch is used. Put no condition
+on the output of branches absent from the reference.
+
+\begin{theorem}\label{mass}
+Under this weaker prescription, Theorems~\ref{curve}
+and~\ref{points} still hold. To identify only the branch masses, retain exact sampling
+and the minimum read frequencies. At each state with positive
+seventh-read probability prescribe just the reference difference
+of expected output zero counts conditional on reading seventh
+letters 1 and 2, with last input zero.
+\end{theorem}
+\begin{proof}
+Work pointwise in probability units. Write $r_s$ for the
+probability of reading the seventh letter at state $s$,
+and $r_s^0$ for the reference. These are independent of
+its value. Let $D_{s,b}$ be the reference conditional output
+law given a seventh read of $b$ and last input zero.
+All 895 reference read branches have positive mass.
+Let $g_s$ be the expected zero count under $D_{s,1}$ minus
+that under $D_{s,2}$. These contrasts are constant on the
+parameter product. The 358 read branches with
+$b\in\{1,2\}$ reach 151 labels. On these labels none of
+the 284 axis corrections affects a skip or a final read
+at input zero.
+
+For every six-letter past $w$ the minimum read probability
+gives $\mu_w(r-r^0)=0$. Subtract expected zero counts for
+$w20$ from those for $w10$. Exact sampling gives zero,
+and a seventh skip contributes equally for these two words,
+even at a state with no reference skip. The read contribution
+at $s$ is $r_s g_s$, also when $r_s=0$.
+With $B$ the matrix of the 630 distinct past descriptions
+(first five as a multiset and the sixth letter), this gives
+\[
+  A(r-r^0)=0,\qquad
+  A=\begin{pmatrix}B\\ B\operatorname{diag}(g)\end{pmatrix},
+  \qquad B_{ws}=\mu_w(s).
+\]
+
+Here $\rank B=139$ and $\rank A=173$. Take any matrix
+$K$ whose columns are a basis of $\ker A$ and restrict it
+to the ordered rows
+\[
+                J=(24,30,36,38,46,108,113).
+\]
+The seven maximal minors of $K_J$, each multiplied by the
+alternating sign of its deleted row, are nonzero and of the
+same sign. The script \textit{moment.py} verifies these
+rational identities by elimination and expansion. Changing
+basis multiplies them by one common nonzero factor.
+Cofactor expansion gives a strictly positive left null vector
+of $K_J$. At these seven states $r_s^0=1$, so
+$(r-r^0)_J\le0$. Its scalar product with that positive
+vector is zero, forcing all seven entries to vanish.
+Since $K_J$ has rank six, $r=r^0$.
+
+This recovers every branch mass, including all 28 zero
+skips. The conditional outputs under the weaker prescription
+therefore give precisely the unnormalized laws. Apply
+Lemma~\ref{recover} and the preceding proofs.
+\end{proof}
+
+\begin{remark}
+The inequalities do real work. A set of 74 columns of $B$
+has rank 34. Stacking a single diagonal rescaling of $B$
+can give at most $105+2\cdot34=173$ independent columns.
+For a proof by equalities alone, any two distinct letter
+counts give rank 179 in this experiment, as checked by
+\textit{moment.py}. A second independent check with complete
+conditional outputs, \textit{coldcurve/normalized.py},
+uses only supports. Project the comparison of $w10,w20$
+onto one output histogram at a time. If among the remaining
+states a single pair $(s,b)$ with $b=1,2$ can contribute,
+that equation fixes $r_s$. Removing all such states in
+parallel takes four rounds of sizes $133,34,11,1$.
+The final pivot uses $s=23,w=000123$ and output $00123$.
+None of these rank counts is assumed for a different
+six-letter memory experiment.
+\end{remark}
+
+\subsection{The order of choices}
+Theorem~\ref{upper} allows the full table of conditional
+laws to depend on the family. Even without a width cap there
+is no one realization whose restriction attains minimum price
+on every subfamily. For a fixed $q$ take
+\[
+                 p(t)=(t,1-t,0,0),\qquad
+                    t\in\{0,1/6,1/3,1/2\}.
+\]
+By the edge formula in~\cite{V}, both consecutive triples
+and their intersection have price six. The union has price
+eight. In a simultaneous realization the two sets of changing
+labels for the triples must contain the same six for the
+intersection. Hence they coincide. Every other label would
+be constant on both triples with the same value on the
+intersection, giving at most six changes on the union.
+This argument allows a different decoder for each profile.
+It does not exclude using a common pattern of transitions
+and redesigning the decoders for each new family.
+
+\section{Checks and scope}
+The data are exact fractions. The certificate checks separate
+identities of branch sums from nonnegativity. Independent
+checks in \textit{coldcurve} reconstruct the masses from the
+three machine files, including the original six-letter memory.
+The program \textit{choice.py} generates realizations for a
+rational family in either model. Its free mode makes the
+one-split choice of Proposition~\ref{singlecut} when available.
+The prescribed mode takes the width cap as an input.
+
+Two regression sets exercise 126 families with 892 decoded
+machines and 50 groups with 191 decoded machines, respectively.
+They compare 3,407 and 366 pairs. The former tests the price
+and Lipschitz bounds, the latter also checks individual branch
+laws where prescribed. The programs \textit{one\_good.py} and
+\textit{spread.py} compare the interval decisions with a
+separate feasibility calculation and exercise exact boundary
+cases. The Lean files in the accompanying material isolate
+selected inequalities and counting steps. The table identities
+and the passage from a stochastic procedure to these finite
+conditions are separate arguments.
+
+The conclusions concern the specified post-six memory law
+and the preparation optimum. They place no restriction on
+a different six-letter experiment. The formula for prescribed
+laws does not settle the least width for the free price at a
+general family. In particular, two methods of attaining price
+eight in Section~\ref{intro} use different individual branch
+laws. Both the additional constraint and its relaxation can
+therefore be observed in the same sampling problem.
+
+\begin{thebibliography}{9}
+\bibitem{B}
+\emph{The state cost of optimal reads in online
+histogram sampling}, preprint B, version 1.0, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25738437}{doi:10.5281/zenodo.25738437}.
+\bibitem{D}
+\emph{The price of a state limit in exact online
+sampling}, preprint D, version 1.0, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25758249}{doi:10.5281/zenodo.25758249}.
+\bibitem{P}
+\emph{Preparing a read in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{0140b46265578f25}.
+\bibitem{T}
+\emph{Terminal memory for optimal preparation in
+exact online sampling}, earlier local draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{e4eb603ce3d60c50}.
+\bibitem{S}
+\emph{Switching costs in exact online sampling},
+local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{23781a8c7c76dab5}.
+\bibitem{V}
+\emph{How many output laws must change?
+Exact witnesses for an online sampler}, local research draft,
+30 December 2026. Bundled PDF, SHA-256 prefix
+\textit{ce47559a3bbce258}.
+\bibitem{W}
+\emph{Exact terminal memory for optimal preparation
+in online sampling}, local research draft, 30 December 2026.
+Bundled PDF, SHA-256 prefix \textit{54214a6c45f097e5}.
+\end{thebibliography}
+\end{document}

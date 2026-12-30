@@ -1,0 +1,7 @@
+Chrome 160.0.8195.45
+PASS 8035 values, 30484 thresholds, 15000 step scores
+PASS 1050 968 light ru word, survival, ratios, exact thresholds, keyboard, errors 0 network 0
+PASS 390 844 dark en word, survival, ratios, exact thresholds, keyboard, errors 0 network 0
+PASS 320 830 light ru word, survival, ratios, exact thresholds, keyboard, errors 0 network 0
+PASS 720 1030 light en word, survival, ratios, exact thresholds, keyboard, errors 0 network 0
+PASS 832 1050 dark ru word, survival, ratios, exact thresholds, keyboard, errors 0 network 0
