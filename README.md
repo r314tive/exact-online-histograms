@@ -2,6 +2,8 @@
 
 [Ilmar Yunusov](https://orcid.org/0009-0007-7851-8036) · [Papers A–B](https://doi.org/10.5281/zenodo.25738437) · [Papers C–F](https://doi.org/10.5281/zenodo.25758249) · [179-state solution](#the-179-state-machine)
 
+Much of the mathematical development, proof construction, implementation and writing was carried out using AI. Human review is limited. Selected results have been formally verified in Lean. The materials are shared for independent review, without ongoing maintenance or support commitments.
+
 A sampler sees a stream one letter at a time. At each position it chooses whether to read the letter **before** learning the letter or whether the stream stops there. At a stop after $n$ letters it must return the histogram of a uniform sample of $\min(n,K)$ positions without replacement, where $K$ is the sample size. The input and the stop are fixed independently of the sampler's private randomness.
 
 For example, take two draws from a stream over `A` and `B` that starts with `AB`. If the next letter is `x`, two of the three possible pairs have histogram `AB` and one has histogram `xx`. Skip with probability 2/3 and answer `AB`. Otherwise read and answer `xx`. Can the sampler keep making optimal decisions if the stream continues?
@@ -67,7 +69,7 @@ python3 -IBS preprints/supplement/verify.py
 
 The [Lean 4 proof through 15](preprints/read-costs/horizon15/proofs/Through15.lean), [state bounds](preprints/read-costs/horizon15/Bounds/Audit.lean) and [hidden probability results](preprints/read-costs/hidden-probabilities/Bias15.lean) have separate checks. Paper D combines mathematical arguments and exact computations. The [verification guide](preprints/read-costs/) lists the scope of each check.
 
-These are preprints for independent review. AI tools assisted with proofs, code, tests and writing. In the two collections, papers, documentation and original data use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original software and Lean proofs use the MIT license. See each supplement for its terms.
+These are preprints for independent review. In the two collections, papers, documentation and original data use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original software and Lean proofs use the MIT license. See each supplement for its terms.
 
 <details>
 <summary>Earlier Lean 4 proof through position 14 · statement and instructions</summary>
